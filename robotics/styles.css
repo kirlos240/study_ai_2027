@@ -1811,6 +1811,70 @@ pre.code-pre {
   }
 }
 
+.unimate-strip {
+  background: var(--surface);
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.unimate-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.unimate-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.unimate-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.16s ease;
+}
+
+.unimate-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-2px);
+}
+
+.unimate-chip-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+.unimate-chip-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.video-card.featured {
+  border-color: var(--warn-border);
+  background: var(--warn-soft);
+}
+
+.video-card.featured:hover {
+  border-color: var(--warn);
+}
+
 /* ============ Print Stylesheet (for Cheatsheet) ============ */
 @media print {
   .sidebar, .topbar, .scroll-top-btn, .cheat-jump-bar, .no-print, .app-footer {

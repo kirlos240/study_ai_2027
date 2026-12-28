@@ -397,6 +397,31 @@
         </div>
       </section>
 
+      ${
+        D.unimatePlaylist
+          ? `<section class="unimate-strip">
+              <div class="unimate-strip-head">
+                <div>
+                  <div class="en-block" style="font-weight:800;font-size:0.95rem;">🎬 ${escapeHtml(D.unimatePlaylist.titleEn)}</div>
+                  <div class="ar-block" style="font-weight:700;font-size:0.92rem;color:var(--teal);">${escapeHtml(D.unimatePlaylist.titleAr)}</div>
+                </div>
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(D.unimatePlaylist.url)}" target="_blank" rel="noopener noreferrer">▶ Full Playlist · القائمة كاملة</a>
+              </div>
+              <div class="unimate-chips">
+                ${D.unimatePlaylist.items
+                  .map(
+                    (it) => `
+                    <a class="unimate-chip" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                      <span class="unimate-chip-title">▶ ${escapeHtml(it.label)}</span>
+                      <span class="unimate-chip-meta">${escapeHtml(it.lec)} · ⏱ ${escapeHtml(it.duration)}</span>
+                    </a>`
+                  )
+                  .join("")}
+              </div>
+            </section>`
+          : ""
+      }
+
       <section class="search-panel">
         <div class="search-input-wrap">
           <span class="search-icon">🔍</span>
@@ -649,11 +674,15 @@
               ${lesson.videos
                 .map(
                   (v) => `
-                  <a class="video-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+                  <a class="video-card ${v.featured ? "featured" : ""}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
                     <div class="video-card-top">
-                      <span class="yt-pill">▶ YouTube</span>
-                      <span class="badge ${v.lang === "AR" ? "badge-teal" : "badge-blue"}">${
-                        v.lang === "AR" ? "عربي · Arabic" : "English"
+                      <span class="yt-pill">${v.featured ? "⭐ Menoufia Unimate" : "▶ YouTube"}</span>
+                      <span class="badge ${v.featured ? "badge-warn" : v.lang === "AR" ? "badge-teal" : "badge-blue"}">${
+                        v.featured
+                          ? `نفس منهج د. طارق${v.duration ? " · " + escapeHtml(v.duration) : ""}`
+                          : v.lang === "AR"
+                          ? "عربي · Arabic"
+                          : "English"
                       }</span>
                     </div>
                     <div class="video-title" dir="${v.lang === "AR" ? "rtl" : "ltr"}">${escapeHtml(v.title)}</div>

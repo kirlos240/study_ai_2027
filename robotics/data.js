@@ -1,5 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
-// Includes full audio/video recording notes (Lecs 1-8), 235 Question Bank & Past Exam questions, and 53 live-verified direct YouTube study videos.
+// Includes full audio/video recording notes (Lecs 1-8), 235 Question Bank & Past Exam questions, Menoufia Unimate fast-track playlist, and direct YouTube study videos.
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -309,6 +309,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "27:20",
+          "title": "⭐ Chapter One Robotics (27:20) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=XIbzgvifkz8&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يغطي الفصل الأول بالكامل (م1 + بداية م2) في 27 دقيقة!"
+        },
+        {
+          "lang": "AR",
           "title": "مقدمة كينماتيكا الروبوتات الصناعية — شرح بالعربي (La5bta)",
           "url": "https://www.youtube.com/watch?v=W2Gqpyaf0Wg",
           "note": "مراجعة عربية سريعة لأساسيات ومفاهيم الروبوتات الصناعية (Ch. 1)."
@@ -572,6 +580,22 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "27:20",
+          "title": "⭐ Chapter One Robotics (27:20) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=XIbzgvifkz8&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يغطي الفصل الأول بالكامل (م1 + بداية م2) في 27 دقيقة!"
+        },
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "44:41",
+          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
+        },
         {
           "lang": "AR",
           "title": "نظام الإحداثيات في الروبوتات الصناعية — الروبوتات بالعربي مع مهند",
@@ -852,6 +876,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "44:41",
+          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
+        },
+        {
+          "lang": "AR",
           "title": "كينماتيكا الروبوتات — Homogeneous Transformation Matrix (Mohamed Omar)",
           "url": "https://www.youtube.com/watch?v=-B9yP-D3MQA",
           "note": "شرح عربي مباشر لمصفوفات التحويل المتجانسة 4×4 المطابقة لمنهج Ch. 2."
@@ -1085,6 +1117,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "44:41",
+          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
+        },
         {
           "lang": "EN",
           "title": "Inverse Kinematics of Cylindrical Manipulator — Mikko De Torres",
@@ -1351,6 +1391,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "47:40",
+          "title": "⭐ Chapter 9 Part 1 Robotics (47:40) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=n2zyzzD_ZQs&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي كامل للجزء الأول من الحساسات (بما فيه باقي الـ Optical Encoders اللي انقطعت في ريكورد م5 بعد الدقيقة 27!)."
+        },
+        {
+          "lang": "AR",
           "title": "شرح بسيط عن حساس الإزاحة الخطية LVDT — بالعربي",
           "url": "https://www.youtube.com/watch?v=8MNvdriec40",
           "note": "شرح عربي مختصر وسريع لفكرة عمل الـ LVDT وحالات وضع الصفر والانحراف."
@@ -1586,6 +1634,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "22:21",
+          "title": "⭐ Chapter 9 Part 2 Robotics (22:21) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=EEkgMYkzD4U&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي سريع ومركّز لمقاييس الانفعال Strain Gages وقنطرة ويتستون وتعويض الحرارة في 22 دقيقة فقط!"
+        },
         {
           "lang": "AR",
           "title": "شرح Strain Gauge وقنطرة ويتستون (Wheatstone Bridge) ببساطة — Automation Work Time",
@@ -1909,6 +1965,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "44:41",
+          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
+        },
+        {
+          "lang": "AR",
           "title": "شرح Denavit-Hartenberg (DH) بالتفصيل بالعربي — Rasmi Bakkar",
           "url": "https://www.youtube.com/watch?v=tj2_C1BXHF8",
           "note": "شرح عربي مباشر لخطوات تعيين المحاور واستخراج جدول معاملات D-H."
@@ -2218,6 +2282,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "44:41",
+          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
+          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
+        },
         {
           "lang": "EN",
           "title": "D-H Frame Assignments of SCARA Robot — Mikko De Torres",
@@ -6056,5 +6128,36 @@ window.STUDY_DATA = {
       "expEn": "FALSE — it's the exact opposite! Standard SG90 Servo is CLOSED-LOOP (internal potentiometer), while a standard Stepper Motor is OPEN-LOOP (no built-in feedback).",
       "expAr": "خطأ — العكس تماماً! السيرفو SG90 نظام مغلق (Closed-Loop) به Potentiometer داخلي، أما الـ Stepper فمفتوح الدائرة (Open-Loop)."
     }
-  ]
+  ],
+  "unimatePlaylist": {
+    "titleEn": "Fast-Track Menoufia Univ. Playlist (Unimate Community · 4 Videos · 2h 22m)",
+    "titleAr": "⭐ بلايليست شرح جامعة المنوفية (Unimate Community) — نفس كتاب ومنهج د. طارق (4 فيديوهات · ساعتين و22 دقيقة)",
+    "url": "https://www.youtube.com/playlist?list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
+    "items": [
+      {
+        "label": "Ch. 1 · الفصل الأول",
+        "duration": "27:20",
+        "lec": "Lec 1–2",
+        "url": "https://www.youtube.com/watch?v=XIbzgvifkz8&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP"
+      },
+      {
+        "label": "Ch. 2 · الفصل الثاني",
+        "duration": "44:41",
+        "lec": "Lec 2–4 & 7–8",
+        "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP"
+      },
+      {
+        "label": "Ch. 9 Part 1 · الحساسات 1",
+        "duration": "47:40",
+        "lec": "Lec 5",
+        "url": "https://www.youtube.com/watch?v=n2zyzzD_ZQs&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP"
+      },
+      {
+        "label": "Ch. 9 Part 2 · الحساسات 2",
+        "duration": "22:21",
+        "lec": "Lec 6",
+        "url": "https://www.youtube.com/watch?v=EEkgMYkzD4U&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP"
+      }
+    ]
+  }
 };
