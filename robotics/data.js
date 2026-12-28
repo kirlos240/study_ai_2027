@@ -1,4 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
+// Updated with full audio/video recording notes from all 8 lectures (Lectures 1-8).
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -17,7 +18,8 @@ window.STUDY_DATA = {
         "Lecture_1.pdf",
         "Robotics Book-TYK-2022-Chap1-2.pdf (Ch.1)",
         "ch1.pdf",
-        "ch.1 (روبوتات صناعيه 1).pdf"
+        "ch.1 (روبوتات صناعيه 1).pdf",
+        "Lecture 1/Record_/Lec1 Robotics.m4a (57:43 — full master recording)"
       ],
       "tags": [
         "JIRA",
@@ -257,6 +259,51 @@ window.STUDY_DATA = {
               "ar": "1. <strong>Physical Setup</strong>: ضبط ميكانيكي يدوي باستخدام Limit Switches ومصدات (بدون كود).<br>2. <strong>Lead-Through (Teach)</strong>: تحريك المفاصل بجهاز Teach Pendant وحفظ النقاط فقط؛ الحركة بتكون <strong>نقطة لنقطة (Point-to-Point)</strong> والمسار بين النقاط غير متحكم فيه.<br>3. <strong>Continuous Walk-Through</strong>: تحريك الذراع بإيدك على المسار بالكامل والروبوت بيسجل كل لحظة عشان يعيد نفس المسار بالظبط (ممتاز للدهان واللحام).<br>4. <strong>Software Mode</strong>: كتابة كود برمجي (أوفلاين أو أونلاين) يدعم الحساسات والشروط <code>if...then</code> وهو الأدق والأقوى."
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "6. 🎙️ Doctor's Recording Notes & Conceptual Traps (Lec 1 Audio · 57:43)",
+          "titleAr": "6. 🎙️ ملاحظات الدكتور وتنبيهات المحاضرة من الريكورد (57:43)",
+          "en": "Key scope rules, exam-style traps, and verbal explanations extracted directly from the full 57:43 Lecture 1 master recording (<code>Lec1 Robotics.m4a</code>; note <code>Lec1 Robotics.aac</code> is the same lecture starting at 10:57).",
+          "ar": "أهم قواعد المنهج والفخاخ المفاهيمية والشروحات الشفوية المستخرجة بالكامل من ريكورد المحاضرة الأولى (<code>Lec1 Robotics.m4a</code> — 57 دقيقة، وملف <code>.aac</code> هو نفس المحاضرة بدون أول 11 دقيقة).",
+          "points": [
+            {
+              "head": "🎯 Course Scope: Fixed Manipulators & P/R Joints Only [05:32, 39:40]",
+              "en": "This introductory course focuses <strong>exclusively on Fixed Manipulators</strong> (not Mobile or Humanoid robots) and models <strong>ONLY Prismatic (P) and Rotary (R) joints</strong>. Spherical joints (S, 3 DOF like a human shoulder) are avoided because controlling them is too complex (<em>if a simpler joint does the job, use it</em>).",
+              "ar": "المنهج يركز <strong>فقط على الـ Fixed Manipulators</strong>، ونشتغل على مفاصل <strong>Prismatic (P) و Rotary (R) فقط</strong>! المفاصل الكروية (Spherical) نتجنبها لصعوبة التحكم فيها (<em>إذا البسيط يؤدي الغرض ليه ألجأ للصعب؟</em>)."
+            },
+            {
+              "head": "⚠️ The Welded Links Trap [09:10–09:42]",
+              "en": "A joint connects two links <strong>only if it allows relative motion</strong>. If two links are rigidly welded together, they are <strong>NOT</strong> 2 links + 1 joint — they count as <strong>ONE single link</strong>!",
+              "ar": "المفصل يربط لينكين <strong>بشرط السماح بحركة نسبية</strong>. لو لحمت لينكين في بعض لحام ثابت، لا يُحسبوا 2 لينك + 1 مفصل، بل يصبحوا <strong>لينك واحد فقط</strong>!"
+            },
+            {
+              "head": "🔧 Why 6 DOF (Not 3 DOF) — Screwdriver Proof [34:04–36:20]",
+              "en": "Common mistake: answering 3 DOF because space is 3D. Reaching a screw at <code>(2,3,4)</code> with 3 DOF achieves <em>position</em> only, but fails if the screwdriver is tilted ⇒ need <strong>3 Position + 3 Orientation = 6 DOF</strong>.",
+              "ar": "خطأ شائع: قول 3 DOF لأن الفراغ ثلاثي الأبعاد. الوصول لمسمار عند <code>(2,3,4)</code> بـ 3 DOF يحقق المكان فقط ويفشل لو المفك مائل ← نحتاج <strong>3 للمكان + 3 للتوجيه = 6 DOF</strong>."
+            },
+            {
+              "head": "📐 3 Configuration Rules & Traps [40:00–42:40]",
+              "en": "1) Always read strictly from the <strong>Base</strong> (<code>R2P ≠ 2RP</code>). 2) <strong>EXCLUDE the Hand / End-Effector</strong> when naming configuration. 3) Two completely different robots can share the same notation (e.g., two distinct <code>3R</code> robots) — configuration gives only a <em>preliminary picture</em>, not exact geometry.",
+              "ar": "1) الترتيب دائماً من <strong>القاعدة (Base)</strong> (<code>R2P ≠ 2RP</code>). 2) <strong>لا تشمل الـ Hand</strong> في تسمية التكوين. 3) روبوتين بشكلين مختلفين تماماً ممكن يكونوا الاتنين <code>3R</code> — التكوين يعطي تصوراً مبدئياً فقط."
+            },
+            {
+              "head": "🌐 RIA vs. Japanese Trap & World Origin Myth [24:37, 46:44]",
+              "en": "The American (RIA) definition requires <em>easily programmed</em>, so it <strong>excludes Japanese Classes 1 &amp; 2</strong> (only Classes 3–6 count). Also, a robot does <strong>NOT</strong> have to be mounted at World Origin <code>(0,0,0)</code> — its base pose just needs to be <em>known</em>.",
+              "ar": "التعريف الأمريكي (RIA) يشترط سهولة البرمجة، لذا <strong>يستبعد الفئتين اليابانيتين 1 و2</strong> (يشمل 3–6 فقط). ولا يشترط تثبيت الروبوت عند نقطة الأصل <code>(0,0,0)</code> طالما موقعه معروف."
+            },
+            {
+              "head": "🕹️ Lead-Through vs. Continuous Walk-Through [52:03–54:40]",
+              "en": "<strong>Lead-Through:</strong> only discrete target points matter (path between points can detour around obstacles — e.g., unscrewing bolts at A, B, C). <strong>Continuous Walk-Through:</strong> every intermediate point on the contour matters (cutting, welding, painting, drawing).",
+              "ar": "<strong>Lead-Through:</strong> المهم النقاط المستهدفة فقط بغض النظر عن المسار البيني (تجاوز العقبات عادي). <strong>Continuous Walk-Through:</strong> المسار البيني بالكامل حاسم (القص، اللحام، الدهان، الرسم)."
+            }
+          ],
+          "callout": {
+            "type": "warn",
+            "title": "⚠️ Doctor's Strong Study & Course Warnings [00:39, 56:08–57:37]",
+            "en": "<strong>Slides are ONLY headings — never sufficient alone!</strong> Full details live in the lecture explanations and textbook. The course is easy but strictly <em>cumulative</em>, attendance is taken randomly, <strong>Sections are even more important</strong>, and surprise pop quizzes can happen any lecture (always bring 2 foolscap sheets + pen).",
+            "ar": "<strong>السلايدز مجرد رؤوس موضوعات وعمرها ما تكون كافية لوحدها!</strong> التفاصيل في شرح المحاضرة والكتاب. المادة سهلة لكنها تراكمية تماماً، الغياب عشوائي، <strong>السكشن أهم كمان</strong>، والكويز المفاجئ وارد في أي محاضرة."
+          }
         }
       ],
       "videos": [
@@ -394,7 +441,8 @@ window.STUDY_DATA = {
         "Robotics Book-TYK-2022-Chap1-2.pdf",
         "Chapter 2.pdf",
         "ch2.pdf",
-        "ch.1 & ch.2 (روبوتات صناعيه 1).pdf"
+        "ch.1 & ch.2 (روبوتات صناعيه 1).pdf",
+        "Lecture 2/Record_/Lec2 Robotics.aac (1:19:17)"
       ],
       "tags": [
         "payload",
@@ -482,6 +530,51 @@ window.STUDY_DATA = {
               "ar": "ببساطة: العمود الأول n هو حاصل ضرب o × a، فطلعت n = [0, 1, 0]<sup>T</sup> مباشرة وبإشارة مضمونة 100%!"
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "5. 🎙️ Doctor's Recording Notes, Slide Correction & Exam Traps (Lec 2 Audio · 1:19:17)",
+          "titleAr": "5. 🎙️ ملاحظات الدكتور وتصحيح خطأ السلايد وتنبيهات الامتحان (1:19:17)",
+          "en": "Critical definitions, repeated exam warnings, board examples, and a live slide correction extracted from the full 1:19:17 Lecture 2 recording.",
+          "ar": "أهم التعريفات الدقيقة، التنبيهات المتكررة للامتحان، أمثلة السبورة، وتصحيح خطأ في السلايد مستخرجة بالكامل من ريكورد المحاضرة الثانية (ساعة و19 دقيقة).",
+          "points": [
+            {
+              "head": "⚠️ Payload Definition Trap (Repeated Twice) [01:00–02:20]",
+              "en": "Defining Payload as just <em>“the maximum weight a robot can carry”</em> is <strong>WRONG</strong>! You <strong>MUST</strong> add: <strong>“…while still remaining able to perform its intended tasks”</strong> (a weightlifter can lift 200 kg briefly, not walk around working with it).",
+              "ar": "تعريف الـ Payload بأنه «أكبر وزن يقدر الروبوت يشيله» فقط <strong>خطأ!</strong> لازم تضيف الشرط الأساسي: <strong>«ويظل قادراً على تنفيذ المهام المطلوبة منه»</strong> (زي رافع الأثقال اللي يشيل 200 كجم لحظياً بس ميقدرش يشتغل بيها)."
+            },
+            {
+              "head": "🎯 Workspace Shape vs. Dimensions Trap (Repeated 5+ Times) [03:00–19:50]",
+              "en": "Never write vaguely “the links” or “the joints”! State the exact parameter: <strong>Workspace SHAPE</strong> is determined by <strong>joint TYPES</strong>; <strong>Workspace DIMENSIONS / Reach</strong> are determined by <strong>link LENGTHS</strong>. Remember workspaces have both outer AND inner boundaries (dead zone).",
+              "ar": "الدكتور نبّه أكتر من 5 مرات: «متقولش اللينك والجوينت وبس!» — <strong>شكل الـ Workspace</strong> يتحدد بـ<strong>نوع المفاصل (Joint Types)</strong>، بينما <strong>الأبعاد والـ Reach</strong> تتحدد بـ<strong>أطوال اللينكات (Link Lengths)</strong>، وفيه حدود خارجية وحدود داخلية (Dead Zone)."
+            },
+            {
+              "head": "🎯 When Can Accuracy Errors Be Fixed? [06:35–09:35]",
+              "en": "An Accuracy/Precision error can be compensated in software <strong>ONLY when Repeatability is HIGH</strong> (consistent systematic error — e.g., always off by <code>−1 cm</code> ⇒ command <code>8 cm</code> to hit <code>7 cm</code>). Low repeatability (random scatter) is unfixable.",
+              "ar": "إمتى نقدر نعالج خطأ الـ Accuracy/Precision؟ <strong>فقط لما تكون الـ Repeatability عالية</strong> (الخطأ ثابت وبيتكرر زي <code>−1 cm</code> فنعمله Offset). لو الخطأ عشوائي (Low Repeatability) الروبوت لا يصلح."
+            },
+            {
+              "head": "⚙️ Kinematics Only & Rigid Body = 4×4 Frame [40:31, 68:56]",
+              "en": "This course studies <strong>Kinematics ONLY</strong> (pure motion without forces/torques — not Kinetics). Because a rigid body never deforms (not jelly!), attaching a frame reduces representing the entire rigid body to a single <code>4×4</code> Frame Matrix. Bottom row is always <code>[0 0 0 1]</code> because <code>n, o, a</code> are unit vectors (<code>w=0</code>) and <code>p</code> is true distance (<code>w=1</code>).",
+              "ar": "نحن ندرس <strong>Kinematics فقط</strong> (حركة بدون قوى وعزوم، وليس Kinetics). وبما أن الجسم الصلب لا يتغير شكله (مش هلامي)، تمثيله يختزل بالكامل في مصفوفة Frame <code>4×4</code>، وصفها الأخير <code>[0 0 0 1]</code> لأن <code>n,o,a</code> متجهات وحدة (<code>w=0</code>) و<code>p</code> مسافة حقيقية (<code>w=1</code>)."
+            },
+            {
+              "head": "🧭 Board Frame Example & Negative-Sign Trap [61:38–68:47]",
+              "en": "Given <code>p=(3,5,7)</code>, <code>n ∥ +X</code>, <code>o</code> at <code>45°</code> from <code>+Y</code> toward <code>+Z</code>: using RHR <code>a = n × o</code> rotates <code>90°</code> into the <code>(−Y, +Z)</code> quadrant ⇒ <strong><code>a<sub>y</sub> = −0.707</code>, <code>a<sub>z</sub> = +0.707</code></strong>! Watch quadrant signs carefully.",
+              "ar": "في مثال السبورة (<code>p=(3,5,7)</code> و<code>n ∥ +X</code> و<code>o</code> يميل <code>45°</code> مع <code>+Y</code>): بقاعدة اليد اليمنى <code>a = n × o</code> يدخل ربع <code>(−Y, +Z)</code> ← إذن <strong><code>a<sub>y</sub> = −0.707</code></strong> (انتبه للإشارة السالبة!)."
+            },
+            {
+              "head": "🧮 6 Frame Constraints, Max Unknowns & Complex-Root Rejection [71:50–78:25]",
+              "en": "The 3×3 orientation block satisfies <strong>6 nonlinear equations</strong> (3 unit-length + 3 orthogonality) ⇒ you can solve at most <strong>6 unknowns</strong> (<code>&gt;6</code> is unsolvable). Keep ALL real non-contradictory solution branches; <strong>REJECT any branch producing complex/imaginary roots</strong> (e.g. <code>n<sub>x</sub>² = −1</code>).",
+              "ar": "مصفوفة التوجيه <code>3×3</code> تحكمها <strong>6 معادلات غير خطية</strong> (3 طول وحدة + 3 تعامد) ← أقصى عدد مجاهيل يمكن إيجاده هو <strong>6 مجاهيل فقط</strong>. تُقبل كل الحلول الحقيقية غير المتعارضة، ويُرفض أي فرع يعطي أرقاماً تخيلية/مركبة (<code>Complex</code>)."
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "🚨 Slide Error Corrected Live by Doctor (± Root Trap!) [53:40–53:56]",
+            "en": "In the vector example (<code>|P| = 5</code> along unit vector <code>q = [0.5, 0.5, q<sub>z</sub>, 0]<sup>T</sup></code> ⇒ <code>q<sub>z</sub>² = 0.5</code>), the slide only took <code>+0.707</code>. Doctor explicitly corrected it: <strong>taking only the positive root is WRONG — keep BOTH solutions <code>q<sub>z</sub> = ±0.707</code></strong>, giving <code>P = [2.5, 2.5, ±3.535, 1]<sup>T</sup></code> (and set <strong><code>w = 1</code></strong>, NOT <code>5</code> or <code>0</code>!).",
+            "ar": "تصحيح مهم من الدكتور لخطأ في السلايد: في مثال <code>q<sub>z</sub>² = 0.5</code> السلايد أخذ الجذر الموجب فقط، والدكتور قال صراحةً: <strong>«مش صح آخد الموجب بس، الصح آخد الحلين <code>±0.707</code>!»</strong> وعند ضربه في الطول 5 يصبح <code>P = [2.5, 2.5, ±3.535, 1]<sup>T</sup></code> مع جعل الخانة الرابعة <strong><code>w = 1</code></strong> (وليس 5 أو 0)."
+          }
         }
       ],
       "videos": [
@@ -619,7 +712,8 @@ window.STUDY_DATA = {
         "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.6–2.7)",
         "Chapter 2.pdf",
         "ch2.pdf",
-        "ch.2(روبوتات صناعيه1).pdf"
+        "ch.2(روبوتات صناعيه1).pdf",
+        "Lecture 3/Record_/Lec3 Robotics.aac (1:34:58)"
       ],
       "tags": [
         "transformation",
@@ -696,6 +790,69 @@ window.STUDY_DATA = {
               "ar": "لاحظ قاعدة اختصار المؤشرات (Chain Rule) للتأكد إن إجابتك صح 100%: <code><sup>E</sup>T<sub><s>H</s></sub> · <sup><s>H</s></sup>T<sub><s>k</s></sub> · <sup><s>k</s></sup>T<sub><s>cam</s></sub> · <sup><s>cam</s></sup>T<sub>obj</sub> = <sup>E</sup>T<sub>obj</sub></code> — كل مؤشر سفلي لازم يطير مع المؤشر العلوي اللي بعده!"
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "5. 🎙️ Doctor's Recording Notes, Exam Policy & 3 HW Workspace Solutions (Lec 3 Audio · 1:34:58)",
+          "titleAr": "5. 🎙️ ملاحظات الدكتور وقواعد الامتحان وحل 3 مسائل Workspace (1:34:58)",
+          "en": "Mandatory 4×4 exam conventions, mixed Frame-vs-Point rules, doctor's no-manual-multiplication policy, and all 3 homework Workspace board solutions from the full 1:34:58 Lecture 3 recording.",
+          "ar": "قواعد الامتحان الحاسمة، الفرق بين الـ Frame والـ Point في التحويلات المختلطة، سياسة عدم ضرب المصفوفات الطويلة يدوياً، وحل مسائل الـ Workspace الثلاث على السبورة من ريكورد المحاضرة الثالثة (ساعة و35 دقيقة).",
+          "points": [
+            {
+              "head": "📐 Always Use 4×4 Homogeneous Matrices — NEVER 3×3 [25:41, 27:27]",
+              "en": "Even where a slide solves a pure rotation using a 3×3 matrix, the doctor explicitly requires the full <strong>4×4 matrix</strong> (with 4th column <code>[0,0,0,1]<sup>T</sup></code>). Also note his <strong>self-check [29:03]</strong>: rotating about an axis MUST leave that axis's coordinate unchanged!",
+              "ar": "حتى لو السلايد حل الدوران بمصفوفة 3×3، الدكتور اشترط استخدام <strong>المصفوفة الرباعية 4×4 دائماً</strong>. وتأكد من حلك: الدوران حول أي محور لازم يسيب إحداثي المحور ده ثابت بدون تغيير!"
+            },
+            {
+              "head": "🧠 4-Step Rotation Mnemonic & Y/o-Axis Sign Exception [19:47–24:45]",
+              "en": "1) Put <code>1</code> on the rotation axis + 2 zeros beside it (<em>«الواحد عايز صفرين جنبه يستند عليهم»</em>). 2) Fill remaining main diagonal with <code>cos θ</code>. 3) Put <code>−sin θ</code> top-right &amp; <code>+sin θ</code> bottom-left — <strong>ONLY <code>Rot(y)</code> / <code>Rot(o)</code> flips them</strong> (<code>+sin θ</code> top-right, <code>−sin θ</code> bottom-left)!",
+              "ar": "1) حط <code>1</code> على محور الدوران و«الواحد عايز صفرين جنبه يستند عليهم». 2) باقي القطر الرئيسي <code>cos θ</code>. 3) القطر العكسي <code>−sin θ</code> فوق يمين و<code>+sin θ</code> تحت شمال — <strong>وفقط <code>Rot(y)</code> و<code>Rot(o)</code> اللي بيقلبوا الإشارات!</strong>"
+            },
+            {
+              "head": "⚡ Mixed Transforms: Frame (Q_old in Middle) vs. Point (T₁ in Middle!) [50:35–58:15]",
+              "en": "First label every <code>T<sub>i</sub></code> as <code>Pre</code> (fixed XYZ) or <code>Post</code> (moving noa).<br>• <strong>For a Frame <code>Q</code>:</strong> put <code>Q<sub>old</sub></code> in the middle, place every <code>Pre</code> left &amp; every <code>Post</code> right (e.g. <code>Q<sub>new</sub> = T<sub>6</sub> T<sub>3</sub> Q<sub>old</sub> T<sub>1</sub> T<sub>2</sub> T<sub>4</sub> T<sub>5</sub></code>).<br>• <strong>For a Point <code>p</code>:</strong> NEVER put <code>p<sub>old</sub></code> in the middle (<code>4×1 · 4×4</code> is illegal!). Put <strong><code>T<sub>1</sub></code> in the middle</strong>, add <code>Pre</code> left &amp; <code>Post</code> right from <code>T<sub>2</sub></code> onward, then compute <code>p<sub>new</sub> = T<sub>total</sub> · p<sub>old</sub></code>. Use the exam's symbol (don't blindly write <code>F</code> if exam says <code>Q</code>!).",
+              "ar": "اكتب جنب كل مصفوفة <code>Pre</code> أو <code>Post</code> الأول.<br>• <strong>للـ Frame <code>Q</code>:</strong> حط <code>Q<sub>old</sub></code> في النص، وكل <code>Pre</code> شمالها وكل <code>Post</code> يمينها.<br>• <strong>للنقطة <code>p</code>:</strong> ممنوع تحط <code>p<sub>old</sub></code> في النص لأن <code>(4×1)·(4×4)</code> مستحيل رياضياً! حط <strong><code>T<sub>1</sub></code> في النص</strong> وابنِ <code>T<sub>total</sub></code> ثم اضرب <code>T<sub>total</sub> · p<sub>old</sub></code>. والتزم برموز المسألة!"
+            },
+            {
+              "head": "🚫 Pure Matrix Traps & Fast Inverse Minus-Sign Trap [39:58, 70:26, 80:59]",
+              "en": "• Never put point coordinates inside a pure Rotation's 4th column, and never add the original point inside a pure Translation matrix.<br>• In <code>T<sup>−1</sup></code>, <strong>never forget the minus signs</strong> <code>−(n·p), −(o·p), −(a·p)</code> — and remember <code>R<sup>−1</sup> = R<sup>T</sup></code> holds ONLY for orthogonal rotation matrices.<br>• In closed-loop equations: no division/crossing out — peel strictly from outside edges (<code>من الأطراف</code>) and self-check with index flipping <code>(<sup>A</sup>T<sub>B</sub>)<sup>−1</sup> = <sup>B</sup>T<sub>A</sub></code>!",
+              "ar": "• لا تضع إحداثيات النقطة داخل عمود مصفوفة الدوران، ولا تجمع النقطة الأصلية داخل مصفوفة الإزاحة.<br>• في <code>T<sup>−1</sup></code>: <strong>«أوعى تنسى إشارة السالب»</strong> قبل <code>−(n·p), −(o·p), −(a·p)</code>!<br>• في معادلات الحلقات المغلقة: لا يوجد قسمة أو شطب — فك بالمعكوس من الأطراف فقط، وراجع حلك بقاعدة قلب الفهارس <code>(<sup>A</sup>T<sub>B</sub>)<sup>−1</sup> = <sup>B</sup>T<sub>A</sub></code>."
+            }
+          ],
+          "table": {
+            "headers": [
+              "HW Problem [85:15–95:16]",
+              "Configuration",
+              "Exact Board Workspace Solution",
+              "Key Trap Noted by Doctor"
+            ],
+            "rows": [
+              [
+                "<strong>HW 1</strong>",
+                "R–P–R (Base rotary + vertical prismatic <code>L<sub>2</sub></code> + top pitch arm <code>L<sub>1</sub></code>)",
+                "<strong>Solid Cylinder</strong> (radius <code>L<sub>1</sub></code>, height <code>L<sub>2</sub></code>) topped by a <strong>Hemisphere</strong> (radius <code>L<sub>1</sub></code>), minus central robot body volume.",
+                "When the base rotates, EVERY link above it rotates with it («كعبي بيدور فجسمي كله دار»)."
+              ],
+              [
+                "<strong>HW 2</strong>",
+                "R–R–R Articulated (Base + shoulder <code>L<sub>1</sub></code> + elbow <code>L<sub>2</sub></code>)",
+                "<strong>Solid Hemisphere</strong> of radius <code>L<sub>1</sub> + L<sub>2</sub></code>, minus central body volume.",
+                "Floor prevents full lower hemisphere."
+              ],
+              [
+                "<strong>HW 3</strong>",
+                "R–P–P Planar (Base rotary + two perpendicular horizontal prismatics <code>L<sub>1</sub>, L<sub>2</sub></code>)",
+                "<strong>2D Annulus / CD-disc shape («سي دي»)</strong> — NOT 3D! Outer radius = <strong><code>√(L<sub>1</sub>² + L<sub>2</sub>²)</code></strong>.",
+                "<strong>TRAP:</strong> Max reach of two perpendicular prismatics is <code>√(L<sub>1</sub>²+L<sub>2</sub>²)</code>, NOT <code>L<sub>1</sub>+L<sub>2</sub></code>!"
+              ]
+            ]
+          },
+          "callout": {
+            "type": "exam",
+            "title": "🔥 MAJOR EXAM POLICY: Do NOT Multiply Long 4×4 Chains Manually! [58:24–59:24]",
+            "en": "For multi-step transformation problems (e.g. 4–6 sequential 4×4 matrices), write each individual <code>4×4</code> matrix (<code>T<sub>1</sub>…T<sub>n</sub></code>) and the final correctly ordered symbolic equation, then <strong>STOP</strong> — do NOT spend pages multiplying 6 matrices by hand! <em>«أنا مش بمتحنك بتعرف تضرب ماتريسيز ولا لأ، أنا بمتحنك بتعرف روبوتات ولا لأ!»</em> (And for manual pure translation, keep orientation as-is and just add <code>d<sub>x</sub>, d<sub>y</sub>, d<sub>z</sub></code> to <code>p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub></code>.)",
+            "ar": "<strong>سياسة امتحان مريحة جداً:</strong> في مسائل السلاسل الطويلة (4–6 مصفوفات 4×4)، اكتب كل مصفوفة <code>T<sub>i</sub></code> لوحدها ثم اكتب المعادلة الرمزية النهائية بالترتيب الصح و<strong>قف هنا — لا تضرب المصفوفات يدوياً!</strong> («أنا مش بمتحنك في ضرب الماتريسيز، أنا بمتحنك في الروبوتات!»)."
+          }
         }
       ],
       "videos": [
@@ -820,7 +977,8 @@ window.STUDY_DATA = {
         "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.9–2.11)",
         "Chapter 2.pdf",
         "ch2.pdf",
-        "ch.2(روبوتات صناعيه1).pdf"
+        "ch.2(روبوتات صناعيه1).pdf",
+        "Lecture 4 Mid1/Record_/Lec4 Robotics.aac (59:32)"
       ],
       "tags": [
         "forward kinematics",
@@ -885,6 +1043,51 @@ window.STUDY_DATA = {
               "ar": "لتركيب روبوت 6 درجات حرية (3 موقع + 3 توجيه): بنضرب مصفوفة الموقع الأول وبعدها على اليمين مصفوفة التوجيه."
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "4. 🎙️ Doctor's Recording Notes: What's GIVEN in Exam & Critical IK Traps (Lec 4 Audio · 59:32)",
+          "titleAr": "4. 🎙️ ملاحظات الدكتور: المصفوفات المعطاة في الامتحان وفخاخ الحل العكسي (59:32)",
+          "en": "Crucial exam memorization rules (which matrices are GIVEN), hand re-alignment trap, Spherical 2-branch IK, ASTC quadrant rule, and Midterm/Sections scope directly from the 59:32 Lecture 4 recording.",
+          "ar": "قواعد الامتحان الذهبية (المصفوفات المعطاة Given ومش للحفظ)، فخ إعادة توجيه اليد، الحل بفرعين في Spherical IK، وقاعدة الإشارات ASTC من ريكورد المحاضرة الرابعة (59 دقيقة).",
+          "points": [
+            {
+              "head": "🎁 Matrices GIVEN in the Exam — Do NOT Memorize! [22:38, 36:05, 38:54]",
+              "en": "Doctor explicitly confirmed <strong>3 complex matrices are GIVEN in the exam</strong>: <strong>1) Spherical <code>T<sub>sph</sub>(r, β, γ)</code></strong>, <strong>2) <code>RPY</code> matrix</strong>, and <strong>3) <code>Euler</code> matrix</strong>. Understand how they are derived and how to solve IK with them (<em>«استحالة الحفظ يجيب فهم، لكن الفهم يجيب حفظ»</em>). For <code>T<sub>cyl</sub></code>, derive mentally: orientation = <code>Rot(z,α)</code>, position = <code>[r cosα, r sinα, l]<sup>T</sup></code>.",
+              "ar": "الدكتور أكد صراحةً إن <strong>3 مصفوفات معقدة بتكون معطاة (GIVEN) في الامتحان ولا تُحفظ</strong>: مصفوفة <strong><code>Spherical</code></strong> ومصفوفة <strong><code>RPY</code></strong> ومصفوفة <strong><code>Euler</code></strong>! المطلوب تفهم جت منين وإزاي تتعامل معاها في مسائل الـ IK («استحالة الحفظ يجيب فهم، لكن الفهم يجيب حفظ»)."
+            },
+            {
+              "head": "🔄 Orientation Re-Alignment Trap (Local vs. Fixed Axes!) [11:17–13:20, 23:18–25:58]",
+              "en": "To align a Cylindrical or Spherical hand back parallel to fixed <code>X,Y,Z</code> (restoring <code>3×3 = I</code> without moving off the target), you MUST <strong>post-multiply rotations around local/moving axes</strong>: <code>Rot(a, −α)</code> for Cylindrical, or <code>Rot(o, −β)·Rot(a, −γ)</code> for Spherical. Rotating around fixed <code>Z</code> or <code>Y</code> swings the hand <strong>away from the target point</strong>!",
+              "ar": "<strong>فخ خطير:</strong> لإعادة توجيه اليد لتوازي المحاور الثابتة مع بقائها في نفس النقطة، اضرب من اليمين (Post) بدورانات حول <strong>المحاور المتحركة</strong> (<code>Rot(a,−α)</code> أو <code>Rot(o,−β)·Rot(a,−γ)</code>). الدوران حول <code>Z</code> أو <code>Y</code> الثابتة هيطير اليد بعيد عن الهدف!"
+            },
+            {
+              "head": "➕ Why r > 0 Always & ASTC Quadrant Rule [14:40–19:45]",
+              "en": "Prismatic reach <code>r</code> is strictly positive (<code>r &gt; 0</code> — opposite side is reached by rotating the base <code>180°</code>). Doctor solves IK angles using <code>tan</code> + the <strong>ASTC rule («كل جبار ظالم جته داهية»)</strong>: always intersect the quadrants of <code>tan</code> with the sign of <code>sin</code> or <code>cos</code> using <code>r &gt; 0</code> (e.g., <code>(3, −4, 7)</code> ⇒ <code>tanα = −4/3</code> [Q2,Q4] ∩ <code>sinα &lt; 0</code> [Q3,Q4] ⇒ <strong>Q4</strong>).",
+              "ar": "طول المفصل الخطي <code>r &gt; 0</code> دائماً (للوصول للجهة المقابلة يدور الروبوت <code>180°</code>). حدد الربع دائماً بتقاطع إشارة <code>tan</code> مع إشارة <code>sin</code> أو <code>cos</code> بقاعدة <strong>ASTC («كل جبار ظالم جته داهية»)</strong> ولا تثق بقيمة واحدة للآلة الحاسبة!"
+            },
+            {
+              "head": "🌿 Spherical IK MUST Split into 2 Branches [26:02–32:18]",
+              "en": "In Spherical IK (e.g. target <code>(3,4,7)</code>), <code>tanγ = 4/3</code> gives <code>γ ∈ Q1</code> OR <code>γ ∈ Q3</code>, and <code>r sinβ cosγ = 3</code> cannot eliminate a quadrant immediately because <code>sinβ</code> is also unknown! You MUST solve <strong>both branches</strong> (Branch 1: <code>γ∈Q1 ⇒ β∈Q1</code>; Branch 2: <code>γ∈Q3 ⇒ β∈Q4</code>). Reject a branch <strong>ONLY</strong> if it gives <code>r &lt; 0</code>, complex <code>r</code>, or an algebraic contradiction — otherwise <strong>both are valid</strong>!",
+              "ar": "في <strong>Spherical IK</strong> (مثل هدف <code>(3,4,7)</code>)، لا يمكنك حذف أحد ربعي <code>γ</code> فوراً لأن <code>sinβ</code> مجهولة أيضاً! لازم تحل <strong>الفرعين معاً</strong> (<code>γ∈Q1 ⇒ β∈Q1</code> و<code>γ∈Q3 ⇒ β∈Q4</code>). لا ترفض فرعاً إلا لو أعطى <code>r &lt; 0</code> أو جذراً تخيلياً أو تناقضاً، وإلا <strong>الحلان صحيحان</strong>!"
+            },
+            {
+              "head": "✈️ RPY Reverse Order (a→o→n), Zero 4th Column & 6 Configs [32:42–41:14]",
+              "en": "RPY uses <strong>moving-frame post-multiplication in REVERSE order <code>a → o → n</code></strong> (NOT <code>n→o→a</code>); Euler uses <code>a → o → a</code>. RPY's 4th column is <code>[0,0,0,1]<sup>T</sup></code> because local rotations turn the hand <strong>in place</strong>. Combining arm + wrist post-multiplies: <code>T<sub>total</sub> = T<sub>sph</sub>·T<sub>RPY</sub></code>. Classic configs = <code>3 × 2 = 6</code> (not <code>3 + 2 = 5</code>).",
+              "ar": "مصفوفة RPY بترتيب <strong>معكوس حول المحاور المتحركة <code>a → o → n</code></strong> (ضرب Post)، وEuler بترتيب <code>a → o → a</code>. عمودها الرابع <code>[0,0,0,1]<sup>T</sup></code> لأن اليد تدور في مكانها دون انتقال. عدد التكوينات الكلاسيكية = <code>3 × 2 = 6</code>."
+            },
+            {
+              "head": "🧩 Cartesian Non-Origin Start & Camera Chain Stop Point [06:04, 45:35, 53:17]",
+              "en": "If a Cartesian arm starts at <code>(2,3,4)</code> and targets <code>(5,6,7)</code>, joint displacements are the <strong>differences</strong> <code>(3,3,3)</code>. For closed-loop chain problems (Camera on Link 5): 1) sketch diagram, 2) write two continuous paths, 3) isolate unknown symbolically with inverses, 4) <strong>STOP — do NOT multiply matrices!</strong>",
+              "ar": "في الروبوت الديكارتي لو لم يبدأ من الأصل: الإزاحة المطلوبة = <strong>الهدف − الموقع الحالي</strong>. وفي مسألة الكاميرا/الحلقة المغلقة: ارسم → اكتب المسارين المتصلين → اعزل المجهول بالمعكوس → <strong>قف بدون ضرب مصفوفات!</strong>"
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "📋 Exam Scope & Logistics Confirmed by Doctor [46:45–47:00, 54:03–56:45]",
+            "en": "• <strong>Sections ARE included</strong> in exams (<em>«For sure! السكاشن معانا»</em>).<br>• Written/essay questions can be <strong>either theory OR a problem</strong>.<br>• Ch.1 rapid-fire exam checklist recapped by doctor: scientific robot definition (links+joints+end-effector+task+reprogrammable), 3 classifications, robotics definition, <strong>4 programming modes</strong>, 4 specs, and Workspace shape/dimensions (<strong>watch the ground constraint:</strong> «مفيش حاجة تحت الأرض»!).",
+            "ar": "• <strong>السكاشن داخلة في الامتحان بالتأكيد</strong> («For sure! السكاشن معانا»).<br>• السؤال المقالي ممكن يكون <strong>نظري أو مسألة</strong>.<br>• راجع قائمة الفصل الأول التي أكد عليها الدكتور: تعريف الروبوت، التصنيفات الثلاثة، <strong>طرق البرمجة الـ 4</strong>، المواصفات الـ 4، ورسم الـ Workspace مع مراعاة إن <strong>مفيش مساحة تحت الأرض</strong>!"
+          }
         }
       ],
       "videos": [
@@ -1006,7 +1209,7 @@ window.STUDY_DATA = {
       "summaryAr": "الفرق بين Sensor و Transducer، حساسات القرب الضوئية، مفاتيح النهاية ومشكلة الـ Switch Bounce، الـ LVDT وإزالة التضمين، والإنكودر الضوئي المطلق (كود جراي وبوابة XOR) مقابل التزايدي (Quadrature 1X/2X/4X).",
       "sources": [
         "Lecture 5/PDF/Chapter 9 - Part 1.pdf (Alciatore & Histand pp. 375–390)",
-        "Lecture 5/Record_/lec 5 robotic.aac"
+        "Lecture 5/Record_/lec 5 robotic اول 27 دقيقة من المحاضرة فقط .aac (00:00–27:09)"
       ],
       "tags": [
         "sensors",
@@ -1109,6 +1312,46 @@ window.STUDY_DATA = {
               "ar": "• في فك التشفير <strong>1X</strong>: لو الحافة الهابطة لـ A جت و B=1 يبقى دوران مع عقارب الساعة (CW)، ولو الحافة الهابطة لـ B جت و A=1 يبقى عكس عقارب الساعة (CCW). وميزة وجود قناتين (A و B) إنه لو المحور اهتز في مكانه (Jitter) بيعمل نبضة CW ونبضة CCW فيلغوا بعض وما يحصلش خطأ تراكمي."
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "4. 🎙️ Doctor's Recording Notes & Sensor Exam Traps (Lec 5 Audio · First 27:09)",
+          "titleAr": "4. 🎙️ ملاحظات الدكتور وفخاخ الحساسات من الريكورد (أول 27:09 من المحاضرة)",
+          "en": "Conceptual traps, verbal analogies, and heavily emphasized LVDT explanations extracted from the available 27:09 Lecture 5 recording (note: the audio file ends abruptly at <code>27:09</code> right as Optical Encoders begin).",
+          "ar": "أهم أسئلة الفهم والتشبيهات وشرح الـ LVDT المُركَّز عليه من التسجيل المتاح للمحاضرة الخامسة (أول 27 دقيقة فقط — ينقطع التسجيل عند بداية شرح الـ Optical Encoders).",
+          "points": [
+            {
+              "head": "🎛️ 'ABCs of Control' — Why Sensors Are Mandatory [00:00–03:25]",
+              "en": "Every robot joint (rotary directly, or prismatic via <strong>rack &amp; pinion</strong>) reduces to controlling a motor. Doctor's rule (<em>«أ ب كنترول»</em>): you cannot control any quantity without <strong>measuring it first</strong> and comparing actual vs. desired (20°C hall-temperature analogy).",
+              "ar": "أي مفصل (دوراني مباشرة أو خطي عبر جريدة مسننة وترس <code>Rack &amp; Pinion</code>) يعود للتحكم في موتور. قاعدة «أ ب كنترول»: مستحيل تتحكم في متغير بدون ما تقيسه الأول بسنسور وتقارنه بالقيمة المطلوبة (مثال حرارة المدرج 20°C)."
+            },
+            {
+              "head": "🔦 Optical Proximity Failure Questions Asked Live [06:06–09:00]",
+              "en": "• <strong>Through-Beam</strong> (TX opposite RX): <strong>FAILS on transparent objects</strong> (light passes straight through to the receiver).<br>• <strong>Retro-Reflective</strong> (TX+RX same side + reflector): <strong>FAILS on reflective objects</strong> (the object itself bounces light back just like the reflector!).",
+              "ar": "• <strong>Through-Beam:</strong> <strong>يفشل مع الأجسام الشفافة</strong> لأن الضوء يمر خلالها للمستقبل.<br>• <strong>Retro-Reflective:</strong> <strong>يفشل مع الأجسام العاكسة</strong> لأن الجسم نفسه يعكس الإشارة مثل العاكس تماماً!"
+            },
+            {
+              "head": "🔘 Switches, Push-Buttons & Workspace Limit Switches [09:21–12:03]",
+              "en": "Know <strong>SPST</strong> vs. <strong>SPDT</strong>, <strong>Latching</strong> (wall light switch holds state) vs. <strong>Momentary Push-Button</strong> (NO/NC springs back upon release), and <strong>Limit Switches</strong> mounted at workspace boundaries to stop links physically.",
+              "ar": "فرّق بين <strong>SPST</strong> و<strong>SPDT</strong>، والمفتاح الثابت (مثل مفتاح إضاءة الحائط) مقابل الـ <strong>Push-Button (NO / NC)</strong> الذي يعود لوضعه بمجرد رفع يدك، ودور الـ <strong>Limit Switch</strong> في حماية حدود الـ Workspace."
+            },
+            {
+              "head": "🎚️ Potentiometer Transduction Chain (Repeated Twice) [12:07–15:20]",
+              "en": "<code>Mechanical Angle (θ) → Wiper Displacement → Resistance Change (R ∝ L) → Voltage Change (V)</code> — converted specifically to <strong>voltage</strong> because controllers easily measure voltage.",
+              "ar": "سلسلة التحويل في المقاومة المتغيرة (كررها الدكتور مرتين): <code>زاوية ميكانيكية (θ) ← حركة المؤشر ← تغير المقاومة (R ∝ L) ← تغير جهد (V)</code> ليسهل على الكنترولر قياسه."
+            },
+            {
+              "head": "🧲 LVDT — Most Heavily Emphasized Topic (11 Full Minutes!) [15:23–26:00]",
+              "en": "Doctor quizzed the full name word-by-word twice [18:04, 22:34]: <strong>Linear</strong> (prismatic motion), <strong>Variable Differential</strong> (opposing secondaries <code>V<sub>S1</sub> − V<sub>S2</sub></code>), <strong>Transformer</strong> (AC primary + ferromagnetic core vs. air). Centered = Null (<code>0 V</code>); shift left/right gives <code>+</code>/<code>−</code> (magnitude = distance, sign = direction). Adding a <strong>bridge rectifier + filter</strong> converts AC output to steady proportional DC.",
+              "ar": "أكثر جزء ركز عليه الدكتور (11 دقيقة كاملة واختبر الطلبة في معناه كلمة بكلمة): <strong>Linear</strong> (حركة خطية)، <strong>Differential</strong> (فرق جهد ملفين ثانويين متعاكسين)، <strong>Transformer</strong> (ملف ابتدائي AC وقلب حديدي). المنتصف = <code>0 V</code>، والحركة يمين/شمال تعطي مقدار الإزاحة وإشارتها (<code>+/−</code>). وإضافة <strong>قنطرة توحيد وفلتر</strong> تحول الخرج إلى جهد DC ثابت يتناسب مع الإزاحة."
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "🚨 Classic Exam Trap [25:10–25:33]: Is the LVDT a Proximity Sensor?",
+            "en": "<strong>NO! («لأ طبعاً، ده اتربط / اتمسك!»)</strong> — A proximity sensor strictly detects targets <strong>without physical contact</strong>, whereas the LVDT's movable core rod MUST be mechanically attached to the moving prismatic joint! <em>(Recording ends at 27:09 at the Optical Encoder intro; full encoder formulas above come from Ch. 9 Part 1 slides/textbook.)</em>",
+            "ar": "<strong>فخ امتحان مباشر:</strong> «هل نقدر نسمي الـ LVDT حساس تقارب (Proximity Sensor)؟» — <strong>لا طبعاً!</strong> لأن حساس التقارب يعمل <strong>بدون تلامس</strong>، بينما قلب الـ LVDT يكون مربوطاً ميكانيكياً بالمفصل المتحرك! <em>(ينتهي الريكورد عند 27:09 في بداية الـ Optical Encoder؛ وباقي شرح الإنكودر بالأعلى من سلايدز وكتاب الفصل 9.)</em>"
+          }
         }
       ],
       "videos": [
@@ -1230,7 +1473,7 @@ window.STUDY_DATA = {
       "summaryAr": "مقياس الإنفعال المعدني واشتقاق معادلة تغير المقاومة ومعامل القياس F، قنطرة ويتستون (المتزنة وغير المتزنة)، تعويض الأسلاك (3-Wire) وتعويض الحرارة بالـ Dummy Gage، وحساب الإجهادات أحادية وثنائية المحور ووردة الإنفعال 45°.",
       "sources": [
         "Lecture 6/PDF/Chapter 9 - Part 2.pdf (Alciatore & Histand pp. 391–402)",
-        "Lecture 6/Record_/Lecture 6 Robotics.aac"
+        "Lecture 6/Record_/Lecture 6 Robotics.aac (38:35)"
       ],
       "tags": [
         "strain gage",
@@ -1300,6 +1543,46 @@ window.STUDY_DATA = {
               "ar": "لو اتجاهات الإجهاد الرئيسية غير معروفة، لازم نستخدم <strong>3 مقاييس</strong> مع بعض على شكل وردة بزاوية 45° (Rectangular Rosette) عشان نحسب أقصى وأقل إجهاد رئيسي وأقصى إجهاد قص والزاوية <code>θ<sub>p</sub></code>."
             }
           ]
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "4. 🎙️ Doctor's Recording Notes, Major Scope Cut & Master Checklist (Lec 6 Audio · 38:35)",
+          "titleAr": "4. 🎙️ ملاحظات الدكتور وتحديد المحذوفات وخلاصة الامتحان (38:35)",
+          "en": "Critical exam scope clarification (which Ch. 9 Part 2 equations are NOT for derivation!), doctor's 3.5-minute end-of-lecture master checklist, physical-vs-schematic trap, and Final Exam confirmations from the full 38:35 Lecture 6 recording.",
+          "ar": "توضيح حاسم لحدود الامتحان (المعادلات غير المطلوبة للاستنتاج)، الخلاصة الشاملة التي راجعها الدكتور في آخر المحاضرة، فخ الفرق بين الرسم الكهربي والتركيب الفيزيائي، وتأكيد دخول السكاشن في الفاينال (ريكورد 38:35).",
+          "points": [
+            {
+              "head": "📏 Zigzag Grid = 1 Bridge Arm & Amplification Intuition [03:50–07:45, 10:50]",
+              "en": "Students wondered how the zigzag connects to the Wheatstone bridge — the entire zigzag foil is simply <strong>ONE resistor</strong> (1 of the 4 arms). Folding it into <code>N</code> lines amplifies micrometer elongation by <code>N×</code> (e.g., 6 lines = 6×; 10 lines on slide Fig. 9.19 = 10×). Boiler/pressure-vessel wall expansion was used as the practical example [11:14].",
+              "ar": "الـ Zigzag بالكامل يمثل <strong>مقاومة واحدة فقط</strong> (ذراع واحد من قنطرة ويتستون). ثني السلك <code>N</code> مرة يكبّر الاستطالة الميكرومترية <code>N</code> ضعف (6 خطوط = 6×، 10 خطوط = 10×). ومثال تطبيقي: قياس تمدد جدار الغلاية البخارية لمنع انفجارها."
+            },
+            {
+              "head": "🧭 Active vs. Passive Direction & Live Rosette Exercise [05:18, 30:04–31:27]",
+              "en": "<strong>Active direction:</strong> parallel to grid lines (feels elongation). <strong>Passive direction:</strong> perpendicular (zero response if bonded 90° off!). Be ready to <strong>look at a 3-gage rosette image and identify each gage's active direction</strong> — the doctor quizzed students live on this at <code>30:59–31:27</code>!",
+              "ar": "<strong>الاتجاه الفعال (Active):</strong> موازٍ لخطوط الـ Zigzag، و<strong>الاتجاه غير الفعال (Passive):</strong> عمودي عليها (لو لزقته غلط بزاوية 90° هيعطي صفر!). تدرب على <strong>تحديد الاتجاه الفعال لكل مقياس في صورة Rosette</strong> — الدكتور اختبر الطلبة عليها مباشرة في المحاضرة!"
+            },
+            {
+              "head": "⚖️ Role of Variable Resistor (R₄) & 3-Wire Thermal Compensation [12:53–20:19]",
+              "en": "The variable resistor in the bridge is strictly for <strong>initial zeroing/calibration</strong> (<code>V<sub>AB</sub> = 0</code> at zero load, absorbing baseline wire resistance). For remote gages, 2 wires put both leads in 1 branch (temperature drift causes false readings) ⇒ <strong>3-wire layout</strong> puts one lead in each of 2 adjacent arms so thermal drift cancels in the ratio.",
+              "ar": "المقاومة المتغيرة وظيفتها فقط <strong>ضبط وضع الصفر (Zeroing/Balance)</strong> قبل التحميل. ولمنع القراءة الكاذبة من سخونة الأسلاك الطويلة: نستخدم <strong>توصيلة 3 أسلاك</strong> لتوزيع الأسلاك على فرعين متجاورين فيُلغي تأثير الحرارة نفسه في النسبة."
+            },
+            {
+              "head": "⚠️ BIG MISTAKE: Circuit Schematic vs. Physical 90° Mounting of Dummy Gage [19:41–29:03]",
+              "en": "To cancel thermal drift inside the gage itself, connect 2 identical gages in 2 adjacent arms at the same temperature. Doctor warned strongly [27:56]: <strong>do NOT confuse the circuit diagram (where Active and Dummy symbols look identical) with physical mounting!</strong> Physically on the part, the Active gage aligns parallel to strain while the Dummy/Passive gage is rotated <strong>90° (perpendicular)</strong> (or mounted on an unloaded reference piece per textbook) so it feels temperature ONLY.",
+              "ar": "<strong>خطأ شائع حذر منه الدكتور بشدة [27:56]:</strong> لا تخلط بين رسمة الدائرة الكهربية (حيث يظهر الرمزان متشابهين) وبين <strong>التركيب الفيزيائي</strong>! فيزيائياً في نفس المكان والحرارة، يوضع الـ Active موازياً للاستطالة والـ Dummy/Passive <strong>عمودياً بزاوية 90°</strong> (أو على قطعة غير محمّلة حسب الكتاب) في فرع مجاور ليحس بالحرارة فقط فتُلغى الحرارة وتبقى الاستطالة فقط."
+            },
+            {
+              "head": "📌 End-of-Sensors Declaration & Final Exam Includes Sections [35:47–38:38]",
+              "en": "At <code>35:47</code> doctor declared: <strong>«بكده أنهينا جزء الـ Sensors»</strong> (no accelerometers, piezo, Hall-effect, or vision covered in lectures). At <code>37:26–37:58</code> he explicitly warned: <strong>Sections &amp; Labs carry major weight and ARE included in the Final Exam!</strong>",
+              "ar": "في الدقيقة <code>35:47</code> أعلن الدكتور: <strong>«بكده أنهينا جزء الـ Sensors»</strong> (انتهى عند الـ Strain Gages فقط). وفي <code>37:26</code> أكد بوضوح: <strong>امتحان الفاينال يتضمن السكاشن والمعامل زي ما حصل في الميدتيرم!</strong>"
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "🚨 HUGE EXAM SCOPE CLARIFICATION [12:41, 31:31–31:58]: Derivations Are Read-Only!",
+            "en": "When asked directly whether Ch. 9 Part 2's equations are required, the doctor answered: <strong>«المعادلات اللي موجودة في الجزء ده من الكتاب معاكم، اقروها لكن مش للاستنتاج، يعني للعلم مش أكتر — يهمني تفهم فكرة السنسور وتستخدمه صح.»</strong><br>• <strong>NOT for derivation:</strong> Gage factor derivation (Eqs. 9.3–9.13), dynamic unbalanced bridge (Eqs. 9.19–9.23), and solid-mechanics Hooke's law / pressure-vessel / rosette stress formulas (Eqs. 9.24–9.36).<br>• <strong>ONLY 2 formulas emphasized:</strong> <code>R = ρ L/A</code> and Wheatstone balance <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub> ⇒ V<sub>AB</sub> = 0</code>.",
+            "ar": "<strong>بشارة وتوضيح حاسم من الدكتور عن المعادلات:</strong> سأله طالب مباشرة عن معادلات الجزء ده، فأجاب: <strong>«اقروها لكن مش للاستنتاج — للعلم مش أكتر! يهمني تفهم فكرة السنسور وتعرف تستخدمه صح.»</strong><br>• <strong>للعلم فقط (ليست للاستنتاج):</strong> استنتاج Gage Factor ومعادلات الجهد غير المتزن وقوانين الإجهاد والـ Rosette المعقدة (Eqs. 9.3–9.36).<br>• <strong>المعادلتان الأساسيتان فقط:</strong> <code>R = ρ L/A</code> وشرط اتزان قنطرة ويتستون <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub> ⇒ V<sub>AB</sub> = 0</code>."
+          }
         }
       ],
       "videos": [
@@ -1421,7 +1704,7 @@ window.STUDY_DATA = {
       "summaryAr": "الطريقة القياسية لنمذجة أي روبوت (D-H): الخطوات الأربع لتوزيع المحاور، حالات الخطوط الأربعة في الفراغ لتحديد محور X، تعريف المعاملات (θ, d, a, α)، مصفوفة A_{n+1}، القواعد الثمانية المهمة، وأمثلة محلولة.",
       "sources": [
         "Lecture 7/PDF/FEE-Robotics-2021-L05.pdf",
-        "Lecture 7/Record_/Lecture 7 Robotics D-H.aac",
+        "Lecture 7/Record_/Lecture 7 Robotics D-H.aac (1:14:23)",
         "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.12)",
         "ch.2(روبوتات صناعيه1).pdf (pp. 8–11)"
       ],
@@ -1544,6 +1827,77 @@ window.STUDY_DATA = {
             "en": "1. <strong>Never transform along Y!</strong> If you feel you need a Y translation/rotation, your X-axis assignment is wrong or an intermediate frame is missing.<br>2. Total number of <strong>joint variables</strong> in your table MUST equal the robot's <strong>DOF</strong>.<br>3. Reversing a chosen Z or X axis changes individual <code>A<sub>i</sub></code> matrices, but NOT the final <code><sup>0</sup>T<sub>H</sub></code>.<br>4. Because D-H has no Y-axis parameter, it <strong>cannot model tiny manufacturing misalignments</strong> between nominally parallel axes.",
             "ar": "1. <strong>ممنوع تماماً أي حركة أو دوران حول محور Y!</strong> لو احتجت Y اعرف فوراً إن اختيارك لمحور X فيه خطأ.<br>2. عدد المتغيرات في الجدول لازم يساوي عدد درجات حرية الروبوت (DOF) بالظبط.<br>3. لو عكست اتجاه محور Z أو X مش غلط — هيغير إشارات صفوف الجدول لكن المصفوفة النهائية <code><sup>0</sup>T<sub>H</sub></code> بتفضل مطابقة.<br>4. طريقة D-H ما بتقدرش تمثّل عيوب التصنيع الدقيقة (التفاوتات) بين محورين المفروض متوازيين لأنها بتحتاج تحويل حول Y."
           }
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "4. 🎙️ Doctor's Recording Notes: Grading Policy, Self-Check Trick & Board Examples (Lec 7 Audio · 1:14:23)",
+          "titleAr": "4. 🎙️ ملاحظات الدكتور: نظام تصحيح D-H وخدعة التأكد وأمثلة السبورة (1:14:23)",
+          "en": "Strict exam grading policy, instant completeness self-check, live student traps caught in class, and worked Example 3 (3-DOF RRR with <code>90° + θ₂</code> offset) from the full 1:14:23 Lecture 7 recording.",
+          "ar": "قواعد التصحيح الحاسمة في الامتحان، خدعة التأكد السريع من صحة جدول D-H، أخطاء الطلبة في المحاضرة، وحل المثال الثالث على السبورة (بفخ <code>90° + θ₂</code>) من ريكورد المحاضرة السابعة (ساعة و14 دقيقة).",
+          "points": [
+            {
+              "head": "✅ Instant D-H Table Self-Check Trick [33:52–35:08, 53:40]",
+              "en": "<strong>EVERY</strong> constant link dimension (<code>L<sub>1</sub>, a<sub>1</sub>, d<sub>3</sub></code>) and <strong>EVERY</strong> joint variable (<code>θ<sub>i</sub>, d<sub>i</sub></code>) of the robot MUST appear in your D-H table. If even one robot symbol is missing, your table is <strong>guaranteed wrong</strong>! (Necessary check — go back and re-verify your frames.)",
+              "ar": "<strong>خدعة التأكد الفوري:</strong> كل طول/ثابت في الروبوت وكل متغير مفصل (<code>θ<sub>i</sub>, d<sub>i</sub></code>) <strong>لازم يظهر في جدول D-H</strong>! لو في رمز واحد ما ظهرش في الجدول يبقى حلك غلط بنسبة 100% وراجع خطواتك فوراً."
+            },
+            {
+              "head": "🔢 Doctor's 4-Word Formula & Moving-Frame Post-Multiply [25:24–38:45]",
+              "en": "Each row performs 4 cumulative steps — first 2 on <code>Z</code>, last 2 on <code>X</code>:<br>1) <code>θ</code>: <code>X<sub>n</sub> ∥ X<sub>n+1</sub></code> (about Z) · 2) <code>d</code>: <code>X<sub>n</sub></code> coincides with <code>X<sub>n+1</sub></code> (along Z) · 3) <code>a</code>: <code>O<sub>n</sub></code> coincides with <code>O<sub>n+1</sub></code> (along X) · 4) <code>α</code>: <code>Z<sub>n</sub></code> coincides with <code>Z<sub>n+1</sub></code> (about X).<br>Because joint frames are <strong>moving frames</strong> (not Universe), both <code>A<sub>n+1</sub></code> and <code><sup>0</sup>T<sub>H</sub> = A<sub>1</sub>·A<sub>2</sub>…</code> are <strong>POST-MULTIPLIED</strong>! <code>Y</code>-axis is never mentioned (fixed by default via <code>Z × X</code>).",
+              "ar": "اختصار الـ 4 خطوات التراكمية (أول 2 على <code>Z</code> وآخر 2 على <code>X</code>): <code>θ</code> توازي X ← <code>d</code> انطباق X ← <code>a</code> انطباق الأصل ← <code>α</code> انطباق Z. وبما أن محاور المفاصل <strong>متحركة (Moving)</strong> فالضرب دائماً <strong>Post-multiply</strong>، ولا نذكر محور <code>Y</code> أبداً لأنه محدد تلقائياً."
+            },
+            {
+              "head": "⚠️ Top 4 Live Student Traps Caught in Class [10:29, 47:22, 64:25]",
+              "en": "1) <strong>2D Optical Illusion [10:29]:</strong> Never let a 2D drawing fool you — draw out-of-plane <code>Z</code> axes tilted and write side comments (<code>Z<sub>1</sub> ⊥ L<sub>2</sub></code>, <code>X<sub>H</sub> ∥ X<sub>2</sub> at θ<sub>3</sub>=0</code>).<br>2) <strong>Numeric Snapshot Trap [47:22]:</strong> NEVER write <code>45°</code> or <code>90°</code> for a movable joint — always write its variable (<code>θ<sub>1</sub>, θ<sub>2</sub></code>).<br>3) <strong>Constant Offset Trap (<code>90° + θ<sub>2</sub></code>) [64:25]:</strong> Draw the zero pose (<code>θ=0</code>, arm stretched flat) on scratch paper to spot built-in <code>90°</code> offsets!<br>4) <strong>Parallel vs. Intersecting <code>X</code> [32:18]:</strong> Pick <code>X<sub>i</sub></code> along the link intersecting <code>X<sub>i−1</sub></code> to force <code>d = 0</code>.",
+              "ar": "1) <strong>خداع الرسم ثنائي الأبعاد:</strong> «إياك الرسمة توحي لك بمعلومة غلط» — ارسم <code>Z</code> العمودي مائلاً واكتب ملاحظات جانبية (مثل <code>X<sub>H</sub> ∥ X<sub>2</sub> at θ<sub>3</sub>=0</code>).<br>2) <strong>فخ الزاوية الرقمية:</strong> لا تكتب <code>45°</code> أو <code>90°</code> لمفصل متحرك، اكتب المتغير <code>θ<sub>i</sub></code>.<br>3) <strong>فخ الإزاحة الثابتة (<code>90° + θ<sub>2</sub></code>):</strong> ارسم الوضع الصفري مفروداً على الهامش لتكتشف أي <code>90°</code> ثابتة!<br>4) اختر <code>X<sub>i</sub></code> متقاطعاً مع <code>X<sub>i−1</sub></code> لتصفير <code>d = 0</code>."
+            },
+            {
+              "head": "✍️ Practice Advice & Exam Schedule Note [39:10, 41:09, 52:43]",
+              "en": "Doctor warned: <em>«لو أجلته لبكرة ضاع منك — القراءة فقط كأنك ما ذاكرتش!»</em> Cover textbook tables and draw frames by hand, silently narrating each step to yourself in the exam. Confirmed at <code>41:09</code>: <em>«مفيش ميد تاني بتاعنا»</em> (no 2nd midterm for this course).",
+              "ar": "نصيحة الدكتور: <strong>حل بإيدك فوراً</strong> (قراءة الحلول الجاهزة لا تكفي!)، وفي الامتحان «كلم نفسك في سرك» في كل خطوة. وأكد في الدقيقة <code>41:09</code> إنه لا يوجد ميدتيرم ثانٍ للمادة."
+            }
+          ],
+          "table": {
+            "headers": [
+              "Board Ex. 3 (3-DOF RRR w/ Axial Twist) [54:25–69:14]",
+              "θ",
+              "d",
+              "a",
+              "α",
+              "Doctor's Board Note"
+            ],
+            "rows": [
+              [
+                "<code>0 → 1</code>",
+                "<code>θ<sub>1</sub></code>",
+                "<code>0</code>",
+                "<code>a<sub>1</sub></code>",
+                "<code>0</code>",
+                "Same as 2-DOF planar RR (Ex. 2)."
+              ],
+              [
+                "<code>1 → 2</code>",
+                "<strong><code>90° + θ<sub>2</sub></code></strong>",
+                "<strong><code>d<sub>4</sub></code></strong>",
+                "<code>0</code>",
+                "<code>+90°</code>",
+                "<code>90°</code> zero-pose offset! Doctor named unlabeled sub-length <code>d<sub>4</sub></code> when placing <code>X<sub>2</sub></code> physically at Joint 2."
+              ],
+              [
+                "<code>2 → H</code>",
+                "<code>θ<sub>3</sub></code>",
+                "<strong><code>d<sub>3</sub> − d<sub>4</sub></code></strong>",
+                "<code>0</code>",
+                "<code>0</code>",
+                "Remaining distance <code>d<sub>3</sub> − d<sub>4</sub></code>; <code>X<sub>H</sub> ∥ X<sub>2</sub> at θ<sub>3</sub>=0</code>. (Placing <code>X<sub>2</sub></code> at <code>Z<sub>1</sub>∩Z<sub>2</sub></code> is also valid!)"
+              ]
+            ]
+          },
+          "callout": {
+            "type": "exam",
+            "title": "🚨 STRICT EXAM GRADING POLICY [59:55–61:06]: No Frame Drawing = ZERO!",
+            "en": "<strong>«لو واحد في الامتحان ما عملش الرسمة وكتب الجدول ياخد كام؟ صفر! مفيش حاجة اسمها جدول بدون رسم؛ الجدول جاي من الرسم!»</strong><br>• <strong>Step 1 is ALWAYS drawing numbered joints + all Z-axes + all X-axes</strong> on the robot.<br>• <strong>Follow-Through Credit (التصحيح التتابعي):</strong> If you make one mistake drawing an axis, you lose marks <strong>once</strong> on the drawing — as long as your D-H table accurately matches <strong>your own drawing</strong>, you will NOT be penalized again on the table!",
+            "ar": "<strong>قانون تصحيح حاسم:</strong> كتابة جدول D-H بدون رسم أرقام المفاصل ومحاور <code>Z</code> و<code>X</code> على الروبوت = <strong>صفر فوراً!</strong><br>• <strong>التصحيح التتابعي (ميزة ممتازة):</strong> لو أخطأت في رسم محور واحد تنقص على الرسمة <strong>مرة واحدة فقط</strong>، ولو جدولك مطابق تماماً لرسمتك تاخد درجة الجدول كاملة!"
+          }
         }
       ],
       "videos": [
@@ -1664,10 +2018,11 @@ window.STUDY_DATA = {
       "summary": "Complete walkthrough of Dr. Tarek's Lecture 8 whiteboard D-H practice (Wall-Painting RPP, SCARA, 3R Articulated, Planar RRP), plus full exam-ready guide to Joint-Space Trajectory Planning (Cubic Polynomials & Via-Point Heuristic) and Closed-Loop Feedback Controller diagram.",
       "summaryAr": "شرح مسائل السبورة في المحاضرة 8 (روبوت الدهان والـ SCARA والذراع 3R و RRP مع قاعدة اليد اليمنى)، بالإضافة لدرس تخطيط المسار (المعادلة التكعيبية وحساب سرعات النقاط البينية — فاينل 2022 و2025) ومخطط دائرة التحكم المغلقة.",
       "sources": [
-        "Lecture 8/Record_/20191125_033611.mp4",
-        "Lecture 8/Record_/20191125_033800.mp4",
-        "Lecture 8/Record_/Lecture 8 Robotics.aac",
-        "Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
+        "Lecture 8/Record_/Lecture 8 Robotics.aac (44:16)",
+        "Lecture 8/Record_/20191125_033611.mp4 (01:38 — Stacked vs. Forked Links sketch)",
+        "Lecture 8/Record_/20191125_033800.mp4 (20:14 — Pr. 2.19 4-DOF SCARA full whiteboard solution)",
+        "Chapter 2.pdf (pp. 80–81: Pr. 2.18, Pr. 2.19, Pr. 2.20)",
+        "Past-Exam Archive Bonus: Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
       ],
       "tags": [
         "D-H practice",
@@ -1684,108 +2039,140 @@ window.STUDY_DATA = {
       ],
       "blocks": [
         {
-          "title": "1. Lecture 8 Whiteboard D-H Practice: The 3 Exam Robots",
-          "titleAr": "1. تطبيقات المحاضرة 8 على السبورة: جداول D-H لأشهر 3 روبوتات في الامتحانات",
-          "en": "In Lecture 8's whiteboard recordings, Dr. Tarek walks step-by-step through assigning frames and right-hand-rule signs for the sheet &amp; exam robots. Remember his key whiteboard insight: <strong>“Moving a joint moves everything AFTER it, never before it — so check whether X₀ ∥ X₁ stays parallel forever or only at θ₀ = 0!”</strong>",
-          "ar": "في تسجيلات وفيديوهات المحاضرة 8، د. طارق حل مسائل D-H على السبورة وركز على ملاحظة عبقرية: <strong>لما المفصل بيتحرك بيحرّك كل الأجزاء اللي بعده بس، فلو X₀ و X₁ متوازيين عند الوضع الابتدائي لكن بينهم مفصل دوراني، يبقى التوازي ده لحظي بس عند θ=0 وتكتب θ كمتغير في الجدول!</strong>",
+          "title": "1. Lecture 8 Exact Whiteboard Solutions: Pr. 2.18 (Wall-Painting RPP) & Pr. 2.19 (4-DOF RRPR SCARA)",
+          "titleAr": "1. المسائل المحلولة فعلياً على السبورة في المحاضرة 8: Pr. 2.18 (روبوت الدهان) و Pr. 2.19 (SCARA 4-DOF)",
+          "en": "In Lecture 8's audio (44:16) and smartboard videos (<code>20191125_033611.mp4</code> &amp; <code>20191125_033800.mp4</code>), Dr. Tarek solves <strong>2 of the 3 Chapter 2 D-H problems</strong> step-by-step on the board — <strong><code>Pr. 2.18</code> (3-DOF Wall-Painting RPP)</strong> and <strong><code>Pr. 2.19</code> (4-DOF RRPR SCARA)</strong> — leaving <code>Pr. 2.20</code> (3-DOF planar RPR spraying robot) for student hand-practice. Below are his <strong>exact smartboard D-H tables</strong> (plus the Final 2023/2025 3R Articulated robot for exam comparison).",
+          "ar": "في تسجيلات وفيديوهات السبورة للمحاضرة 8، حل د. طارق <strong>مسألتين بالكامل من نهاية الفصل الثاني</strong> هما <strong><code>Pr. 2.18</code> (روبوت دهان الحوائط 3-DOF RPP)</strong> و<strong><code>Pr. 2.19</code> (روبوت SCARA 4-DOF RRPR)</strong> وترك <code>Pr. 2.20</code> للتدريب باليد. بالأسفل الجداول المطابقة تماماً لما كتبه الدكتور على السبورة (بالإضافة لروبوت 3R من امتحانات الفاينال).",
           "table": {
             "headers": [
-              "Exam Robot",
+              "Robot (Source)",
               "Link",
               "θ",
               "d",
               "a",
               "α",
-              "Key Insight (EN / AR)"
+              "Doctor's Exact Board Reasoning (EN / AR)"
             ],
             "rows": [
               [
-                "<strong>3R Articulated</strong><br>(Final 2023 &amp; 2025 Q2)",
+                "<strong>Pr. 2.18: Wall-Painting RPP (3-DOF)</strong><br>(Lec 8 Audio 00:48–19:22 · <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
                 "0 → 1",
-                "θ₁ (var)",
-                "L₁",
+                "<strong>θ<sub>0</sub></strong> (var)",
+                "<strong>l<sub>4</sub></strong> (var)",
                 "0",
-                "+90°",
-                "z₀ (up) intersects z₁ (out of page) ⇒ a=0, d=L₁, α=+90°."
+                "0",
+                "<code>z<sub>0</sub>, z<sub>1</sub></code> coincident UP; <code>x<sub>1</sub> ∥ x<sub>0</sub></code> only at <code>θ<sub>0</sub>=0</code>; slide <code>l<sub>4</sub></code> along <code>z<sub>0</sub></code>."
               ],
               [
-                "3R Articulated",
+                "Pr. 2.18 (Wall-Painting RPP)",
                 "1 → 2",
-                "θ₂ (var)",
                 "0",
-                "L₂",
-                "0°",
-                "z₁ ∥ z₂ (parallel) ⇒ α=0, d=0, a=L₂."
+                "0",
+                "<strong>l<sub>5</sub></strong> (const)",
+                "<strong>−90°</strong>",
+                "<code>z<sub>1</sub>, z<sub>2</sub></code> skew by block offset <code>l<sub>5</sub></code>; <code>x<sub>1</sub>, x<sub>2</sub></code> collinear forever; RHR <code>z<sub>1</sub>→z<sub>2</sub></code> about <code>x<sub>2</sub></code> = <code>−90°</code>."
               ],
               [
-                "3R Articulated",
+                "Pr. 2.18 (Wall-Painting RPP)",
                 "2 → H",
-                "θ₃ (var)",
+                "<strong>+90°</strong> (const)",
+                "<strong>l<sub>6</sub></strong> (var)",
                 "0",
-                "L₃",
-                "0°",
-                "z₂ ∥ z_H ⇒ α=0, d=0, a=L₃."
+                "0",
+                "Given <code>x<sub>H</sub></code> points downward (<code>+90°</code> from <code>x<sub>2</sub></code> about <code>z<sub>2</sub></code>); prismatic stroke <code>l<sub>6</sub></code> along <code>z<sub>2</sub></code>."
               ],
               [
-                "<strong>SCARA (RRP)</strong><br>(Final 2022 Q2 &amp; Video)",
+                "<strong>Pr. 2.19: 4-DOF SCARA (RRPR)</strong><br>(Lec 8 Video 2 · <code>d<sub>1</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
                 "0 → 1",
-                "θ₁ (var)",
-                "d₁",
-                "d₃",
-                "0°",
-                "z₀, z₁ both vertical UP ⇒ α=0, arm 1 = d₃."
+                "<strong>θ<sub>0</sub></strong> (var)",
+                "0",
+                "<strong>d<sub>3</sub></strong>",
+                "0",
+                "<strong>NOT −90°</strong> (3D snapshot trap!); <code>x<sub>0</sub></code> at Link 1 midline intersects <code>x<sub>1</sub></code> ⇒ <code>d=0</code>; Link 1 = <code>d<sub>3</sub></code>."
               ],
               [
-                "SCARA (RRP)",
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
                 "1 → 2",
-                "θ₂ (var)",
-                "d₂",
-                "d₄",
-                "180°",
-                "z₂ points DOWN along quill d₅ ⇒ α = 180°!"
+                "<strong>θ<sub>1</sub></strong> (var)",
+                "<strong>2 d<sub>2</sub></strong>",
+                "<strong>d<sub>4</sub></strong>",
+                "<strong>180°</strong>",
+                "Stacked links (Video 1) ⇒ midline-to-midline height = <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code>; <code>z<sub>1</sub></code> UP vs <code>z<sub>2</sub></code> DOWN ⇒ <code>180° (= −180°)</code>."
               ],
               [
-                "SCARA (RRP)",
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
                 "2 → 3",
-                "0°",
-                "d₅ (var)",
                 "0",
-                "0°",
-                "Prismatic vertical stroke d₅ along z₂."
+                "<strong>d<sub>6</sub></strong> (var)",
+                "0",
+                "0",
+                "<strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> FOREVER</strong> (Joint 2 is prismatic; Joint 3 only rotates what's AFTER it!); Dr. Tarek defines variable stroke <code>d<sub>6</sub></code>."
               ],
               [
-                "<strong>Planar RRP</strong><br>(Midterm 2022 Q1)",
-                "0 → 1",
-                "θ₁ (var)",
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
+                "3 → H",
+                "<strong>θ<sub>3</sub></strong> (var)",
+                "<strong>d<sub>5</sub> − d<sub>6</sub></strong>",
                 "0",
-                "L₁",
-                "0°",
-                "z₀, z₁ out of page; x₁ along L₁."
+                "0",
+                "<code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub>=0</code> (rotary Joint 3); remaining quill length from Joint 3 to Hand = <code>d<sub>5</sub> − d<sub>6</sub></code>."
               ],
               [
-                "Planar RRP",
-                "1 → 2",
-                "θ₂ + 90°",
-                "0",
-                "0",
-                "+90°",
-                "z₂ lies ALONG link 2 (prismatic) ⇒ intersects z₁ ⇒ a=0, +90° offset!"
-              ],
-              [
-                "Planar RRP",
-                "2 → 3",
-                "0°",
-                "L₂ + d₃",
-                "0",
-                "0°",
-                "Both constant L₂ and variable d₃ lie along z₂!"
+                "<strong>3R Articulated</strong><br>(Final 2023 &amp; 2025 Q2)",
+                "0 → 1 / 1→2 / 2→H",
+                "θ<sub>1</sub> / θ<sub>2</sub> / θ<sub>3</sub>",
+                "L<sub>1</sub> / 0 / 0",
+                "0 / L<sub>2</sub> / L<sub>3</sub>",
+                "+90° / 0° / 0°",
+                "Classic elbow arm: <code>z<sub>0</sub></code> up intersects <code>z<sub>1</sub> ∥ z<sub>2</sub> ∥ z<sub>H</sub></code> (out of page)."
               ]
             ]
+          },
+          "callout": {
+            "type": "warn",
+            "title": "⚠️ Smartboard Page-81 Label Caution (Pr. 2.19 vs. Pr. 2.20)",
+            "en": "In Video 1 &amp; Video 2, the textbook page shows the <strong>Pr. 2.19 SCARA diagram</strong> directly above <strong>Pr. 2.20's text caption</strong> (<em>“A special 3-DOF spraying robot...”</em>) because Pr. 2.19's text was at the bottom of p. 80! Do NOT confuse them — the solved SCARA is <strong>Pr. 2.19</strong>, and <strong>Pr. 2.20</strong> is left for you to practice by hand.",
+            "ar": "<strong>تنبيه مهم عند مشاهدة فيديو السبورة:</strong> في صفحة 81 من الكتاب تظهر رسمة <strong>Pr. 2.19 (SCARA)</strong> فوق نص مسألة <strong>Pr. 2.20</strong> مباشرة (لأن نص 2.19 كان في أسفل صفحة 80)! المسألة المحلولة في الفيديو هي <strong>Pr. 2.19</strong>، أما <strong>Pr. 2.20</strong> فتركها الدكتور لتتدرب عليها بيدك."
           }
         },
         {
-          "title": "2. Trajectory Planning: Cubic Polynomial (Rest-to-Rest Motion — Final 2025 Q4)",
-          "titleAr": "2. تخطيط المسار (Trajectory Planning): المعادلة التكعيبية (فاينل 2025 Q4)",
+          "isRecordingNotes": true,
+          "title": "2. 🎙️ Doctor's Recording Notes: Final Exam D-H Format, Video 1 Sketch & Critical Traps",
+          "titleAr": "2. 🎙️ ملاحظات الدكتور من التسجيل والفيديوهات: شكل سؤال الفاينال وفخاخ D-H",
+          "en": "Direct Final Exam Q&amp;A, the Video 1 stacked-vs-clevis link diagram, and every verbal D-H trap Dr. Tarek caught live in Lecture 8 (<code>Lecture 8 Robotics.aac</code> + both smartboard videos).",
+          "ar": "إجابة الدكتور المباشرة عن شكل سؤال D-H في الفاينال، رسمة الفيديو الأول للينكات المتراكبة مقابل المفصل الشوكي، وأهم فخاخ المحاضرة الثامنة.",
+          "points": [
+            {
+              "head": "🧱 Video 1 Sketch: Stacked Links (d = 2d₂) vs. Clevis / Forked Joint (d = 0) [Video 1 · Audio 21:00–23:45]",
+              "en": "Before solving <code>Pr. 2.19</code>, Dr. Tarek drew two side-view sketches: <strong>1) Stacked/Overlapping Links (SCARA):</strong> Link 2 sits <em>on top of</em> Link 1 ⇒ their centerlines are vertically offset by <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code> (never miss this <code>d</code>!). <strong>2) Clevis / Forked Joint (link inside a U-slot):</strong> both centerlines are collinear in the same plane ⇒ <code>d = 0</code>.",
+              "ar": "في الفيديو الأول (<code>20191125_033611.mp4</code>) رسم د. طارق مقطعين جانبيين: <strong>1) لينكات متراكبة فوق بعضها (مثل SCARA):</strong> خطا المنتصف في مستويين مختلفين ← لازم وجود إزاحة رأسية <code>d = 2d<sub>2</sub></code>! <strong>2) وصلة شوكية (لينك داخل لينك):</strong> خطا المنتصف على استقامة واحدة ← <code>d = 0</code>."
+            },
+            {
+              "head": "⚙️ 'A Joint Moves Only What Is AFTER It' — The x₂ ∥ x₃ Forever Trap [06:51, 31:31–32:00]",
+              "en": "<em>«كل جوينت بتتحرك، كل الأجزاء اللي بعدها بتتحرك معاها؛ الجوينت ما بتحركش اللي قبلها!»</em> In <code>Pr. 2.19</code>, students thought <code>x<sub>2</sub></code> and <code>x<sub>3</sub></code> rotate relative to each other because Joint 3 is rotary — <strong>WRONG!</strong> Joint 3 only rotates <code>x<sub>H</sub></code> (after it). Between Frame 2 &amp; Frame 3 is prismatic Joint 2 ⇒ <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> forever (<code>θ = 0</code>)</strong>, whereas <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!",
+              "ar": "<strong>قاعدة ذهبية:</strong> «الجوينت بتحرك اللي بعدها بس، مش اللي قبلها!» في <code>Pr. 2.19</code>، المفصل 3 الدوراني يدور <code>x<sub>H</sub></code> فقط، أما بين Frame 2 وFrame 3 فيوجد المفصل 2 الخطي ← إذن <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> دائماً (<code>θ = 0</code>)</strong>، بينما <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!"
+            },
+            {
+              "head": "👀 3D Snapshot Optical Illusion Trap (θ₀, NOT −90°!) [34:43–37:16]",
+              "en": "In <code>Pr. 2.19</code> Row <code>0→1</code>, a student answered <code>−90°</code> because <code>x<sub>0</sub></code> and <code>x<sub>1</sub></code> looked perpendicular on the isometric figure. Dr. Tarek warned: <em>«ما تنساش إنك شغال 3D — الرسمة دي لقطة لحظية مش ثابتة!»</em> For any rotary joint, write the variable <strong><code>θ<sub>0</sub></code></strong>! Also note: <strong><code>+180°</code> and <code>−180°</code> are identical</strong> [40:06].",
+              "ar": "في صف <code>0→1</code> في <code>Pr. 2.19</code>، طالب قال <code>−90°</code> لأن <code>x<sub>0</sub>, x<sub>1</sub></code> ظهروا متعامدين في الرسم! نبّه الدكتور: <strong>«اوعى الرسمة تخدعك — دي لقطة لحظية لمفصل متحرك 3D!»</strong> فتكتب المتغير <strong><code>θ<sub>0</sub></code></strong>. وأكد أيضاً: <strong><code>+180°</code> هي نفسها <code>−180°</code></strong>."
+            },
+            {
+              "head": "🔎 Why Base Offsets (l₁,l₂,l₃ & d₁) Aren't in the 0→H Table [17:15–19:21]",
+              "en": "In the D-H completeness self-check, every <strong>internal</strong> link length and DOF variable must appear in the table. External offsets from the Universe frame to Joint 0 (<code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code>Pr. 2.18</code>; base height <code>d<sub>1</sub></code> in <code>Pr. 2.19</code>) belong to <strong><code><sup>U</sup>T<sub>0</sub></code></strong>, outside <code><sup>0</sup>T<sub>H</sub></code>. And remember: <em>«السهم هو اللي بيتكلم»</em> (straight arrow = prismatic; curved arrow = rotary).",
+              "ar": "في اختبار التأكد من الجدول: كل متغيرات وأطوال الروبوت الداخلية تظهر في الجدول، أما الإزاحات الخارجية بين الـ Universe والقاعدة (مثل <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> في <code>Pr. 2.18</code> و<code>d<sub>1</sub></code> في <code>Pr. 2.19</code>) فتنتمي لمصفوفة <strong><code><sup>U</sup>T<sub>0</sub></code></strong> وليست داخل <code><sup>0</sup>T<sub>H</sub></code>."
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "🎓 FINAL EXAM DIRECT Q&A & END OF CURRICULUM [43:50–44:08]",
+            "en": "• At <code>43:50</code> Dr. Tarek announced: <strong>«بكده انتهى المنهج بتاعنا»</strong> (Course curriculum officially concludes after D-H!).<br>• When asked directly at <code>43:58</code>: <em>“In the Final Exam, will a D-H question ask for the A matrices, or the drawing and table?”</em> — Dr. Tarek answered immediately: <strong>«الرسمة والجدول» (The Frame Drawing &amp; D-H Table!)</strong>.<br>• <em>Note on Sections 3–5 below:</em> Trajectory Planning &amp; Closed-Loop Feedback were <strong>NOT</strong> taught in Lecture 8's recordings — they are preserved below as <strong>Past-Exam Archive Bonus Topics</strong> from older exams (Final 2022 / MEC 403 Final 2025) for extra safety.",
+            "ar": "• في الدقيقة <code>43:50</code> أعلن د. طارق: <strong>«بكده انتهى المنهج بتاعنا!»</strong><br>• وسأله طالب مباشرة في <code>43:58</code>: «في الامتحان لو جه D-H هيطلب الماتريسيز ولا الرسمة والجدول؟» — أجاب الدكتور فوراً: <strong>«الرسمة والجدول!»</strong><br>• <em>ملاحظة على الأقسام 3–5 بالأسفل:</em> تخطيط المسار (Trajectory) ودائرة التحكم المغلقة <strong>لم يُشرحا في ريكورد المحاضرة 8</strong>، لكننا أبقينا عليهما بالأسفل كـ<strong>موضوعات إضافية من أرشيف امتحانات سابقة (فاينال 2022 / 2025)</strong> للاحتياط."
+          }
+        },
+        {
+          "title": "3. [Past-Exam Bonus] Trajectory Planning: Cubic Polynomial (Rest-to-Rest — Final 2025 Q4)",
+          "titleAr": "3. [إضافي من امتحانات سابقة — خارج ريكورد م8] تخطيط المسار: المعادلة التكعيبية",
           "en": "A <strong>Path</strong> is only geometric positions in space; a <strong>Trajectory</strong> adds <strong>time</strong> (position, velocity, and acceleration as functions of <code>t</code>). When moving a joint smoothly from <code>θ<sub>i</sub></code> (at <code>t = 0</code>) to <code>θ<sub>f</sub></code> (at <code>t = t<sub>f</sub></code>) with <strong>4 boundary conditions</strong> (<code>θ(0), θ̇(0), θ(t<sub>f</sub>), θ̇(t<sub>f</sub>)</code>), we need a <strong>Cubic Polynomial</strong> (4 coefficients: <code>c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub></code>):",
           "ar": "الفرق بين الـ <strong>Path</strong> والـ <strong>Trajectory</strong> إن المسار (Path) هو نقط مكانية فقط، أما الـ Trajectory فبيضيف عامل <strong>الزمن</strong> (الموقع والسرعة والتسارع عند كل لحظة). لما يكون عندك <strong>4 شروط حدية</strong> (زاوية البداية والنهاية + سرعة البداية والنهاية) بنختار <strong>معادلة من الدرجة الثالثة (Cubic Polynomial)</strong> لأن فيها 4 مجاهيل:",
           "formulas": [
@@ -1801,8 +2188,8 @@ window.STUDY_DATA = {
           }
         },
         {
-          "title": "3. Multi-Segment Trajectory with Via-Points (Final 2022 Q4)",
-          "titleAr": "3. تخطيط المسار عبر نقاط بينية (Via-Points — فاينل 2022 Q4)",
+          "title": "4. [Past-Exam Bonus] Multi-Segment Trajectory with Via-Points (Final 2022 Q4)",
+          "titleAr": "4. [إضافي من امتحانات سابقة — خارج ريكورد م8] تخطيط المسار متعدد المراحل (Via-Points)",
           "en": "When a joint passes through intermediate <strong>via-points</strong>, how do we choose the velocity at each via-point so the motion stays smooth without overshoot? Apply the <strong>Adjacent-Slope Heuristic Rule</strong>:",
           "ar": "لما الروبوت يمر بنقاط وسطية (Via-Points) زي مسألة <strong>فاينل 2022 (Q4)</strong>، بنحسب ميل (متوسط سرعة) كل فترة <code>m = Δθ / Δt</code> ونطبق قاعدتين في منتهى البساطة:",
           "points": [
@@ -1814,8 +2201,8 @@ window.STUDY_DATA = {
           ]
         },
         {
-          "title": "4. Closed-Loop Robot Controller Feedback Block Diagram (Final 2022 Q3-b)",
-          "titleAr": "4. مخطط دائرة التحكم المغلقة للروبوت (Final 2022 Q3-b)",
+          "title": "5. [Past-Exam Bonus] Closed-Loop Robot Controller Feedback Block Diagram (Final 2022 Q3-b)",
+          "titleAr": "5. [إضافي من امتحانات سابقة — خارج ريكورد م8] مخطط دائرة التحكم المغلقة",
           "en": "Every joint of a servo-controlled robot uses a negative-feedback closed loop to compare desired position <code>θ<sub>d</sub></code> against actual measured position <code>θ</code>:",
           "ar": "السؤال ده جه في <strong>فاينل 2022 (Q3-b)</strong>: ارسم مخطط الـ Feedback Loop لمتحكم الروبوت. احفظ ترتيب البلوكات الـ 5 الأساسية (Comparator → Controller → Amplifier → Actuator → Robot Joint + Feedback Sensor راجع بإشارة سالب):",
           "diagram": {
@@ -4096,6 +4483,14 @@ window.STUDY_DATA = {
     }
   ],
   "cheatsheet": [
+    {
+      "id": "doctor-recording-rules",
+      "short": "🎙️ Doctor's Exam Rules",
+      "title": "0. 🎙️ Master Exam Policies, GIVEN Matrices & Omissions (Extracted from All 8 Recordings)",
+      "titleAr": "0. 🎙️ خلاصة قواعد الامتحان والمحذوفات والمصفوفات المعطاة (من جميع الريكوردات 1–8)",
+      "en": "• <strong>GIVEN in Exam (Do NOT Memorize — Lec 4):</strong> Spherical matrix <code>T<sub>sph</sub></code>, <code>RPY</code> matrix, and <code>Euler</code> matrix are <strong>GIVEN</strong>! Focus on understanding how to use them for IK.<br>• <strong>NO Manual Multiplication of Long 4×4 Chains (Lec 3 &amp; 4):</strong> Write each <code>4×4</code> matrix + final ordered symbolic equation (or isolate unknown in Camera chain) and <strong>STOP</strong>!<br>• <strong>Mandatory 4×4 Matrices (Lec 3):</strong> Always use <code>4×4</code> homogeneous matrices (never <code>3×3</code>); ONLY <code>Rot(y)</code>/<code>Rot(o)</code> flips <code>±sin</code> signs.<br>• <strong>Ch. 9 Part 2 Strain Gage Derivations (Lec 6):</strong> Complex equations (Eqs. 9.3–9.36: Gage factor derivation, dynamic bridge, Hooke/rosette stresses) are <strong>read-only / NOT for derivation</strong>! Master ONLY <code>R = ρL/A</code>, Wheatstone balance <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></code>, Active vs. Passive, 3-wire &amp; Active+Dummy (90° physical mounting). Sensors end at Strain Gages!<br>• <strong>D-H Final Exam Rule (Lec 7 &amp; 8):</strong> Final asks for <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong>. Table without drawing = <strong>ZERO</strong>! Follow-through credit applies if table matches YOUR drawing. Self-check: every internal constant &amp; DOF variable MUST appear in table.<br>• <strong>Sections Confirmed Included (Lec 4 &amp; 6):</strong> Sections &amp; Labs are included in Midterm &amp; Final exams.<br>• <strong>Slide Fix (Lec 2):</strong> In <code>q<sub>z</sub>² = 0.5</code>, keep BOTH roots <strong><code>±0.707</code></strong> (slide missed the minus sign!).<br>• <strong>Top Traps:</strong> Welded links = 1 link (Lec 1) · Payload requires task-ability condition (Lec 2) · Frame vs. Point mixed transforms (Lec 3) · Local-axis re-alignment &amp; 2-branch Spherical IK (Lec 4) · LVDT is NOT proximity (Lec 5) · <code>x<sub>2</sub>∥x<sub>3</sub></code> forever &amp; <code>2d<sub>2</sub></code> stacked SCARA (Lec 8).",
+      "ar": "• <strong>معطاة (GIVEN) في الامتحان (م4):</strong> مصفوفات <code>Spherical</code> و<code>RPY</code> و<code>Euler</code> معطاة ولا تُحفظ.<br>• <strong>ممنوع ضرب المصفوفات الطويلة يدوياً (م3، م4):</strong> اكتب كل مصفوفة <code>4×4</code> والمعادلة النهائية بالترتيب الصح وقف!<br>• <strong>معادلات Strain Gages في الفصل 9 (م6):</strong> الاستنتاجات والقوانين المعقدة (Eqs. 9.3–9.36) <strong>للعلم فقط وليست للاستنتاج</strong>؛ ركّز على <code>R=ρL/A</code> واتزان ويتستون و3 أسلاك وActive/Dummy بزاوية 90° فيزيائياً. وجزء الـ Sensors ينتهي هنا!<br>• <strong>قانون D-H في الفاينال (م7، م8):</strong> المطلوب <strong>«الرسمة والجدول»</strong>، والجدول بدون رسم = <strong>صفر</strong> (مع التصحيح التتابعي لو الجدول مطابق لرسمتك)، وكل المتغيرات والأطوال الداخلية لازم تظهر في الجدول.<br>• <strong>السكاشن داخلة في الفاينال (م4، م6)</strong> · <strong>تصحيح السلايد (م2):</strong> خذ الجذرين <code>±0.707</code> · <strong>فخ م5:</strong> الـ LVDT ليس Proximity Sensor."
+    },
     {
       "id": "exam-map",
       "short": "🔥 Exam Pattern & Traps",

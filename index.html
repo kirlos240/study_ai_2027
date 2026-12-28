@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Hub · بوابة المواد الدراسية</title>
-  <meta name="description" content="Personal bilingual university Study Hub dashboard organizing all course websites in one place." />
+  <meta name="description"
+    content="Personal bilingual university Study Hub dashboard organizing all course websites in one place." />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,7 +18,9 @@
   <!-- Optional online fonts with crisp offline system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
 
   <!-- Apply saved theme & language before paint to prevent flicker -->
   <script>
@@ -31,7 +35,7 @@
         document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.setAttribute("lang", lang === "ar" ? "ar" : "en");
         document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
@@ -120,7 +124,9 @@
     /* =================================================================
        Base & Typography
        ================================================================= */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -163,7 +169,8 @@
       font-family: var(--font-en);
     }
 
-    button, input {
+    button,
+    input {
       font: inherit;
       color: inherit;
     }
@@ -1063,13 +1070,15 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
             <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
           </svg>
@@ -1083,7 +1092,8 @@
       <div class="topbar-actions">
         <span class="offline-pill" id="offline-pill" role="status" aria-live="polite"></span>
         <button type="button" class="install-btn" id="install-btn" aria-label="Install app">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
@@ -1096,7 +1106,8 @@
           <button type="button" class="lang-btn ar-text" data-lang="ar">عربي</button>
         </div>
 
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark and light mode" title="Toggle Dark / Light mode">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark and light mode"
+          title="Toggle Dark / Light mode">
           <span id="theme-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -1142,23 +1153,18 @@
       <section class="toolbar" aria-label="Filter and search subjects">
         <div class="search-box" id="search-box">
           <span class="search-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
           </span>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="Search subjects..."
-            aria-label="Search subjects"
-          />
+          <input type="search" id="search-input" class="search-input" autocomplete="off" spellcheck="false"
+            placeholder="Search subjects..." aria-label="Search subjects" />
           <kbd class="search-shortcut" aria-hidden="true">/</kbd>
           <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -1202,9 +1208,9 @@
        -------------------------------------------------------------------------
        Whenever you finish building a subject website:
          1. Change `ready: false`  -->  `ready: true`
-         2. Make sure `url` points to its HTML entry file (e.g. "CV/index.html")
+    2. Make sure `url` points to its HTML entry file(e.g. "CV/index.html")
        Save this file and refresh — the card, link, badge & counters update!
-       ========================================================================= */
+      ========================================================================= */
     const courses = [
       {
         id: "robotics",
@@ -1218,8 +1224,8 @@
         ready: true,
         accent: "#2563eb",
         icon: "robotics",
-        tagsEn: ["8 Lectures", "9 Labs", "Past Exams & Q-Bank"],
-        tagsAr: ["8 محاضرات", "9 معامل وسكاشن", "امتحانات وبنك أسئلة"],
+        tagsEn: ["8 Lectures + Recordings", "9 Labs", "Past Exams & Q-Bank"],
+        tagsAr: ["8 محاضرات + الريكوردات", "9 معامل وسكاشن", "امتحانات وبنك أسئلة"],
         progressStorageKey: "robotics_study_hub_v1",
         progressTotal: 17
       },
@@ -1454,7 +1460,7 @@
       function savePrefs() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, lang: state.lang }));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       function escapeHtml(str) {
@@ -1524,8 +1530,8 @@
         if (state.lang === "both") {
           els.subtitle.innerHTML =
             `<div class="hero-desc-pair">` +
-              `<span class="en-text" dir="ltr">${escapeHtml(t.subtitleEn)}</span>` +
-              `<span class="ar-text" dir="rtl">${escapeHtml(t.subtitleAr)}</span>` +
+            `<span class="en-text" dir="ltr">${escapeHtml(t.subtitleEn)}</span>` +
+            `<span class="ar-text" dir="rtl">${escapeHtml(t.subtitleAr)}</span>` +
             `</div>`;
         } else {
           els.subtitle.textContent = t.subtitle;
@@ -1828,7 +1834,7 @@
           els.installBtn.addEventListener("click", async function () {
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
-            try { await deferredPrompt.userChoice; } catch (err) {}
+            try { await deferredPrompt.userChoice; } catch (err) { }
             deferredPrompt = null;
             els.installBtn.classList.remove("visible");
           });
@@ -1844,11 +1850,12 @@
           (window.location.protocol === "https:" || window.location.protocol === "http:");
         if (isWebProtocol && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
           window.addEventListener("load", function () {
-            navigator.serviceWorker.register("./sw.js").catch(function () {});
+            navigator.serviceWorker.register("./sw.js").catch(function () { });
           });
         }
       }
     })();
   </script>
 </body>
+
 </html>
