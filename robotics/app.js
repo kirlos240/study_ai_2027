@@ -13,15 +13,26 @@
     lang: "both", // 'both' | 'en' | 'ar'
     completed: {}, // { lessonId: true }
     quizAnswers: {}, // { lessonId: { qIdx: chosenIdx } }
+    mcqBankAnswers: {}, // { mcqId: chosenIdx }
     route: "home",
     homeFilter: "all",
     homeSearch: "",
     qbank: {
+      tab: "written", // 'written' | 'mcq'
+      preset: "all", // 'all' | 'past-exams' | 'recording' | 'sensors' | 'labs' | 'sheets'
       search: "",
       lecture: "all",
       exam: "all",
       type: "all",
-      openIds: {}
+      openIds: {},
+      mcq: {
+        search: "",
+        unit: "all",
+        kind: "all",
+        category: "all",
+        status: "all",
+        mockIds: null
+      }
     }
   };
 
@@ -37,7 +48,13 @@
         ...parsed,
         completed: parsed.completed || {},
         quizAnswers: parsed.quizAnswers || {},
-        qbank: { ...defaultState.qbank, ...(parsed.qbank || {}), openIds: {} }
+        mcqBankAnswers: parsed.mcqBankAnswers || {},
+        qbank: {
+          ...structuredCloneFallback(defaultState.qbank),
+          ...(parsed.qbank || {}),
+          openIds: {},
+          mcq: { ...defaultState.qbank.mcq, ...((parsed.qbank && parsed.qbank.mcq) || {}), mockIds: null }
+        }
       };
     } catch (e) {
       return structuredCloneFallback(defaultState);
@@ -54,7 +71,8 @@
         theme: state.theme,
         lang: state.lang,
         completed: state.completed,
-        quizAnswers: state.quizAnswers
+        quizAnswers: state.quizAnswers,
+        mcqBankAnswers: state.mcqBankAnswers
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {
@@ -88,6 +106,36 @@
   function getAllLessons() {
     const D = window.STUDY_DATA;
     return [...D.lectures, ...D.sections];
+  }
+
+  function getAllInteractiveMcqs() {
+    const D = window.STUDY_DATA;
+    const extras = (D.extraMcqs || []).map((m) => ({
+      ...m,
+      sourceLabel: m.tag || "Exam Bank"
+    }));
+    const fromLessons = [];
+    getAllLessons().forEach((lesson) => {
+      const unitLabel = lesson.kind === "lecture" ? lesson.shortTitle : "Sections 1–9: Labs";
+      const cat = lesson.kind === "section" ? "labs" : (lesson.id === "lec5" || lesson.id === "lec6" ? "sensors" : "lesson");
+      (lesson.quiz || []).forEach((q, idx) => {
+        fromLessons.push({
+          id: `lq-${lesson.id}-${idx}`,
+          unit: unitLabel,
+          category: cat,
+          kind: (q.options || []).length === 2 ? "tf" : "mcq",
+          tag: lesson.badge,
+          sourceLabel: lesson.shortTitle,
+          q: q.q,
+          qAr: q.qAr || "",
+          options: q.options || [],
+          correct: q.correct,
+          expEn: q.expEn || "",
+          expAr: q.expAr || ""
+        });
+      });
+    });
+    return [...extras, ...fromLessons];
   }
 
   function getLessonById(id) {
@@ -143,7 +191,8 @@
     document.getElementById("sidebar-progress-bar").style.width = stats.pct + "%";
     document.getElementById("sidebar-progress-count").textContent =
       `${stats.done} / ${stats.total} completed · تم إنجاز ${stats.done} من ${stats.total}`;
-    document.getElementById("nav-qbank-count").textContent = D.questionBank.length;
+    document.getElementById("nav-qbank-count").textContent =
+      D.questionBank.length + getAllInteractiveMcqs().length;
 
     const lecContainer = document.getElementById("nav-lectures");
     lecContainer.innerHTML = D.lectures
@@ -318,7 +367,7 @@
               <strong class="ar-inline" dir="rtl">التقدم الكلي في المذاكرة: ${stats.done} من ${stats.total} (${stats.pct}%)</strong>
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Past Exams (${D.questionBank.length})</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${D.questionBank.length + getAllInteractiveMcqs().length})</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
               <button class="btn btn-sm" id="reset-progress-btn" style="background:rgba(15,23,42,0.35);color:#fff;" type="button">↺ Reset</button>
             </div>
@@ -446,6 +495,8 @@
     document.querySelectorAll("[data-jump-q]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qid = btn.dataset.jumpQ;
+        state.qbank.tab = "written";
+        state.qbank.preset = "all";
         state.qbank.search = state.homeSearch;
         state.qbank.lecture = "all";
         state.qbank.exam = "all";
@@ -474,6 +525,7 @@
         if (confirm("Reset all completed lessons and quiz answers?\nهل تريد إعادة تعيين جميع المحاضرات المكتملة وإجابات الكويزات؟")) {
           state.completed = {};
           state.quizAnswers = {};
+          state.mcqBankAnswers = {};
           saveState();
           renderSidebar();
           renderHome();
@@ -826,19 +878,369 @@
   }
 
   // ==================== VIEW 3: PAST EXAMS & QUESTION BANK ====================
+  function isPastExamItem(item) {
+    const groups = Array.isArray(item.examGroups) ? item.examGroups : [item.examGroup || ""];
+    return groups.some((g) => /Midterm|Final/i.test(g));
+  }
+
   function renderExams() {
     const D = window.STUDY_DATA;
     const qb = state.qbank;
+    const allMcqs = getAllInteractiveMcqs();
+    const totalCombined = D.questionBank.length + allMcqs.length;
     document.getElementById("topbar-title").textContent = "Past Exams & Question Bank";
 
+    const main = document.getElementById("main-content");
+
+    const modeTabsHtml = `
+      <header class="lesson-header">
+        <span class="badge badge-purple">📝 Complete Question Bank + Past Exams Archive</span>
+        <h1 class="en-block">Past Exams &amp; Comprehensive Question Bank (${totalCombined} Questions)</h1>
+        <div class="lesson-ar-title ar-block">بنك الأسئلة الشامل (${totalCombined} سؤال) + أرشيف امتحانات السنين السابقة (2022–2026)</div>
+        <div class="bilingual-pair">
+          <div class="en-block" style="color:var(--text-muted);">Covers ALL 8 Lectures, Doctor's Recording Traps, Sensors (Ch. 9), Sections &amp; Labs (1–9), all 6 Past Exams (2022–2026), and all 43 Sheet Problems — with both <strong>Solved Written/Exam Problems (${D.questionBank.length})</strong> and an <strong>Interactive MCQ &amp; True/False Practice Bank (${allMcqs.length})</strong>.</div>
+          <div class="ar-block">يغطي المنهج بالكامل: المحاضرات الـ 8 + فخاخ وتنبيهات الريكوردات + الحساسات (الفصل 9) + السكاشن والمعامل (1–9) + كل امتحانات السنين السابقة (2022–2026) + مسائل الشيت الـ 43 — مقسم بين <strong>أسئلة مقالية ومسائل محلولة (${D.questionBank.length})</strong> و<strong>بنك اختياري وصح/غلط تفاعلي (${allMcqs.length})</strong>.</div>
+        </div>
+      </header>
+
+      <div class="qbank-mode-tabs" role="tablist" aria-label="Question Bank Mode">
+        <button class="qbank-tab-btn ${qb.tab === "written" ? "active" : ""}" data-qb-tab="written" type="button" role="tab" aria-selected="${qb.tab === "written"}">
+          <span class="en-inline">📝 Past Exams &amp; Solved Problems (${D.questionBank.length})</span>
+          <span class="ar-inline" dir="rtl">الامتحانات السابقة والمسائل المحلولة (${D.questionBank.length})</span>
+        </button>
+        <button class="qbank-tab-btn ${qb.tab === "mcq" ? "active" : ""}" data-qb-tab="mcq" type="button" role="tab" aria-selected="${qb.tab === "mcq"}">
+          <span class="en-inline">✅ Interactive MCQ &amp; T/F Bank (${allMcqs.length})</span>
+          <span class="ar-inline" dir="rtl">بنك الاختياري والصح والغلط التفاعلي (${allMcqs.length})</span>
+        </button>
+      </div>
+    `;
+
+    // ---------- TAB A: INTERACTIVE MCQ & TRUE/FALSE PRACTICE BANK ----------
+    if (qb.tab === "mcq") {
+      const m = qb.mcq;
+      const ans = state.mcqBankAnswers || {};
+      const uniqueUnits = [...new Set(allMcqs.map((q) => q.unit))];
+      const totalAnswered = allMcqs.filter((q) => ans[q.id] !== undefined).length;
+      const totalCorrect = allMcqs.filter((q) => ans[q.id] === q.correct).length;
+      const totalWrong = totalAnswered - totalCorrect;
+      const accPct = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      const sq = m.search.trim().toLowerCase();
+      let filteredMcqs;
+
+      if (Array.isArray(m.mockIds)) {
+        const mapById = new Map(allMcqs.map((q) => [q.id, q]));
+        filteredMcqs = m.mockIds.map((id) => mapById.get(id)).filter(Boolean);
+      } else {
+        filteredMcqs = allMcqs.filter((item) => {
+          if (m.unit !== "all" && item.unit !== m.unit) return false;
+          if (m.kind !== "all" && item.kind !== m.kind) return false;
+          if (m.category !== "all" && item.category !== m.category) return false;
+          if (m.status === "unanswered" && ans[item.id] !== undefined) return false;
+          if (m.status === "wrong" && !(ans[item.id] !== undefined && ans[item.id] !== item.correct)) return false;
+          if (!sq) return true;
+          const hay = [item.unit, item.tag, item.q, item.qAr, ...(item.options || []), item.expEn, item.expAr]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(sq);
+        });
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const mockBannerHtml = Array.isArray(m.mockIds)
+        ? `<div class="mock-banner">
+            <div>
+              <strong>🎲 Mock Exam Mode Active (20 Random Questions) · وضع الامتحان التجريبي العشوائي</strong>
+              <div style="font-size:0.83rem;color:var(--text-muted);">
+                Mock Score: <strong>${filteredMcqs.filter((q) => ans[q.id] === q.correct).length} / ${filteredMcqs.length}</strong>
+                (${filteredMcqs.filter((q) => ans[q.id] !== undefined).length} answered)
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="mcq-reshuffle-mock" class="btn btn-primary btn-sm" type="button">🎲 New 20 Questions · 20 سؤال جديد</button>
+              <button id="mcq-exit-mock" class="btn btn-outline btn-sm" type="button">✕ Exit Mock · عرض الكل</button>
+            </div>
+          </div>`
+        : "";
+
+      main.innerHTML = `
+        ${modeTabsHtml}
+
+        <div class="mcq-scoreboard">
+          <div class="mcq-score-stat">
+            <strong id="mcq-stat-correct" style="color:var(--success);">${totalCorrect}</strong>
+            <span><span class="en-inline">Correct</span> <span class="ar-inline">صحيح</span></span>
+          </div>
+          <div class="mcq-score-stat">
+            <strong id="mcq-stat-wrong" style="color:var(--danger);">${totalWrong}</strong>
+            <span><span class="en-inline">Wrong</span> <span class="ar-inline">خطأ</span></span>
+          </div>
+          <div class="mcq-score-stat">
+            <strong id="mcq-stat-answered" style="color:var(--primary);">${totalAnswered} / ${allMcqs.length}</strong>
+            <span id="mcq-stat-pct"><span class="en-inline">Answered (${accPct}%)</span> <span class="ar-inline">تم حله</span></span>
+          </div>
+          <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="mcq-start-mock" class="btn btn-primary btn-sm" type="button">🎲 Mock Exam (20 Random) · امتحان تجريبي</button>
+            <button id="mcq-reset-all" class="btn btn-outline btn-sm" type="button">↺ Reset Bank · إعادة التعيين</button>
+          </div>
+        </div>
+
+        ${mockBannerHtml}
+
+        ${
+          !Array.isArray(m.mockIds)
+            ? `<section class="search-panel">
+                <div class="search-input-wrap">
+                  <span class="search-icon">🔍</span>
+                  <input id="mcq-search-input" class="search-input" type="search"
+                    value="${escapeHtml(m.search)}"
+                    placeholder="Search MCQs & T/F (LVDT, SCARA, RPY, PUD_UP, Gray, 2d2, Wheatstone...) | ابحث في الاختياري..." />
+                </div>
+                <div class="filter-pills" style="margin-bottom:12px;">
+                  ${[
+                    ["all", `All (${allMcqs.length}) · الكل`],
+                    ["recording", `🎙️ Doctor Traps (${allMcqs.filter((x) => x.category === "recording").length})`],
+                    ["sensors", `📡 Sensors (${allMcqs.filter((x) => x.category === "sensors").length})`],
+                    ["labs", `🔧 Labs (${allMcqs.filter((x) => x.category === "labs").length})`],
+                    ["past-exam", `📝 Past Exams (${allMcqs.filter((x) => x.category === "past-exam").length})`],
+                    ["lesson", `📚 Lesson Quizzes (${allMcqs.filter((x) => x.category === "lesson").length})`]
+                  ]
+                    .map(
+                      ([val, lbl]) =>
+                        `<button class="pill-btn ${m.category === val ? "active" : ""}" data-mcq-cat="${val}" type="button">${lbl}</button>`
+                    )
+                    .join("")}
+                </div>
+                <div class="qbank-filters">
+                  <div class="filter-field">
+                    <label for="mcq-filter-unit">Unit / Lecture · المحاضرة / السكشن</label>
+                    <select id="mcq-filter-unit" class="filter-select">
+                      <option value="all">All Units (${allMcqs.length})</option>
+                      ${uniqueUnits
+                        .map((u) => `<option value="${escapeHtml(u)}" ${m.unit === u ? "selected" : ""}>${escapeHtml(u)}</option>`)
+                        .join("")}
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="mcq-filter-kind">Format · النوع</label>
+                    <select id="mcq-filter-kind" class="filter-select">
+                      <option value="all" ${m.kind === "all" ? "selected" : ""}>All Formats · الكل</option>
+                      <option value="mcq" ${m.kind === "mcq" ? "selected" : ""}>Multiple Choice (MCQ) · اختياري</option>
+                      <option value="tf" ${m.kind === "tf" ? "selected" : ""}>True / False · صح وخطأ</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="mcq-filter-status">Progress · الحالة</label>
+                    <select id="mcq-filter-status" class="filter-select">
+                      <option value="all" ${m.status === "all" ? "selected" : ""}>All Questions · الكل</option>
+                      <option value="unanswered" ${m.status === "unanswered" ? "selected" : ""}>Unanswered Only · لم يُحل بعد</option>
+                      <option value="wrong" ${m.status === "wrong" ? "selected" : ""}>Wrong Answers Only (${totalWrong}) · أخطائي فقط</option>
+                    </select>
+                  </div>
+                </div>
+              </section>`
+            : ""
+        }
+
+        <div class="qbank-toolbar">
+          <div style="font-size:0.88rem;font-weight:700;color:var(--text-muted);">
+            Showing <strong style="color:var(--primary);">${filteredMcqs.length}</strong> of ${allMcqs.length} interactive questions
+          </div>
+          ${
+            !Array.isArray(m.mockIds)
+              ? `<button id="mcq-clear-filters" class="btn btn-outline btn-sm" type="button">↺ Clear Filters</button>`
+              : ""
+          }
+        </div>
+
+        ${
+          filteredMcqs.length
+            ? filteredMcqs
+                .map((q, idx) => {
+                  const chosen = ans[q.id];
+                  const isAnswered = chosen !== undefined;
+                  const isRight = chosen === q.correct;
+                  return `
+                    <article class="quiz-card" data-mcqid="${escapeHtml(q.id)}">
+                      <div class="q-card-badges" style="margin-bottom:8px;">
+                        <span class="badge badge-purple">#${idx + 1} · ${q.kind === "tf" ? "True / False" : "MCQ"}</span>
+                        <span class="badge badge-blue">${escapeHtml(q.unit)}</span>
+                        ${q.tag ? `<span class="badge badge-teal">${escapeHtml(q.tag)}</span>` : ""}
+                      </div>
+                      <div class="bilingual-pair">
+                        <div class="en-block"><strong>${formatRich(q.q)}</strong></div>
+                        ${q.qAr ? `<div class="ar-block">${formatRich(q.qAr)}</div>` : ""}
+                      </div>
+                      <div class="quiz-options">
+                        ${q.options
+                          .map((opt, oIdx) => {
+                            let cls = "";
+                            if (isAnswered) {
+                              if (oIdx === q.correct) cls = "correct";
+                              else if (oIdx === chosen) cls = "wrong";
+                            }
+                            return `
+                              <button class="quiz-option ${cls}" data-mcqid="${escapeHtml(q.id)}" data-oidx="${oIdx}" type="button">
+                                <span class="opt-letter">${letters[oIdx] || oIdx + 1}</span>
+                                <span>${formatRich(opt)}</span>
+                              </button>`;
+                          })
+                          .join("")}
+                      </div>
+                      <div class="quiz-feedback ${isAnswered ? `show ${isRight ? "ok" : "bad"}` : ""}">
+                        <strong>${isRight ? "✅ Correct! · إجابة صحيحة" : "❌ Incorrect · إجابة خاطئة"}</strong>
+                        <div class="bilingual-pair" style="margin-top:6px;">
+                          <div class="en-block">${formatRich(q.expEn)}</div>
+                          <div class="ar-block">${formatRich(q.expAr)}</div>
+                        </div>
+                      </div>
+                    </article>`;
+                })
+                .join("")
+            : `<div class="empty-state">
+                <div class="en-block">No interactive questions match your filter.</div>
+                <div class="ar-block">لا توجد أسئلة اختيارية مطابقة للتصفية الحالية.</div>
+              </div>`
+        }
+      `;
+
+      // Bind mode tabs
+      document.querySelectorAll("[data-qb-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.qbank.tab = btn.dataset.qbTab;
+          renderExams();
+        });
+      });
+
+      const startMock = () => {
+        const pool = allMcqs.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        state.qbank.mcq.mockIds = pool.slice(0, Math.min(20, pool.length)).map((x) => x.id);
+        renderExams();
+      };
+
+      document.getElementById("mcq-start-mock")?.addEventListener("click", startMock);
+      document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", startMock);
+      document.getElementById("mcq-exit-mock")?.addEventListener("click", () => {
+        state.qbank.mcq.mockIds = null;
+        renderExams();
+      });
+      document.getElementById("mcq-reset-all")?.addEventListener("click", () => {
+        if (confirm("Reset all Interactive Question Bank answers?\nهل تريد إعادة تعيين جميع إجابات بنك الأسئلة التفاعلي؟")) {
+          state.mcqBankAnswers = {};
+          saveState();
+          renderExams();
+        }
+      });
+
+      const mcqSearch = document.getElementById("mcq-search-input");
+      if (mcqSearch) {
+        mcqSearch.addEventListener("input", (e) => {
+          state.qbank.mcq.search = e.target.value;
+          const pos = e.target.selectionStart;
+          renderExams();
+          const fresh = document.getElementById("mcq-search-input");
+          if (fresh) {
+            fresh.focus();
+            fresh.setSelectionRange(pos, pos);
+          }
+        });
+      }
+      document.querySelectorAll("[data-mcq-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.qbank.mcq.category = btn.dataset.mcqCat;
+          renderExams();
+        });
+      });
+      document.getElementById("mcq-filter-unit")?.addEventListener("change", (e) => {
+        state.qbank.mcq.unit = e.target.value;
+        renderExams();
+      });
+      document.getElementById("mcq-filter-kind")?.addEventListener("change", (e) => {
+        state.qbank.mcq.kind = e.target.value;
+        renderExams();
+      });
+      document.getElementById("mcq-filter-status")?.addEventListener("change", (e) => {
+        state.qbank.mcq.status = e.target.value;
+        renderExams();
+      });
+      document.getElementById("mcq-clear-filters")?.addEventListener("click", () => {
+        state.qbank.mcq = { search: "", unit: "all", kind: "all", category: "all", status: "all", mockIds: null };
+        renderExams();
+      });
+
+      const mcqById = new Map(allMcqs.map((q) => [q.id, q]));
+      document.querySelectorAll(".quiz-option[data-mcqid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.mcqid;
+          const oIdx = Number(btn.dataset.oidx);
+          const item = mcqById.get(id);
+          if (!item) return;
+          if (!state.mcqBankAnswers) state.mcqBankAnswers = {};
+          state.mcqBankAnswers[id] = oIdx;
+          saveState();
+
+          const card = btn.closest(".quiz-card");
+          card.querySelectorAll(".quiz-option").forEach((ob, idx) => {
+            ob.classList.remove("correct", "wrong");
+            if (idx === item.correct) ob.classList.add("correct");
+            else if (idx === oIdx) ob.classList.add("wrong");
+          });
+          const fb = card.querySelector(".quiz-feedback");
+          const ok = oIdx === item.correct;
+          fb.className = `quiz-feedback show ${ok ? "ok" : "bad"}`;
+          fb.innerHTML = `
+            <strong>${ok ? "✅ Correct! · إجابة صحيحة" : "❌ Incorrect · إجابة خاطئة"}</strong>
+            <div class="bilingual-pair" style="margin-top:6px;">
+              <div class="en-block">${formatRich(item.expEn)}</div>
+              <div class="ar-block">${formatRich(item.expAr)}</div>
+            </div>`;
+
+          // Live-update scoreboard without re-rendering
+          const curAns = state.mcqBankAnswers;
+          const nAns = allMcqs.filter((q) => curAns[q.id] !== undefined).length;
+          const nCor = allMcqs.filter((q) => curAns[q.id] === q.correct).length;
+          const nWrg = nAns - nCor;
+          const nPct = nAns ? Math.round((nCor / nAns) * 100) : 0;
+          const elC = document.getElementById("mcq-stat-correct");
+          const elW = document.getElementById("mcq-stat-wrong");
+          const elA = document.getElementById("mcq-stat-answered");
+          const elP = document.getElementById("mcq-stat-pct");
+          if (elC) elC.textContent = String(nCor);
+          if (elW) elW.textContent = String(nWrg);
+          if (elA) elA.textContent = `${nAns} / ${allMcqs.length}`;
+          if (elP) elP.innerHTML = `<span class="en-inline">Answered (${nPct}%)</span> <span class="ar-inline">تم حله</span>`;
+        });
+      });
+      return;
+    }
+
+    // ---------- TAB B: PAST EXAMS & SOLVED WRITTEN / PROBLEM BANK ----------
     const uniqueLectures = [...new Set(D.questionBank.map((q) => q.lecture))];
     const uniqueExams = [
       ...new Set(D.questionBank.flatMap((q) => (Array.isArray(q.examGroups) ? q.examGroups : [q.examGroup])))
     ];
     const uniqueTypes = [...new Set(D.questionBank.map((q) => q.type))];
 
+    const presetCounts = {
+      all: D.questionBank.length,
+      "past-exams": D.questionBank.filter(isPastExamItem).length,
+      recording: D.questionBank.filter((q) => /Recording/i.test(q.examGroup || "")).length,
+      sensors: D.questionBank.filter((q) => /Sensors/i.test(q.lecture || "")).length,
+      labs: D.questionBank.filter((q) => /Labs|Sections/i.test(q.lecture || "")).length,
+      sheets: D.questionBank.filter((q) => /^Sheet/i.test(q.source || "")).length
+    };
+
     const sq = qb.search.trim().toLowerCase();
     const filtered = D.questionBank.filter((item) => {
+      if (qb.preset === "past-exams" && !isPastExamItem(item)) return false;
+      if (qb.preset === "recording" && !/Recording/i.test(item.examGroup || "")) return false;
+      if (qb.preset === "sensors" && !/Sensors/i.test(item.lecture || "")) return false;
+      if (qb.preset === "labs" && !/Labs|Sections/i.test(item.lecture || "")) return false;
+      if (qb.preset === "sheets" && !/^Sheet/i.test(item.source || "")) return false;
       if (qb.lecture !== "all" && item.lecture !== qb.lecture) return false;
       const itemExams = Array.isArray(item.examGroups) ? item.examGroups : [item.examGroup];
       if (qb.exam !== "all" && !itemExams.includes(qb.exam)) return false;
@@ -850,6 +1252,7 @@
         item.lecture,
         item.type,
         item.topic,
+        item.shortLabel,
         item.question,
         item.questionAr,
         item.answer,
@@ -860,24 +1263,30 @@
       return hay.includes(sq);
     });
 
-    const main = document.getElementById("main-content");
     main.innerHTML = `
-      <header class="lesson-header">
-        <span class="badge badge-purple">📝 Complete Exam Archive + Sheet Solutions</span>
-        <h1 class="en-block">Past Exams &amp; Question Bank (${D.questionBank.length} Questions)</h1>
-        <div class="lesson-ar-title ar-block">الامتحانات السابقة (2022–2026) وبنك أسئلة الشيت والمعامل</div>
-        <div class="bilingual-pair">
-          <div class="en-block" style="color:var(--text-muted);">Includes Midterm 2022, Final 2022, Final 2023, Midterm 2024, Final 2025 (Shebin Credit), Final 2026 (AI312), all 43 Sheet Problems (Ch. 1 &amp; Ch. 2), plus Sensors &amp; Lab exam questions — with verified step-by-step answers and errata corrections.</div>
-          <div class="ar-block">يجمع كل أسئلة الامتحانات السابقة (ميدتيرم 2022 و2024 وفاينل 2022 و2023 و2025 و2026) مع جميع مسائل الشيت الـ 43 وأسئلة الحساسات والسكاشن، مع إجابات مدققة وتصحيح للأخطاء الشائعة في الحلول اليدوية.</div>
-        </div>
-      </header>
+      ${modeTabsHtml}
 
       <section class="search-panel">
         <div class="search-input-wrap">
           <span class="search-icon">🔍</span>
           <input id="qb-search-input" class="search-input" type="search"
             value="${escapeHtml(qb.search)}"
-            placeholder="Search questions, matrices, SCARA, PUMA, cubic, camera, cylindrical... | ابحث في الأسئلة..." />
+            placeholder="Search questions, SCARA, Pr. 2.18, Pr. 2.20, LVDT, Strain Gage, MCP3208, Servo, camera... | ابحث في الأسئلة..." />
+        </div>
+        <div class="filter-pills" style="margin-bottom:12px;">
+          ${[
+            ["all", `All (${presetCounts.all}) · الكل`],
+            ["past-exams", `📚 Past Exams 2022–2026 (${presetCounts["past-exams"]})`],
+            ["recording", `🎙️ Doctor's Recording Bank (${presetCounts.recording})`],
+            ["sensors", `📡 Sensors Ch. 9 (${presetCounts.sensors})`],
+            ["labs", `🔧 Sections & Labs 1–9 (${presetCounts.labs})`],
+            ["sheets", `📄 Sheet Problems (${presetCounts.sheets})`]
+          ]
+            .map(
+              ([val, lbl]) =>
+                `<button class="pill-btn ${qb.preset === val ? "active" : ""}" data-qb-preset="${val}" type="button">${lbl}</button>`
+            )
+            .join("")}
         </div>
         <div class="qbank-filters">
           <div class="filter-field">
@@ -912,7 +1321,7 @@
 
       <div class="qbank-toolbar">
         <div style="font-size:0.88rem;font-weight:700;color:var(--text-muted);">
-          Showing <strong style="color:var(--primary);">${filtered.length}</strong> of ${D.questionBank.length} questions
+          Showing <strong style="color:var(--primary);">${filtered.length}</strong> of ${D.questionBank.length} solved questions
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="qb-expand-all" class="btn btn-outline btn-sm" type="button">👁 Show All Answers</button>
@@ -969,6 +1378,25 @@
       }
     `;
 
+    // Bind mode tabs
+    document.querySelectorAll("[data-qb-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.qbank.tab = btn.dataset.qbTab;
+        renderExams();
+      });
+    });
+
+    // Bind preset pills
+    document.querySelectorAll("[data-qb-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.qbank.preset = btn.dataset.qbPreset;
+        state.qbank.exam = "all";
+        state.qbank.lecture = "all";
+        state.qbank.type = "all";
+        renderExams();
+      });
+    });
+
     // Bind filter events
     const sInput = document.getElementById("qb-search-input");
     sInput.addEventListener("input", (e) => {
@@ -994,6 +1422,7 @@
       renderExams();
     });
     document.getElementById("qb-clear-filters").addEventListener("click", () => {
+      state.qbank.preset = "all";
       state.qbank.search = "";
       state.qbank.lecture = "all";
       state.qbank.exam = "all";
