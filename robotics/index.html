@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics Study Hub · ACE 322 | روبوتات صناعية</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lang-both">
+  <!-- Mobile Drawer Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header">
+      <button class="brand" id="brand-home-btn" type="button">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="12" rx="3" />
+            <path d="M12 8V4" />
+            <circle cx="12" cy="3" r="1.5" />
+            <circle cx="9" cy="13.5" r="1.2" fill="currentColor" />
+            <circle cx="15" cy="13.5" r="1.2" fill="currentColor" />
+            <path d="M9 17h6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Robotics Hub</strong>
+          <small>ACE 322 · Menoufia Univ.</small>
+        </span>
+      </button>
+      <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">
+        ✕
+      </button>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-top">
+        <span class="en-inline">Study Progress</span>
+        <span class="ar-inline" dir="rtl">نسبة الإنجاز</span>
+        <strong id="sidebar-progress-pct">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="sidebar-progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="sidebar-progress-sub" id="sidebar-progress-count">0 / 17 completed</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <a class="nav-item hub-back-nav" href="../index.html">
+          <span class="nav-emoji">←</span>
+          <span class="nav-label">
+            <span class="en-inline">All Subjects (Study Hub)</span>
+            <span class="ar-inline" dir="rtl">كل المواد (البوابة)</span>
+          </span>
+        </a>
+        <button class="nav-item active" data-route="home" type="button">
+          <span class="nav-emoji">🏠</span>
+          <span class="nav-label">
+            <span class="en-inline">Home &amp; Overview</span>
+            <span class="ar-inline" dir="rtl">الرئيسية</span>
+          </span>
+        </button>
+        <button class="nav-item" data-route="exams" type="button">
+          <span class="nav-emoji">📝</span>
+          <span class="nav-label">
+            <span class="en-inline">Past Exams &amp; Q-Bank</span>
+            <span class="ar-inline" dir="rtl">الامتحانات وبنك الأسئلة</span>
+          </span>
+          <span class="nav-badge" id="nav-qbank-count">0</span>
+        </button>
+        <button class="nav-item" data-route="cheatsheet" type="button">
+          <span class="nav-emoji">⚡</span>
+          <span class="nav-label">
+            <span class="en-inline">Quick Cheatsheet</span>
+            <span class="ar-inline" dir="rtl">ملخص القوانين السريع</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-section-toggle" type="button" data-collapse="nav-lectures" aria-expanded="true">
+          <span>
+            <span class="en-inline">📚 Lectures (8)</span>
+            <span class="ar-inline" dir="rtl">المحاضرات</span>
+          </span>
+          <span class="chevron">▾</span>
+        </button>
+        <div id="nav-lectures" class="nav-sublist"></div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-section-toggle" type="button" data-collapse="nav-sections" aria-expanded="true">
+          <span>
+            <span class="en-inline">🔧 Sections &amp; Labs (9)</span>
+            <span class="ar-inline" dir="rtl">السكاشن والمعامل</span>
+          </span>
+          <span class="chevron">▾</span>
+        </button>
+        <div id="nav-sections" class="nav-sublist"></div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+          ☰
+        </button>
+        <a class="topbar-back-link" href="../index.html" title="Back to Study Hub · العودة لبوابة المواد">
+          <span aria-hidden="true">←</span>
+          <span class="en-inline">Study Hub</span>
+          <span class="ar-inline" dir="rtl">البوابة</span>
+        </a>
+        <div id="topbar-title" class="topbar-title">Home · Robotics ACE 322</div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="lang-toggle" role="group" aria-label="Language display mode">
+          <button type="button" class="lang-btn active" data-lang="both">Both</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button id="theme-toggle-btn" class="theme-btn" type="button" aria-label="Toggle Dark or Light mode" title="Toggle Dark / Light mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Dynamic view rendered by app.js -->
+      <div class="loading-box">Loading course materials...</div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="en-block" dir="ltr">Robotics Study Hub · Built from all 70 workspace files (Lectures 1–8, Sections/Labs 1–9, Past Exams 2022–2026 &amp; Sheet Solutions). Works 100% offline.</div>
+      <div class="ar-block" dir="rtl">منصة مذاكرة الروبوتات · مبنية بالكامل من جميع ملفات المادة (8 محاضرات + 9 سكاشن ومعامل + امتحانات 2022–2026 + حلول الشيت). تعمل بدون إنترنت.</div>
+      <div class="author-credit" dir="ltr">BY <strong>Kerolos Tadros</strong></div>
+    </footer>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if (
+      (location.protocol === "https:" || location.protocol === "http:") &&
+      "serviceWorker" in navigator
+    ) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4170 @@
+// Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
+// Works offline via file:// double-click — zero external requests required.
+window.STUDY_DATA = {
+  "lectures": [
+    {
+      "id": "lec1",
+      "kind": "lecture",
+      "badge": "Lecture 1 · Ch. 1",
+      "shortTitle": "Lec 1: Intro, Components & Configs",
+      "shortTitleAr": "م1: مقدمة ومكونات وتكوينات الروبوت",
+      "title": "Lecture 1: Fundamentals of Robots, Components, DOF, Configurations & Programming",
+      "titleAr": "المحاضرة الأولى: أساسيات الروبوت، المكونات السبعة، درجات الحرية، التكوينات وأوضاع البرمجة",
+      "summary": "Definition of robots & robotics, JIRA/RIA/AFR classifications, 7 robot components, degrees of freedom (6 vs 7 DOF), joints, 5 configurations, reference frames, and 4 programming modes.",
+      "summaryAr": "تعريف الروبوت وعلم الروبوتات، تصنيفات الروبوت (الياباني والأمريكي والفرنسي)، مكونات الروبوت الـ 7، درجات الحرية، أنواع المفاصل والتكوينات الـ 5، محاور الإسناد، وطرق البرمجة الـ 4.",
+      "sources": [
+        "FEE-Robotics-2019-L01.pdf",
+        "Lecture_1.pdf",
+        "Robotics Book-TYK-2022-Chap1-2.pdf (Ch.1)",
+        "ch1.pdf",
+        "ch.1 (روبوتات صناعيه 1).pdf"
+      ],
+      "tags": [
+        "JIRA",
+        "RIA",
+        "AFR",
+        "components",
+        "DOF",
+        "joints",
+        "Cartesian",
+        "Cylindrical",
+        "Spherical",
+        "Articulated",
+        "SCARA",
+        "frames",
+        "programming modes"
+      ],
+      "blocks": [
+        {
+          "title": "1. What is a Robot? & Brief History",
+          "titleAr": "1. ما هو الروبوت؟ ولمحة تاريخية",
+          "en": "A <strong>Robot</strong> is a reprogrammable mechanical system made of rigid <strong>Links</strong> connected by <strong>Joints</strong>, driven by actuators, with a task-specific <strong>Hand (End Effector)</strong>, and controlled by a <strong>computer/microprocessor</strong>. Unlike a manual crane, changing a robot's task only requires changing its program (or swapping its end effector). <strong>Robotics</strong> is the multidisciplinary art, knowledge base, and know-how of designing, applying, and using robots.",
+          "ar": "<strong>الروبوت</strong> مش معناه \"إنسان آلي\" بس! في الصناعة هو في الغالب ذراع ميكانيكي (مناول - Manipulator) مكوّن من أذرع صلبة (Links) متصلة بمفاصل (Joints) وفي نهايتها أداة عمل (End Effector) بيتحكم فيها كمبيوتر/معالج. الفرق الجوهري بين الروبوت والونش إن الونش يدوي، أما الروبوت فبيشتغل ببرنامج وتقدر تغير وظيفته بمجرد تغيير البرنامج أو الأداة (لحام، دهان، تجميع، شنيور).",
+          "points": [
+            {
+              "head": "Historical Milestones (Book Ch. 1)",
+              "en": "<strong>1922:</strong> Karel Capek coined <em>Robota</em> (\"workers\") in his play <em>R.U.R.</em> · <strong>1946:</strong> George Devol built a playback device · <strong>1952:</strong> First NC machine at MIT · <strong>1955:</strong> Denavit &amp; Hartenberg published the D-H matrix method · <strong>1962:</strong> First industrial robot (<strong>Unimation</strong>) installed at General Motors · <strong>1986:</strong> Honda started the ASIMO humanoid program (using ZMP — Zero Moment Point).",
+              "ar": "أهم المحطات التاريخية: <strong>1922</strong> الكاتب التشيكي كاريل تشابك أطلق كلمة Robota (يعني عمّال) · <strong>1946</strong> جورج ديفول عمل جهاز Playback · <strong>1955</strong> دينافيت وهارتنبرج نشروا طريقة D-H · <strong>1962</strong> أول روبوت صناعي (Unimation) اشتغل في مصنع جنرال موتورز."
+            }
+          ]
+        },
+        {
+          "title": "2. Robot Classifications (JIRA, RIA & AFR)",
+          "titleAr": "2. تصنيفات الروبوت (الياباني والأمريكي والفرنسي)",
+          "en": "Three international organizations classify robots based on control sophistication and programmability:",
+          "ar": "في 3 تصنيفات عالمية مشهورة للروبوتات حسب طريقة التحكم والبرمجة، ولازم تحفظ الفرق بينهم:",
+          "table": {
+            "headers": [
+              "Standard",
+              "Class / Type",
+              "Description (EN)",
+              "الشرح المبسط (AR)"
+            ],
+            "rows": [
+              [
+                "<strong>JIRA</strong> (Japanese — 6 Classes)",
+                "Class 1: Manual",
+                "Multi-DOF handling device controlled directly by an operator.",
+                "تحكم يدوي بالكامل عن طريق مشغل (أزرار أو أذرع) لحمل أوزان ثقيلة."
+              ],
+              [
+                "JIRA",
+                "Class 2: Fixed Sequence",
+                "Predetermined cycle using hard stops &amp; limit switches; hard to modify.",
+                "حركة ثابتة ومحددة مسبقاً باستخدام Limit Switches؛ صعب تعديلها."
+              ],
+              [
+                "JIRA",
+                "Class 3: Variable Sequence",
+                "Like Class 2, but sequence/stops can be modified easily (e.g., sliding rail).",
+                "زي النوع الثاني لكن سهل تعديل أماكن الـ Limit Switches (برمجة فيزيائية)."
+              ],
+              [
+                "JIRA",
+                "Class 4: Playback",
+                "Operator manually guides robot; controller records and repeats (Point-to-Point or Continuous).",
+                "المشغل بيحرك الروبوت بإيده والروبوت بيسجل الحركة ويعيدها تاني."
+              ],
+              [
+                "JIRA",
+                "Class 5: Numerical Control (NC)",
+                "Controlled via written computer program rather than manual teaching.",
+                "التحكم عن طريق كتابة برنامج على الكمبيوتر/المعالج بدون تدريب يدوي."
+              ],
+              [
+                "JIRA",
+                "Class 6: Intelligent",
+                "Program + <strong>sensors</strong> to understand surroundings and adapt decisions.",
+                "أذكى نوع: برنامج + حساسات (Sensors) بتخليه يفهم البيئة ويتصرف بذكاء."
+              ],
+              [
+                "<strong>RIA</strong> (American)",
+                "Classes 3–6 only",
+                "Requires easy programmability — excludes Manual (1) and Fixed Sequence (2).",
+                "التصنيف الأمريكي بيشترط سهولة البرمجة، فبيعتبر الفئات من 3 لـ 6 بس روبوتات!"
+              ],
+              [
+                "<strong>AFR</strong> (French — 4 Types)",
+                "Types A, B, C, D",
+                "<strong>A:</strong> Manual/telerobots · <strong>B:</strong> Automatic predetermined cycles · <strong>C:</strong> Programmable (PTP/Continuous) · <strong>D:</strong> Like C + sensors.",
+                "<strong>A</strong> يدوي/عن بُعد · <strong>B</strong> أوتوماتيك بدورات محددة · <strong>C</strong> قابل للبرمجة · <strong>D</strong> زي C لكن مزود بحساسات."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "3. The 7 Robot Components (🔥 High-Frequency Exam Question!)",
+          "titleAr": "3. مكونات الروبوت السبعة (🔥 سؤال امتحانات متكرر جداً!)",
+          "en": "Every industrial robot consists of <strong>7 essential components</strong>. Notice the classic human-body analogies from Dr. Tarek's slides:",
+          "ar": "السؤال ده اتكرر بالنص في <strong>ميدتيرم 2024، فاينل 2022، فاينل 2025، وفاينل 2026</strong>! احفظ الـ 7 مكونات مع تشبيههم بجسم الإنسان عشان ما تنساش ولا واحد:",
+          "table": {
+            "headers": [
+              "#",
+              "Component",
+              "Human Analogy",
+              "Role (EN)",
+              "الوظيفة (AR)"
+            ],
+            "rows": [
+              [
+                "1",
+                "<strong>Manipulator (or Rover)</strong>",
+                "Bones (العظام)",
+                "Main mechanical body made of links, joints, and structural elements (alone it is NOT a robot).",
+                "الهيكل الميكانيكي الرئيسي (الأذرع والمفاصل)، ولوحده لا يُعد روبوتاً."
+              ],
+              [
+                "2",
+                "<strong>End Effector</strong>",
+                "Hand (اليد)",
+                "Task-specific tool mounted on the last joint (gripper, welding torch, spray gun, drill).",
+                "الأداة المركبة في نهاية الذراع لتنفيذ المهمة (ماسك، لحام، رش، شنيور)."
+              ],
+              [
+                "3",
+                "<strong>Actuators</strong>",
+                "Muscles (العضلات)",
+                "Power devices moving the joints (electric servo/stepper motors, hydraulic, pneumatic).",
+                "المواتير والمشغلات اللي بتحرك المفاصل (كهربية أو هيدروليك أو نيوماتيك)."
+              ],
+              [
+                "4",
+                "<strong>Controller</strong>",
+                "Cerebellum (المخيخ)",
+                "Closes the feedback loop and converts processor commands into physical current/air/oil signals for actuators.",
+                "المتحكم اللي بيترجم أوامر المعالج لإشارات فعلية للمواتير ويقفل دائرة التحكم."
+              ],
+              [
+                "5",
+                "<strong>Sensors</strong>",
+                "Eyes &amp; Ears (الحواس)",
+                "Collect internal robot state (joint positions/speeds) and external environment info (vision, force, proximity).",
+                "الحساسات لقياس وضع المفاصل الداخلي ومعرفة البيئة المحيطة بالروبوت."
+              ],
+              [
+                "6",
+                "<strong>Processor</strong>",
+                "Brain (المخ)",
+                "Dedicated computer calculating required joint motions, velocities, and task logic.",
+                "المعالج (الكمبيوتر) اللي بيحسب معادلات الحركة والسرعات والقرارات المنطقية."
+              ],
+              [
+                "7",
+                "<strong>Software</strong>",
+                "The Book (الكتاب)",
+                "3 types: (a) Operating System, (b) Robotic kinematics software, (c) Application routines (welding, assembly, vision).",
+                "البرمجيات وتنقسم لـ 3 أنواع: نظام التشغيل، برنامج حسابات الحركة، وبرامج التطبيقات."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "4. Degrees of Freedom (DOF), Joints & 5 Configurations",
+          "titleAr": "4. درجات الحرية (DOF)، أنواع المفاصل، والتكوينات الخمسة",
+          "en": "To freely place and orient a rigid body anywhere in 3D space requires <strong>6 DOF</strong>: 3 translations (x, y, z) + 3 orientations (rotations). <strong>Note:</strong> The end effector (gripper) is NOT counted as a DOF, and restricted joints may count as ½ DOF.",
+          "ar": "أي جسم صلب في الفراغ الثلاثي الأبعاد بيحتاج <strong>6 درجات حرية (6 DOF)</strong> عشان يتحرك ويدور بحرية كاملة: 3 للإزاحة (x, y, z) و3 للدوران (التوجيه). لاحظ إن الـ End Effector لا يُحسب ضمن درجات الحرية.",
+          "points": [
+            {
+              "head": "DOF Cases (< 6, = 6, > 6) & Human Arm",
+              "en": "• <strong>DOF &lt; 6:</strong> Restricted/limited workspace orientations.<br>• <strong>DOF = 6:</strong> Full position &amp; orientation freedom in 3D.<br>• <strong>DOF &gt; 6 (Redundant):</strong> Infinite solutions to reach a pose — allows avoiding obstacles or picking shortest/fastest path (more computation).<br>• <strong>Human Arm = 7 DOF:</strong> Shoulder (3) + Elbow (1) + Wrist (3) (excluding hand).",
+              "ar": "• لو <strong>DOF &lt; 6</strong>: حركة محدودة ومش بيقدر يوصل لكل الأوضاع.<br>• لو <strong>DOF &gt; 6 (Redundant)</strong>: عنده عدد لا نهائي من الحلول، زي ذراع الإنسان اللي فيه <strong>7 DOF</strong> (الكتف 3 + الكوع 1 + المعصم 3)، وده بيخليه يختار أقصر أو أسرع مسار ويتفادى العوائق."
+            },
+            {
+              "head": "Joint Types (P, R, S)",
+              "en": "• <strong>Prismatic (P):</strong> Linear sliding motion only.<br>• <strong>Revolute (R):</strong> Rotary motion around one axis.<br>• <strong>Spherical (S):</strong> Multi-axis ball rotation — hard to control, rarely used directly.",
+              "ar": "• <strong>Prismatic (P)</strong>: مفصل خطي (حركة مستقيمة فقط).<br>• <strong>Revolute (R)</strong>: مفصل دوراني (يلف حول محور واحد).<br>• <strong>Spherical (S)</strong>: مفصل كروي متعدد المحاور (صعب التحكم فيه ونادر الاستخدام)."
+            }
+          ],
+          "table": {
+            "headers": [
+              "Configuration",
+              "Joints (Base → Hand)",
+              "Workspace Shape",
+              "Notes (EN / AR)"
+            ],
+            "rows": [
+              [
+                "<strong>Cartesian</strong> (Rectangular / Gantry)",
+                "<code>3P</code> (P-P-P)",
+                "Rectangular box (Cuboid)",
+                "3 linear axes (x, y, z). Simple kinematics &amp; high rigidity. | متوازي مستطيلات."
+              ],
+              [
+                "<strong>Cylindrical</strong>",
+                "<code>R2P</code> (R-P-P)",
+                "Hollow cylinder",
+                "Base rotates + vertical &amp; radial slides. | أسطوانة مفرغة من الداخل."
+              ],
+              [
+                "<strong>Spherical</strong> (Polar)",
+                "<code>2RP</code> (R-R-P)",
+                "Hollow sphere",
+                "Rotating base + pitching shoulder + telescoping arm. | كرة مفرغة من الداخل."
+              ],
+              [
+                "<strong>Articulated</strong> (Revolute)",
+                "<code>3R</code> (R-R-R)",
+                "Complex spherical dome",
+                "Resembles human arm; <strong>most common industrial robot</strong>. | الأكثر شيوعاً في الصناعة."
+              ],
+              [
+                "<strong>SCARA</strong>",
+                "2–3 parallel <code>R</code> + 1 vertical <code>P</code>",
+                "Cylindrical / kidney envelope",
+                "<em>Selective Compliance Assembly Robot Arm</em> — ideal for fast horizontal assembly. | ممتاز لعمليات التجميع السريع."
+              ]
+            ]
+          },
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 760 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Workspaces\">\n  <style>\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11px Inter,sans-serif;fill:#64748b}\n    .sh{fill:#3b82f6;fill-opacity:.16;stroke:#2563eb;stroke-width:2}\n    .sh2{fill:#0d9488;fill-opacity:.16;stroke:#0d9488;stroke-width:2}\n    .dash{stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:4 3;fill:none}\n  </style>\n  <!-- Cartesian -->\n  <g transform=\"translate(20,18)\">\n    <polygon points=\"25,45 115,45 140,22 50,22\" class=\"sh\"/>\n    <rect x=\"25\" y=\"45\" width=\"90\" height=\"75\" class=\"sh\"/>\n    <polygon points=\"115,45 140,22 140,97 115,120\" class=\"sh\"/>\n    <line x1=\"50\" y1=\"22\" x2=\"50\" y2=\"97\" class=\"dash\"/>\n    <line x1=\"25\" y1=\"120\" x2=\"50\" y2=\"97\" class=\"dash\"/>\n    <line x1=\"50\" y1=\"97\" x2=\"140\" y2=\"97\" class=\"dash\"/>\n    <text x=\"82\" y=\"144\" text-anchor=\"middle\" class=\"t\">Cartesian (3P)</text>\n    <text x=\"82\" y=\"160\" text-anchor=\"middle\" class=\"s\">Rectangular Box</text>\n  </g>\n  <!-- Cylindrical -->\n  <g transform=\"translate(205,18)\">\n    <ellipse cx=\"80\" cy=\"36\" rx=\"52\" ry=\"16\" class=\"sh2\"/>\n    <ellipse cx=\"80\" cy=\"36\" rx=\"18\" ry=\"6\" fill=\"var(--surface,#fff)\" stroke=\"#0d9488\" stroke-width=\"1.6\"/>\n    <path d=\"M28,36 L28,108 A52,16 0 0,0 132,108 L132,36\" class=\"sh2\"/>\n    <line x1=\"62\" y1=\"36\" x2=\"62\" y2=\"108\" class=\"dash\"/>\n    <line x1=\"98\" y1=\"36\" x2=\"98\" y2=\"108\" class=\"dash\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Cylindrical (R2P)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Hollow Cylinder</text>\n  </g>\n  <!-- Spherical -->\n  <g transform=\"translate(390,18)\">\n    <circle cx=\"80\" cy=\"72\" r=\"52\" class=\"sh\"/>\n    <circle cx=\"80\" cy=\"72\" r=\"20\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n    <ellipse cx=\"80\" cy=\"72\" rx=\"52\" ry=\"15\" class=\"dash\"/>\n    <polygon points=\"80,72 58,120 102,120\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Spherical (2RP)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Hollow Sphere</text>\n  </g>\n  <!-- Articulated -->\n  <g transform=\"translate(575,18)\">\n    <path d=\"M80,20 C128,20 142,68 124,104 C112,122 96,120 92,100 L92,76 C92,62 68,62 68,76 L68,100 C64,120 48,122 36,104 C18,68 32,20 80,20 Z\" class=\"sh2\"/>\n    <rect x=\"68\" y=\"96\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#64748b\" fill-opacity=\".35\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Articulated (3R)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Complex Dome</text>\n  </g>\n</svg>",
+            "caption": "Comparison of classic industrial robot workspace volumes (Cartesian, Cylindrical, Spherical, Articulated)."
+          }
+        },
+        {
+          "title": "5. Robot Reference Frames & 4 Programming Modes",
+          "titleAr": "5. محاور الإسناد (Reference Frames) وأوضاع البرمجة الأربعة",
+          "en": "Operators command robots using <strong>3 Reference Frames</strong> and program them via <strong>4 Programming Modes</strong> (another very frequent exam question!).",
+          "ar": "أوضاع البرمجة الأربعة (Programming Modes) من أكتر الأسئلة اللي بتيجي في الميدتيرم والفاينل (اتكررت في 2022 و2024 و2025 و2026)!",
+          "points": [
+            {
+              "head": "3 Reference Frames",
+              "en": "1. <strong>World Reference Frame (x, y, z):</strong> Fixed universal frame; all joints move <em>simultaneously</em> to move the hand straight along world axes.<br>2. <strong>Joint Reference Frame:</strong> Moves <em>one joint individually</em> at a time (e.g., moving a revolute joint traces a circular arc).<br>3. <strong>Tool Reference Frame (n, o, a):</strong> Attached to and moves <em>with</em> the hand/tool; ideal for assembly and approaching objects.",
+              "ar": "1. <strong>World Frame</strong>: محور ثابت للغرفة كلها، وكل المفاصل بتتحرك مع بعض عشان اليد تتحرك في خط مستقيم.<br>2. <strong>Joint Frame</strong>: بتحرك كل مفصل لوحده (لو دوراني هيرسم قوس دائري).<br>3. <strong>Tool Frame</strong>: محور راكب على اليد نفسها وبيتحرك معاها، ممتاز جداً في التجميع."
+            },
+            {
+              "head": "4 Programming Modes (🔥 Exam Favorite)",
+              "en": "1. <strong>Physical Setup:</strong> Operator physically adjusts mechanical hard stops and limit switches (hardware setup; simple fixed-sequence tasks).<br>2. <strong>Lead-Through (Teach):</strong> Operator jogs joints with a <em>teach pendant</em> and saves target points; playback is <strong>Point-to-Point</strong> (path <em>between</em> points is NOT controlled).<br>3. <strong>Continuous Walk-Through:</strong> Operator moves joints simultaneously along the exact path while controller continuously records; playback reproduces the exact trajectory (ideal for spray painting/welding).<br>4. <strong>Software Mode:</strong> Written offline or online as code; supports sensors, conditionals (<code>if...then</code>), loops, and branching (requires knowledge of robot OS).",
+              "ar": "1. <strong>Physical Setup</strong>: ضبط ميكانيكي يدوي باستخدام Limit Switches ومصدات (بدون كود).<br>2. <strong>Lead-Through (Teach)</strong>: تحريك المفاصل بجهاز Teach Pendant وحفظ النقاط فقط؛ الحركة بتكون <strong>نقطة لنقطة (Point-to-Point)</strong> والمسار بين النقاط غير متحكم فيه.<br>3. <strong>Continuous Walk-Through</strong>: تحريك الذراع بإيدك على المسار بالكامل والروبوت بيسجل كل لحظة عشان يعيد نفس المسار بالظبط (ممتاز للدهان واللحام).<br>4. <strong>Software Mode</strong>: كتابة كود برمجي (أوفلاين أو أونلاين) يدعم الحساسات والشروط <code>if...then</code> وهو الأدق والأقوى."
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "مقدمة في الروبوتات الصناعية ومكوناتها وتكويناتها — شرح عربي",
+          "note": "يبحث عن محاضرات عربية مبسطة لأساسيات الروبوتات والـ DOF والـ Configurations",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D9%85%D9%82%D8%AF%D9%85%D8%A9+%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%88%D8%AA%D8%A7%D8%AA+%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9+%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%88%D8%AA+%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "تصنيفات الروبوتات وطرق البرمجة (JIRA / SCARA / Articulated)",
+          "note": "شروحات عربية لمادة Industrial Robotics 1",
+          "url": "https://www.youtube.com/results?search_query=Industrial+Robotics+classification+DOF+configurations+SCARA+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Introduction to Robotics — Components, DOF & Robot Configurations",
+          "note": "Clear English overview of 6-DOF, joints, workspaces & programming modes",
+          "url": "https://www.youtube.com/results?search_query=Introduction+to+Robotics+degrees+of+freedom+robot+configurations+Cartesian+Cylindrical+Spherical+SCARA"
+        },
+        {
+          "lang": "EN",
+          "title": "Angela Sodemann — Robotics 1 Course Intro & Joints",
+          "note": "Structured university robotics course (Robogrok)",
+          "url": "https://www.youtube.com/results?search_query=Angela+Sodemann+Robotics+1+joints+degrees+of+freedom"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "According to the American (RIA) classification, which JIRA classes are considered true robots?",
+          "qAr": "طبقاً للتصنيف الأمريكي (RIA)، أي فئات من التصنيف الياباني (JIRA) تُعتبر روبوتات حقيقية؟",
+          "options": [
+            "Classes 1 to 6",
+            "Classes 3 to 6 only",
+            "Classes 5 and 6 only",
+            "Classes 2 to 4 only"
+          ],
+          "correct": 1,
+          "expEn": "RIA requires a robot to be easily programmable, so it includes only JIRA Classes 3 (Variable Sequence), 4 (Playback), 5 (NC), and 6 (Intelligent), excluding Manual (1) and Fixed Sequence (2).",
+          "expAr": "التصنيف الأمريكي بيشترط سهولة إعادة البرمجة، لذلك بيضم الفئات من 3 إلى 6 فقط ويستبعد الفئة 1 (اليدوي) والفئة 2 (ثابت التتابع)."
+        },
+        {
+          "q": "In the human-body analogy for the 7 robot components, what corresponds to the Controller and the Processor?",
+          "qAr": "في تشبيه مكونات الروبوت بجسم الإنسان، ماذا يمثل كل من الـ Controller والـ Processor؟",
+          "options": [
+            "Controller = Muscles, Processor = Bones",
+            "Controller = Cerebellum, Processor = Brain",
+            "Controller = Hand, Processor = Eyes",
+            "Controller = Brain, Processor = The Book"
+          ],
+          "correct": 1,
+          "expEn": "Controller = Cerebellum (regulates actuator motion), Processor = Brain (computes kinematics & decisions), Actuators = Muscles, Manipulator = Bones, Software = The Book.",
+          "expAr": "الـ Controller يمثل المخيخ (Cerebellum) لأنه بينظم حركة العضلات/المواتير، والـ Processor يمثل المخ (Brain) اللي بيحسب وياخد القرارات."
+        },
+        {
+          "q": "How many Degrees of Freedom (DOF) does the human arm have (excluding the hand), and why is a robot with >6 DOF called redundant?",
+          "qAr": "كم عدد درجات الحرية لذراع الإنسان (بدون اليد)، ولماذا يُسمى الروبوت الأكثر من 6 DOF بالـ Redundant؟",
+          "options": [
+            "6 DOF; it cannot reach any point",
+            "7 DOF; it has infinite solutions to reach a pose",
+            "5 DOF; it moves only in 2D",
+            "8 DOF; it has no actuators"
+          ],
+          "correct": 1,
+          "expEn": "Human arm = 7 DOF (Shoulder 3 + Elbow 1 + Wrist 3). Because 3D space needs only 6 DOF, having >6 DOF gives infinite kinematic solutions (redundant), letting it choose shortest/fastest paths.",
+          "expAr": "ذراع الإنسان له 7 درجات حرية (3 كتف + 1 كوع + 3 معصم). وبما إن الفراغ محتاج 6 بس، فأي زيادة بتدي عدد لا نهائي من الحلول (Redundant) لاختيار أقصر مسار أو تفادي العوائق."
+        },
+        {
+          "q": "Which robot configuration has joint order R2P (1 Revolute + 2 Prismatic) and a hollow cylinder workspace?",
+          "qAr": "أي تكوين للروبوت مكون من مفاصل R2P (مفصل دوراني + مفصلين خطيين) ومساحة عمله أسطوانة مفرغة؟",
+          "options": [
+            "Cartesian (3P)",
+            "Cylindrical (R2P)",
+            "Spherical (2RP)",
+            "Articulated (3R)"
+          ],
+          "correct": 1,
+          "expEn": "Configurations are read from base to hand: Cartesian = 3P (box), Cylindrical = R2P (hollow cylinder), Spherical = 2RP (hollow sphere), Articulated = 3R.",
+          "expAr": "التكوين الأسطواني (Cylindrical) يتكون من R2P ومساحة عمله أسطوانة مفرغة من الداخل بسبب جسم عمود الروبوت."
+        },
+        {
+          "q": "In which programming mode is the path BETWEEN taught points NOT controlled during playback?",
+          "qAr": "في أي وضع من أوضاع البرمجة يكون المسار بين النقاط المحفوظة غير مُتحكَّم فيه أثناء التشغيل؟",
+          "options": [
+            "Continuous Walk-Through Mode",
+            "Lead-Through (Teach) Mode",
+            "Software Mode",
+            "Intelligent Sensor Mode"
+          ],
+          "correct": 1,
+          "expEn": "Lead-Through (Teach) saves discrete target points via teach pendant and plays back Point-to-Point (path between points is not controlled). Continuous Walk-Through records the entire trajectory.",
+          "expAr": "في وضع Lead-Through (Teach) بتسجل نقط محددة بس، والروبوت بيتحرك Point-to-Point من غير ما يتحكم في شكل المسار بين النقطتين."
+        },
+        {
+          "q": "Which reference frame moves WITH the robot hand and is most useful for approaching an object or assembly?",
+          "qAr": "أي محور إسناد يتحرك مع يد الروبوت ويكون الأنسب للاقتراب من الأجسام والتجميع؟",
+          "options": [
+            "World Reference Frame",
+            "Joint Reference Frame",
+            "Tool Reference Frame",
+            "Fixed Base Frame"
+          ],
+          "correct": 2,
+          "expEn": "The Tool Reference Frame (n, o, a) is attached to the end effector and moves with it, making insertion and assembly motions intuitive.",
+          "expAr": "محور الأداة (Tool Reference Frame) بيكون مثبت على اليد ويتحرك معاها، فبيسهل جداً الاقتراب من الأجسام وعمليات التجميع."
+        },
+        {
+          "q": "What does SCARA stand for?",
+          "qAr": "ما هو اختصار SCARA؟",
+          "options": [
+            "Servo Controlled Articulated Robot Arm",
+            "Selective Compliance Assembly Robot Arm",
+            "Spherical Coordinate Automated Robot Arm",
+            "Smart Computerized Actuator Robot Arm"
+          ],
+          "correct": 1,
+          "expEn": "SCARA = Selective Compliance Assembly Robot Arm (2–3 parallel revolute joints in the horizontal plane + 1 vertical prismatic joint).",
+          "expAr": "SCARA اختصار لـ Selective Compliance Assembly Robot Arm ويتميز بمفاصل دورانية متوازية في المستوى الأفقي ومفصل خطي رأسي."
+        }
+      ]
+    },
+    {
+      "id": "lec2",
+      "kind": "lecture",
+      "badge": "Lecture 2 · Ch. 1 & 2",
+      "shortTitle": "Lec 2: Specs, Workspace & Frames",
+      "shortTitleAr": "م2: المواصفات ومساحة العمل والمحاور",
+      "title": "Lecture 2: Robot Characteristics, Workspace, Applications & Matrix Representation of Points, Vectors & Frames",
+      "titleAr": "المحاضرة الثانية: خصائص الروبوت ومساحة العمل + بداية الكينماتيكس وتمثيل النقاط والمتجهات والمحاور بالمصفوفات",
+      "summary": "Payload, Reach (dexterous vs nondexterous), Precision vs Repeatability, Workspace rules, 12 Applications + Ch. 2 Kinematics intro: Points, Homogeneous Vectors (scale w), Local Frame (n,o,a) 4×4 matrix & 6 orthonormality constraints.",
+      "summaryAr": "مواصفات الروبوت (الحمولة، المدى، الدقة مقابل التكرارية)، قواعد مساحة العمل، التطبيقات + مدخل الفصل الثاني (Kinematics): تمثيل النقاط والمتجهات بمعامل القياس w، ومصفوفة الإطار 4×4 وشروط التعامد الستة.",
+      "sources": [
+        "L02-Robotics-1.pdf / FEE-Robotics-2021-L02.pdf",
+        "Robotics Book-TYK-2022-Chap1-2.pdf",
+        "Chapter 2.pdf",
+        "ch2.pdf",
+        "ch.1 & ch.2 (روبوتات صناعيه 1).pdf"
+      ],
+      "tags": [
+        "payload",
+        "reach",
+        "dexterous",
+        "precision",
+        "repeatability",
+        "workspace",
+        "kinematics",
+        "scale factor",
+        "unit vector",
+        "frame",
+        "n o a",
+        "cross product"
+      ],
+      "blocks": [
+        {
+          "title": "1. Robot Characteristics (Specifications)",
+          "titleAr": "1. خصائص ومواصفات الروبوت",
+          "en": "Four key specifications define industrial robot performance:",
+          "ar": "أربع مواصفات أساسية بتحدد كفاءة أي روبوت صناعي قبل ما تشتريه أو تصممه:",
+          "points": [
+            {
+              "head": "Payload (الحمولة المقننة)",
+              "en": "The weight a robot can carry and <strong>STILL remain within its other specifications</strong> (accuracy, trajectory). It is <strong>NOT</strong> the maximum structural load, and is usually small compared to the robot's own weight (e.g., robot weight 590 lbs, payload 35 lbs).",
+              "ar": "الوزن اللي يقدر الروبوت يشيله <strong>مع الحفاظ على باقي مواصفاته ودقته</strong>. مش هو أقصى وزن يقدر يرفعه! (مثلاً روبوت وزنه 590 رطل ممكن حمولته تكون 35 رطل بس، وعملياً بنزود 10% أمان عن وزن القطعة)."
+            },
+            {
+              "head": "Reach — Dexterous vs. Nondexterous Points",
+              "en": "Maximum distance reachable within the workspace (depends on link lengths &amp; joint configuration). <strong>Dexterous points</strong> (interior) can be reached in <em>any</em> desired orientation; <strong>Nondexterous points</strong> (near inner/outer boundaries) cannot be reached in arbitrary orientations.",
+              "ar": "المدى (Reach) هو أقصى مسافة بيوصلها الروبوت. النقاط الداخلية اسمها <strong>Dexterous</strong> (يقدر يوصلها بأي زاوية توجيه)، والنقاط القريبة من الحدود اسمها <strong>Nondexterous</strong> (ما يقدرش يوجه اليد فيها براحته)."
+            },
+            {
+              "head": "Precision (Accuracy) vs. Repeatability (🔥 Exam Rule!)",
+              "en": "• <strong>Precision (Validity / Accuracy):</strong> How accurately a specified target point is reached; depends on actuator/feedback resolution (~0.001 in). It is a <strong>fixed/systematic error → CAN be corrected</strong> in software (add/subtract offset).<br>• <strong>Repeatability (Variability):</strong> How accurately the <em>same point</em> is reached on repeated motions (tightness of cluster). It is a <strong>random error → CANNOT be fixed</strong>.<br><strong>Golden Rule: Repeatability is MUCH MORE IMPORTANT than Precision!</strong>",
+              "ar": "• <strong>الدقة (Precision)</strong>: مدى قربك من النقطة المطلوبة، وخطأها <strong>ثابت (Fixed Error)</strong> يعني تقدر تصلحه بالبرمجة (تجمع أو تطرح الفرق).<br>• <strong>التكرارية (Repeatability)</strong>: مدى وصولك لنفس النقطة بالظبط كل مرة تكرر فيها الحركة، وخطأها <strong>عشوائي (Random Error)</strong> ما تقدرش تصلحه!<br><strong>القاعدة الذهبية: الـ Repeatability أهم بكتير من الـ Precision!</strong>"
+            }
+          ]
+        },
+        {
+          "title": "2. Robot Workspace & Applications",
+          "titleAr": "2. مساحة العمل (Workspace) وتطبيقات الروبوت",
+          "en": "The <strong>Workspace</strong> is the collection of all points the robot can reach. It is determined <strong>mathematically</strong> (from link/joint equations &amp; limits) or <strong>empirically</strong> (moving each joint through its range).<br><strong>Classic Exam Fill-in-the-Blank (Final 2022 Q5-a):</strong><br>\"The <strong>shape</strong> of the workspace depends on <u>the robot configuration (joint types &amp; arrangement)</u>, while the <strong>dimensions</strong> depend on <u>the link lengths and joint travel limits</u>.\"",
+          "ar": "<strong>مساحة العمل (Workspace)</strong> هي كل النقاط اللي يقدر الروبوت يوصلها، وبنحددها رياضياً أو عملياً.<br><strong>سؤال أكمل مشهور جداً في الفاينل:</strong> <strong>شكل</strong> مساحة العمل يعتمد على <u>نوع وترتيب المفاصل (Robot Configuration)</u>، بينما <strong>أبعاد</strong> مساحة العمل تعتمد على <u>أطوال الأذرع وحدود حركة المفاصل</u>.",
+          "points": [
+            {
+              "head": "12 Major Robot Applications (Ch. 1)",
+              "en": "Machine loading, Pick-and-place, Welding (most common in auto industry), Spray Painting, Inspection (vision/X-ray/ultrasound), Assembly, Manufacturing (drilling/cutting/PCB), Medical microsurgery, Assisting disabled persons, Hazardous environments (nuclear/mines), Underwater (<strong>AUV</strong>), Aerial (<strong>UAV</strong>), Space &amp; Home/Toys.",
+              "ar": "التطبيقات: تحميل الماكينات، النقل والترتيب (Pick &amp; Place)، اللحام (الأشهر في مصانع السيارات)، الدهان، الفحص، التجميع، التصنيع، الجراحات الطبية، مساعدة ذوي الهمم، البيئات الخطرة، الغواصات الآلية (AUV)، الدرونز (UAV)، الفضاء، والمنازل."
+            }
+          ]
+        },
+        {
+          "title": "3. Ch. 2 Kinematics: Points, Vectors & Scale Factor (w)",
+          "titleAr": "3. الفصل الثاني (Kinematics): تمثيل النقاط والمتجهات ومعامل القياس w",
+          "en": "<strong>Kinematics</strong> is the branch of mechanics studying motion <em>without reference to the forces</em> causing it. A point is <code>P = p<sub>x</sub>i + p<sub>y</sub>j + p<sub>z</sub>k</code>, and a vector from A to B has components <code>v<sub>x</sub> = B<sub>x</sub> − A<sub>x</sub></code>, etc. In homogeneous 4×1 matrix form we include a 4th element <strong>w (scale factor)</strong>:",
+          "ar": "علم <strong>الكينماتيكس (Kinematics)</strong> بيدرس حركة الروبوت <em>من غير ما يدخل في القوى والعزوم</em> المسببة للحركة. لتمثيل أي نقطة أو متجه في شكل مصفوفة 4×1 بنضيف صف رابع اسمه <strong>معامل القياس (Scale Factor = w)</strong>:",
+          "formulas": [
+            {
+              "label": "Homogeneous Vector & Scale Factor Rules",
+              "html": "<b>V</b> = <table class=\"mat\"><tbody><tr><td>a<sub>x</sub></td></tr><tr><td>a<sub>y</sub></td></tr><tr><td>a<sub>z</sub></td></tr><tr><td>w</td></tr></tbody></table> &nbsp;where&nbsp; v<sub>x</sub> = <span class=\"frac\"><span class=\"num\">a<sub>x</sub></span><span class=\"den\">w</span></span>, v<sub>y</sub> = <span class=\"frac\"><span class=\"num\">a<sub>y</sub></span><span class=\"den\">w</span></span>, v<sub>z</sub> = <span class=\"frac\"><span class=\"num\">a<sub>z</sub></span><span class=\"den\">w</span></span> &nbsp;&nbsp;|&nbsp;&nbsp; <b>w = 1</b>: position/length vector &nbsp;|&nbsp; <b>w = 0</b>: direction / unit vector",
+              "ar": "لو <strong>w = 1</strong> يبقى متجه موقع/طول عادي؛ لو <strong>w &gt; 1</strong> القيم بتتضرب في w؛ ولو <strong>w = 0</strong> يبقى ده <strong>متجه وحدة (Unit Vector)</strong> بيعبّر عن الاتجاه فقط وطوله = 1."
+            },
+            {
+              "label": "Lecture Examples 1 & 2",
+              "html": "<b>Ex 1:</b> V = 3i + 4j + 12k &nbsp;⇒&nbsp; scale 3: <table class=\"mat\"><tbody><tr><td>9</td></tr><tr><td>12</td></tr><tr><td>36</td></tr><tr><td>3</td></tr></tbody></table> ,&nbsp; ||V|| = √(9+16+144) = 13 &nbsp;⇒&nbsp; V<sub>unit</sub> = <table class=\"mat\"><tbody><tr><td>3/13</td></tr><tr><td>4/13</td></tr><tr><td>12/13</td></tr><tr><td>0</td></tr></tbody></table><br><b>Ex 2:</b> Length 5 along unit vector q = [0.5, 0.5, q<sub>z</sub>, 0]<sup>T</sup> ⇒ q<sub>z</sub> = √(1 − 0.25 − 0.25) = 0.707 ⇒ P = <table class=\"mat\"><tbody><tr><td>2.5</td></tr><tr><td>2.5</td></tr><tr><td>3.5355</td></tr><tr><td>1</td></tr></tbody></table>",
+              "ar": "انتبه في مثال 2: لما ضربنا متجه الوحدة في الطول 5 عشان نكوّن المتجه P، العنصر الرابع تحت بيكون <strong>1 مش 5</strong> لأن P متجه طول حقيقي!"
+            }
+          ]
+        },
+        {
+          "title": "4. Representing a Frame & Rigid Body (4×4 Matrix & 6 Constraints)",
+          "titleAr": "4. تمثيل المحاور والجسم الصلب (مصفوفة 4×4 والقيود الستة)",
+          "en": "We use two frames: the fixed Universal frame <code>F<sub>x,y,z</sub></code> and a local/moving frame <code>F<sub>n,o,a</sub></code> attached to the object/hand (<strong>n</strong> = Normal, <strong>o</strong> = Orientation, <strong>a</strong> = Approach) with origin at <code>P = (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>)</code>. Although the 4×4 matrix has 12 variable numbers (9 rotation + 3 position), <strong>6 constraints</strong> reduce it to exactly <strong>6 DOF</strong>!",
+          "ar": "عشان نوصف أي جسم صلب أو يد روبوت بالكامل (موقعه + اتجاهه) بنربط بيه محور محلي اسمه <code>(n, o, a)</code> ونكتبه في مصفوفة 4×4: أول 3 أعمدة هما اتجاه المحاور <code>n, o, a</code> والعمود الرابع هو موقع نقطة الأصل <code>p</code>. رغم إن فيها 12 رقم، في <strong>6 قيود تعامد ووحدة طول</strong> بيخلّوا المعلومات المستقلة 6 فقط (6 DOF).",
+          "formulas": [
+            {
+              "label": "4×4 Homogeneous Frame Matrix & Orthonormality Constraints",
+              "html": "<b>F</b> = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>o<sub>x</sub></td><td>a<sub>x</sub></td><td>p<sub>x</sub></td></tr><tr><td>n<sub>y</sub></td><td>o<sub>y</sub></td><td>a<sub>y</sub></td><td>p<sub>y</sub></td></tr><tr><td>n<sub>z</sub></td><td>o<sub>z</sub></td><td>a<sub>z</sub></td><td>p<sub>z</sub></td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;&nbsp; Constraints: &nbsp; |n|=|o|=|a|=1 ,&nbsp; n·o = o·a = a·n = 0 ,&nbsp; <b>n × o = a</b> ,&nbsp; <b>o × a = n</b> ,&nbsp; <b>a × n = o</b>",
+              "ar": "قاعدة ذهبية لإيجاد العناصر الناقصة في أي مصفوفة إطار: استخدم الضرب الاتجاهي (Cross Product) <strong>n × o = a</strong> و <strong>o × a = n</strong> بدل الضرب القياسي لوحده، لأن الضرب القياسي بيدي إشارة ± ممكن تخالف قاعدة اليد اليمنى!"
+            },
+            {
+              "label": "Lecture Quiz (Q-2.6) Worked Solution",
+              "html": "F = <table class=\"mat\"><tbody><tr><td>?</td><td>0</td><td>−1</td><td>5</td></tr><tr><td>?</td><td>0</td><td>0</td><td>3</td></tr><tr><td>?</td><td>−1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;⇒&nbsp; n = o × a = [0, 0, −1]<sup>T</sup> × [−1, 0, 0]<sup>T</sup> = <b>[0, 1, 0]<sup>T</sup></b>",
+              "ar": "ببساطة: العمود الأول n هو حاصل ضرب o × a، فطلعت n = [0, 1, 0]<sup>T</sup> مباشرة وبإشارة مضمونة 100%!"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Precision vs Repeatability و Workspace للروبوتات بالعربي",
+          "note": "فهم الفرق بين الدقة والتكرارية ورسم مساحة العمل",
+          "url": "https://www.youtube.com/results?search_query=Precision+vs+Repeatability+robotics+workspace+%D8%B4%D8%B1%D8%AD+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "تمثيل النقاط والمتجهات والمحاور (Frames & Vectors) في الروبوتات",
+          "note": "شرح الفصل الثاني (Kinematics) بالمصفوفات بالعربي",
+          "url": "https://www.youtube.com/results?search_query=Robotics+kinematics+points+vectors+frames+matrix+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Robot Specifications: Payload, Reach, Accuracy vs Repeatability",
+          "note": "Clear visual explanation of industrial robot specs",
+          "url": "https://www.youtube.com/results?search_query=robot+accuracy+vs+repeatability+payload+reach+workspace"
+        },
+        {
+          "lang": "EN",
+          "title": "Representing Points, Vectors & Coordinate Frames in 3D Robotics",
+          "note": "Homogeneous coordinates and 4x4 frame matrices",
+          "url": "https://www.youtube.com/results?search_query=robotics+homogeneous+coordinate+frame+representation+n+o+a+matrix"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Why is Repeatability considered MUCH more important than Precision in industrial robots?",
+          "qAr": "لماذا تُعتبر التكرارية (Repeatability) أهم بكثير من الدقة (Precision) في الروبوتات الصناعية؟",
+          "options": [
+            "Precision is random and cannot be fixed",
+            "Precision is a fixed error that can be calibrated/corrected, while Repeatability is a random error",
+            "Repeatability determines maximum payload",
+            "Precision only applies to prismatic joints"
+          ],
+          "correct": 1,
+          "expEn": "Precision represents a fixed/systematic offset that can be added or subtracted in software. Repeatability represents random scatter that cannot be compensated.",
+          "expAr": "لأن خطأ الـ Precision خطأ ثابت يمكن تعديله بسهولة في البرنامج (بالجمع أو الطرح)، أما خطأ الـ Repeatability فعشوائي ولا يمكن التنبؤ به أو تعويضه."
+        },
+        {
+          "q": "The SHAPE of a robot workspace depends on ______, while its DIMENSIONS depend on ______.",
+          "qAr": "يعتمد شكل مساحة عمل الروبوت على ...... بينما تعتمد أبعادها على ......",
+          "options": [
+            "Payload; controller speed",
+            "Robot configuration (joint types); link lengths and joint limits",
+            "Link lengths; end effector weight",
+            "Actuator voltage; sensors"
+          ],
+          "correct": 1,
+          "expEn": "Joint types & configuration (P/R arrangement) determine the geometric shape (box, cylinder, sphere), while link lengths & stroke limits determine its size/dimensions.",
+          "expAr": "نوع وترتيب المفاصل (Configuration) هو اللي بيحدد الشكل الهندسي، بينما أطوال الأذرع وحدود الحركة بتحدد الأبعاد والحجم."
+        },
+        {
+          "q": "What is the value of the scale factor w in a 4×1 homogeneous unit/direction vector?",
+          "qAr": "ما قيمة معامل القياس w في مصفوفة متجه الوحدة (Unit Vector) ذي الأبعاد 4×1؟",
+          "options": [
+            "w = 1",
+            "w = 0",
+            "w = length of vector",
+            "w = −1"
+          ],
+          "correct": 1,
+          "expEn": "A pure direction / unit vector uses scale factor w = 0, whereas a point or actual length vector uses w = 1 (or scaled w > 0).",
+          "expAr": "متجه الوحدة (الاتجاه فقط) يكون معامل القياس له w = 0، بينما النقطة أو متجه الطول الحقيقي يكون له w = 1."
+        },
+        {
+          "q": "If V = 3i + 4j + 12k, how is V written in matrix form with a scale factor of 3?",
+          "qAr": "إذا كان المتجه V = 3i + 4j + 12k، كيف يُكتب في صورة مصفوفة بمعامل قياس 3؟",
+          "options": [
+            "[3, 4, 12, 3]^T",
+            "[1, 4/3, 4, 3]^T",
+            "[9, 12, 36, 3]^T",
+            "[9, 12, 36, 1]^T"
+          ],
+          "correct": 2,
+          "expEn": "Since v_i = a_i / w, multiplying each component by w = 3 gives [3×3, 4×3, 12×3, 3]^T = [9, 12, 36, 3]^T.",
+          "expAr": "بما أن v_i = a_i / w، نضرب كل مركبة في 3 فتصبح المصفوفة [9, 12, 36, 3]^T."
+        },
+        {
+          "q": "A 4×4 rigid body frame matrix has 12 variable elements (n, o, a, p). How many constraints reduce it to 6 DOF?",
+          "qAr": "مصفوفة الإطار 4×4 بها 12 عنصراً متغيراً، كم عدد القيود التي تقلصها إلى 6 درجات حرية؟",
+          "options": [
+            "3 constraints",
+            "4 constraints",
+            "6 constraints",
+            "9 constraints"
+          ],
+          "correct": 2,
+          "expEn": "There are 6 constraints: 3 unit-length constraints (|n|=|o|=|a|=1) and 3 orthogonality constraints (n·o = o·a = a·n = 0), leaving 12 − 6 = 6 independent DOF.",
+          "expAr": "يوجد 6 قيود: 3 شروط لطول الوحدة (طول كل متجه = 1) و3 شروط تعامد، فيتبقى 12 − 6 = 6 درجات حرية."
+        },
+        {
+          "q": "In frame F, if o = [0, 0, −1]^T and a = [−1, 0, 0]^T, what is the right-handed normal vector n?",
+          "qAr": "في إطار F إذا كان o = [0, 0, −1]^T و a = [−1, 0, 0]^T، فما قيمة المتجه n؟",
+          "options": [
+            "[0, 1, 0]^T",
+            "[0, −1, 0]^T",
+            "[1, 0, 0]^T",
+            "[0, 0, 1]^T"
+          ],
+          "correct": 0,
+          "expEn": "Using the right-hand cyclic rule n = o × a = (0, 0, −1) × (−1, 0, 0) = (0, 1, 0)^T.",
+          "expAr": "باستخدام القاعدة الدائرية لليد اليمنى n = o × a ينتج [0, 1, 0]^T."
+        },
+        {
+          "q": "What is a 'dexterous point' inside a robot's workspace?",
+          "qAr": "ما المقصود بالنقطة الـ Dexterous داخل مساحة عمل الروبوت؟",
+          "options": [
+            "A point outside the workspace",
+            "A point reachable in ANY desired orientation",
+            "A point where payload is doubled",
+            "A point reachable in only one fixed orientation"
+          ],
+          "correct": 1,
+          "expEn": "Dexterous points (interior workspace) can be reached in any desired orientation, whereas nondexterous points (near boundaries) restrict orientation.",
+          "expAr": "هي نقطة داخل مساحة العمل يقدر الروبوت يوصلها بأي زاوية وتوجيه مطلوب، عكس النقاط الـ Nondexterous عند الحدود."
+        }
+      ]
+    },
+    {
+      "id": "lec3",
+      "kind": "lecture",
+      "badge": "Lecture 3 · Ch. 2",
+      "shortTitle": "Lec 3: Transformations & Inverse",
+      "shortTitleAr": "م3: التحويلات الهندسية والمعكوس",
+      "title": "Lecture 3: Homogeneous Transformations (Pre vs Post Multiply), Inverse Matrix & Camera Equation",
+      "titleAr": "المحاضرة الثالثة: مصفوفات التحويل المتجانسة (الضرب من اليسار مقابل اليمين)، معكوس المصفوفة، ومعادلة الكاميرا",
+      "summary": "Pure Translation & Rotation (x, y, z), Golden Rule of Combined Fixed vs Moving Transformations, 4×4 Matrix Inverse shortcut, and Closed Kinematic Chain / Camera-on-Link equations.",
+      "summaryAr": "مصفوفات الإزاحة والدوران (حول x و y و z)، القاعدة الذهبية لترتيب التحويلات (الثابت شمال والمتحرك يمين)، قانون معكوس المصفوفة السريع، واشتقاق معادلة الكاميرا المثبتة على الذراع.",
+      "sources": [
+        "FEE-Robotics-2021-L03.pdf",
+        "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.6–2.7)",
+        "Chapter 2.pdf",
+        "ch2.pdf",
+        "ch.2(روبوتات صناعيه1).pdf"
+      ],
+      "tags": [
+        "transformation",
+        "translation",
+        "rotation",
+        "Rot x",
+        "Rot y",
+        "Rot z",
+        "pre-multiply",
+        "post-multiply",
+        "inverse",
+        "camera",
+        "kinematic chain"
+      ],
+      "blocks": [
+        {
+          "title": "1. Fundamental Homogeneous Transformation Matrices",
+          "titleAr": "1. مصفوفات التحويل الأساسية (الإزاحة والدوران)",
+          "en": "Every rigid motion is built from 4 basic 4×4 matrices (where <code>Cθ = cos θ</code> and <code>Sθ = sin θ</code>). Notice that rotations about moving axes <code>(n, o, a)</code> use the <strong>EXACT same matrices</strong> as <code>(x, y, z)</code> respectively!",
+          "ar": "أي حركة للروبوت بتتكون من 4 مصفوفات أساسية 4×4. ولاحظ إن الدوران حول المحاور المتحركة <code>(n, o, a)</code> بيستخدم <strong>نفس مصفوفات</strong> <code>(x, y, z)</code> بالظبط، الفرق الوحيد بيكون في مكان الضرب (يمين ولا شمال)!",
+          "formulas": [
+            {
+              "label": "Pure Translation & Pure Rotations (x/n, y/o, z/a)",
+              "html": "Trans(d<sub>x</sub>,d<sub>y</sub>,d<sub>z</sub>) = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>d<sub>x</sub></td></tr><tr><td>0</td><td>1</td><td>0</td><td>d<sub>y</sub></td></tr><tr><td>0</td><td>0</td><td>1</td><td>d<sub>z</sub></td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><br>Rot(x/n, θ) = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>Cθ</td><td>−Sθ</td><td>0</td></tr><tr><td>0</td><td>Sθ</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; Rot(y/o, θ) = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>0</td><td>Sθ</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>−Sθ</td><td>0</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; Rot(z/a, θ) = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ</td><td>0</td><td>0</td></tr><tr><td>Sθ</td><td>Cθ</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+              "ar": "<strong>خدعة لحفظ إشارة السالب (−Sθ) بدون غلط أبداً:</strong> في <code>Rot(x)</code> السالب في الصف الثاني (عمود z)، وفي <code>Rot(z)</code> السالب في الصف الأول (عمود y)، أما <strong><code>Rot(y)</code> فهي الوحيدة المعكوسة</strong>: <code>+Sθ</code> فوق في الصف الأول و <code>−Sθ</code> تحت في الصف الثالث!"
+            }
+          ]
+        },
+        {
+          "title": "2. The Golden Rule of Multiplication Order (🔥 #1 Exam Question in EVERY Exam!)",
+          "titleAr": "2. القاعدة الذهبية لترتيب ضرب المصفوفات (🔥 بتيجي في كل امتحان بلا استثناء!)",
+          "en": "Matrix multiplication is <strong>NOT commutative</strong> (<code>A·B ≠ B·A</code>). Every exam (Mid 2022, Final 2022, Final 2023, Mid 2024, Final 2025, Final 2026) asks Question 1 on mixed transformations! Just follow one ironclad rule:",
+          "ar": "ضرب المصفوفات غير إبدالي، والسؤال الأول في <strong>كل امتحان</strong> عبارة عن سلسلة تحويلات مختلطة (بعضها حول <code>x, y, z</code> وبعضها حول <code>n, o, a</code>). طبق القاعدة دي ومستحيل تغلط فيها:",
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 740 135\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fixed Pre-Multiply vs Moving Post-Multiply Order Rule\">\n  <style>\n    .t{font:700 13px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11.5px Inter,sans-serif;fill:#64748b}\n    .fbox{fill:rgba(37,99,235,.13);stroke:#2563eb;stroke-width:2;rx:10}\n    .mbox{fill:rgba(13,148,136,.13);stroke:#0d9488;stroke-width:2;rx:10}\n    .cbox{fill:rgba(124,58,237,.14);stroke:#7c3aed;stroke-width:2;rx:10}\n  </style>\n  <rect x=\"14\" y=\"18\" width=\"248\" height=\"96\" class=\"fbox\"/>\n  <text x=\"138\" y=\"45\" text-anchor=\"middle\" class=\"t\" style=\"fill:#2563eb\">← PRE-MULTIPLY (LEFT)</text>\n  <text x=\"138\" y=\"67\" text-anchor=\"middle\" class=\"t\">Fixed Axes (x, y, z)</text>\n  <text x=\"138\" y=\"88\" text-anchor=\"middle\" class=\"s\">Latest fixed move goes furthest LEFT</text>\n  <text x=\"138\" y=\"104\" text-anchor=\"middle\" class=\"s\">... · T_fixed2 · T_fixed1</text>\n\n  <rect x=\"282\" y=\"34\" width=\"176\" height=\"64\" class=\"cbox\"/>\n  <text x=\"370\" y=\"62\" text-anchor=\"middle\" class=\"t\" style=\"fill:#7c3aed\">Initial Frame B_old</text>\n  <text x=\"370\" y=\"82\" text-anchor=\"middle\" class=\"s\">(Omit if B_old = I)</text>\n\n  <rect x=\"478\" y=\"18\" width=\"248\" height=\"96\" class=\"mbox\"/>\n  <text x=\"602\" y=\"45\" text-anchor=\"middle\" class=\"t\" style=\"fill:#0d9488\">POST-MULTIPLY (RIGHT) →</text>\n  <text x=\"602\" y=\"67\" text-anchor=\"middle\" class=\"t\">Moving Axes (n, o, a)</text>\n  <text x=\"602\" y=\"88\" text-anchor=\"middle\" class=\"s\">Latest moving move goes furthest RIGHT</text>\n  <text x=\"602\" y=\"104\" text-anchor=\"middle\" class=\"s\">T_mov1 · T_mov2 · ...</text>\n</svg>",
+            "caption": "Fixed-axis moves (x, y, z) stack to the LEFT (pre-multiply). Moving-axis moves (n, o, a) stack to the RIGHT (post-multiply)."
+          },
+          "points": [
+            {
+              "head": "Worked Mixed Example (Lecture 3 Ex. 10)",
+              "en": "Frame B undergoes: (1) <code>T<sub>1</sub> = Rot(x, 90°)</code> [Fixed], (2) <code>T<sub>2</sub> = Trans<sub>noa</sub>(0,0,3)</code> [Moving], (3) <code>T<sub>3</sub> = Rot(z, 90°)</code> [Fixed], (4) <code>T<sub>4</sub> = Trans<sub>noa</sub>(0,5,0)</code> [Moving].<br>⇒ <strong>Frame equation:</strong> <code>B<sub>new</sub> = T<sub>3</sub> · T<sub>1</sub> · B<sub>old</sub> · T<sub>2</sub> · T<sub>4</sub></code><br>⇒ <strong>Point equation (if B<sub>old</sub> = I):</strong> <code>p<sub>new</sub> = T<sub>3</sub> · T<sub>1</sub> · T<sub>2</sub> · T<sub>4</sub> · p<sub>old</sub></code>. For <code>p<sub>old</sub> = [1, 5, 4, 1]<sup>T</sup></code> ⇒ <code>p<sub>new</sub> = [7, 1, 10, 1]<sup>T</sup></code>.",
+              "ar": "شوف إزاي رتبناها بسهولة: حطينا <code>B<sub>old</sub></code> في النص. التحويل 1 (ثابت) راح شمالها، التحويل 2 (متحرك) راح يمينها، التحويل 3 (ثابت) راح أقصى الشمال، والتحويل 4 (متحرك) راح أقصى اليمين!"
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "Pro Tip for Fast Point Calculation · نصيحة ذهبية لحساب النقطة في الامتحان",
+            "en": "To compute <code>p<sub>new</sub> = T<sub>a</sub> · T<sub>b</sub> · T<sub>c</sub> · p<sub>old</sub></code> without multiplying huge 4×4 matrices together, multiply <strong>right-to-left</strong> matrix-by-vector one step at a time! Each 4×4 × 4×1 takes only 5 seconds.",
+            "ar": "لو طلب القيمة العددية لـ <code>p<sub>new</sub></code> ما تضربش المصفوفات 4×4 في بعضها الأول وتضيع وقت! اضرب من <strong>اليمين للشمال</strong> (مصفوفة × متجه النقطة) خطوة بخطوة، هتحلها في ثواني وبنسبة خطأ صفر!"
+          }
+        },
+        {
+          "title": "3. Inverse of a Homogeneous Transformation Matrix (T⁻¹)",
+          "titleAr": "3. معكوس مصفوفة التحويل المتجانسة (T⁻¹)",
+          "en": "Because the 3×3 rotation submatrix <code>R</code> is <strong>orthogonal (unitary)</strong>, its inverse is simply its transpose: <code>R⁻¹ = Rᵀ</code>. We NEVER need Gaussian elimination to invert a 4×4 rigid-body transformation matrix!",
+          "ar": "بما أن مصفوفة الدوران 3×3 متعامدة (Unitary)، فمعكوسها هو مجرد مدورها <code>Rᵀ</code>! عشان تجيب معكوس أي مصفوفة 4×4 في الامتحان: <strong>دور (Transpose) الجزء 3×3، واحسب العمود الرابع بسالب الضرب القياسي <code>−(p·n), −(p·o), −(p·a)</code></strong>:",
+          "formulas": [
+            {
+              "label": "General 4×4 Inverse Formula (Asked in Final 2022, Final 2025 & Final 2026!)",
+              "html": "T = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>o<sub>x</sub></td><td>a<sub>x</sub></td><td>p<sub>x</sub></td></tr><tr><td>n<sub>y</sub></td><td>o<sub>y</sub></td><td>a<sub>y</sub></td><td>p<sub>y</sub></td></tr><tr><td>n<sub>z</sub></td><td>o<sub>z</sub></td><td>a<sub>z</sub></td><td>p<sub>z</sub></td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;⇒&nbsp; T<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>n<sub>y</sub></td><td>n<sub>z</sub></td><td>−(p·n)</td></tr><tr><td>o<sub>x</sub></td><td>o<sub>y</sub></td><td>o<sub>z</sub></td><td>−(p·o)</td></tr><tr><td>a<sub>x</sub></td><td>a<sub>y</sub></td><td>a<sub>z</sub></td><td>−(p·a)</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+              "ar": "حيث <code>p·n = p<sub>x</sub>n<sub>x</sub> + p<sub>y</sub>n<sub>y</sub> + p<sub>z</sub>n<sub>z</sub></code> (وما تنساش إشارة <strong>السالب</strong> قبل كل ناتج ضرب قياسي!)."
+            }
+          ]
+        },
+        {
+          "title": "4. Closed Kinematic Chain & Camera-on-Link Equation",
+          "titleAr": "4. معادلة السلسلة الكينماتيكية المغلقة ومسألة الكاميرا",
+          "en": "When two paths reach the same frame (e.g., from robot base <code>R</code> or link <code>k</code> to an object <code>obj</code> via the hand/end-effector vs. via a camera), equate both chains and isolate the unknown using inverses! Remember: <code>(<sup>A</sup>T<sub>B</sub>)⁻¹ = <sup>B</sup>T<sub>A</sub></code> and <code>(AB)⁻¹ = B⁻¹A⁻¹</code>.",
+          "ar": "مسألة الكاميرا اتكررت في <strong>فاينل 2025 (Q3-a)</strong> و<strong>فاينل 2026 (Q3-A)</strong>! فكرتها إنك بتساوي مسارين بيوصلوا لنفس الهدف (الـ Object): مسار عن طريق اليد (<code>H → E → obj</code>) ومسار عن طريق الكاميرا (<code>cam → obj</code>)، وبعدين تعزل المجهول <code><sup>E</sup>T<sub>obj</sub></code>.",
+          "formulas": [
+            {
+              "label": "Camera Mounted on Link k (e.g., k = 3, 4, or 5)",
+              "html": "<sup>R</sup>T<sub>k</sub> · <sup>k</sup>T<sub>H</sub> · <sup>H</sup>T<sub>E</sub> · <sup>E</sup>T<sub>obj</sub> = <sup>R</sup>T<sub>k</sub> · <sup>k</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub><br>Cancel <sup>R</sup>T<sub>k</sub> &nbsp;⇒&nbsp; <b><sup>E</sup>T<sub>obj</sub> = (<sup>H</sup>T<sub>E</sub>)<sup>−1</sup> · (<sup>k</sup>T<sub>H</sub>)<sup>−1</sup> · <sup>k</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub> = <sup>E</sup>T<sub>H</sub> · <sup>H</sup>T<sub>k</sub> · <sup>k</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></b>",
+              "ar": "لاحظ قاعدة اختصار المؤشرات (Chain Rule) للتأكد إن إجابتك صح 100%: <code><sup>E</sup>T<sub><s>H</s></sub> · <sup><s>H</s></sup>T<sub><s>k</s></sub> · <sup><s>k</s></sup>T<sub><s>cam</s></sub> · <sup><s>cam</s></sup>T<sub>obj</sub> = <sup>E</sup>T<sub>obj</sub></code> — كل مؤشر سفلي لازم يطير مع المؤشر العلوي اللي بعده!"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Homogeneous Transformation Matrices والضرب يمين وشمال — د. محمود عبد الرحيم",
+          "note": "شرح ممتاز للتحويلات الثابتة والمتحركة وحل مسائل بالعربي",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Homogeneous+Transformation+Matrix+robotics+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح معكوس مصفوفة التحويل ومسألة الكاميرا (Inverse Transformation)",
+          "note": "تطبيقات عملية على T^-1 والسلسلة الكينماتيكية",
+          "url": "https://www.youtube.com/results?search_query=Inverse+transformation+matrix+robotics+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Angela Sodemann — Homogeneous Transformation Matrices (Robotics 1)",
+          "note": "Step-by-step fixed vs moving frame transformations",
+          "url": "https://www.youtube.com/results?search_query=Angela+Sodemann+homogeneous+transformation+matrix+robotics"
+        },
+        {
+          "lang": "EN",
+          "title": "Pre-Multiplication vs Post-Multiplication in Robot Kinematics",
+          "note": "Visual explanation of fixed vs current frame rotations",
+          "url": "https://www.youtube.com/results?search_query=pre+multiplication+vs+post+multiplication+rotation+matrix+robotics"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "When a frame undergoes transformations relative to the FIXED reference axes (x, y, z), how must the transformation matrices be multiplied?",
+          "qAr": "عندما يتحرك إطار بالنسبة للمحاور الثابتة (x, y, z)، كيف يتم ضرب مصفوفات التحويل؟",
+          "options": [
+            "Post-multiplied (placed on the RIGHT)",
+            "Pre-multiplied (placed on the LEFT)",
+            "Added together",
+            "Order does not matter"
+          ],
+          "correct": 1,
+          "expEn": "Transformations about fixed reference axes (x, y, z) are PRE-multiplied (stacked to the LEFT). Transformations about moving/current axes (n, o, a) are POST-multiplied (RIGHT).",
+          "expAr": "التحويلات حول المحاور الثابتة (x, y, z) تُضرب من اليسار (Pre-multiply)، أما حول المحاور المتحركة (n, o, a) فتُضرب من اليمين (Post-multiply)."
+        },
+        {
+          "q": "A frame F undergoes: (1) T1 = Rot(y, 90°) [fixed], (2) T2 = Rot(n, 90°) [moving], (3) T3 = Trans_xyz(0,2,4) [fixed]. What is F_new?",
+          "qAr": "إذا تعرض الإطار F للتحويلات: (1) T1 ثابت، (2) T2 متحرك، (3) T3 ثابت، فما معادلة F_new؟",
+          "options": [
+            "T1 · T2 · T3 · F_old",
+            "T3 · T1 · F_old · T2",
+            "T1 · T3 · F_old · T2",
+            "F_old · T1 · T2 · T3"
+          ],
+          "correct": 1,
+          "expEn": "Fixed moves T1 then T3 pre-multiply on the left (T3 · T1); moving move T2 post-multiplies on the right → F_new = T3 · T1 · F_old · T2.",
+          "expAr": "الثابت يروح شمال بالترتيب العكسي (T3 · T1)، والمتحرك يروح يمين (T2)، إذن F_new = T3 · T1 · F_old · T2."
+        },
+        {
+          "q": "In the 3×3 matrix Rot(y, θ), where is the negative sine term (−sin θ) located?",
+          "qAr": "في مصفوفة الدوران حول محور y المسماة Rot(y, θ)، أين تقع إشارة (−sin θ)؟",
+          "options": [
+            "Row 1, Column 3",
+            "Row 3, Column 1",
+            "Row 2, Column 3",
+            "Row 1, Column 2"
+          ],
+          "correct": 1,
+          "expEn": "Rot(y, θ) has +sin θ at (1, 3) and −sin θ at (3, 1), opposite to Rot(x) and Rot(z) which have −sin θ above the diagonal.",
+          "expAr": "مصفوفة Rot(y, θ) هي الوحيدة التي تقع فيها −sin θ في الصف الثالث العمود الأول، و +sin θ في الصف الأول العمود الثالث."
+        },
+        {
+          "q": "What is the (2, 4) entry (second row, fourth column) of T⁻¹?",
+          "qAr": "ما هي قيمة العنصر في الصف الثاني والعمود الرابع من معكوس المصفوفة T⁻¹؟",
+          "options": [
+            "−p_y",
+            "−(p · n)",
+            "−(p · o)",
+            "−(p · a)"
+          ],
+          "correct": 2,
+          "expEn": "The 4th column of T⁻¹ is [−(p·n), −(p·o), −(p·a), 1]^T, so row 2 is −(p·o).",
+          "expAr": "العمود الرابع في المعكوس هو بالترتيب: −(p·n) ثم −(p·o) ثم −(p·a) ثم 1، إذن الصف الثاني هو −(p·o)."
+        },
+        {
+          "q": "Point P = (2, 3, 4)^T is rotated 90° about the fixed x-axis. What is P_new?",
+          "qAr": "تم تدوير النقطة P = (2, 3, 4)^T بزاوية 90° حول محور x الثابت، ما هي إحداثياتها الجديدة؟",
+          "options": [
+            "(2, 4, −3)^T",
+            "(2, −4, 3)^T",
+            "(−3, 2, 4)^T",
+            "(4, 3, −2)^T"
+          ],
+          "correct": 1,
+          "expEn": "With cos 90°=0, sin 90°=1: x' = x = 2, y' = 0(3) − 1(4) = −4, z' = 1(3) + 0(4) = 3 → (2, −4, 3)^T.",
+          "expAr": "بتطبيق Rot(x, 90°): إحداثي x ثابت = 2، و y الجديد = −z = −4، و z الجديد = y = 3."
+        },
+        {
+          "q": "A camera is mounted on Link 4. Knowing ⁴T_H, ᴴT_E, ⁴T_cam, and ᶜᵃᵐT_obj, what is ᴱT_obj?",
+          "qAr": "كاميرا مثبتة على الوصلة الرابعة، ما هي معادلة ᴱT_obj لتحريك الأداة نحو الجسم؟",
+          "options": [
+            "⁴T_H · ᴴT_E · ⁴T_cam · ᶜᵃᵐT_obj",
+            "(⁴T_H)⁻¹ · (ᴴT_E)⁻¹ · ⁴T_cam · ᶜᵃᵐT_obj",
+            "(ᴴT_E)⁻¹ · (⁴T_H)⁻¹ · ⁴T_cam · ᶜᵃᵐT_obj",
+            "ᶜᵃᵐT_obj · ⁴T_cam · (ᴴT_E)⁻¹"
+          ],
+          "correct": 2,
+          "expEn": "From ⁴T_H · ᴴT_E · ᴱT_obj = ⁴T_cam · ᶜᵃᵐT_obj, left-multiply by (ᴴT_E)⁻¹(⁴T_H)⁻¹ (order reverses when inverting a product!).",
+          "expAr": "لما ننقل ⁴T_H · ᴴT_E للطرف التاني بالمعكوس، الترتيب بيتعكس فتصبح (ᴴT_E)⁻¹ · (⁴T_H)⁻¹ · ⁴T_cam · ᶜᵃᵐT_obj."
+        }
+      ]
+    },
+    {
+      "id": "lec4",
+      "kind": "lecture",
+      "badge": "Lecture 4 · Ch. 2",
+      "shortTitle": "Lec 4: Position & Orientation IK",
+      "shortTitleAr": "م4: كينماتيكس الموقع والتوجيه",
+      "title": "Lecture 4: Forward & Inverse Kinematics — Cartesian, Cylindrical, Spherical, RPY & Euler Angles",
+      "titleAr": "المحاضرة الرابعة: الكينماتيكس الأمامية والعكسية — الموقع (ديكارتي، أسطواني، كروي) والتوجيه (RPY و Euler)",
+      "summary": "Forward vs Inverse Kinematics, position matrices & IK for Cartesian, Cylindrical & Spherical robots (plus orientation restoration), and orientation matrices & decoupling for RPY and Euler angles.",
+      "summaryAr": "الفرق بين الكينماتيكس الأمامية والعكسية، مصفوفات وحلول الموقع للروبوت الديكارتي والأسطواني والكروي (مع استعادة التوجيه)، ومصفوفات التوجيه RPY وزوايا Euler.",
+      "sources": [
+        "FEE-Robotics-2021-L04.pdf",
+        "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.9–2.11)",
+        "Chapter 2.pdf",
+        "ch2.pdf",
+        "ch.2(روبوتات صناعيه1).pdf"
+      ],
+      "tags": [
+        "forward kinematics",
+        "inverse kinematics",
+        "Cartesian",
+        "Cylindrical",
+        "Spherical",
+        "RPY",
+        "Euler",
+        "orientation restoration",
+        "ATAN2"
+      ],
+      "blocks": [
+        {
+          "title": "1. Forward vs. Inverse Kinematics",
+          "titleAr": "1. الكينماتيكس الأمامية (FK) مقابل العكسية (IK)",
+          "en": "• <strong>Forward Kinematics (FK):</strong> Given all joint variables (angles θ and slide lengths d/r/ℓ) → calculate the hand position &amp; orientation matrix <code><sup>R</sup>T<sub>H</sub></code>.<br>• <strong>Inverse Kinematics (IK):</strong> Given the desired hand position &amp; orientation → calculate the required joint variables. <em>IK is more important in practice</em> (the controller must compute joint commands), but FK equations are derived first to solve IK.",
+          "ar": "• <strong>الأمامية (FK)</strong>: معاك زوايا وأطوال المفاصل وعايز تحسب اليد وصلت فين (<code><sup>R</sup>T<sub>H</sub></code>).<br>• <strong>العكسية (IK)</strong>: معاك المكان اللي عايز اليد تروحله وعايز تحسب كل موتور يتحرك بزاوية أو مسافة قد إيه — ودي الأهم عملياً بس لازم نطلع معادلات الأمامية الأول عشان نحل العكسية."
+        },
+        {
+          "title": "2. Position Kinematics: Cartesian, Cylindrical & Spherical",
+          "titleAr": "2. كينماتيكس الموقع: الديكارتي والأسطواني والكروي (🔥 مهمة جداً للفاينل)",
+          "en": "Study the 3 classic position transformations, how to <strong>restore original orientation</strong> without moving the origin (using post-multiplied moving-axis rotations), and how to solve their Inverse Kinematics (asked in <strong>Final 2025 Q5-a</strong> and <strong>Final 2026 Q4-A</strong>!):",
+          "ar": "ركز جداً في مصفوفة الروبوت الأسطواني (جت في <strong>فاينل 2025</strong>) ومصفوفة الروبوت الكروي (جت في <strong>فاينل 2026</strong>)! وإياك تنسى فحص الربع (Quadrant Check) لما تحسب الزاوية <code>tan⁻¹</code>!",
+          "formulas": [
+            {
+              "label": "1) Cartesian Position — T_cart(p_x, p_y, p_z)",
+              "html": "T<sub>cart</sub> = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>p<sub>x</sub></td></tr><tr><td>0</td><td>1</td><td>0</td><td>p<sub>y</sub></td></tr><tr><td>0</td><td>0</td><td>1</td><td>p<sub>z</sub></td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;⇒&nbsp; IK: directly read p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>.",
+              "ar": "أبسط نوع: قيم الإزاحات المطلوبة هي نفسها إحداثيات النقطة مباشرة."
+            },
+            {
+              "label": "2) Cylindrical Position — T_cyl(r, α, ℓ) = Trans(0,0,ℓ)·Rot(z,α)·Trans(r,0,0)",
+              "html": "T<sub>cyl</sub>(r, α, ℓ) = <table class=\"mat\"><tbody><tr><td>Cα</td><td>−Sα</td><td>0</td><td>r Cα</td></tr><tr><td>Sα</td><td>Cα</td><td>0</td><td>r Sα</td></tr><tr><td>0</td><td>0</td><td>1</td><td>ℓ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><b>Restore orientation:</b> T<sub>cyl</sub>(r, α, ℓ) · Rot(a, −α) &nbsp;&nbsp;|&nbsp;&nbsp; <b>IK (with r &gt; 0):</b> ℓ = p<sub>z</sub>, &nbsp; r = √(p<sub>x</sub>² + p<sub>y</sub>²), &nbsp; α = ATAN2(p<sub>y</sub>, p<sub>x</sub>)",
+              "ar": "<strong>قاعدة فحص الربع في الأسطواني:</strong> بما أن <code>r &gt; 0</code> دائماً (طول ذراع موجب)، فإشارة <code>p<sub>x</sub></code> تحدد إشارة <code>cos α</code> وإشارة <code>p<sub>y</sub></code> تحدد إشارة <code>sin α</code>، وبكده تختار الربع الصحيح وترفض الزاوية التانية (زي مسألة فاينل 2025 للنقطة (1, −1, 2) ← الربع الرابع ← α = −45° و r = √2 = 1.414)."
+            },
+            {
+              "label": "3) Spherical Position — T_sph(r, β, γ) = Rot(z,γ)·Rot(y,β)·Trans(0,0,r)",
+              "html": "T<sub>sph</sub>(r, β, γ) = <table class=\"mat\"><tbody><tr><td>Cβ Cγ</td><td>−Sγ</td><td>Sβ Cγ</td><td>r Sβ Cγ</td></tr><tr><td>Cβ Sγ</td><td>Cγ</td><td>Sβ Sγ</td><td>r Sβ Sγ</td></tr><tr><td>−Sβ</td><td>0</td><td>Cβ</td><td>r Cβ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><b>Restore orientation:</b> T<sub>sph</sub> · Rot(o, −β) · Rot(a, −γ) &nbsp;&nbsp;|&nbsp;&nbsp; <b>IK:</b> r = √(p<sub>x</sub>²+p<sub>y</sub>²+p<sub>z</sub>²), &nbsp; tan γ = p<sub>y</sub>/p<sub>x</sub>, &nbsp; cos β = p<sub>z</sub>/r",
+              "ar": "في الروبوت الكروي يوجد <strong>حلّان رياضيان</strong> للموقع لأن إشارة <code>sin β</code> قد تكون موجبة أو سالبة: مثلاً للوصول إلى (3, 4, 7) نحصل على <code>r = 8.6</code> مع <code>(γ=53.1°, β=35.5°)</code> أو <code>(γ=233.1°, β=−35.5°)</code>. لاستعادة التوجيه بدون تغيير الموقع نضرب من <strong>اليمين</strong> في <code>Rot(o, −β)·Rot(a, −γ)</code>."
+            }
+          ]
+        },
+        {
+          "title": "3. Orientation Kinematics: RPY Angles & Euler Angles",
+          "titleAr": "3. كينماتيكس التوجيه: زوايا RPY وزوايا Euler",
+          "en": "To adjust orientation <strong>WITHOUT changing the hand's origin position</strong>, all wrist rotations MUST be performed about the <strong>current moving axes (n, o, a)</strong> (post-multiplied!).",
+          "ar": "عشان تغير توجيه اليد (Orientation) <strong>بدون ما تحرك مكان نقطة الأصل</strong>، لازم كل الدورانات تكون حول المحاور المتحركة <code>(n, o, a)</code> (يعني ضرب من اليمين!).",
+          "formulas": [
+            {
+              "label": "Roll-Pitch-Yaw: RPY(φ_a, φ_o, φ_n) = Rot(a, φ_a) · Rot(o, φ_o) · Rot(n, φ_n)",
+              "html": "RPY = <table class=\"mat\"><tbody><tr><td>Cφ<sub>a</sub>Cφ<sub>o</sub></td><td>Cφ<sub>a</sub>Sφ<sub>o</sub>Sφ<sub>n</sub> − Sφ<sub>a</sub>Cφ<sub>n</sub></td><td>Cφ<sub>a</sub>Sφ<sub>o</sub>Cφ<sub>n</sub> + Sφ<sub>a</sub>Sφ<sub>n</sub></td><td>0</td></tr><tr><td>Sφ<sub>a</sub>Cφ<sub>o</sub></td><td>Sφ<sub>a</sub>Sφ<sub>o</sub>Sφ<sub>n</sub> + Cφ<sub>a</sub>Cφ<sub>n</sub></td><td>Sφ<sub>a</sub>Sφ<sub>o</sub>Cφ<sub>n</sub> − Cφ<sub>a</sub>Sφ<sub>n</sub></td><td>0</td></tr><tr><td>−Sφ<sub>o</sub></td><td>Cφ<sub>o</sub>Sφ<sub>n</sub></td><td>Cφ<sub>o</sub>Cφ<sub>n</sub></td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><b>RPY Inverse Formulas (Sheet Pr. 2.23):</b><br>φ<sub>a</sub> = ATAN2(n<sub>y</sub>, n<sub>x</sub>) &nbsp;or&nbsp; ATAN2(−n<sub>y</sub>, −n<sub>x</sub>) &nbsp;|&nbsp; φ<sub>o</sub> = ATAN2(−n<sub>z</sub>, n<sub>x</sub>Cφ<sub>a</sub> + n<sub>y</sub>Sφ<sub>a</sub>) &nbsp;|&nbsp; φ<sub>n</sub> = ATAN2(−a<sub>y</sub>Cφ<sub>a</sub> + a<sub>x</sub>Sφ<sub>a</sub>, o<sub>y</sub>Cφ<sub>a</sub> − o<sub>x</sub>Sφ<sub>a</sub>)",
+              "ar": "<strong>RPY</strong> عبارة عن 3 دورانات حول المحاور المتحركة بالترتيب: <code>a → o → n</code> (Roll حول a، Pitch حول o، Yaw حول n). ولحساب الزوايا العكسية بنفك الارتباط بضرب الطرفين من اليسار في <code>Rot(a, φ<sub>a</sub>)⁻¹</code>."
+            },
+            {
+              "label": "Euler Angles: Euler(φ, θ, ψ) = Rot(a, φ) · Rot(o, θ) · Rot(a, ψ)",
+              "html": "Euler = <table class=\"mat\"><tbody><tr><td>Cφ Cθ Cψ − Sφ Sψ</td><td>−Cφ Cθ Sψ − Sφ Cψ</td><td>Cφ Sθ</td><td>0</td></tr><tr><td>Sφ Cθ Cψ + Cφ Sψ</td><td>−Sφ Cθ Sψ + Cφ Cψ</td><td>Sφ Sθ</td><td>0</td></tr><tr><td>−Sθ Cψ</td><td>Sθ Sψ</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><b>Euler Inverse Formulas (Sheet Pr. 2.24):</b><br>φ = ATAN2(a<sub>y</sub>, a<sub>x</sub>) &nbsp;or&nbsp; ATAN2(−a<sub>y</sub>, −a<sub>x</sub>) &nbsp;|&nbsp; ψ = ATAN2(−n<sub>x</sub>Sφ + n<sub>y</sub>Cφ, −o<sub>x</sub>Sφ + o<sub>y</sub>Cφ) &nbsp;|&nbsp; θ = ATAN2(a<sub>x</sub>Cφ + a<sub>y</sub>Sφ, a<sub>z</sub>)",
+              "ar": "<strong>Euler Angles</strong> زي RPY بالظبط ما عدا إن الدوران الثالث بيرجع يدور حول محور <code>a</code> تاني (يعني <code>a → o → a</code>). ملحوظة: في الكتاب وملخص <code>ch2.pdf</code> في غلطة مطبعية مكتوب في السطر النصي <code>Rot(n, ψ)</code> لكن الصح هو <code>Rot(a, ψ)</code> والمصفوفة نفسها محسوبة صح على <code>a</code>!"
+            },
+            {
+              "label": "Combined 6-DOF Position + Orientation Equations",
+              "html": "Spherical-RPY: <b><sup>R</sup>T<sub>H</sub> = T<sub>Sph</sub>(r, β, γ) · RPY(φ<sub>a</sub>, φ<sub>o</sub>, φ<sub>n</sub>)</b> &nbsp;&nbsp;|&nbsp;&nbsp; Cartesian-Euler: <b><sup>R</sup>T<sub>H</sub> = T<sub>cart</sub>(p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>) · Euler(φ, θ, ψ)</b>",
+              "ar": "لتركيب روبوت 6 درجات حرية (3 موقع + 3 توجيه): بنضرب مصفوفة الموقع الأول وبعدها على اليمين مصفوفة التوجيه."
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Cylindrical و Spherical Kinematics في الروبوتات بالعربي",
+          "note": "فهم مصفوفات الموقع وحل الكينماتيكس العكسية",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Cylindrical+Spherical+kinematics+robotics+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح زوايا Euler و RPY (Roll Pitch Yaw) في الروبوتات",
+          "note": "الفرق بين RPY و Euler وكيفية استخراج الزوايا",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Roll+Pitch+Yaw+Euler+angles+robotics+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Roll-Pitch-Yaw (RPY) and Euler Angles in Robotics",
+          "note": "Clear derivation and inverse kinematics formulas",
+          "url": "https://www.youtube.com/results?search_query=Roll+Pitch+Yaw+Euler+angles+robotics+rotation+matrix+inverse+kinematics"
+        },
+        {
+          "lang": "EN",
+          "title": "Forward & Inverse Kinematics — Cylindrical & Spherical Robots",
+          "note": "Worked examples of position & orientation decomposition",
+          "url": "https://www.youtube.com/results?search_query=forward+inverse+kinematics+cylindrical+spherical+robot+manipulator"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "To change the orientation of a robot hand WITHOUT changing its position, rotations must be performed about which axes?",
+          "qAr": "لتغيير توجيه يد الروبوت بدون تغيير موقعها، يجب أن تكون الدورانات حول أي محاور؟",
+          "options": [
+            "Fixed world axes (x, y, z)",
+            "Current moving axes (n, o, a)",
+            "Only the z-axis",
+            "Base axes"
+          ],
+          "correct": 1,
+          "expEn": "Rotations about fixed axes revolve the frame origin around the world origin, changing position. Post-multiplying moving-axis (n, o, a) rotations keeps the origin fixed.",
+          "expAr": "الدوران حول المحاور الثابتة هيحرك نقطة الأصل معاه، أما الدوران حول المحاور المتحركة (n, o, a) فبيلف اليد في مكانها بدون تغيير موقعها."
+        },
+        {
+          "q": "What sequence of rotations restores the orientation of a Spherical robot frame T_sph(r, β, γ) back to parallel with the reference frame?",
+          "qAr": "ما هي سلسلة الدورانات التي تعيد توجيه الروبوت الكروي ليصبح موازياً للإطار المرجعي بدون تغيير موقعه؟",
+          "options": [
+            "Rot(z, −γ)·Rot(y, −β) pre-multiplied",
+            "T_sph · Rot(o, −β) · Rot(a, −γ) post-multiplied",
+            "T_sph · Rot(n, −β) · Rot(o, −γ)",
+            "T_sph · Rot(a, −γ) only"
+          ],
+          "correct": 1,
+          "expEn": "Post-multiplying T_sph by Rot(o, −β) then Rot(a, −γ) cancels the y and z rotations while leaving the position vector unchanged.",
+          "expAr": "نضرب من اليمين (محاور متحركة) في Rot(o, −β) ثم Rot(a, −γ) فتلغي الدورانات دون تغيير موقع اليد."
+        },
+        {
+          "q": "For a cylindrical robot moving to (1, −1, 2), what are the verified parameters (r, α, ℓ) with r > 0?",
+          "qAr": "لروبوت أسطواني يتحرك للنقطة (1, −1, 2)، ما هي القيم الصحيحة لـ (r, α, ℓ)؟",
+          "options": [
+            "r = 3.16, α = −18.4°, ℓ = 2",
+            "r = 1.414, α = −45°, ℓ = 2",
+            "r = 1.414, α = 135°, ℓ = 2",
+            "r = 2, α = 45°, ℓ = −1"
+          ],
+          "correct": 1,
+          "expEn": "ℓ = p_z = 2, r = √(1² + (−1)²) = √2 ≈ 1.414, and since p_x > 0, p_y < 0 (Quadrant IV), α = −45° (135° is rejected since r > 0).",
+          "expAr": "ℓ = 2، و r = √(1+1) = 1.414، وبما أن x موجبة و y سالبة (الربع الرابع) فإن α = −45° ونرفض 135°."
+        },
+        {
+          "q": "What is the exact sequence of moving-axis rotations in Euler(φ, θ, ψ) angles?",
+          "qAr": "ما هو الترتيب الصحيح للدورانات في زوايا Euler(φ, θ, ψ)؟",
+          "options": [
+            "Rot(a, φ) · Rot(o, θ) · Rot(n, ψ)",
+            "Rot(a, φ) · Rot(o, θ) · Rot(a, ψ)",
+            "Rot(n, φ) · Rot(o, θ) · Rot(a, ψ)",
+            "Rot(x, φ) · Rot(y, θ) · Rot(z, ψ)"
+          ],
+          "correct": 1,
+          "expEn": "Euler angles rotate about a → o → a: Rot(a, φ) · Rot(o, θ) · Rot(a, ψ). (RPY is a → o → n.)",
+          "expAr": "زوايا Euler هي بالترتيب a ثم o ثم a مرة أخرى: Rot(a, φ)·Rot(o, θ)·Rot(a, ψ)، بينما RPY هي a ثم o ثم n."
+        },
+        {
+          "q": "By inspection of a 4×4 matrix ^R T_H, which element MUST be 0 if a 3-axis Spherical robot can achieve that exact pose?",
+          "qAr": "بمجرد النظر لمصفوفة 4×4، أي عنصر يجب أن يساوي صفر حتى يستطيع روبوت كروي 3 محاور تحقيق نفس الوضع؟",
+          "options": [
+            "Element (1, 2)",
+            "Element (3, 2)",
+            "Element (3, 3)",
+            "Element (2, 1)"
+          ],
+          "correct": 1,
+          "expEn": "In T_sph(r, β, γ), element (3, 2) = o_z is identically 0! (See Sheet Problem 2.28-b.)",
+          "expAr": "في مصفوفة الروبوت الكروي T_sph العنصر في الصف الثالث العمود الثاني (o_z) يساوي صفر دائماً."
+        },
+        {
+          "q": "For a spherical robot moving to (1, 2, −3), what is r and which quadrant is β in (for r > 0, sin β > 0)?",
+          "qAr": "لروبوت كروي يتحرك للنقطة (1, 2, −3)، ما قيمة r وفي أي ربع تقع الزاوية β؟",
+          "options": [
+            "r = √14 ≈ 3.742, β ≈ 143.3° (Quadrant II)",
+            "r = 6, β = 36.7° (Quadrant I)",
+            "r = √14 ≈ 3.742, β ≈ 36.7° (Quadrant I)",
+            "r = √5, β = 90°"
+          ],
+          "correct": 0,
+          "expEn": "r = √(1² + 2² + (−3)²) = √14 ≈ 3.7417. Since p_z = r cos β = −3 < 0, cos β < 0 so β = cos⁻¹(−3/√14) ≈ 143.3° (Quadrant II)!",
+          "expAr": "r = √14 ≈ 3.742، وبما أن p_z = −3 سالبة إذن cos β سالبة، فتقع β في الربع الثاني وقيمتها 143.3°."
+        }
+      ]
+    },
+    {
+      "id": "lec5",
+      "kind": "lecture",
+      "badge": "Lecture 5 · Ch. 9 Part 1",
+      "shortTitle": "Lec 5: Sensors I (LVDT & Encoders)",
+      "shortTitleAr": "م5: الحساسات 1 (LVDT والإنكودر)",
+      "title": "Lecture 5: Robot Sensors I — Proximity, Switches, Potentiometers, LVDT & Digital Optical Encoders",
+      "titleAr": "المحاضرة الخامسة: حساسات الروبوت (الجزء الأول) — حساسات القرب، المفاتيح، البوتنشيوميتر، الـ LVDT والإنكودر الضوئي",
+      "summary": "Mechatronic sensors vs transducers, proximity modes (Opposed, Retroreflective, Diffuse), limit switches & debouncing, potentiometers, LVDT & resolver, and Absolute (Gray vs Binary XOR) vs Incremental Quadrature optical encoders.",
+      "summaryAr": "الفرق بين Sensor و Transducer، حساسات القرب الضوئية، مفاتيح النهاية ومشكلة الـ Switch Bounce، الـ LVDT وإزالة التضمين، والإنكودر الضوئي المطلق (كود جراي وبوابة XOR) مقابل التزايدي (Quadrature 1X/2X/4X).",
+      "sources": [
+        "Lecture 5/PDF/Chapter 9 - Part 1.pdf (Alciatore & Histand pp. 375–390)",
+        "Lecture 5/Record_/lec 5 robotic.aac"
+      ],
+      "tags": [
+        "sensors",
+        "transducer",
+        "proximity",
+        "limit switch",
+        "SPDT",
+        "debounce",
+        "potentiometer",
+        "LVDT",
+        "resolver",
+        "encoder",
+        "Gray code",
+        "XOR",
+        "quadrature",
+        "HCTL-2016"
+      ],
+      "blocks": [
+        {
+          "title": "1. Sensors vs. Transducers & Proximity / Limit Switches",
+          "titleAr": "1. الفرق بين Sensor و Transducer + حساسات القرب ومفاتيح النهاية",
+          "en": "A <strong>Sensor</strong> detects a physical quantity (position, speed, force, strain, temp) and produces a usable electrical signal. A <strong>Transducer</strong> is the active sensing element inside the sensor that converts energy from one physical form to another.",
+          "ar": "<strong>الحساس (Sensor)</strong> هو النظام الكامل اللي بيقيس الكمية الفيزيائية ويطلع إشارة مناسبة للمعالج، أما الـ <strong>Transducer</strong> فهو العنصر النشط الداخلي اللي بيحوّل الطاقة الفيزيائية لإشارة كهربية.",
+          "points": [
+            {
+              "head": "Photoemitter-Detector Proximity Modes (3 Types)",
+              "en": "• <strong>Opposed Mode:</strong> Emitter and detector face each other; object <em>interrupts</em> the beam.<br>• <strong>Retroreflective Mode:</strong> Emitter &amp; detector in one housing facing a reflector; object <em>interrupts</em> beam.<br>• <strong>Proximity (Diffuse) Mode:</strong> Emitter &amp; detector in one housing; object itself <em>reflects</em> light back.",
+              "ar": "• <strong>Opposed</strong>: المرسل والمستقبل قصاد بعض والجسم بيقطع الشعاع.<br>• <strong>Retroreflective</strong>: المرسل والمستقبل في نفس العلبة وفي عاكس قصادهم والجسم بيقطع الشعاع.<br>• <strong>Diffuse (Proximity)</strong>: المرسل والمستقبل مع بعض والشعاع بيخبط في الجسم نفسه ويرتد للمستقبل."
+            },
+            {
+              "head": "Limit Switches & Switch Bounce",
+              "en": "<strong>Pole (P)</strong> = moving contact; <strong>Throw (T)</strong> = fixed contact terminal; <strong>NO</strong> = Normally Open, <strong>NC</strong> = Normally Closed (e.g., SPST, SPDT — two SPDT switches make a household 3-way stair light!). Mechanical switches suffer from rapid <strong>Switch Bounce</strong> on open/close and MUST be <strong>debounced</strong> in hardware or software.",
+              "ar": "المفاتيح الميكانيكية (SPST, SPDT) بتعاني من اهتزاز كهربائي سريع لحظة الضغط اسمه <strong>Switch Bounce</strong> بيخلي المعالج يقرأ الضغطة الواحدة كذا مرة، فلازم نعمله <strong>Debouncing</strong> بالهاردوير أو السوفتوير."
+            }
+          ]
+        },
+        {
+          "title": "2. Potentiometer, LVDT & Resolver",
+          "titleAr": "2. المقاومة المتغيرة (Potentiometer) والـ LVDT والـ Resolver",
+          "en": "A <strong>Potentiometer</strong> acts as a cheap analog voltage divider whose output voltage varies linearly with wiper angle/position. For much higher accuracy and temperature stability, we use an <strong>LVDT</strong>:",
+          "ar": "البوتنشيوميتر بسيط ورخيص كـ Voltage Divider، لكن لو عايزين دقة عالية وتأثر قليل بالحرارة بنستخدم الـ <strong>LVDT</strong>:",
+          "points": [
+            {
+              "head": "LVDT (Linear Variable Differential Transformer)",
+              "en": "• <strong>Structure:</strong> 1 AC-excited primary winding + 2 secondary windings wired in <strong>series-opposing</strong> + movable iron core.<br>• <strong>At Null (Center):</strong> Both secondaries have equal amplitude and 180° opposite phase → cancel out (<code>V<sub>out</sub> = 0</code>).<br>• <strong>Displacement:</strong> Amplitude grows linearly with distance; moving left vs. right causes a <strong>180° phase reversal</strong>.<br>• <strong>Demodulation + RC LPF:</strong> A diode-bridge demodulator converts phase into <strong>+ or − DC sign</strong> (gives magnitude + direction), smoothed by an RC low-pass filter.<br>• <strong>Design Rule:</strong> Excitation frequency <code>f<sub>ex</sub> ≥ 10 × f<sub>core,max</sub></code>.<br>• <strong>Pros/Cons:</strong> High accuracy, strong signal, low temp sensitivity; limited stroke &amp; limited frequency response (core inertia + LPF).",
+              "ar": "• <strong>التركيب:</strong> ملف ابتدائي عليه جهد AC + ملفين ثانويين متوصلين <strong>عكس بعض (Series-Opposing)</strong> + قلب حديدي متحرك.<br>• <strong>عند المنتصف (Null):</strong> الجهدين متساويين ومعكوسين فيلغوا بعض ويبقى الخرج = 0.<br>• <strong>عند الحركة:</strong> سعة الخرج تزيد طردياً مع المسافة، والاتجاه (يمين ولا شمال) بيتعرف من <strong>انقلاب الطور 180°</strong>.<br>• <strong>الـ Demodulator وفلتر RC:</strong> قنطرة الدايود بتحوّل الطور لإشارة موجبة أو سالبة، والفلتر بينعّمها لإشارة DC. <strong>شرط التصميم:</strong> تردد الإثارة لا يقل عن <strong>10 أضعاف</strong> أقصى تردد لحركة القلب.<br>• <strong>الـ Resolver:</strong> هو النسخة الدورانية من LVDT، بملفين ثانويين بينهم زاوية 90° بيطلعوا إشارات تتناسب مع <code>sin θ</code> و <code>cos θ</code>."
+            }
+          ]
+        },
+        {
+          "title": "3. Digital Optical Encoders: Absolute (Gray Code) vs. Incremental (Quadrature)",
+          "titleAr": "3. الإنكودر الضوئي الرقمي: المطلق (Gray Code) مقابل التزايدي (Quadrature)",
+          "en": "Optical encoders convert rotary/linear motion into digital pulses using a patterned code disk between LEDs and photodetectors.",
+          "ar": "الإنكودر الضوئي بيحوّل حركة المحور لنبضات رقمية مباشرة للمعالج، وبينقسم لنوعين رئيسيين لازم تفرق بينهم كويس جداً:",
+          "formulas": [
+            {
+              "label": "Absolute Encoder Resolution & Gray-to-Binary XOR Equations (Eq. 9.1)",
+              "html": "Resolution = <span class=\"frac\"><span class=\"num\">360°</span><span class=\"den\">2<sup>N</sup></span></span> &nbsp;(e.g., N=4 → 22.5° ; N=8 → 1.406°)<br><b>Gray-to-Binary Conversion (MSB identical, cascade XOR):</b><br>B<sub>3</sub> = G<sub>3</sub> ,&nbsp; B<sub>2</sub> = B<sub>3</sub> ⊕ G<sub>2</sub> ,&nbsp; B<sub>1</sub> = B<sub>2</sub> ⊕ G<sub>1</sub> ,&nbsp; B<sub>0</sub> = B<sub>1</sub> ⊕ G<sub>0</sub> &nbsp;&nbsp;(General: B<sub>i</sub> = B<sub>i+1</sub> ⊕ G<sub>i</sub>)",
+              "ar": "<strong>ليه بنستخدم Gray Code بدل Binary العادي؟</strong> لأن في الباينري العادي ممكن الـ 4 بتات يتغيروا مع بعض (مثلاً من <code>0111</code> لـ <code>1000</code> أو <code>1111</code> لـ <code>0000</code>)، فأي انحراف بسيط يعمل خطأ يوصل لـ 15 خطوة! أما في <strong>Gray Code</strong> فبت واحد فقط بيتغير في كل خطوة، فأقصى خطأ محتمل هو <strong>1 count فقط</strong>!"
+            }
+          ],
+          "table": {
+            "headers": [
+              "Feature",
+              "Absolute Encoder (المطلق)",
+              "Incremental / Relative Encoder (التزايدي)"
+            ],
+            "rows": [
+              [
+                "Output",
+                "Unique N-bit word for every angle (Gray code).",
+                "Pulse trains on Channels A &amp; B (90° = ¼ cycle apart) + optional Index Z (1 pulse/rev)."
+              ],
+              [
+                "Power Loss",
+                "<strong>Retains exact position</strong> immediately on power-up!",
+                "Loses position on power-off → needs <strong>homing with limit switch</strong>."
+              ],
+              [
+                "Cost &amp; Resolution",
+                "More expensive, more tracks (N tracks).",
+                "Cheaper, higher resolution per dollar (only 1 track + 2 offset sensors)."
+              ],
+              [
+                "Direction &amp; Jitter",
+                "Read directly from successive codes.",
+                "Phase lead/lag of A &amp; B detects CW/CCW and gives <strong>zero net error under jitter</strong>."
+              ],
+              [
+                "Decoding Modes",
+                "XOR Gray-to-Binary circuit (Eq. 9.1).",
+                "<strong>1X</strong> (1 edge), <strong>2X</strong> (2 edges), <strong>4X</strong> (all rising &amp; falling edges of A &amp; B). IC: <code>HP HCTL-2016</code>."
+              ]
+            ]
+          },
+          "points": [
+            {
+              "head": "1X Quadrature Direction Rule & Threaded Design Example C.4",
+              "en": "• <strong>1X Direction Rule:</strong> Falling edge of A while B = 1 ⇒ <strong>CW</strong>; Falling edge of B while A = 1 ⇒ <strong>CCW</strong> (implemented using 2 D flip-flops + up/down counter).<br>• <strong>Design Example C.4:</strong> Uses Master PIC + Slave <strong>PIC16F84</strong> + <strong>HCTL-2016</strong> 16-bit quadrature decoder IC. Slave latches counter via active-low <code>OE</code>, toggles <code>SEL</code> (0 = high byte, 1 = low byte) to read 16 bits over 8-bit <code>PORTB</code>, and transmits at 9600 baud via <code>SEROUT</code>.",
+              "ar": "• في فك التشفير <strong>1X</strong>: لو الحافة الهابطة لـ A جت و B=1 يبقى دوران مع عقارب الساعة (CW)، ولو الحافة الهابطة لـ B جت و A=1 يبقى عكس عقارب الساعة (CCW). وميزة وجود قناتين (A و B) إنه لو المحور اهتز في مكانه (Jitter) بيعمل نبضة CW ونبضة CCW فيلغوا بعض وما يحصلش خطأ تراكمي."
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح LVDT Sensor بالعربي (التركيب ونظرية العمل)",
+          "note": "شرح مبسط لعمل محول الإزاحة الخطي LVDT",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+LVDT+sensor+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح Rotary Encoder (Absolute vs Incremental & Gray Code) بالعربي",
+          "note": "الفرق بين الإنكودر المطلق والتزايدي وكود جراي",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+rotary+encoder+absolute+incremental+gray+code+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "How LVDT Sensors Work — Demodulation & Phase Shift",
+          "note": "Visual animation of LVDT null position and output",
+          "url": "https://www.youtube.com/results?search_query=LVDT+working+principle+demodulation+animation"
+        },
+        {
+          "lang": "EN",
+          "title": "Optical Encoders: Absolute Gray Code vs Incremental Quadrature (1X/4X)",
+          "note": "Clear engineering breakdown of encoder decoding",
+          "url": "https://www.youtube.com/results?search_query=optical+encoder+absolute+gray+code+incremental+quadrature+4x+decoding"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "In an LVDT, what is the recommended minimum primary excitation frequency relative to the maximum frequency of core motion?",
+          "qAr": "في حساس الـ LVDT، ما هو الحد الأدنى الموصى به لتردد الإثارة بالنسبة لأقصى تردد لحركة القلب؟",
+          "options": [
+            "Equal (1×)",
+            "At least 2×",
+            "At least 10×",
+            "At least 100×"
+          ],
+          "correct": 2,
+          "expEn": "The primary excitation frequency should be at least 10 times the maximum expected frequency of core motion (f_ex ≥ 10 f_core,max) so the LPF can cleanly separate carrier ripples from motion.",
+          "expAr": "يجب أن يكون تردد الإثارة أكبر من أو يساوي 10 أضعاف أقصى تردد لحركة القلب الحديدي حتى يستطيع فلتر RC فصل الإشارة بنجاح."
+        },
+        {
+          "q": "What is the angular resolution of an 8-bit absolute optical encoder?",
+          "qAr": "ما هي دقة التمييز الزاوي (Angular Resolution) لإنكودر مطلق 8-bit؟",
+          "options": [
+            "45°",
+            "22.5°",
+            "1.406°",
+            "0.35°"
+          ],
+          "correct": 2,
+          "expEn": "Resolution = 360° / 2^N = 360° / 2^8 = 360° / 256 = 1.40625°.",
+          "expAr": "القانون هو 360° / 2^N = 360 / 256 = 1.406 درجة."
+        },
+        {
+          "q": "Convert the 4-bit Gray code G = 1101 to Natural Binary using B_i = B_{i+1} ⊕ G_i.",
+          "qAr": "حوّل كود جراي رباعي البت G = 1101 إلى ثنائي طبيعي (Natural Binary):",
+          "options": [
+            "1001 (Decimal 9)",
+            "1101 (Decimal 13)",
+            "1010 (Decimal 10)",
+            "1110 (Decimal 14)"
+          ],
+          "correct": 0,
+          "expEn": "B3 = G3 = 1; B2 = 1 ⊕ 1 = 0; B1 = 0 ⊕ 0 = 0; B0 = 0 ⊕ 1 = 1 → Binary = 1001 (= 9, matches Table 9.1!).",
+          "expAr": "ننزل أول بت B3=1، ثم نعمل XOR متتالي: 1⊕1=0، 0⊕0=0، 0⊕1=1، الناتج 1001 (رقم 9)."
+        },
+        {
+          "q": "Why is Gray code used instead of Natural Binary on absolute encoder code disks?",
+          "qAr": "لماذا يُستخدم كود جراي (Gray Code) بدلاً من الثنائي الطبيعي في أقراص الإنكودر المطلق؟",
+          "options": [
+            "It requires fewer tracks",
+            "Only ONE bit changes between adjacent sectors, limiting max transition error to 1 count",
+            "It needs no photodetectors",
+            "It outputs analog voltage"
+          ],
+          "correct": 1,
+          "expEn": "In Natural Binary, multiple bits flip simultaneously (e.g. 0111→1000), risking huge misalignment errors. Gray code changes only 1 bit per step.",
+          "expAr": "لأن في كود جراي بت واحد فقط يتغير بين كل قطاعين متجاورين، مما يحصر أقصى خطأ قراءة عند الحافة في خطوة واحدة فقط (1 count)."
+        },
+        {
+          "q": "In an incremental quadrature encoder, what is the phase shift between Channel A and Channel B, and how much resolution does 4X decoding provide?",
+          "qAr": "ما فرق الطور بين القناة A والقناة B في الإنكودر التزايدي، وما فائدة فك التشفير 4X؟",
+          "options": [
+            "180° (½ cycle); 2× pulses",
+            "90° (¼ cycle); 4 pulses per cycle (every rising & falling edge of A and B)",
+            "45°; 8 pulses per cycle",
+            "0°; same pulses"
+          ],
+          "correct": 1,
+          "expEn": "Channels A and B are 90° (¼ cycle) out of phase. 4X decoding triggers on every positive and negative edge of both A and B, quadrupling effective resolution.",
+          "expAr": "فرق الطور ربع دورة (90°)، وفك التشفير 4X يعدّ كل حافة صاعدة وهابطة في القناتين A و B معاً فيضاعف الدقة 4 مرات."
+        },
+        {
+          "q": "What happens to an incremental encoder vs. an absolute encoder after a power outage on a robot arm?",
+          "qAr": "ما الفرق بين الإنكودر التزايدي والمطلق عند انقطاع الكهرباء وعودتها لذراع روبوت؟",
+          "options": [
+            "Both retain exact position",
+            "Absolute retains exact position; incremental loses position and must run a homing routine with limit switches",
+            "Incremental retains position; absolute must be homed",
+            "Both lose position permanently"
+          ],
+          "correct": 1,
+          "expEn": "Absolute encoders immediately output the unique angle code on power-up; incremental encoders only count relative pulses and must return to a known home switch.",
+          "expAr": "الإنكودر المطلق يعرف مكانه فوراً عند عودة الكهرباء، أما التزايدي فينسى موقعه ويحتاج يرجع لنقطة البداية (Homing) باستخدام Limit Switch."
+        }
+      ]
+    },
+    {
+      "id": "lec6",
+      "kind": "lecture",
+      "badge": "Lecture 6 · Ch. 9 Part 2",
+      "shortTitle": "Lec 6: Sensors II (Strain & Bridge)",
+      "shortTitleAr": "م6: الحساسات 2 (الإنفعال وقنطرة ويتستون)",
+      "title": "Lecture 6: Robot Sensors II — Strain Gages, Gage Factor, Wheatstone Bridge & Stress States (Rosettes)",
+      "titleAr": "المحاضرة السادسة: حساسات الإجهاد والإنفعال (Strain Gages)، قنطرة ويتستون، تعويض الحرارة، والـ Rosettes",
+      "summary": "Bonded metal foil strain gage construction & derivation (Poisson's ratio + piezoresistive effect), Gage Factor F, Wheatstone bridge (static balanced vs dynamic unbalanced), 3-wire lead & dummy-gage temperature compensation, uniaxial/biaxial pressure vessels, and 45° rectangular rosettes.",
+      "summaryAr": "مقياس الإنفعال المعدني واشتقاق معادلة تغير المقاومة ومعامل القياس F، قنطرة ويتستون (المتزنة وغير المتزنة)، تعويض الأسلاك (3-Wire) وتعويض الحرارة بالـ Dummy Gage، وحساب الإجهادات أحادية وثنائية المحور ووردة الإنفعال 45°.",
+      "sources": [
+        "Lecture 6/PDF/Chapter 9 - Part 2.pdf (Alciatore & Histand pp. 391–402)",
+        "Lecture 6/Record_/Lecture 6 Robotics.aac"
+      ],
+      "tags": [
+        "strain gage",
+        "constantan",
+        "polyimide",
+        "Poisson",
+        "piezoresistive",
+        "gage factor",
+        "Wheatstone bridge",
+        "dummy gage",
+        "3-wire",
+        "pressure vessel",
+        "rosette"
+      ],
+      "blocks": [
+        {
+          "title": "1. Electrical Resistance Strain Gage & Gage Factor (F)",
+          "titleAr": "1. مقياس الإنفعال الكهربي (Strain Gage) ومعامل القياس F",
+          "en": "A <strong>bonded metal foil strain gage</strong> consists of a thin metallic foil grid (usually <strong>constantan</strong>) deposited on a thin insulating <strong>polyimide</strong> backing (typical length 5–15 mm), adhesively bonded with epoxy/cyanoacrylate. Strain gages measure stress directly and <strong>force (load cells), pressure (diaphragms), and temperature</strong> indirectly.",
+          "ar": "مقياس الإنفعال عبارة عن شريحة معدنية رقيقة جداً (غالباً من سبيكة Constantan) على قاعدة بلاستيكية عازلة (Polyimide) بتتلزق على الجسم المراد قياسه. لما الجسم يتشد أو ينضغط، طول السلك ومساحة مقطعه ومقاومته النوعية بتتغير، فبتتغير مقاومته الكهربية <code>ΔR</code>.",
+          "formulas": [
+            {
+              "label": "Strain Gage Derivation & Gage Factor (Eqs. 9.2–9.13)",
+              "html": "R = <span class=\"frac\"><span class=\"num\">ρ L</span><span class=\"den\">A</span></span> &nbsp;⇒&nbsp; <span class=\"frac\"><span class=\"num\">dR/R</span><span class=\"den\">ε<sub>axial</sub></span></span> = <b>1</b> (length) + <b>2ν</b> (area/Poisson) + <span class=\"frac\"><span class=\"num\">dρ/ρ</span><span class=\"den\">ε<sub>axial</sub></span></span> (piezoresistive) = <b>F</b><br><br><b>Gage Factor:</b> &nbsp; F = <span class=\"frac\"><span class=\"num\">ΔR / R</span><span class=\"den\">ε<sub>axial</sub></span></span> &nbsp;⟺&nbsp; <b>ΔR = R · F · ε</b><br>Typical metal foil values: <b>F ≈ 2.0</b> (80% geometry 1+2ν ≈ 1.6, 20% piezoresistive ≈ 0.4), &nbsp; <b>R ≈ 120 Ω</b>, &nbsp; transverse sensitivity ≈ 1%.",
+              "ar": "<strong>مثال 9.1 من الكتاب:</strong> لو <code>R = 120 Ω</code> و <code>F = 2.0</code> والإنفعال <code>ε = 100 με = 10⁻⁴</code> ← تغير المقاومة <code>ΔR = 120 × 2.0 × 0.0001 = 0.024 Ω</code>! لاحظ إن التغير صغير جداً، عشان كده محتاجين <strong>قنطرة ويتستون</strong> نقيسه بيها بدقة!"
+            }
+          ]
+        },
+        {
+          "title": "2. Wheatstone Bridge & Temperature / Leadwire Compensation",
+          "titleAr": "2. قنطرة ويتستون (Wheatstone Bridge) وتعويض الحرارة والأسلاك",
+          "en": "Because <code>ΔR</code> is tiny (milliohms), a <strong>Wheatstone bridge</strong> is far superior to a voltage divider: it zeroes easily, provides high sensitivity, and cancels temperature &amp; leadwire errors.",
+          "ar": "قنطرة ويتستون أفضل بكتير من مجزئ الجهد العادي لأنها بتسمح بالتصفير الدقيق، وحساسيتها أعلى، والأهم إنها بتلغي أخطاء الحرارة ومقاومة الأسلاك الطويلة.",
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 700 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Wheatstone Bridge and Gray-to-Binary XOR\">\n  <style>\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:currentColor;stroke-width:2;fill:none}\n    .acc{stroke:#2563eb;stroke-width:2;fill:rgba(37,99,235,.12)}\n    .teal{stroke:#0d9488;stroke-width:2;fill:rgba(13,148,136,.12)}\n  </style>\n  <!-- Wheatstone Bridge -->\n  <g transform=\"translate(20,10)\">\n    <text x=\"145\" y=\"14\" text-anchor=\"middle\" class=\"t\">Wheatstone Bridge (Quarter / Half Bridge)</text>\n    <polygon points=\"145,32 230,95 145,158 60,95\" class=\"ln\"/>\n    <circle cx=\"145\" cy=\"32\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"36\" class=\"s\">+Vex</text>\n    <circle cx=\"145\" cy=\"158\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"164\" class=\"s\">GND</text>\n    <circle cx=\"60\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"42\" y=\"99\" class=\"t\">A</text>\n    <circle cx=\"230\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"242\" y=\"99\" class=\"t\">B</text>\n    <line x1=\"64\" y1=\"95\" x2=\"226\" y2=\"95\" stroke=\"#0d9488\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n    <rect x=\"116\" y=\"82\" width=\"58\" height=\"26\" rx=\"6\" class=\"teal\"/>\n    <text x=\"145\" y=\"99\" text-anchor=\"middle\" class=\"t\">V_out</text>\n    <text x=\"86\" y=\"57\" class=\"t\" style=\"fill:#2563eb\">R1 (Active)</text>\n    <text x=\"195\" y=\"57\" class=\"t\">R2</text>\n    <text x=\"72\" y=\"142\" class=\"t\" style=\"fill:#0d9488\">R4 (Dummy/Pot)</text>\n    <text x=\"198\" y=\"142\" class=\"t\">R3</text>\n  </g>\n  <!-- Servo PWM Waveform -->\n  <g transform=\"translate(355,10)\">\n    <text x=\"165\" y=\"14\" text-anchor=\"middle\" class=\"t\">50 Hz Servo PWM Signal (T = 20 ms)</text>\n    <line x1=\"20\" y1=\"65\" x2=\"315\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,65 L40,65 L40,32 L72,32 L72,65 L260,65 L260,32 L292,32 L292,65 L315,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n    <text x=\"56\" y=\"27\" text-anchor=\"middle\" class=\"s\" style=\"fill:#2563eb\">1.0 ms → 0° (5%)</text>\n    <line x1=\"20\" y1=\"115\" x2=\"315\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,115 L40,115 L40,82 L88,82 L88,115 L260,115 L260,82 L308,82 L308,115 L315,115\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2.4\"/>\n    <text x=\"70\" y=\"77\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488\">1.5 ms → 90° (7.5%)</text>\n    <line x1=\"20\" y1=\"165\" x2=\"315\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,165 L40,165 L40,132 L104,132 L104,165 L260,165 L260,132 L315,132\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.4\"/>\n    <text x=\"76\" y=\"127\" text-anchor=\"middle\" class=\"s\" style=\"fill:#d97706\">2.0 ms → 180° (10%)</text>\n    <text x=\"168\" y=\"180\" text-anchor=\"middle\" class=\"s\">Period T = 20 ms (Frequency f = 50 Hz)</text>\n  </g>\n</svg>",
+            "caption": "Left: Wheatstone bridge (R1 active gage, R4 pot or temperature-compensating dummy gage). Right: 50 Hz Servo PWM reference (used in Lab 8)."
+          },
+          "formulas": [
+            {
+              "label": "Static Balanced vs. Dynamic Unbalanced Wheatstone Bridge (Eqs. 9.17–9.22)",
+              "html": "<b>Static Balance (V<sub>out</sub> = 0):</b> &nbsp; <span class=\"frac\"><span class=\"num\">R<sub>1</sub></span><span class=\"den\">R<sub>4</sub></span></span> = <span class=\"frac\"><span class=\"num\">R<sub>2</sub></span><span class=\"den\">R<sub>3</sub></span></span> &nbsp;⇒&nbsp; R<sub>1</sub> = <span class=\"frac\"><span class=\"num\">R<sub>4</sub> R<sub>2</sub></span><span class=\"den\">R<sub>3</sub></span></span> &nbsp;(independent of V<sub>ex</sub>!)<br><br><b>Dynamic Unbalanced Mode:</b> &nbsp; V<sub>out</sub> = V<sub>ex</sub> (<span class=\"frac\"><span class=\"num\">R<sub>1</sub></span><span class=\"den\">R<sub>1</sub> + R<sub>4</sub></span></span> − <span class=\"frac\"><span class=\"num\">R<sub>2</sub></span><span class=\"den\">R<sub>2</sub> + R<sub>3</sub></span></span>) &nbsp;&nbsp;|&nbsp;&nbsp; <span class=\"frac\"><span class=\"num\">ΔV<sub>out</sub></span><span class=\"den\">V<sub>ex</sub></span></span> = <span class=\"frac\"><span class=\"num\">R<sub>1</sub> + ΔR<sub>1</sub></span><span class=\"den\">R<sub>1</sub> + ΔR<sub>1</sub> + R<sub>4</sub></span></span> − <span class=\"frac\"><span class=\"num\">R<sub>2</sub></span><span class=\"den\">R<sub>2</sub> + R<sub>3</sub></span></span>",
+              "ar": "في الوضع الساكن المتزن (Balance) القيمة لا تعتمد على جهد التغذية <code>V<sub>ex</sub></code>. أما في الوضع الديناميكي غير المتزن بنقيس الجهد <code>ΔV<sub>out</sub></code> بعد تكبيره بمكبر تفاضلي عالي المعاوقة. ملحوظة: لو زوّدنا <code>V<sub>ex</sub></code> زيادة عن اللزوم بيحصل تسخين ذاتي (Self-heating <code>I²R</code>) يبوّظ القراءة!"
+            }
+          ],
+          "points": [
+            {
+              "head": "3-Wire Lead Compensation (Quarter Bridge) & Dummy Gage (Half Bridge)",
+              "en": "• <strong>3-Wire Quarter Bridge:</strong> Moves one leadwire resistance <code>R'</code> into leg <code>R<sub>1</sub></code> and an identical <code>R'</code> into adjacent leg <code>R<sub>4</sub></code> so thermal leadwire changes cancel out (3rd wire goes to high-Z voltmeter).<br>• <strong>Dummy Gage Temperature Compensation (Half Bridge):</strong> Mount an identical unloaded <strong>dummy gage</strong> on an unstressed piece of the same material at the same temperature and wire it in the <strong>adjacent leg (R<sub>4</sub>)</strong> → thermal drift cancels out completely!",
+              "ar": "• <strong>توصيل الـ 3 أسلاك (3-Wire):</strong> بيحط سلك في فرع <code>R<sub>1</sub></code> وسلك مماثل في الفرع المجاور <code>R<sub>4</sub></code> فيلغوا تأثير تغير حرارة الأسلاك.<br>• <strong>الـ Dummy Gage (Half-Bridge):</strong> بنلزق حساس تاني مطابق على قطعة غير محمّلة من نفس المادة وفي نفس الحرارة ونوصله في الفرع المجاور <code>R<sub>4</sub></code>، فأي تغير حراري يحصل في الاتنين زي بعض ويلغي نفسه ويفضل الإنفعال الميكانيكي فقط!"
+            }
+          ]
+        },
+        {
+          "title": "3. Measuring Stress States: Uniaxial, Biaxial (Pressure Vessel) & 45° Rosette",
+          "titleAr": "3. قياس حالات الإجهاد المختلفة: أحادي، ثنائي (أوعية الضغط)، ووردة الإنفعال 45°",
+          "en": "Depending on whether the stress direction is known or unknown, we use 1, 2, or 3 strain gages:",
+          "ar": "عدد المقاييس المطلوبة بيعتمد على معرفتك باتجاهات الإجهاد الرئيسية (Principal Axes):",
+          "formulas": [
+            {
+              "label": "1) Uniaxial (1 Gage) & 2) Biaxial / Thin-Walled Pressure Vessel (2 Gages, t/r < 1/10)",
+              "html": "<b>Uniaxial:</b> σ<sub>x</sub> = E ε<sub>x</sub> ,&nbsp; Force P = A E ε<sub>x</sub><br><b>Biaxial (2 orthogonal gages):</b> σ<sub>x</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">1 − ν²</span></span>(ε<sub>x</sub> + ν ε<sub>y</sub>) ,&nbsp; σ<sub>y</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">1 − ν²</span></span>(ε<sub>y</sub> + ν ε<sub>x</sub>)<br><b>Cylindrical Pressure Vessel:</b> σ<sub>hoop</sub> = <span class=\"frac\"><span class=\"num\">p r</span><span class=\"den\">t</span></span> ,&nbsp; σ<sub>axial</sub> = <span class=\"frac\"><span class=\"num\">p r</span><span class=\"den\">2 t</span></span> &nbsp;⇒&nbsp; p = <span class=\"frac\"><span class=\"num\">t E</span><span class=\"den\">r(1 − ν²)</span></span>(ε<sub>x</sub> + ν ε<sub>y</sub>)",
+              "ar": "في أوعية الضغط الأسطوانية رقيقة الجدران (<code>t/r &lt; 1/10</code>)، الإجهاد المحيطي (Hoop) ضعف الإجهاد الطولي (Axial)، وبقياس <code>ε<sub>x</sub></code> و <code>ε<sub>y</sub></code> نقدر نحسب الضغط الداخلي <code>p</code> بدقة."
+            },
+            {
+              "label": "3) Rectangular 45° Strain Gage Rosette (3 Gages, Unknown Principal Axes — Eqs. 9.34–9.36)",
+              "html": "σ<sub>max,min</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2</span></span> [ <span class=\"frac\"><span class=\"num\">ε<sub>a</sub> + ε<sub>c</sub></span><span class=\"den\">1 − ν</span></span> ± <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1 + ν</span></span> √(2(ε<sub>a</sub> − ε<sub>b</sub>)² + 2(ε<sub>b</sub> − ε<sub>c</sub>)²) ]<br>τ<sub>max</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2(1 + ν)</span></span> √(2(ε<sub>a</sub> − ε<sub>b</sub>)² + 2(ε<sub>b</sub> − ε<sub>c</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; tan(2θ<sub>p</sub>) = <span class=\"frac\"><span class=\"num\">2ε<sub>b</sub> − ε<sub>a</sub> − ε<sub>c</sub></span><span class=\"den\">ε<sub>a</sub> − ε<sub>c</sub></span></span>",
+              "ar": "لو اتجاهات الإجهاد الرئيسية غير معروفة، لازم نستخدم <strong>3 مقاييس</strong> مع بعض على شكل وردة بزاوية 45° (Rectangular Rosette) عشان نحسب أقصى وأقل إجهاد رئيسي وأقصى إجهاد قص والزاوية <code>θ<sub>p</sub></code>."
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Strain Gauge وقنطرة ويتستون (Wheatstone Bridge) بالعربي",
+          "note": "شرح مبسط لمعامل القياس وتوصيل Quarter و Half Bridge",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+strain+gauge+wheatstone+bridge+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح Strain Gage Rosette وحساب Principal Stresses بالعربي",
+          "note": "حل مسائل على وردة الإنفعال 45 درجة",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+strain+gauge+rosette+principal+stress+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "How Strain Gauges & Wheatstone Bridges Work (Dummy Gauge & 3-Wire)",
+          "note": "Visual engineering guide to temperature & lead compensation",
+          "url": "https://www.youtube.com/results?search_query=strain+gauge+wheatstone+bridge+quarter+half+full+bridge+dummy+gauge"
+        },
+        {
+          "lang": "EN",
+          "title": "Strain Gauge Rosette Equations Explained",
+          "note": "Worked examples of 45-degree rectangular rosettes",
+          "url": "https://www.youtube.com/results?search_query=rectangular+strain+gauge+rosette+principal+stress+example"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A bonded metal foil strain gage has R = 120 Ω and Gage Factor F = 2.0. What is ΔR when subjected to a strain of 100 με (10⁻⁴)?",
+          "qAr": "مقياس إنفعال مقاومته 120 أوم ومعامل القياس F = 2.0، كم يكون التغير ΔR عند إنفعال 100 ميكروسترين؟",
+          "options": [
+            "0.24 Ω",
+            "0.024 Ω",
+            "2.4 Ω",
+            "0.0024 Ω"
+          ],
+          "correct": 1,
+          "expEn": "ΔR = R · F · ε = 120 × 2.0 × (100 × 10⁻⁶) = 0.024 Ω (Textbook Example 9.1).",
+          "expAr": "بالتعويض المباشر: ΔR = 120 × 2.0 × 0.0001 = 0.024 أوم (مثال 9.1 في الكتاب)."
+        },
+        {
+          "q": "In the Gage Factor equation F = 1 + 2ν + (dρ/ρ)/ε, for a typical metal (F = 2.0, ν = 0.3), what fraction comes from geometry vs. the piezoresistive effect?",
+          "qAr": "لمعدن عادي (F = 2.0, ν = 0.3)، ما هي نسبة تأثير تغير الأبعاد الهندسية مقابل التأثير البيزومقاومي؟",
+          "options": [
+            "50% geometry, 50% piezoresistive",
+            "80% geometry (1.6), 20% piezoresistive (0.4)",
+            "20% geometry, 80% piezoresistive",
+            "100% geometry, 0% piezoresistive"
+          ],
+          "correct": 1,
+          "expEn": "1 + 2(0.3) = 1.6 out of 2.0 = 80% geometric change; remaining 0.4 out of 2.0 = 20% piezoresistive effect (Class Discussion Item 9.8).",
+          "expAr": "الجزء الهندسي 1 + 2(0.3) = 1.6 يمثل 80% من F، والجزء البيزومقاومي المتبقي 0.4 يمثل 20%."
+        },
+        {
+          "q": "How is a dummy strain gage wired in a Wheatstone bridge to cancel temperature errors?",
+          "qAr": "أين يُوصل مقياس الإنفعال الوهمي (Dummy Gage) في قنطرة ويتستون لإلغاء أخطاء الحرارة؟",
+          "options": [
+            "In series with the excitation voltage",
+            "In an adjacent bridge leg, bonded to an unloaded sample of the same material at the same temperature",
+            "In the opposite diagonal leg on a heated block",
+            "Replaced by a capacitor"
+          ],
+          "correct": 1,
+          "expEn": "Placing an unloaded identical dummy gage in the adjacent leg (e.g., R4 next to active R1) ensures equal thermal ΔR shifts in both legs cancel out in V_out.",
+          "expAr": "يُلصق على عينة غير محمّلة من نفس المادة في نفس الحرارة ويُوصل في الفرع المجاور (R4) حتى تتلاشى التغيرات الحرارية المتساوية."
+        },
+        {
+          "q": "Why should the excitation voltage V_ex of a strain-gage Wheatstone bridge NOT be made arbitrarily high?",
+          "qAr": "لماذا لا يجب رفع جهد التغذية V_ex لقنطرة ويتستون بشكل مبالغ فيه؟",
+          "options": [
+            "It lowers the output voltage",
+            "It causes I²R self-heating of the strain gage, introducing thermal drift or damage",
+            "It changes Poisson's ratio",
+            "It turns the bridge into AC"
+          ],
+          "correct": 1,
+          "expEn": "Excessive V_ex increases current through the small foil gage, causing I²R self-heating error (Class Discussion Item 9.9).",
+          "expAr": "رفع الجهد زيادة يسبب تسخين ذاتي (I²R) للشريحة الدقيقة مما يؤدي لانحراف القراءة أو تلف الحساس."
+        },
+        {
+          "q": "How many strain gages (and at what angles) are in a standard rectangular strain gage rosette used when principal stress axes are UNKNOWN?",
+          "qAr": "كم عدد مقاييس الإنفعال في الـ Rectangular Rosette المستخدمة عند عدم معرفة اتجاهات الإجهاد الرئيسية؟",
+          "options": [
+            "1 gage at 0°",
+            "2 gages at 90°",
+            "3 gages spaced 45° apart (0°, 45°, 90°)",
+            "4 gages at 30°"
+          ],
+          "correct": 2,
+          "expEn": "A general planar stress state with unknown principal axes requires 3 strain measurements (ε_a, ε_b, ε_c), typically in a 45° rectangular rosette.",
+          "expAr": "تتطلب 3 مقاييس بزاوية 45° بين كل مقياس وآخر (0° و 45° و 90°) لتحديد الإجهادات الرئيسية وزاويتها."
+        },
+        {
+          "q": "In a thin-walled cylindrical pressure vessel (t/r < 1/10), how does hoop stress σ_x compare to axial stress σ_y?",
+          "qAr": "في وعاء ضغط أسطواني رقيق الجدار، ما العلاقة بين الإجهاد المحيطي (Hoop) والإجهاد الطولي (Axial)؟",
+          "options": [
+            "σ_x = σ_y",
+            "σ_x = 2 σ_y (pr/t vs pr/2t)",
+            "σ_x = 0.5 σ_y",
+            "σ_x = 4 σ_y"
+          ],
+          "correct": 1,
+          "expEn": "Hoop stress σ_x = pr/t is exactly twice the axial stress σ_y = pr/(2t) (Eq. 9.31).",
+          "expAr": "الإجهاد المحيطي (pr/t) يساوي ضعف الإجهاد الطولي (pr/2t)."
+        }
+      ]
+    },
+    {
+      "id": "lec7",
+      "kind": "lecture",
+      "badge": "Lecture 7 · Ch. 2 (L05)",
+      "shortTitle": "Lec 7: D-H Representation",
+      "shortTitleAr": "م7: تمثيل دينافيت-هارتنبرج (D-H)",
+      "title": "Lecture 7: Denavit–Hartenberg (D-H) Representation, 4 Steps, Parameters & General Matrix",
+      "titleAr": "المحاضرة السابعة: طريقة دينافيت-هارتنبرج (D-H) — الخطوات الأربع، المعاملات الأربع، ومصفوفة التحويل العامة",
+      "summary": "The universal Denavit–Hartenberg modeling method: 4 frame-assignment steps, 4 line-pair cases for X-axes, exact definitions of (θ, d, a, α), general matrix A_{n+1}, 8 golden rules, and 2R / 3R / 6R worked examples.",
+      "summaryAr": "الطريقة القياسية لنمذجة أي روبوت (D-H): الخطوات الأربع لتوزيع المحاور، حالات الخطوط الأربعة في الفراغ لتحديد محور X، تعريف المعاملات (θ, d, a, α)، مصفوفة A_{n+1}، القواعد الثمانية المهمة، وأمثلة محلولة.",
+      "sources": [
+        "Lecture 7/PDF/FEE-Robotics-2021-L05.pdf",
+        "Lecture 7/Record_/Lecture 7 Robotics D-H.aac",
+        "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.12)",
+        "ch.2(روبوتات صناعيه1).pdf (pp. 8–11)"
+      ],
+      "tags": [
+        "D-H",
+        "Denavit-Hartenberg",
+        "common normal",
+        "theta",
+        "d",
+        "a",
+        "alpha",
+        "A matrix",
+        "skew",
+        "intersecting",
+        "parallel",
+        "forward kinematics"
+      ],
+      "blocks": [
+        {
+          "title": "1. Why D-H? & The 4 Frame-Assignment Steps (🔥 Guaranteed Exam Question!)",
+          "titleAr": "1. لماذا نستخدم طريقة D-H؟ والخطوات الأربع الأساسية (🔥 سؤال مضمون في الامتحان!)",
+          "en": "Special forms (Cartesian, Cylindrical, Spherical) fail whenever a robot has link offsets, joint twists, or articulated chains. The <strong>Denavit–Hartenberg (D-H)</strong> convention systematically models <em>any</em> serial manipulator in <strong>4 steps</strong> (notice you NEVER even need to draw the Y-axis!):",
+          "ar": "طريقة <strong>D-H</strong> هي الطريقة العالمية الموحدة اللي بتشتغل مع أي روبوت مهما كان معقد (SCARA, PUMA, Articulated). السؤال ده جه في <strong>ميدتيرم 2022، فاينل 2022، فاينل 2023، وفاينل 2025</strong>! اتبع الـ 4 خطوات دول بالترتيب:",
+          "points": [
+            {
+              "head": "Step 1: Number the Joints",
+              "en": "Number joints sequentially from the base (<code>0</code> or <code>1</code>) up to the Hand (<code>H</code> or <code>n</code>). In Dr. Tarek's convention, frame <code>0</code> sits at Joint 1 (base), frame <code>1</code> at Joint 2, ..., frame <code>H</code> at the Hand.",
+              "ar": "<strong>الخطوة 1:</strong> رقّم المفاصل بالترتيب من القاعدة (<code>0</code>) لحد اليد (<code>H</code>)."
+            },
+            {
+              "head": "Step 2: Assign Z-Axis for Each Joint",
+              "en": "• <strong>Revolute (R) joint:</strong> <code>Z</code> lies along the <strong>axis of rotation</strong>.<br>• <strong>Prismatic (P) joint:</strong> <code>Z</code> lies along the <strong>direction of linear motion</strong>.<br>• <strong>Hand <code>Z<sub>H</sub></code>:</strong> Arbitrary → choose it parallel/collinear with the previous Z-axis.",
+              "ar": "<strong>الخطوة 2 (تحديد محاور Z):</strong> للمفصل الدوراني ← مع محور الدوران؛ للمفصل الخطي ← مع اتجاه الحركة الخطية؛ ولليد <code>Z<sub>H</sub></code> ← خده موازي لآخر Z قبله عشان تبسط الجدول."
+            },
+            {
+              "head": "Step 3: Determine X-Axis (4 Line-Pair Cases in 3D Space)",
+              "en": "<code>X<sub>n</sub></code> must be the <strong>common normal</strong> (perpendicular) to BOTH <code>Z<sub>n−1</sub></code> and <code>Z<sub>n</sub></code>, pointing from <code>Z<sub>n−1</sub></code> toward <code>Z<sub>n</sub></code>:<br>• <strong>Case 1 — Skew lines:</strong> Unique shortest perpendicular line between them.<br>• <strong>Case 2 — Intersecting lines:</strong> Put <code>X<sub>n</sub></code> at their intersection, perpendicular to their plane (<code>Z<sub>n−1</sub> × Z<sub>n</sub></code>) → here <code>a = 0</code>!<br>• <strong>Case 3 — Parallel lines:</strong> Infinitely many common normals → choose one passing through the previous X-axis / along the physical link.<br>• <strong>Case 4 — Coincident lines:</strong> Infinitely many normals → choose parallel to previous X.<br>• <strong>Base <code>X<sub>0</sub></code>:</strong> Arbitrary ⊥ <code>Z<sub>0</sub></code> → choose parallel to Universe <code>X<sub>u</sub></code>.",
+              "ar": "<strong>الخطوة 3 (تحديد محاور X):</strong> كل <code>X<sub>n</sub></code> لازم يكون <strong>العمودي المشترك (Common Normal)</strong> على <code>Z<sub>n−1</sub></code> و <code>Z<sub>n</sub></code> معاً!<br>• لو المحورين <strong>متخالفين (Skew)</strong>: العمودي المشترك وحيد (أقصر مسافة بينهم).<br>• لو <strong>متقاطعين (Intersecting)</strong>: نرسم X عند نقطة التقاطع عمودي على مستواهم، وهنا <code>a = 0</code>.<br>• لو <strong>متوازيين أو منطبقين</strong>: يوجد عدد لا نهائي، فنختاره موازي لـ X السابق أو مع جسم الذراع.<br>• و<code>X<sub>0</sub></code> نختاره موازي لـ <code>X<sub>u</sub></code>."
+            },
+            {
+              "head": "Step 4: Fill the 4 D-H Parameters Table (n → n+1)",
+              "en": "To move Frame <code>n</code> onto Frame <code>n+1</code> (in EXACT order <code>θ → d → a → α</code>):<br>1. <strong><code>θ</code> (Joint Angle):</strong> Rotate about <code>Z<sub>n</sub></code> so <code>X<sub>n</sub> ∥ X<sub>n+1</sub></code> (<em>variable for R joint</em>).<br>2. <strong><code>d</code> (Link Offset):</strong> Translate along <code>Z<sub>n</sub></code> so <code>X<sub>n</sub></code> coincides with <code>X<sub>n+1</sub></code> (<em>variable for P joint</em>).<br>3. <strong><code>a</code> (Link Length):</strong> Translate along <code>X<sub>n+1</sub></code> so origin <code>O<sub>n</sub></code> coincides with <code>O<sub>n+1</sub></code>.<br>4. <strong><code>α</code> (Link Twist):</strong> Rotate about <code>X<sub>n+1</sub></code> so <code>Z<sub>n</sub></code> coincides with <code>Z<sub>n+1</sub></code>.",
+              "ar": "<strong>الخطوة 4 (ملء جدول D-H من الفريم n للفريم n+1 بالترتيب):</strong><br>1. <strong><code>θ</code></strong>: زاوية الدوران حول <code>Z<sub>n</sub></code> لتوازي <code>X<sub>n</sub></code> مع <code>X<sub>n+1</sub></code> (متغيرة لو المفصل دوراني R).<br>2. <strong><code>d</code></strong>: المسافة على محور <code>Z<sub>n</sub></code> لانطباق خط <code>X<sub>n</sub></code> على <code>X<sub>n+1</sub></code> (متغيرة لو المفصل خطي P).<br>3. <strong><code>a</code></strong>: المسافة على محور <code>X<sub>n+1</sub></code> لانطباق نقطة الأصل <code>O<sub>n</sub></code> على <code>O<sub>n+1</sub></code>.<br>4. <strong><code>α</code></strong>: زاوية الدوران حول <code>X<sub>n+1</sub></code> لانطباق <code>Z<sub>n</sub></code> على <code>Z<sub>n+1</sub></code> (استخدم قاعدة اليد اليمنى لتحديد الإشارة + أو −!)."
+            }
+          ]
+        },
+        {
+          "title": "2. General D-H Transformation Matrix A_{n+1}",
+          "titleAr": "2. مصفوفة التحويل العامة لـ D-H",
+          "en": "Because all four sub-moves are about current local axes, we <strong>post-multiply</strong> them in order <code>θ → d → a → α</code>:",
+          "ar": "لأن الحركات الأربع كلها بالنسبة للمحاور المحلية الحالية، بنضربها من اليمين بالترتيب <code>θ → d → a → α</code> فبتطلع المصفوفة الشهيرة (لازم تحفظها صم!):",
+          "formulas": [
+            {
+              "label": "Standard D-H Matrix A_{n+1} & Total Forward Kinematics",
+              "html": "A<sub>n+1</sub> = Rot(z, θ) · Trans(0, 0, d) · Trans(a, 0, 0) · Rot(x, α) = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ Cα</td><td>Sθ Sα</td><td>a Cθ</td></tr><tr><td>Sθ</td><td>Cθ Cα</td><td>−Cθ Sα</td><td>a Sθ</td></tr><tr><td>0</td><td>Sα</td><td>Cα</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><br><b>Total Robot Matrix:</b> &nbsp; <sup>R</sup>T<sub>H</sub> = A<sub>1</sub> · A<sub>2</sub> · ... · A<sub>n</sub> &nbsp;&nbsp;|&nbsp;&nbsp; <sup>U</sup>T<sub>H</sub> = <sup>U</sup>T<sub>0</sub> · <sup>0</sup>T<sub>H</sub>",
+              "ar": "أول ما تملأ جدول D-H، عوض بصفوف الجدول في المصفوفة دي تحصل على <code>A<sub>1</sub>, A<sub>2</sub>, ...</code> ثم اضربهم بالترتيب تحصل على <code><sup>0</sup>T<sub>H</sub></code>."
+            }
+          ]
+        },
+        {
+          "title": "3. Lecture Worked Examples & The 8 Critical D-H Rules",
+          "titleAr": "3. أمثلة المحاضرة والقواعد الثمانية الذهبية للتحقق من حلك",
+          "en": "Always check your D-H table against these classic rules from Book pp. 75–76:",
+          "ar": "قبل ما تسلم ورقة الامتحان، راجع جدول D-H بتاعك على القواعد الذهبية دي:",
+          "table": {
+            "headers": [
+              "Robot Example",
+              "Row",
+              "θ",
+              "d",
+              "a",
+              "α"
+            ],
+            "rows": [
+              [
+                "<strong>Ex 1:</strong> 2-DOF Planar 2R (a₁, a₂)",
+                "0 → 1",
+                "θ₁ (var)",
+                "0",
+                "a₁",
+                "0°"
+              ],
+              [
+                "Ex 1 (cont.)",
+                "1 → H",
+                "θ₂ (var)",
+                "0",
+                "a₂",
+                "0°"
+              ],
+              [
+                "<strong>Ex 2:</strong> 3-DOF with Twist Wrist (a₁, d₃)",
+                "0 → 1",
+                "θ₁ (var)",
+                "0",
+                "a₁",
+                "0°"
+              ],
+              [
+                "Ex 2 (cont.)",
+                "1 → 2",
+                "90° + θ₂ (var)",
+                "0",
+                "0",
+                "90°"
+              ],
+              [
+                "Ex 2 (cont.)",
+                "2 → H",
+                "θ₃ (var)",
+                "d₃",
+                "0",
+                "0°"
+              ]
+            ]
+          },
+          "callout": {
+            "type": "tip",
+            "title": "8 Critical D-H Verification Rules (Book pp. 75–76) · 8 قواعد ذهبية للتأكد من الجدول",
+            "en": "1. <strong>Never transform along Y!</strong> If you feel you need a Y translation/rotation, your X-axis assignment is wrong or an intermediate frame is missing.<br>2. Total number of <strong>joint variables</strong> in your table MUST equal the robot's <strong>DOF</strong>.<br>3. Reversing a chosen Z or X axis changes individual <code>A<sub>i</sub></code> matrices, but NOT the final <code><sup>0</sup>T<sub>H</sub></code>.<br>4. Because D-H has no Y-axis parameter, it <strong>cannot model tiny manufacturing misalignments</strong> between nominally parallel axes.",
+            "ar": "1. <strong>ممنوع تماماً أي حركة أو دوران حول محور Y!</strong> لو احتجت Y اعرف فوراً إن اختيارك لمحور X فيه خطأ.<br>2. عدد المتغيرات في الجدول لازم يساوي عدد درجات حرية الروبوت (DOF) بالظبط.<br>3. لو عكست اتجاه محور Z أو X مش غلط — هيغير إشارات صفوف الجدول لكن المصفوفة النهائية <code><sup>0</sup>T<sub>H</sub></code> بتفضل مطابقة.<br>4. طريقة D-H ما بتقدرش تمثّل عيوب التصنيع الدقيقة (التفاوتات) بين محورين المفروض متوازيين لأنها بتحتاج تحويل حول Y."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح DH Parameters والجدول خطوة بخطوة — م. آية (Eng. Aya. A. M)",
+          "note": "من أوضح الشروحات العربية لاستخراج محاور وجدول D-H",
+          "url": "https://www.youtube.com/results?search_query=%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9+Robotics+forward+kinematics+DH+parameters+Eng+Aya"
+        },
+        {
+          "lang": "AR",
+          "title": "DH Table Explained Simply — ستيفن أيمن (Steven Ayman)",
+          "note": "شرح مبسط وسريع لجدول دينافيت-هارتنبرج وحل المسائل",
+          "url": "https://www.youtube.com/results?search_query=DH+Table+Explained+Simply+Steven+Ayman"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح Forward Kinematics & DH Table — د. محمد خالد فاروق",
+          "note": "شرح جامعي هندسي دقيق بالعربي",
+          "url": "https://www.youtube.com/results?search_query=Mohamed+Khaled+Farouk+Forward+Kinematics+DH+Table"
+        },
+        {
+          "lang": "EN",
+          "title": "Angela Sodemann — Denavit-Hartenberg (DH) Frame Assignment Rules",
+          "note": "Crystal-clear visual rules for Z-axes, X-axes & DH parameters",
+          "url": "https://www.youtube.com/results?search_query=Angela+Sodemann+Denavit+Hartenberg+DH+parameters+rules"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "In D-H frame assignment, how is the Z-axis assigned for a Prismatic joint vs. a Revolute joint?",
+          "qAr": "في طريقة D-H، كيف يتم تحديد محور Z للمفصل الخطي (Prismatic) مقابل المفصل الدوراني (Revolute)؟",
+          "options": [
+            "Both perpendicular to motion",
+            "Prismatic: along linear motion; Revolute: along axis of rotation",
+            "Prismatic: along link width; Revolute: along link length",
+            "Both always point vertically up"
+          ],
+          "correct": 1,
+          "expEn": "Rule 2: Z points along the direction of sliding for a prismatic joint, and along the rotation axis for a revolute joint.",
+          "expAr": "للمفصل الخطي (P) يكون Z في اتجاه الحركة الخطية، وللمفصل الدوراني (R) يكون Z منطبقاً على محور الدوران."
+        },
+        {
+          "q": "Which of the 4 D-H parameters is the joint variable for a Prismatic (P) joint, and which for a Revolute (R) joint?",
+          "qAr": "أي معامل من معاملات D-H الأربعة يكون متغيراً للمفصل الخطي (P)، وأيهم للمفصل الدوراني (R)؟",
+          "options": [
+            "a for P, α for R",
+            "d for P, θ for R",
+            "θ for P, d for R",
+            "α for P, a for R"
+          ],
+          "correct": 1,
+          "expEn": "d (translation along Z) is variable for a Prismatic joint; θ (rotation about Z) is variable for a Revolute joint. a and α are constant link dimensions.",
+          "expAr": "المعامل d هو المتغير للمفصل الخطي (P)، والمعامل θ هو المتغير للمفصل الدوراني (R)، بينما a و α ثوابت هندسية للوصلة."
+        },
+        {
+          "q": "If two consecutive Z-axes (Z_{n−1} and Z_n) INTERSECT, what is the value of link length a_n and how is X_n chosen?",
+          "qAr": "إذا تقاطع محوران متتاليان Z_{n−1} و Z_n، ما قيمة a_n وكيف نختار X_n؟",
+          "options": [
+            "a_n = L, X_n along Z_n",
+            "a_n = 0, X_n is perpendicular to the plane of both Z-axes at their intersection",
+            "a_n = 90°, X_n parallel to Z_0",
+            "Not allowed in D-H"
+          ],
+          "correct": 1,
+          "expEn": "Intersecting Z-axes have zero perpendicular distance between them (a_n = 0), and X_n is drawn normal to their plane (direction of Z_{n−1} × Z_n).",
+          "expAr": "لما يتقاطع المحوران تكون المسافة العمودية بينهما a_n = 0، ونرسم X_n عند نقطة التقاطع عمودياً على مستواهما."
+        },
+        {
+          "q": "In the general D-H matrix A_{n+1}, what is the 4th column (position vector)?",
+          "qAr": "في مصفوفة D-H العامة A_{n+1}، ما هي عناصر العمود الرابع (عمود الموقع)؟",
+          "options": [
+            "[d Cθ, d Sθ, a, 1]^T",
+            "[a Cθ, a Sθ, d, 1]^T",
+            "[a Sα, a Cα, d, 1]^T",
+            "[0, 0, d, 1]^T"
+          ],
+          "correct": 1,
+          "expEn": "The 4th column of A_{n+1} is always [a cos θ, a sin θ, d, 1]^T.",
+          "expAr": "العمود الرابع في مصفوفة D-H دائماً هو [a cos θ, a sin θ, d, 1]^T."
+        },
+        {
+          "q": "Which axis is NEVER used for a translation or rotation in standard D-H transformations?",
+          "qAr": "أي محور لا يُستخدم أبداً في الإزاحة أو الدوران داخل تحويلات D-H القياسية؟",
+          "options": [
+            "X-axis",
+            "Y-axis",
+            "Z-axis",
+            "All three are used"
+          ],
+          "correct": 1,
+          "expEn": "D-H uses only Z (θ, d) and X (a, α). Needing a Y-axis motion indicates an error in frame assignment (or tiny manufacturing misalignment).",
+          "expAr": "طريقة D-H تعتمد على محوري Z و X فقط ولا تستخدم محور Y إطلاقاً."
+        },
+        {
+          "q": "In the right-hand rule for finding α (rotation about X_n to bring Z_{n−1} to Z_n), pointing your right thumb along +X_n curls your fingers in which direction?",
+          "qAr": "عند تطبيق قاعدة اليد اليمنى لتحديد إشارة α حول محور X_n، إلى أي اتجاه تشير الأصابع الملتفة عند توجيه الإبهام نحو +X_n؟",
+          "options": [
+            "Negative (−) angle direction",
+            "Positive (+) angle direction",
+            "Always 90°",
+            "Along Z_0"
+          ],
+          "correct": 1,
+          "expEn": "Point right thumb along +X_n: if turning Z_{n−1} to Z_n follows your curled fingers, α is POSITIVE (+); if against them, α is NEGATIVE (−).",
+          "expAr": "وجّه إبهام اليد اليمنى مع +X_n: لو دوران Z القديم لـ Z الجديد مع اتجاه لفّ صوابعك تبقى α موجبة (+)، ولو عكسها تبقى سالبة (−)."
+        }
+      ]
+    },
+    {
+      "id": "lec8",
+      "kind": "lecture",
+      "badge": "Lecture 8 · D-H & Trajectory",
+      "shortTitle": "Lec 8: D-H Practice & Trajectory",
+      "shortTitleAr": "م8: تطبيقات D-H وتخطيط المسار والتحكم",
+      "title": "Lecture 8: Live D-H Exam Modeling, Trajectory Planning (Cubic & Via-Points) & Closed-Loop Controller",
+      "titleAr": "المحاضرة الثامنة: تطبيقات عملية على D-H + تخطيط المسار (المعادلة التكعيبية والنقاط البينية) + دائرة التحكم المغلقة",
+      "summary": "Complete walkthrough of Dr. Tarek's Lecture 8 whiteboard D-H practice (Wall-Painting RPP, SCARA, 3R Articulated, Planar RRP), plus full exam-ready guide to Joint-Space Trajectory Planning (Cubic Polynomials & Via-Point Heuristic) and Closed-Loop Feedback Controller diagram.",
+      "summaryAr": "شرح مسائل السبورة في المحاضرة 8 (روبوت الدهان والـ SCARA والذراع 3R و RRP مع قاعدة اليد اليمنى)، بالإضافة لدرس تخطيط المسار (المعادلة التكعيبية وحساب سرعات النقاط البينية — فاينل 2022 و2025) ومخطط دائرة التحكم المغلقة.",
+      "sources": [
+        "Lecture 8/Record_/20191125_033611.mp4",
+        "Lecture 8/Record_/20191125_033800.mp4",
+        "Lecture 8/Record_/Lecture 8 Robotics.aac",
+        "Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
+      ],
+      "tags": [
+        "D-H practice",
+        "SCARA",
+        "3R articulated",
+        "RRP",
+        "trajectory planning",
+        "cubic polynomial",
+        "via points",
+        "velocity",
+        "acceleration",
+        "feedback loop",
+        "controller"
+      ],
+      "blocks": [
+        {
+          "title": "1. Lecture 8 Whiteboard D-H Practice: The 3 Exam Robots",
+          "titleAr": "1. تطبيقات المحاضرة 8 على السبورة: جداول D-H لأشهر 3 روبوتات في الامتحانات",
+          "en": "In Lecture 8's whiteboard recordings, Dr. Tarek walks step-by-step through assigning frames and right-hand-rule signs for the sheet &amp; exam robots. Remember his key whiteboard insight: <strong>“Moving a joint moves everything AFTER it, never before it — so check whether X₀ ∥ X₁ stays parallel forever or only at θ₀ = 0!”</strong>",
+          "ar": "في تسجيلات وفيديوهات المحاضرة 8، د. طارق حل مسائل D-H على السبورة وركز على ملاحظة عبقرية: <strong>لما المفصل بيتحرك بيحرّك كل الأجزاء اللي بعده بس، فلو X₀ و X₁ متوازيين عند الوضع الابتدائي لكن بينهم مفصل دوراني، يبقى التوازي ده لحظي بس عند θ=0 وتكتب θ كمتغير في الجدول!</strong>",
+          "table": {
+            "headers": [
+              "Exam Robot",
+              "Link",
+              "θ",
+              "d",
+              "a",
+              "α",
+              "Key Insight (EN / AR)"
+            ],
+            "rows": [
+              [
+                "<strong>3R Articulated</strong><br>(Final 2023 &amp; 2025 Q2)",
+                "0 → 1",
+                "θ₁ (var)",
+                "L₁",
+                "0",
+                "+90°",
+                "z₀ (up) intersects z₁ (out of page) ⇒ a=0, d=L₁, α=+90°."
+              ],
+              [
+                "3R Articulated",
+                "1 → 2",
+                "θ₂ (var)",
+                "0",
+                "L₂",
+                "0°",
+                "z₁ ∥ z₂ (parallel) ⇒ α=0, d=0, a=L₂."
+              ],
+              [
+                "3R Articulated",
+                "2 → H",
+                "θ₃ (var)",
+                "0",
+                "L₃",
+                "0°",
+                "z₂ ∥ z_H ⇒ α=0, d=0, a=L₃."
+              ],
+              [
+                "<strong>SCARA (RRP)</strong><br>(Final 2022 Q2 &amp; Video)",
+                "0 → 1",
+                "θ₁ (var)",
+                "d₁",
+                "d₃",
+                "0°",
+                "z₀, z₁ both vertical UP ⇒ α=0, arm 1 = d₃."
+              ],
+              [
+                "SCARA (RRP)",
+                "1 → 2",
+                "θ₂ (var)",
+                "d₂",
+                "d₄",
+                "180°",
+                "z₂ points DOWN along quill d₅ ⇒ α = 180°!"
+              ],
+              [
+                "SCARA (RRP)",
+                "2 → 3",
+                "0°",
+                "d₅ (var)",
+                "0",
+                "0°",
+                "Prismatic vertical stroke d₅ along z₂."
+              ],
+              [
+                "<strong>Planar RRP</strong><br>(Midterm 2022 Q1)",
+                "0 → 1",
+                "θ₁ (var)",
+                "0",
+                "L₁",
+                "0°",
+                "z₀, z₁ out of page; x₁ along L₁."
+              ],
+              [
+                "Planar RRP",
+                "1 → 2",
+                "θ₂ + 90°",
+                "0",
+                "0",
+                "+90°",
+                "z₂ lies ALONG link 2 (prismatic) ⇒ intersects z₁ ⇒ a=0, +90° offset!"
+              ],
+              [
+                "Planar RRP",
+                "2 → 3",
+                "0°",
+                "L₂ + d₃",
+                "0",
+                "0°",
+                "Both constant L₂ and variable d₃ lie along z₂!"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "2. Trajectory Planning: Cubic Polynomial (Rest-to-Rest Motion — Final 2025 Q4)",
+          "titleAr": "2. تخطيط المسار (Trajectory Planning): المعادلة التكعيبية (فاينل 2025 Q4)",
+          "en": "A <strong>Path</strong> is only geometric positions in space; a <strong>Trajectory</strong> adds <strong>time</strong> (position, velocity, and acceleration as functions of <code>t</code>). When moving a joint smoothly from <code>θ<sub>i</sub></code> (at <code>t = 0</code>) to <code>θ<sub>f</sub></code> (at <code>t = t<sub>f</sub></code>) with <strong>4 boundary conditions</strong> (<code>θ(0), θ̇(0), θ(t<sub>f</sub>), θ̇(t<sub>f</sub>)</code>), we need a <strong>Cubic Polynomial</strong> (4 coefficients: <code>c<sub>0</sub>, c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub></code>):",
+          "ar": "الفرق بين الـ <strong>Path</strong> والـ <strong>Trajectory</strong> إن المسار (Path) هو نقط مكانية فقط، أما الـ Trajectory فبيضيف عامل <strong>الزمن</strong> (الموقع والسرعة والتسارع عند كل لحظة). لما يكون عندك <strong>4 شروط حدية</strong> (زاوية البداية والنهاية + سرعة البداية والنهاية) بنختار <strong>معادلة من الدرجة الثالثة (Cubic Polynomial)</strong> لأن فيها 4 مجاهيل:",
+          "formulas": [
+            {
+              "label": "Cubic Trajectory Equations & Rest-to-Rest Shortcut (θ̇_i = θ̇_f = 0)",
+              "html": "θ(t) = c<sub>0</sub> + c<sub>1</sub>t + c<sub>2</sub>t² + c<sub>3</sub>t³<br>θ̇(t) = c<sub>1</sub> + 2c<sub>2</sub>t + 3c<sub>3</sub>t² &nbsp;&nbsp;(Velocity)<br>θ̈(t) = 2c<sub>2</sub> + 6c<sub>3</sub>t &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Acceleration)<br><br><b>When starting &amp; stopping at rest (θ̇(0) = 0, θ̇(t<sub>f</sub>) = 0):</b><br>c<sub>0</sub> = θ<sub>i</sub> ,&nbsp; c<sub>1</sub> = 0 ,&nbsp; c<sub>2</sub> = <span class=\"frac\"><span class=\"num\">3(θ<sub>f</sub> − θ<sub>i</sub>)</span><span class=\"den\">t<sub>f</sub>²</span></span> ,&nbsp; c<sub>3</sub> = −<span class=\"frac\"><span class=\"num\">2(θ<sub>f</sub> − θ<sub>i</sub>)</span><span class=\"den\">t<sub>f</sub>³</span></span><br><b>Peak Velocity (at midpoint t = t<sub>f</sub>/2):</b> &nbsp; θ̇<sub>max</sub> = <span class=\"frac\"><span class=\"num\">3(θ<sub>f</sub> − θ<sub>i</sub>)</span><span class=\"den\">2 t<sub>f</sub></span></span> &nbsp;&nbsp;|&nbsp;&nbsp; <b>Max Accel (at t = 0, t<sub>f</sub>):</b> &nbsp; ±<span class=\"frac\"><span class=\"num\">6(θ<sub>f</sub> − θ<sub>i</sub>)</span><span class=\"den\">t<sub>f</sub>²</span></span>",
+              "ar": "<strong>مثال فاينل 2025 (Q4):</strong> من <code>30°</code> إلى <code>50°</code> في <code>t<sub>f</sub> = 4 s</code> (من السكون للسكون):<br>• <code>c<sub>0</sub> = 30</code>, <code>c<sub>1</sub> = 0</code>, <code>c<sub>2</sub> = 3(20)/16 = 3.75</code>, <code>c<sub>3</sub> = −2(20)/64 = −0.625</code>.<br>• <code>θ(t) = 30 + 3.75t² − 0.625t³</code> | <code>θ̇(t) = 7.5t − 1.875t²</code> | <code>θ̈(t) = 7.5 − 3.75t</code>.<br>• <strong>تنبيه مهم جداً:</strong> في الحل اليدوي المتداول، الطالب غلط وكتب قمة السرعة <code>5.875</code> ورسم الزاوية متعرجة! الصح: الزاوية منحنى S ناعم، وقمة السرعة عند <code>t = 2 s</code> تساوي <strong><code>7.5°/s</code></strong>!"
+            }
+          ],
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 760 195\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cubic Polynomial Position, Velocity and Acceleration Curves\">\n  <style>\n    .ax{stroke:#64748b;stroke-width:1.6}\n    .g{stroke:#cbd5e1;stroke-width:1;stroke-dasharray:3 3}\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 10px Inter,sans-serif;fill:#64748b}\n  </style>\n  <!-- Position -->\n  <g transform=\"translate(24,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Position θ(t) — S-Curve</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 125 C 85 125, 135 28, 195 28\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"125\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"110\" cy=\"76.5\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"195\" cy=\"28\" r=\"3.5\" fill=\"#2563eb\"/>\n    <text x=\"18\" y=\"128\" text-anchor=\"end\" class=\"s\">30°</text>\n    <text x=\"18\" y=\"32\" text-anchor=\"end\" class=\"s\">50°</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s (40°)</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Velocity -->\n  <g transform=\"translate(274,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Velocity θ̇(t) — Parabola</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 145 Q 110 -80 195 145\" fill=\"#0d9488\" fill-opacity=\".14\" stroke=\"#0d9488\" stroke-width=\"3\"/>\n    <circle cx=\"110\" cy=\"32.5\" r=\"4\" fill=\"#0d9488\"/>\n    <text x=\"110\" y=\"22\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488;font-weight:700\">Peak = 7.5°/s</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Acceleration -->\n  <g transform=\"translate(524,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Acceleration θ̈(t) — Linear</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"80\" x2=\"205\" y2=\"80\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"25\" x2=\"195\" y2=\"135\" stroke=\"#d97706\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"25\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"110\" cy=\"80\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"195\" cy=\"135\" r=\"3.5\" fill=\"#d97706\"/>\n    <text x=\"20\" y=\"29\" text-anchor=\"end\" class=\"s\">+7.5</text>\n    <text x=\"20\" y=\"84\" text-anchor=\"end\" class=\"s\">0</text>\n    <text x=\"20\" y=\"139\" text-anchor=\"end\" class=\"s\">−7.5</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n</svg>",
+            "caption": "Verified curves for Final 2025 Q4 (30° → 50° in 4 s): smooth monotonic S-curve θ(t), symmetric parabola θ̇(t) peaking at 7.5°/s, and linear acceleration θ̈(t) from +7.5 to −7.5°/s²."
+          }
+        },
+        {
+          "title": "3. Multi-Segment Trajectory with Via-Points (Final 2022 Q4)",
+          "titleAr": "3. تخطيط المسار عبر نقاط بينية (Via-Points — فاينل 2022 Q4)",
+          "en": "When a joint passes through intermediate <strong>via-points</strong>, how do we choose the velocity at each via-point so the motion stays smooth without overshoot? Apply the <strong>Adjacent-Slope Heuristic Rule</strong>:",
+          "ar": "لما الروبوت يمر بنقاط وسطية (Via-Points) زي مسألة <strong>فاينل 2022 (Q4)</strong>، بنحسب ميل (متوسط سرعة) كل فترة <code>m = Δθ / Δt</code> ونطبق قاعدتين في منتهى البساطة:",
+          "points": [
+            {
+              "head": "Via-Point Velocity Rule (Craig / Niku Heuristic)",
+              "en": "1. <strong>Slopes CHANGE sign</strong> (direction reverses — local peak or valley): set via-point velocity <strong><code>v = 0</code></strong> so the joint comes to a smooth momentary stop before reversing.<br>2. <strong>Slopes have the SAME sign</strong> (continuing same direction): set via-point velocity to the <strong>average of the two neighboring slopes</strong> <code>v = (m<sub>prev</sub> + m<sub>next</sub>) / 2</code> so the joint glides smoothly without stopping.<br><strong>Final 2022 Q4 check:</strong> Waypoints <code>(0s,10°) → (2s,20°) → (4s,15°) → (6s,35°) → (8s,45°)</code> ⇒ slopes: <code>+5, −2.5, +10, +5</code> ⇒ <code>v(2s) = 0</code> (sign flip), <code>v(4s) = 0</code> (sign flip), <code>v(6s) = (10+5)/2 = +7.5°/s</code> (same sign)!",
+              "ar": "1. لو إشارة الميل <strong>اتعكست</strong> (كان طالع وبعدين نزل أو العكس) ← خلّي السرعة عند النقطة دي <strong>صفر</strong> عشان يقف بنعومة ويعكس اتجاهه بدون اهتزاز.<br>2. لو إشارة الميل <strong>نفس الإشارة</strong> (مكمّل في نفس الاتجاه) ← خد <strong>متوسط الميلين</strong> عشان يكمّل بسلاسة من غير ما يقف!"
+            }
+          ]
+        },
+        {
+          "title": "4. Closed-Loop Robot Controller Feedback Block Diagram (Final 2022 Q3-b)",
+          "titleAr": "4. مخطط دائرة التحكم المغلقة للروبوت (Final 2022 Q3-b)",
+          "en": "Every joint of a servo-controlled robot uses a negative-feedback closed loop to compare desired position <code>θ<sub>d</sub></code> against actual measured position <code>θ</code>:",
+          "ar": "السؤال ده جه في <strong>فاينل 2022 (Q3-b)</strong>: ارسم مخطط الـ Feedback Loop لمتحكم الروبوت. احفظ ترتيب البلوكات الـ 5 الأساسية (Comparator → Controller → Amplifier → Actuator → Robot Joint + Feedback Sensor راجع بإشارة سالب):",
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 780 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Controller Closed-Loop Feedback Block Diagram\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <style>\n    .box{fill:var(--surface,#fff);stroke:#2563eb;stroke-width:2;rx:8}\n    .sbox{fill:var(--surface,#fff);stroke:#0d9488;stroke-width:2;rx:8}\n    .lbl{font:700 12px Inter,sans-serif;fill:currentColor}\n    .sub{font:500 10.5px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#arr)}\n  </style>\n  <!-- Input -->\n  <text x=\"14\" y=\"54\" class=\"lbl\">Desired θd</text>\n  <text x=\"14\" y=\"69\" class=\"sub\">(Reference)</text>\n  <line x1=\"88\" y1=\"62\" x2=\"124\" y2=\"62\" class=\"ln\"/>\n  <!-- Comparator -->\n  <circle cx=\"142\" cy=\"62\" r=\"16\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"67\" text-anchor=\"middle\" class=\"lbl\">Σ</text>\n  <text x=\"116\" y=\"52\" class=\"lbl\">+</text>\n  <text x=\"150\" y=\"92\" class=\"lbl\">−</text>\n  <!-- Error arrow -->\n  <line x1=\"158\" y1=\"62\" x2=\"218\" y2=\"62\" class=\"ln\"/>\n  <text x=\"188\" y=\"52\" text-anchor=\"middle\" class=\"sub\">Error e</text>\n  <!-- Controller -->\n  <rect x=\"220\" y=\"38\" width=\"115\" height=\"48\" class=\"box\"/>\n  <text x=\"277\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Controller</text>\n  <text x=\"277\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Processor / PID)</text>\n  <line x1=\"335\" y1=\"62\" x2=\"373\" y2=\"62\" class=\"ln\"/>\n  <!-- Amplifier -->\n  <rect x=\"375\" y=\"38\" width=\"98\" height=\"48\" class=\"box\"/>\n  <text x=\"424\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Amplifier</text>\n  <text x=\"424\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Power Drive)</text>\n  <line x1=\"473\" y1=\"62\" x2=\"510\" y2=\"62\" class=\"ln\"/>\n  <!-- Actuator -->\n  <rect x=\"512\" y=\"38\" width=\"96\" height=\"48\" class=\"box\"/>\n  <text x=\"560\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Actuator</text>\n  <text x=\"560\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Motor)</text>\n  <line x1=\"608\" y1=\"62\" x2=\"642\" y2=\"62\" class=\"ln\"/>\n  <!-- Plant -->\n  <rect x=\"644\" y=\"38\" width=\"112\" height=\"48\" class=\"box\"/>\n  <text x=\"700\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Robot Joint</text>\n  <text x=\"700\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Link + Load)</text>\n  <!-- Output & Feedback Branch -->\n  <line x1=\"756\" y1=\"62\" x2=\"775\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"712\" y=\"25\" class=\"lbl\">Actual Output θ</text>\n  <path d=\"M 766 62 L 766 164 L 495 164\" class=\"ln\"/>\n  <!-- Sensor -->\n  <rect x=\"330\" y=\"140\" width=\"162\" height=\"48\" class=\"sbox\"/>\n  <text x=\"411\" y=\"161\" text-anchor=\"middle\" class=\"lbl\">Feedback Sensor</text>\n  <text x=\"411\" y=\"176\" text-anchor=\"middle\" class=\"sub\">Encoder / Tachometer / Pot</text>\n  <!-- Return to comparator -->\n  <path d=\"M 330 164 L 142 164 L 142 80\" class=\"ln\"/>\n  <text x=\"235\" y=\"154\" text-anchor=\"middle\" class=\"sub\">Measured θ (Negative Feedback)</text>\n</svg>",
+            "caption": "Closed-Loop Feedback Controller Block Diagram (Final 2022 Q3-b): Error e = θ_d − θ_measured drives the controller, power amplifier, actuator, and robot joint, with an encoder/tachometer closing the negative feedback loop."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Trajectory Planning و Cubic Polynomial بالعربي",
+          "note": "شرح توليد المسار التكعيبي وحساب السرعة والتسارع ورسم المنحنيات",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Trajectory+Planning+cubic+polynomial+robotics+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "حل مسائل DH Parameters (SCARA & 3R Articulated) بالعربي",
+          "note": "تطبيقات عملية محلولة على أشهر روبوتات الامتحان",
+          "url": "https://www.youtube.com/results?search_query=%D8%AD%D9%84+%D9%85%D8%B3%D8%A7%D8%A6%D9%84+DH+parameters+SCARA+articulated+robot+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Joint-Space Trajectory Generation — Cubic Polynomials & Via Points",
+          "note": "Step-by-step derivation of cubic coefficients and curves",
+          "url": "https://www.youtube.com/results?search_query=robotics+trajectory+planning+cubic+polynomial+via+points+velocity+acceleration"
+        },
+        {
+          "lang": "EN",
+          "title": "Closed-Loop Control of Robot Joints (Feedback Block Diagram)",
+          "note": "How encoder feedback and PID controllers position robot arms",
+          "url": "https://www.youtube.com/results?search_query=robot+joint+closed+loop+feedback+control+block+diagram+encoder"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Why is a Cubic Polynomial (degree 3) chosen for a joint motion with given initial/final positions and initial/final velocities?",
+          "qAr": "لماذا نختار معادلة تكعيبية (من الدرجة الثالثة) لحركة مفصل بمعلومية موقع وسرعة البداية والنهاية؟",
+          "options": [
+            "Because it has 2 coefficients",
+            "Because 4 boundary conditions uniquely determine the 4 coefficients (c0, c1, c2, c3)",
+            "Because acceleration becomes infinite",
+            "Because it only works for prismatic joints"
+          ],
+          "correct": 1,
+          "expEn": "Four boundary conditions (θ_i, θ̇_i, θ_f, θ̇_f) require 4 unknowns → a cubic polynomial θ(t) = c0 + c1·t + c2·t² + c3·t³.",
+          "expAr": "لأن عندنا 4 شروط حدية (موقعين وسرعتين)، فنحتاج معادلة فيها 4 ثوابت مجهولة وهي المعادلة التكعيبية."
+        },
+        {
+          "q": "For a rest-to-rest cubic trajectory from 30° to 50° in 4 seconds, what is the MAXIMUM velocity θ̇_max and when does it occur?",
+          "qAr": "لحركة تكعيبية من السكون للسكون من 30° إلى 50° في 4 ثوانٍ، ما هي أقصى سرعة ومتى تحدث؟",
+          "options": [
+            "5.875°/s at t = 2 s",
+            "7.5°/s at t = 2 s",
+            "5.0°/s at t = 4 s",
+            "15°/s at t = 1 s"
+          ],
+          "correct": 1,
+          "expEn": "θ̇_max = 3(θ_f − θ_i)/(2 t_f) = 3(20)/(8) = 7.5°/s at midpoint t = t_f/2 = 2 s! (Remember: the handwritten 2025 solution mistakenly wrote 5.875.)",
+          "expAr": "أقصى سرعة تحدث في منتصف الزمن (t = 2 s) وتساوي 3(20)/(2×4) = 7.5 درجة/ثانية."
+        },
+        {
+          "q": "In a via-point trajectory, if the segment before a via-point has slope +10°/s and the segment after has slope +5°/s, what velocity should be assigned at that via-point?",
+          "qAr": "في مسار ذي نقاط بينية، إذا كان ميل الفترة قبل النقطة +10°/s وبعدها +5°/s، ما السرعة المناسبة عند هذه النقطة؟",
+          "options": [
+            "0°/s",
+            "+7.5°/s (average of both slopes)",
+            "+15°/s",
+            "−2.5°/s"
+          ],
+          "correct": 1,
+          "expEn": "Both adjacent slopes have the SAME sign (+), so we average them: (10 + 5)/2 = +7.5°/s to maintain smooth continuous motion.",
+          "expAr": "بما إن الميلين بنفس الإشارة (موجب)، نأخذ المتوسط (10+5)/2 = +7.5 درجة/ثانية للحفاظ على نعومة الحركة."
+        },
+        {
+          "q": "In a via-point trajectory, if the slope changes from +5°/s to −2.5°/s at t = 2 s, what velocity should be assigned at t = 2 s?",
+          "qAr": "إذا تغير الميل من +5°/s إلى −2.5°/s عند t = 2 s، ما السرعة المقترحة عند تلك اللحظة؟",
+          "options": [
+            "+1.25°/s",
+            "0°/s",
+            "+2.5°/s",
+            "−5°/s"
+          ],
+          "correct": 1,
+          "expEn": "Because the slope changes sign (direction reversal / local peak), setting v = 0°/s lets the joint come smoothly to rest before reversing.",
+          "expAr": "لأن الميل غيّر إشارته (الذراع هيعكس اتجاهه)، بنخلي السرعة عند النقطة دي صفر عشان يقف بنعومة قبل ما يرجع."
+        },
+        {
+          "q": "In the D-H table for a 3-DOF SCARA (RRP) robot with z0, z1 pointing UP and z2 pointing DOWN along the vertical quill d5, what is α_2 (row 1→2)?",
+          "qAr": "في جدول D-H لروبوت SCARA حيث z0 و z1 لأعلى و z2 لأسفل، ما قيمة زاوية الالتواء α_2؟",
+          "options": [
+            "0°",
+            "90°",
+            "180°",
+            "−90°"
+          ],
+          "correct": 2,
+          "expEn": "To rotate z1 (pointing UP) so it aligns with z2 (pointing DOWN) about x2, we rotate by 180° → α_2 = 180°.",
+          "expAr": "لأن z1 لأعلى و z2 لأسفل (عكس بعض تماماً)، نحتاج دوران 180° حول x2 إذن α_2 = 180°."
+        },
+        {
+          "q": "In a robot closed-loop controller block diagram, what does the summing junction (comparator Σ) compute?",
+          "qAr": "في مخطط دائرة التحكم المغلقة للروبوت، ماذا تحسب دائرة المقارنة (Comparator Σ)؟",
+          "options": [
+            "Sum of motor voltage and payload",
+            "Error signal e = θ_desired − θ_measured",
+            "Acceleration from position",
+            "Ratio of gear teeth"
+          ],
+          "correct": 1,
+          "expEn": "The comparator subtracts the negative-feedback sensor reading θ_measured from desired reference θ_d to generate the error signal e fed into the controller.",
+          "expAr": "تحسب إشارة الخطأ (Error) وهي الفرق بين الموضع المطلوب والموضع الفعلي المقاس من الحساس: e = θ_d − θ_measured."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec1",
+      "kind": "section",
+      "badge": "Section / Lab 1",
+      "shortTitle": "Sec 1: Raspberry Pi 4 Hardware",
+      "shortTitleAr": "س1: مقدمة وهاردوير الراسبيري باي 4",
+      "title": "Section & Lab 1: Robotics System Components & Raspberry Pi 4 Hardware Architecture",
+      "titleAr": "السكشن والمعمل الأول: مكونات نظام الروبوت وهاردوير Raspberry Pi 4 وترقيم أطراف GPIO",
+      "summary": "5 robotics lab components, Raspberry Pi SBC vs Arduino microcontroller, all 12 Raspberry Pi 4 board components, BCM vs BOARD GPIO numbering, Model B vs 400 specs, and the Hanback HBE-IoT Lab Kit.",
+      "summaryAr": "مكونات نظام الروبوت الخمسة، الفرق بين Raspberry Pi كـ SBC و Arduino، مكونات بوردة Raspberry Pi 4 الـ 12، الفرق بين نظام الترقيم BCM و BOARD، ومكونات حقيبة المعمل Hanback.",
+      "sources": [
+        "Eng Heba Sec 1.pptx",
+        "Sections(Eng Ahmed)/LAB_1.pdf",
+        "lab_1.pdf"
+      ],
+      "tags": [
+        "Raspberry Pi 4",
+        "SBC",
+        "SoC",
+        "PMIC",
+        "CSI",
+        "DSI",
+        "GPIO",
+        "BCM",
+        "BOARD",
+        "Hanback"
+      ],
+      "blocks": [
+        {
+          "title": "1. Robotics Lab Components & Why Raspberry Pi?",
+          "titleAr": "1. مكونات نظام الروبوت ولماذا نستخدم Raspberry Pi؟",
+          "en": "In the practical labs, a robotics system consists of <strong>5 key components</strong>: <em>Controllers, Sensors, Actuators, Power Conversion Unit, and User Interface</em>. Our course controller is the <strong>Raspberry Pi 4</strong> — a <strong>Single-Board Computer (SBC)</strong> running a full Linux OS (Raspberry Pi OS), programmed in Python, powered via <strong>5V USB-C</strong>.",
+          "ar": "في المعمل بنستخدم <strong>Raspberry Pi 4</strong> كمتحكم رئيسي، وهو عبارة عن <strong>كمبيوتر كامل على بوردة واحدة (SBC)</strong> بيشتغل بنظام لينكس (Raspberry Pi OS) وبيتبرمج ببايثون (عكس الأردوينو اللي هو Microcontroller بس). بيتغذى بجهد <strong>5 فولت عبر USB-C</strong>."
+        },
+        {
+          "title": "2. The 12 Hardware Components of Raspberry Pi 4 & GPIO Modes",
+          "titleAr": "2. المكونات الـ 12 لبوردة Raspberry Pi 4 وأنظمة ترقيم GPIO",
+          "en": "Know every port on the Raspberry Pi 4 board and the critical difference between <code>BCM</code> and <code>BOARD</code> GPIO numbering:",
+          "ar": "احفظ وظيفة كل منفذ على بوردة الراسبيري باي والفرق بين <code>BCM</code> و <code>BOARD</code> لأنك هتستخدمهم في كل كود بايثون:",
+          "table": {
+            "headers": [
+              "Component",
+              "Function (EN)",
+              "الوظيفة (AR)"
+            ],
+            "rows": [
+              [
+                "<strong>SoC</strong>",
+                "System on Chip — largest silicon IC combining CPU + GPU.",
+                "المعالج الرئيسي (يدمج CPU و GPU معاً)."
+              ],
+              [
+                "<strong>RAM</strong>",
+                "Volatile high-speed working memory (1, 2, 4, or 8 GB on Model B; 4 GB on Pi 400).",
+                "ذاكرة عشوائية مؤقتة تفقد بياناتها عند فصل الكهرباء."
+              ],
+              [
+                "<strong>PMIC</strong>",
+                "Power Management IC converting 5V USB input into internal voltage rails.",
+                "دائرة إدارة وتنظيم الطاقة الداخلية للبوردة."
+              ],
+              [
+                "<strong>USB Ports</strong>",
+                "<strong>Black</strong> = USB 2.0 · <strong>Blue</strong> = faster USB 3.0.",
+                "المنافذ السوداء USB 2.0 والزرقاء USB 3.0 الأسرع."
+              ],
+              [
+                "<strong>Ethernet / Wireless</strong>",
+                "Wired LAN RJ-45 + built-in Wi-Fi &amp; Bluetooth.",
+                "منفذ شبكة سلكي + واي فاي وبلوتوث مدمج."
+              ],
+              [
+                "<strong>CSI / DSI</strong>",
+                "<strong>CSI</strong> = Camera Serial Interface · <strong>DSI</strong> = Display Serial Interface.",
+                "CSI لتوصيل الكاميرا، و DSI لتوصيل شاشة اللمس."
+              ],
+              [
+                "<strong>Micro-HDMI &amp; 3.5mm AV</strong>",
+                "Micro-HDMI = digital video+audio; 3.5mm = headphones/composite video.",
+                "مخارج الشاشة والصوت."
+              ],
+              [
+                "<strong>USB-C &amp; Micro-SD</strong>",
+                "USB-C = 5V power input; Micro-SD = OS &amp; file storage.",
+                "USB-C للباور وكارت الميموري لتخزين نظام التشغيل."
+              ],
+              [
+                "<strong>40-Pin GPIO Header</strong>",
+                "<strong>BOARD mode:</strong> physical pin position 1–40 (Pin 1=3.3V, Pin 2=5V, Pin 12=GPIO18).<br><strong>BCM mode:</strong> Broadcom SoC channel number (e.g., <code>GPIO17</code>, <code>GPIO18</code>).",
+                "أطراف الدخل والخرج (40 بن): نظام <strong>BOARD</strong> بيرقّم حسب المكان الفيزيائي 1–40، ونظام <strong>BCM</strong> بيرقّم حسب رقم القناة داخل المعالج."
+              ]
+            ]
+          },
+          "callout": {
+            "type": "tip",
+            "title": "Hanback Lab Kit (HBE-IoT Smart Pioneer Light — Eng Ahmed LAB 1)",
+            "en": "The faculty lab uses the Hanback kit combining Raspberry Pi 4, Arduino ADK2560, 14\" TFT monitor, DC &amp; Stepper motors, Ultrasonic, Light, PIR, DHT11, Sound, Flame, Gas, Color sensors, RGB LED, ADC I/O, and 8-bit 24V PLC interface.",
+            "ar": "في المعمل بتشتغل على حقيبة <strong>Hanback (HBE-IoT)</strong> اللي فيها راسبيري باي 4 وشاشة ومجموعة كاملة من الحساسات والمواتير جاهزة للتوصيل."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Raspberry Pi 4 ومكونات البوردة والـ GPIO بالعربي",
+          "note": "مقدمة شاملة باللغة العربية عن الراسبيري باي",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Raspberry+Pi+4+%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA+%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AF%D8%A9+GPIO+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "الفرق بين BCM و BOARD في Raspberry Pi GPIO بالعربي",
+          "note": "فهم ترقيم الأطراف قبل كتابة أول كود",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+GPIO+BCM+vs+BOARD+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Raspberry Pi 4 Hardware Overview & 40-Pin GPIO Explained",
+          "note": "Beginner-friendly English tour of Pi 4 components",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+4+hardware+components+GPIO+BCM+vs+BOARD+explained"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "On a Raspberry Pi 4 board, what is the difference between the BLACK and BLUE USB ports?",
+          "qAr": "في بوردة Raspberry Pi 4، ما الفرق بين منافذ USB السوداء والزرقاء؟",
+          "options": [
+            "Black = power only, Blue = audio",
+            "Black = USB 2.0, Blue = faster USB 3.0",
+            "Black = USB 3.0, Blue = USB 2.0",
+            "No difference"
+          ],
+          "correct": 1,
+          "expEn": "Black interior indicates USB 2.0 ports, while blue interior indicates higher-speed USB 3.0 ports.",
+          "expAr": "المنافذ السوداء هي USB 2.0، والمنافذ الزرقاء هي USB 3.0 الأسرع."
+        },
+        {
+          "q": "What do the CSI and DSI ribbon connectors on a Raspberry Pi 4 connect to?",
+          "qAr": "ما وظيفة منفذي CSI و DSI على بوردة Raspberry Pi 4؟",
+          "options": [
+            "CSI = Camera, DSI = Display",
+            "CSI = Current Sensor, DSI = DC Motor",
+            "CSI = Audio, DSI = Ethernet",
+            "CSI = SD Card, DSI = Power"
+          ],
+          "correct": 0,
+          "expEn": "CSI = Camera Serial Interface (for Pi Camera); DSI = Display Serial Interface (for Pi Touch Display).",
+          "expAr": "CSI هو منفذ الكاميرا، و DSI هو منفذ شاشة العرض باللمس."
+        },
+        {
+          "q": "Which GPIO numbering mode refers to the physical pin position (1 through 40) on the header?",
+          "qAr": "أي نظام ترقيم لـ GPIO يشير إلى رقم المكان الفيزيائي للطرف على البوردة (من 1 إلى 40)؟",
+          "options": [
+            "GPIO.BCM",
+            "GPIO.BOARD",
+            "GPIO.SOC",
+            "GPIO.PWM"
+          ],
+          "correct": 1,
+          "expEn": "GPIO.BOARD uses physical header pin numbers 1..40, whereas GPIO.BCM uses the Broadcom processor GPIO channel numbers.",
+          "expAr": "نظام GPIO.BOARD يعتمد على الترتيب الفيزيائي للبنات (1 إلى 40)، بينما BCM يعتمد على أرقام قنوات المعالج."
+        },
+        {
+          "q": "What is the role of the PMIC on the Raspberry Pi 4?",
+          "qAr": "ما وظيفة شريحة PMIC على بوردة Raspberry Pi 4؟",
+          "options": [
+            "Stores the Linux OS",
+            "Power Management IC converting 5V USB input into internal voltage rails",
+            "Drives stepper motors directly",
+            "Measures temperature"
+          ],
+          "correct": 1,
+          "expEn": "PMIC (Power Management IC) regulates the incoming 5V USB-C supply into the multiple voltages required by the SoC, RAM, and peripherals.",
+          "expAr": "هي دائرة إدارة الطاقة المسؤولة عن تحويل جهد الدخل 5 فولت للجهود الداخلية اللازمة لتشغيل البوردة."
+        },
+        {
+          "q": "Where is the Raspberry Pi OS stored, and what power input port does Raspberry Pi 4 use?",
+          "qAr": "أين يُخزن نظام تشغيل الراسبيري باي، وما منفذ الطاقة المستخدم في Raspberry Pi 4؟",
+          "options": [
+            "In RAM; Ethernet port",
+            "On a Micro-SD card; 5V USB Type-C port",
+            "On USB 2.0; 3.5mm jack",
+            "Inside PMIC; Micro-HDMI"
+          ],
+          "correct": 1,
+          "expEn": "Raspberry Pi OS lives on the Micro-SD card, and Pi 4 is powered by 5V via its USB Type-C port.",
+          "expAr": "النظام يُخزن على كارت Micro-SD، وتتغذى البوردة بجهد 5 فولت عبر منفذ USB Type-C."
+        }
+      ]
+    },
+    {
+      "id": "sec2",
+      "kind": "section",
+      "badge": "Section / Lab 2",
+      "shortTitle": "Sec 2: Linux, LED & Push Button",
+      "shortTitleAr": "س2: إعداد اللينكس والليد والمفتاح",
+      "title": "Section & Lab 2: Headless Raspberry Pi Setup, Terminal Commands, LED Output & Push-Button Input",
+      "titleAr": "السكشن والمعمل الثاني: تثبيت النظام والـ SSH/VNC، أوامر اللينكس، تشغيل LED وقراءة Push Button",
+      "summary": "Headless RPi setup (Imager, static IP in cmdline.txt, ssh file, PuTTY, RealVNC), essential terminal commands, LED resistor calculation (100 Ω), pull-up vs pull-down switches, and RPi.GPIO Python code.",
+      "summaryAr": "تجهيز الراسبيري باي بدون شاشة (Imager، IP ثابت في cmdline.txt، ملف ssh، PuTTY و VNC)، أوامر التيرمينال، حساب مقاومة الليد (100 أوم)، مقاومات السحب Pull-Up و Pull-Down، وأكواد RPi.GPIO.",
+      "sources": [
+        "Eng Heba Sec 2.pptx",
+        "Sections(Eng Ahmed)/LAB_2.pdf",
+        "sec 2 (1).pdf",
+        "sec_codes.pdf (Codes 2A, 2B)"
+      ],
+      "tags": [
+        "SSH",
+        "PuTTY",
+        "RealVNC",
+        "cmdline.txt",
+        "pinout",
+        "nano",
+        "LED resistor",
+        "pull-up",
+        "pull-down",
+        "RPi.GPIO"
+      ],
+      "blocks": [
+        {
+          "title": "1. Headless Setup Workflow & Essential Linux Commands",
+          "titleAr": "1. خطوات تشغيل الراسبيري باي (Headless) وأوامر اللينكس الأساسية",
+          "en": "1. Flash OS via <strong>Raspberry Pi Imager</strong>.<br>2. Edit <code>cmdline.txt</code> in the boot partition (using Notepad++) to set a <strong>static IP</strong>.<br>3. Create an empty extensionless file named <code>ssh</code> in boot partition.<br>4. Connect via <strong>PuTTY</strong> (SSH) → run <code>sudo raspi-config</code> to enable VNC.<br>5. Open desktop remotely with <strong>RealVNC Viewer</strong>.",
+          "ar": "خطوات التشغيل عن بُعد من اللابتوب: 1) حرق النظام بـ Raspberry Pi Imager. 2) إضافة Static IP في ملف <code>cmdline.txt</code>. 3) إنشاء ملف فاضي اسمه <code>ssh</code> بدون امتداد. 4) الدخول بـ PuTTY وتفعيل VNC من <code>sudo raspi-config</code>. 5) الفتح ببرنامج RealVNC Viewer.",
+          "table": {
+            "headers": [
+              "Command",
+              "Action (EN)",
+              "الوظيفة (AR)"
+            ],
+            "rows": [
+              [
+                "<code>pinout</code>",
+                "Displays visual 40-pin GPIO diagram in terminal.",
+                "يعرض خريطة أطراف الـ GPIO الـ 40 مباشرة في التيرمينال."
+              ],
+              [
+                "<code>pwd</code> / <code>ls</code>",
+                "Print working directory / list files in current folder.",
+                "يعرض المسار الحالي / يعرض قائمة الملفات."
+              ],
+              [
+                "<code>cd</code> / <code>cd Desktop</code>",
+                "Go to home directory / enter Desktop folder.",
+                "الانتقال للمجلد الرئيسي أو مجلد سطح المكتب."
+              ],
+              [
+                "<code>nano file.py</code>",
+                "Create/edit Python script (save: <code>Ctrl+X</code> → <code>Y</code> → <code>Enter</code>).",
+                "إنشاء وتعديل ملف بايثون."
+              ],
+              [
+                "<code>sudo python file.py</code>",
+                "Run Python GPIO script with root privileges.",
+                "تشغيل كود البايثون بصلاحيات التحكم في الهاردوير."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "2. LED Resistor Formula & Push-Button Pull-Up / Pull-Down Logic",
+          "titleAr": "2. حساب مقاومة الليد + منطق Pull-Up و Pull-Down للمفتاح",
+          "en": "LEDs drop <code>V<sub>LED</sub> ≈ 1.2–3.6 V</code> at rated current <code>I = 20 mA</code>. For a 4-leg tactile push button, legs <code>A–D</code> are internally shorted and <code>B–C</code> are internally shorted; pressing bridges them.",
+          "ar": "لازم نوصل مقاومة حماية على التوالي مع الليد عشان ما يتحرقش. وفي المفتاح ذو الـ 4 أرجل، كل رجلين متقابلتين متصلتين داخلياً والضغط بيوصل الطرفين ببعض.",
+          "formulas": [
+            {
+              "label": "LED Current-Limiting Resistor Calculation",
+              "html": "R = <span class=\"frac\"><span class=\"num\">V<sub>supply</sub> − V<sub>LED</sub></span><span class=\"den\">I</span></span> = <span class=\"frac\"><span class=\"num\">5 − 3</span><span class=\"den\">20 × 10<sup>−3</sup></span></span> = <b>100 Ω</b>",
+              "ar": "<strong>Pull-Up (<code>GPIO.PUD_UP</code>):</strong> الوضع العادي (غير مضغوط) = <strong>HIGH</strong>، وعند الضغط (يتوصل بـ GND) = <strong>LOW</strong>.<br><strong>Pull-Down (مقاومة 10kΩ للـ GND):</strong> غير مضغوط = <strong>LOW</strong>، وعند الضغط = <strong>HIGH</strong>."
+            }
+          ],
+          "code": {
+            "title": "Code 2B — Button-Controlled LED (BCM: LED=21, SW=15, Pull-Up)",
+            "text": "import RPi.GPIO as GPIO\n\nled_pin = 21\nsw_pin = 15\nGPIO.setmode(GPIO.BCM)\nGPIO.setwarnings(False)\nGPIO.setup(sw_pin, GPIO.IN, pull_up_down=GPIO.PUD_UP)\nGPIO.setup(led_pin, GPIO.OUT, initial=GPIO.LOW)\n\ntry:\n    while True:\n        if GPIO.input(sw_pin) == GPIO.LOW:   # Pressed (active LOW)\n            GPIO.output(led_pin, GPIO.HIGH)\n        else:\n            GPIO.output(led_pin, GPIO.LOW)\nexcept KeyboardInterrupt:  # Fixed! Slides had lowercase 'keyboardInterrupt'\n    GPIO.cleanup()"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "Slide Typo Alert · تنبيه خطأ في السلايدز",
+            "en": "Original slides (<code>Sec 2</code> Slide 15 &amp; <code>LAB_2.pdf</code> p.25) wrote <code>except keyboardInterrupt:</code> with a lowercase <code>k</code> — Python is case-sensitive and requires <code>KeyboardInterrupt</code>! (Also Code 2A toggles GPIO18 HIGH for 5 s then LOW.)",
+            "ar": "في السلايدز الأصلية مكتوبة <code>keyboardInterrupt</code> بحرف صغير، وده يعمل NameError في بايثون! الصح <code>KeyboardInterrupt</code> بحرف K كبير."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "تشغيل Raspberry Pi عبر SSH و VNC بدون شاشة (Headless Setup) بالعربي",
+          "note": "شرح عملي لاستخدام Raspberry Pi Imager و PuTTY و VNC",
+          "url": "https://www.youtube.com/results?search_query=%D8%AA%D8%B4%D8%BA%D9%8A%D9%84+Raspberry+Pi+%D8%A8%D8%AF%D9%88%D9%86+%D8%B4%D8%A7%D8%B4%D8%A9+SSH+VNC+PuTTY+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "التحكم في LED و Push Button بالـ Raspberry Pi (RPi.GPIO) بالعربي",
+          "note": "شرح Pull-Up و Pull-Down وكتابة أول كود بايثون",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+GPIO+LED+Push+Button+Python+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Raspberry Pi GPIO Output (LED) & Input (Push Button Pull-Up/Down)",
+          "note": "Clear tutorial on RPi.GPIO setup and cleanup",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+RPi.GPIO+LED+push+button+pull+up+pull+down+Python"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What empty file (with no extension) must be placed in the Raspberry Pi boot partition to enable headless SSH?",
+          "qAr": "ما اسم الملف الفارغ (بدون امتداد) الذي يوضع في قسم boot لتفعيل SSH؟",
+          "options": [
+            "vnc.txt",
+            "ssh",
+            "cmdline.py",
+            "putty.conf"
+          ],
+          "correct": 1,
+          "expEn": "Creating an empty file named `ssh` (with no file extension) in the boot partition tells Raspberry Pi OS to enable the SSH server on boot.",
+          "expAr": "إنشاء ملف فارغ باسم ssh بدون أي امتداد داخل الـ boot يفعّل خدمة SSH تلقائياً."
+        },
+        {
+          "q": "Which Linux terminal command displays a visual map of the Raspberry Pi's 40-pin GPIO header?",
+          "qAr": "أي أمر في تيرمينال لينكس يعرض خريطة أطراف الـ GPIO الـ 40؟",
+          "options": [
+            "ls -gpio",
+            "pinout",
+            "pwd",
+            "nano gpio"
+          ],
+          "correct": 1,
+          "expEn": "Running `pinout` prints the full 40-pin header diagram with both physical BOARD and BCM GPIO numbers.",
+          "expAr": "الأمر pinout يعرض رسمة كاملة للـ 40 بن بأرقام BOARD و BCM."
+        },
+        {
+          "q": "Using V_supply = 5V, V_LED = 3V, and I = 20 mA, what current-limiting resistor value is calculated in Lab 2?",
+          "qAr": "عندما يكون جهد المصدر 5 فولت وجهد الليد 3 فولت والتيار 20 مللي أمبير، ما قيمة المقاومة المحسوبة في المعمل؟",
+          "options": [
+            "10 Ω",
+            "100 Ω",
+            "1000 Ω",
+            "250 Ω"
+          ],
+          "correct": 1,
+          "expEn": "R = (5 − 3) / (20 × 10⁻³) = 2 / 0.02 = 100 Ω.",
+          "expAr": "R = (5 - 3) / 0.02 = 100 أوم."
+        },
+        {
+          "q": "When a push button is configured with `GPIO.PUD_UP` and connected to GND, what does `GPIO.input(sw_pin)` return when the button is PRESSED?",
+          "qAr": "عند ضبط المفتاح على GPIO.PUD_UP وتوصيله بالأرضي، ماذا ترجع GPIO.input عند الضغط على المفتاح؟",
+          "options": [
+            "GPIO.HIGH (1)",
+            "GPIO.LOW (0)",
+            "3.3",
+            "None"
+          ],
+          "correct": 1,
+          "expEn": "With an internal pull-up resistor, the pin idles HIGH and drops to GPIO.LOW (0) when pressed to GND.",
+          "expAr": "في وضع Pull-Up يكون الطرف HIGH في الوضع العادي، وعند الضغط يتصل بالأرضي فيقرأ GPIO.LOW."
+        },
+        {
+          "q": "What Python bug existed in the original Lab 2 & Sec 2 slide code for exiting the while loop?",
+          "qAr": "ما هو الخطأ البرمجي الموجود في كود السلايدز الأصلية للسكشن الثاني عند الخروج من الحلقة؟",
+          "options": [
+            "Missing import time",
+            "Writing `except keyboardInterrupt:` with lowercase `k` instead of `KeyboardInterrupt`",
+            "Using GPIO.BCM instead of BOARD",
+            "Using == instead of ="
+          ],
+          "correct": 1,
+          "expEn": "Python exception names are case-sensitive: it must be `except KeyboardInterrupt:` with a capital K.",
+          "expAr": "تمت كتابة keyboardInterrupt بحرف k صغير بدلاً من KeyboardInterrupt بحرف كبير."
+        }
+      ]
+    },
+    {
+      "id": "sec3",
+      "kind": "section",
+      "badge": "Section / Lab 3",
+      "shortTitle": "Sec 3: Toggle, Traffic & LDR",
+      "shortTitleAr": "س3: زر التبديل وإشارة المرور والضوء",
+      "title": "Section & Lab 3: One-Button Toggle (RPi.GPIO & MicroPython/Wokwi), Traffic Lights & Light Sensor (LDR)",
+      "titleAr": "السكشن والمعمل الثالث: مفتاح الـ Toggle (بايثون و MicroPython/Wokwi)، إشارة المرور، وحساس الضوء (LDR)",
+      "summary": "Debounced vs non-debounced single-button LED toggle (RPi.GPIO & Pi Pico MicroPython on Wokwi), 3-LED traffic lights sequence, LDR inverse resistance characteristic, BC547 dark-detector circuit, and digital light sensor code.",
+      "summaryAr": "تبديل حالة الليد بضغطة واحدة مع حل مشكلة الضغط المستمر (Wokwi MicroPython)، مشروع إشارة المرور، خاصية المقاومة الضوئية LDR، دائرة ترانزستور BC547، وكود حساس الضوء الرقمي.",
+      "sources": [
+        "Eng Heba Sec 3.pptx",
+        "Sections(Eng Ahmed)/LAB_3.pdf",
+        "lab_3.pdf",
+        "sec_codes.pdf (Codes 3A–3C)"
+      ],
+      "tags": [
+        "toggle",
+        "debounce",
+        "MicroPython",
+        "Wokwi",
+        "Pi Pico",
+        "traffic light",
+        "LDR",
+        "BC547",
+        "LM393"
+      ],
+      "blocks": [
+        {
+          "title": "1. One-Button Toggle (RPi.GPIO vs. Debounced MicroPython on Wokwi)",
+          "titleAr": "1. تبديل حالة الليد بضغطة زر واحدة (وحل مشكلة استمرار الضغط)",
+          "en": "Pressing a single button once turns the LED ON; pressing again turns it OFF (<code>led_state = not led_state</code>). A naive <code>time.sleep(0.5)</code> loop re-toggles continuously if you hold the button! The <strong>MicroPython (Pi Pico / Wokwi)</strong> solution uses a <code>button_pressed</code> edge-detection flag so each press triggers only ONCE until released.",
+          "ar": "فكرة الـ Toggle إن كل ضغطة تعكس حالة الليد. لو استخدمت <code>delay(0.5)</code> بس، فلو فضلت ضاغط على الزر الليد هيفضل ينور ويطفي! عشان كده كود <strong>MicroPython على Wokwi</strong> استخدم متغير <code>button_pressed</code> يضمن إن التبديل يحصل مرة واحدة بس مع كل ضغطة.",
+          "code": {
+            "title": "Code 3B — Debounced Edge-Triggered Toggle (MicroPython / Pi Pico on Wokwi)",
+            "text": "from machine import Pin\nimport time\n\nled = Pin(22, Pin.OUT)\nbutton = Pin(6, Pin.IN, Pin.PULL_UP)\nled_state = False\nbutton_pressed = False\n\nwhile True:\n    input_state = button.value()          # 0 when pressed, 1 when released\n    if input_state == 0 and not button_pressed:\n        led_state = not led_state\n        led.value(led_state)\n        button_pressed = True             # Lock until released!\n    elif input_state == 1 and button_pressed:\n        button_pressed = False            # Ready for next click\n    time.sleep(0.1)"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "3 Slide Bugs in RPi.GPIO Toggle (Code 3A) · 3 أخطاء في كود السلايد 3A",
+            "en": "The original slide wrote <code>if led_state == ture:</code> (typo for <code>True</code>), <code>Pin_led</code> (capital P mismatch with <code>pin_led</code>), and <code>keyboardInterrupt</code> (lowercase k).",
+            "ar": "في سلايد كود 3A كان فيه 3 أخطاء إملائية: <code>ture</code> بدل <code>True</code>، و <code>Pin_led</code> بدل <code>pin_led</code>، و <code>keyboardInterrupt</code> بحرف صغير."
+          }
+        },
+        {
+          "title": "2. Traffic Lights Sequence (Code 3C) & Light Sensor (LDR Module)",
+          "titleAr": "2. إشارة المرور (Code 3C) + حساس الضوء (LDR)",
+          "en": "• <strong>Traffic Lights (BCM pins Red=9, Yellow=10, Green=11):</strong> Cycles infinitely: <strong>Red only (3 s)</strong> → <strong>Red + Yellow (2 s)</strong> → <strong>Green only (5 s)</strong>.<br>• <strong>LDR (Light Dependent Resistor):</strong> Photoelectric device converting photons to electrical change: <strong>Light ↑ ⇒ Resistance ↓</strong>; <strong>Light ↓ (Dark) ⇒ Resistance ↑</strong>.<br>• <strong>Standalone Circuit:</strong> Uses NPN transistor <code>BC547</code>, <code>47kΩ</code> bias resistor (or <code>10kΩ</code> pot), <code>470Ω</code> LED resistor.<br>• <strong>Breakout Module:</strong> 4-pin (<code>VCC, GND, DO, AO</code>) or 3-pin (<code>VCC, GND, DO</code>) with onboard <code>LM393</code> comparator + blue threshold potentiometer.",
+          "ar": "• <strong>إشارة المرور:</strong> بتستخدم أطراف BCM (أحمر 9، أصفر 10، أخضر 11) بالترتيب: أحمر فقط (3 ثوانٍ) ← أحمر+أصفر (ثانيتان) ← أخضر فقط (5 ثوانٍ).<br>• <strong>حساس الضوء LDR:</strong> مقاومته <strong>عكسية مع الضوء</strong> (ضوء زيادة ← مقاومة أقل؛ ظلام ← مقاومة أكبر). الموديول الجاهز فيه مقارن <code>LM393</code> ومقاومة زرقاء لضبط حساسية المخرج الرقمي <code>DO</code>.",
+          "code": {
+            "title": "Light Sensor Code (Present in LAB_3.pdf p.14 & Sec 3 Slide 13 — Omitted from sec_codes.pdf!)",
+            "text": "import RPi.GPIO as GPIO\nfrom time import sleep\n\nlightsensor_PIN = 7   # Note: Wiring table on slide 11 used GPIO18!\nled_pin = 8\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(lightsensor_PIN, GPIO.IN)\nGPIO.setup(led_pin, GPIO.OUT)\n\nwhile True:\n    light_state = GPIO.input(lightsensor_PIN)\n    if light_state == GPIO.LOW:\n        GPIO.output(led_pin, GPIO.HIGH)\n        print(\"led off\")   # Slide uses active-low / inverted print note\n    else:\n        GPIO.output(led_pin, GPIO.LOW)\n        print(\"led on\")"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح حساس الضوء LDR وتوصيله بالـ Raspberry Pi / Arduino بالعربي",
+          "note": "فهم مبدأ عمل الـ LDR وموديول المقارن LM393",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%AD%D8%B3%D8%A7%D8%B3+%D8%A7%D9%84%D8%B6%D9%88%D8%A1+LDR+%D9%85%D9%88%D8%AF%D9%8A%D9%88%D9%84+LM393+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "محاكاة Raspberry Pi Pico على موقع Wokwi (MicroPython) بالعربي",
+          "note": "تطبيق عملي على الأزرار والليد بدون هاردوير",
+          "url": "https://www.youtube.com/results?search_query=Wokwi+Raspberry+Pi+Pico+MicroPython+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Button Debouncing & Toggle State Machine in MicroPython / RPi",
+          "note": "Why edge detection prevents repeated toggles when held",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+button+toggle+debounce+Python+MicroPython"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "How does the electrical resistance of an LDR (Light Dependent Resistor) change as light intensity INCREASES?",
+          "qAr": "كيف تتغير مقاومة حساس الضوء (LDR) عند زيادة شدة الإضاءة؟",
+          "options": [
+            "Resistance increases",
+            "Resistance decreases",
+            "Resistance stays constant",
+            "Resistance becomes negative"
+          ],
+          "correct": 1,
+          "expEn": "LDR resistance is inversely proportional to light intensity: Light ↑ ⇒ R_LDR ↓; Dark ⇒ R_LDR ↑.",
+          "expAr": "العلاقة عكسية: كلما زادت الإضاءة تقل مقاومة الـ LDR، وفي الظلام تزداد مقاومتها جداً."
+        },
+        {
+          "q": "In Code 3C (Traffic Lights), what is the exact timing sequence of Red, Yellow, and Green LEDs?",
+          "qAr": "في كود إشارة المرور (Code 3C)، ما هو الترتيب الزمني الصحيح لإضاءة الليدات؟",
+          "options": [
+            "Green 3s → Yellow 2s → Red 5s",
+            "Red (3s) → Red + Yellow (2s) → Green (5s)",
+            "Red (5s) → Yellow (5s) → Green (5s)",
+            "All ON together"
+          ],
+          "correct": 1,
+          "expEn": "Code 3C uses Red (GPIO9) for 3 s → Red + Yellow (GPIO9+10) for 2 s → Green (GPIO11) for 5 s.",
+          "expAr": "الأحمر فقط لمدة 3 ثوانٍ، ثم الأحمر والأصفر معاً لمدة ثانيتين، ثم الأخضر فقط لمدة 5 ثوانٍ."
+        },
+        {
+          "q": "Why does the MicroPython toggle code (Code 3B) use a `button_pressed` boolean flag?",
+          "qAr": "لماذا يستخدم كود الـ MicroPython (Code 3B) متغير العلم button_pressed؟",
+          "options": [
+            "To blink faster",
+            "To ensure holding the button down toggles the LED only ONCE until released",
+            "To save power",
+            "To control brightness"
+          ],
+          "correct": 1,
+          "expEn": "Without release detection, holding the button causes the loop to repeatedly flip the LED every sleep interval.",
+          "expAr": "لمنع تكرار التبديل طالما أن المستخدم مستمر في الضغط؛ فيتم التبديل مرة واحدة فقط ثم ينتظر إفلات الزر."
+        },
+        {
+          "q": "What IC on a standard 3/4-pin LDR sensor module compares the LDR voltage to the blue potentiometer threshold to produce Digital Output (DO)?",
+          "qAr": "ما هي الشريحة الموجودة على موديول حساس الضوء التي تقارن الإشارة لإخراج مخرج رقمي DO؟",
+          "options": [
+            "L298N",
+            "LM393 comparator",
+            "MCP3208",
+            "78M05"
+          ],
+          "correct": 1,
+          "expEn": "The LM393 voltage comparator outputs HIGH/LOW on DO based on the threshold set by the blue trimmer potentiometer.",
+          "expAr": "شريحة المقارن LM393 تقارن جهد الـ LDR بالجهد المضبوط من المقاومة المتغيرة الزرقاء."
+        },
+        {
+          "q": "Which transistor is used in the Lab 3 standalone LDR dark/light indicator circuit?",
+          "qAr": "ما رقم الترانزستور المستخدم في دائرة حساس الضوء المنفصلة في المعمل الثالث؟",
+          "options": [
+            "L293D",
+            "BC547 (NPN)",
+            "PIC16F84",
+            "SG90"
+          ],
+          "correct": 1,
+          "expEn": "Lab 3 uses a BC547 NPN transistor with a 47kΩ bias resistor and 470Ω LED resistor.",
+          "expAr": "ترانزستور BC547 من النوع NPN."
+        }
+      ]
+    },
+    {
+      "id": "sec4",
+      "kind": "section",
+      "badge": "Section / Lab 4",
+      "shortTitle": "Sec 4: Ultrasonic & DHT11",
+      "shortTitleAr": "س4: الألتراسونيك وحساس الحرارة DHT11",
+      "title": "Section & Lab 4: HC-SR04 Ultrasonic Sensor, DHT11 Protocol & Temperature-Compensated Speed of Sound",
+      "titleAr": "السكشن والمعمل الرابع: حساس المسافة HC-SR04، بروتوكول DHT11، وتعويض سرعة الصوت بالحرارة",
+      "summary": "HC-SR04 40 kHz timing & distance equation, DHT11 40-bit single-wire handshake & bit durations, combining both with v = 331 + 0.6T, and catching the classic missing '*100' slide bug!",
+      "summaryAr": "حساس المسافة HC-SR04 (تردد 40 كيلوهرتز ونبضة 10 ميكروثانية)، بروتوكول السلك الواحد لحساس DHT11 (40 بت)، دمج الحساسين بقانون سرعة الصوت v = 331 + 0.6T، وكشف خطأ نسيان ×100 في السلايدز.",
+      "sources": [
+        "Eng Heba Sec 4.pptx",
+        "Sections(Eng Ahmed)/LAB_4.pdf",
+        "lab_4.pdf",
+        "sec_codes.pdf (Codes 4A, 4B, 5A)"
+      ],
+      "tags": [
+        "HC-SR04",
+        "ultrasonic",
+        "40kHz",
+        "DHT11",
+        "40-bit",
+        "checksum",
+        "speed of sound",
+        "331 + 0.6T"
+      ],
+      "blocks": [
+        {
+          "title": "1. HC-SR04 Ultrasonic Distance Sensor",
+          "titleAr": "1. حساس المسافة بالموجات فوق الصوتية (HC-SR04)",
+          "en": "• <strong>Pins:</strong> <code>VCC (+5V)</code>, <code>Trig</code> (input), <code>Echo</code> (output), <code>GND</code> (standby current &lt; 2.5 mA, 4 MHz crystal).<br>• <strong>Triggering:</strong> Send a <code>≥10 µs</code> (<code>0.00001 s</code>) HIGH pulse on <code>Trig</code> → module fires an 8-cycle <strong>40 kHz</strong> ultrasonic burst.<br>• <strong>Echo &amp; Beam Angle:</strong> <code>Echo</code> stays HIGH for round-trip time <code>T</code>. Beam spreads at <strong>30°</strong> (±15° cone → target surface angle should stay within 15°).<br>• <strong>Lab 4A Alert Logic:</strong> <code>distance &lt; 10 cm</code> → Buzzer ON (GPIO15); <code>10 ≤ distance ≤ 40 cm</code> → LED ON (GPIO18).",
+          "ar": "المبدأ ببساطة: بتبعت نبضة <code>HIGH</code> مدتها <strong>10 ميكروثانية</strong> على طرف <code>Trig</code>، فالحساس يطلق 8 نبضات فوق صوتية بتردد <strong>40 kHz</strong>. طرف <code>Echo</code> بيفضل <code>HIGH</code> طوال زمن الذهاب والعودة <code>T</code>، وبما إنها مسافة رايح جاي بنقسم على 2!",
+          "formulas": [
+            {
+              "label": "Ultrasonic Distance & Temperature-Compensated Speed of Sound",
+              "html": "Distance (m) = <span class=\"frac\"><span class=\"num\">T × v<sub>sound</sub></span><span class=\"den\">2</span></span> &nbsp;&nbsp;(at 20°C: v = 343 m/s) &nbsp;⇒&nbsp; Distance (cm) = <span class=\"frac\"><span class=\"num\">T × v<sub>sound</sub></span><span class=\"den\">2</span></span> × 100<br><br><b>Temperature Compensation (Lab 4/5 Task):</b> &nbsp; <b>v = 331 + 0.6 × T<sub>°C</sub></b> &nbsp;(m/s)",
+              "ar": "سرعة الصوت في الهواء عند 0°C هي <code>331 m/s</code> وتزيد بمقدار <code>0.6 m/s</code> لكل درجة مئوية؛ عشان كده دمجنا حساس الحرارة DHT11 مع الألتراسونيك عشان نقيس المسافة بدقة أعلى!"
+            }
+          ]
+        },
+        {
+          "title": "2. DHT11 Temperature & Humidity Sensor (40-Bit Single-Bus Protocol)",
+          "titleAr": "2. حساس الحرارة والرطوبة DHT11 وبروتوكول السلك الواحد (40-Bit)",
+          "en": "• <strong>Specs:</strong> Temperature <code>0–50°C (±2°C)</code>, Humidity <code>20–90% RH (±5%)</code>, Resolution <code>1</code>. Needs a pull-up resistor on <code>DATA</code> (5kΩ external for bare 4-pin, 10kΩ onboard for 3-pin breakout).<br>• <strong>40-Bit Frame (MSB first, ~4 ms total):</strong> <code>[8-bit int RH] + [8-bit dec RH] + [8-bit int T] + [8-bit dec T] + [8-bit Checksum]</code> (checksum = lower 8 bits of sum of first 4 bytes).<br>• <strong>Timing Handshake:</strong> MCU pulls LOW <code>≥18 ms</code> → HIGH <code>20–40 µs</code> → DHT11 responds LOW <code>80 µs</code> + HIGH <code>80 µs</code> → Each bit starts with <code>50 µs LOW</code>, then: <strong><code>26–28 µs HIGH</code> = bit <code>0</code></strong> vs. <strong><code>70 µs HIGH</code> = bit <code>1</code></strong>!",
+          "ar": "حساس DHT11 بيبعت البيانات على <strong>سلك واحد (Single-Bus)</strong> في صورة <strong>40 بت</strong> (5 بايت: رطوبة صحيحة + عشرية + حرارة صحيحة + عشرية + بايت التحقق Checksum). الفرق بين الصفر والواحد هو زمن نبضة الـ HIGH: <strong>26–28 µs = بت 0</strong>، بينما <strong>70 µs = بت 1</strong>!",
+          "code": {
+            "title": "Code 5A (Fixed!) — Temperature-Compensated Ultrasonic + DHT11",
+            "text": "import RPi.GPIO as GPIO\nimport time\nimport dht11\n\nECHO_PIN, TRIG_PIN, DHT_PIN = 13, 11, 17\nGPIO.setwarnings(False)\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(ECHO_PIN, GPIO.IN)\nGPIO.setup(TRIG_PIN, GPIO.OUT)\n\ndht = dht11.DHT11(pin=DHT_PIN)\n\ndef get_distance(temp):\n    GPIO.output(TRIG_PIN, GPIO.HIGH)\n    time.sleep(0.00001)   # 10 microseconds\n    GPIO.output(TRIG_PIN, GPIO.LOW)\n    while GPIO.input(ECHO_PIN) == 0:\n        start_time = time.time()\n    while GPIO.input(ECHO_PIN) == 1:\n        end_time = time.time()\n    T = end_time - start_time\n    v = 331 + 0.6 * temp\n    return round((T / 2) * v * 100, 2)   # *100 converts meters -> cm!\n\ntry:\n    while True:\n        res = dht.read()\n        if res.is_valid():\n            d = get_distance(res.temperature)\n            print(f\"Temp: {res.temperature} C | Hum: {res.humidity}% | Dist: {d} cm\")\n            time.sleep(2)\nexcept KeyboardInterrupt:\n    GPIO.cleanup()"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "Famous Lab 4/5 Slide Bugs Caught! · أخطاء شهيرة في أكواد السلايدز 4 و 5",
+            "en": "1. <code>LAB_4.pdf</code> p.28 wrote <code>((T/2)*((temp*.6)+331)*100</code> (missing closing <code>)</code>).<br>2. <code>LAB_5.pdf</code> p.8, <code>Sec 5.pptx</code> Slide 3 &amp; <code>sec_codes.pdf</code> dropped <code>*100</code> completely — returning <strong>meters</strong> while printing <code>\"cm\"</code>!<br>3. Code 4A had <code>GPIO.stewarnings</code>, <code>While True</code>, and <code>Ture</code> typos.",
+            "ar": "في <code>LAB_5</code> و<code>Sec 5</code> و<code>sec_codes</code> نسوا الضرب في <code>*100</code> فالكود بيحسب بالمتر وبيطبع جمبها <code>cm</code>! الكود فوق متصحح بالكامل."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح حساس المسافة Ultrasonic HC-SR04 مع Raspberry Pi بالعربي",
+          "note": "توصيل Trig و Echo وحساب المسافة بالكود",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%AD%D8%B3%D8%A7%D8%B3+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%A9+ultrasonic+HC-SR04+Raspberry+Pi+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح حساس الحرارة والرطوبة DHT11 وبروتوكول الإرسال بالعربي",
+          "note": "شرح الـ 40 بت والـ Checksum وتوصيله",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%AD%D8%B3%D8%A7%D8%B3+DHT11+Raspberry+Pi+Arduino+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "HC-SR04 Ultrasonic Sensor & DHT11 Single-Wire Protocol Explained",
+          "note": "Timing diagrams and Python interfacing on Raspberry Pi",
+          "url": "https://www.youtube.com/results?search_query=HC-SR04+ultrasonic+DHT11+timing+diagram+Raspberry+Pi+Python"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What trigger pulse duration and ultrasonic frequency does the HC-SR04 use?",
+          "qAr": "ما مدة نبضة التشغيل (Trig) وتردد الموجات فوق الصوتية في حساس HC-SR04؟",
+          "options": [
+            "1 ms pulse, 4 kHz",
+            "≥10 µs pulse, 40 kHz",
+            "18 ms pulse, 400 Hz",
+            "70 µs pulse, 1 MHz"
+          ],
+          "correct": 1,
+          "expEn": "HC-SR04 requires a ≥10 µs HIGH trigger pulse and emits an 8-cycle 40 kHz ultrasonic burst.",
+          "expAr": "يحتاج نبضة HIGH مدتها 10 ميكروثانية على الأقل، ثم يطلق موجات بتردد 40 كيلوهرتز."
+        },
+        {
+          "q": "How does the DHT11 single-bus protocol distinguish a logic '0' bit from a logic '1' bit?",
+          "qAr": "كيف يفرق بروتوكول DHT11 بين البت 0 والبت 1؟",
+          "options": [
+            "By voltage level (3.3V vs 5V)",
+            "After 50 µs LOW: 26–28 µs HIGH = '0', whereas 70 µs HIGH = '1'",
+            "By frequency modulation",
+            "Using 2 separate wires"
+          ],
+          "correct": 1,
+          "expEn": "Every DHT11 data bit begins with 50 µs LOW; a short 26–28 µs HIGH represents '0' and a long 70 µs HIGH represents '1'.",
+          "expAr": "كل بت يبدأ بـ 50 µs LOW، ثم إذا استمر الـ HIGH لمدة 26–28 µs يكون 0، وإذا استمر 70 µs يكون 1."
+        },
+        {
+          "q": "How many bits are in one complete DHT11 data frame, and what is the last byte?",
+          "qAr": "كم عدد البتات في رسالة DHT11 الكاملة، وما وظيفة البايت الأخير؟",
+          "options": [
+            "16 bits; temperature",
+            "32 bits; stop bits",
+            "40 bits; 8-bit checksum (sum of first 4 bytes)",
+            "8 bits; humidity only"
+          ],
+          "correct": 2,
+          "expEn": "DHT11 transmits 40 bits (5 bytes): 8-bit int RH + 8-bit dec RH + 8-bit int T + 8-bit dec T + 8-bit checksum.",
+          "expAr": "يرسل 40 بت (5 بايت)، والبايت الخامس هو Checksum للتحقق من صحة البيانات وهو مجموع أول 4 بايتات."
+        },
+        {
+          "q": "At T = 20°C, what speed of sound is calculated by the Lab 4/5 formula v = 331 + 0.6 × T?",
+          "qAr": "عند درجة حرارة 20°C، ما سرعة الصوت المحسوبة بالقانون v = 331 + 0.6 × T؟",
+          "options": [
+            "331 m/s",
+            "343 m/s",
+            "351 m/s",
+            "300 m/s"
+          ],
+          "correct": 1,
+          "expEn": "v = 331 + 0.6 × 20 = 331 + 12 = 343 m/s!",
+          "expAr": "331 + (0.6 × 20) = 331 + 12 = 343 متر/ثانية."
+        },
+        {
+          "q": "What major unit bug exists in the `LAB_5.pdf` / `Sec 5` / `sec_codes.pdf` version of Code 5A?",
+          "qAr": "ما هو خطأ الوحدات الشهير الموجود في كود 5A داخل ملفات LAB_5 و Sec 5 و sec_codes؟",
+          "options": [
+            "It divides by 4 instead of 2",
+            "It omits `* 100`, so it computes meters while printing 'cm'",
+            "It uses 300 instead of 331",
+            "It multiplies temperature by 6 instead of 0.6"
+          ],
+          "correct": 1,
+          "expEn": "Because v is in m/s and T is in seconds, (T/2)*v gives meters; omitting `* 100` prints meter values labeled as 'cm'.",
+          "expAr": "حذفوا الضرب في 100 فالكود يحسب المسافة بالمتر ويطبع بجانبها cm!"
+        }
+      ]
+    },
+    {
+      "id": "sec5",
+      "kind": "section",
+      "badge": "Section / Lab 5 + SPI",
+      "shortTitle": "Sec 5: SPI & MCP3208 ADC",
+      "shortTitleAr": "س5: بروتوكول SPI ومحول MCP3208",
+      "title": "Section & Lab 5: Analog Signals, SPI Protocol & MCP3208 12-Bit ADC (Full Bit-Level Walkthrough)",
+      "titleAr": "السكشن والمعمل الخامس: الإشارات التناظرية، بروتوكول SPI، وشرح MCP3208 (12-Bit ADC) بالتفصيل البِتّي",
+      "summary": "Why Raspberry Pi needs an external ADC, MCP3208 8-channel 12-bit specs & pinout, RPi SPI0 wiring (MOSI/MISO/SCLK/CE0), full bit-by-bit walkthrough of the 3-byte SPI frame from SPI explanation.pdf (0xABC = 2748), and voltage conversion.",
+      "summaryAr": "لماذا يحتاج الراسبيري باي لمحول ADC خارجي، مواصفات وأطراف MCP3208 (8 قنوات 12-بت)، توصيلات SPI0 على الراسبيري باي، الشرح البِتّي الكامل لملف SPI explanation.pdf بمثال 0xABC = 2748، وقانون التحويل لفولت.",
+      "sources": [
+        "Eng Heba Sec 5.pptx",
+        "Sections(Eng Ahmed)/LAB_5.pdf",
+        "Lecture 5/Section_/SPI explanation.pdf",
+        "sec_codes.pdf (Code 5B)"
+      ],
+      "tags": [
+        "ADC",
+        "MCP3208",
+        "12-bit",
+        "SPI",
+        "MOSI",
+        "MISO",
+        "SCLK",
+        "CE0",
+        "spidev",
+        "xfer2",
+        "bitmask"
+      ],
+      "blocks": [
+        {
+          "title": "1. SPI Protocol & Raspberry Pi ↔ MCP3208 Wiring",
+          "titleAr": "1. بروتوكول SPI وتوصيل الراسبيري باي بشريحة MCP3208",
+          "en": "Raspberry Pi has <strong>NO built-in ADC</strong>, so reading analog sensors (potentiometer, analog LDR, etc.) requires an external ADC IC: <strong>Microchip MCP3208</strong> — <strong>8 channels (CH0–CH7)</strong>, <strong>12-bit resolution (0–4095)</strong>, supply <strong>2.7V–5.5V</strong>, communicating over synchronous full-duplex <strong>SPI</strong>.",
+          "ar": "الراسبيري باي <strong>ما فيهوش ADC داخلي</strong> (كل أطرافه ديجيتال بس)، فعشان نقرأ إشارات تناظرية بنوصل شريحة <strong>MCP3208</strong> (8 قنوات، دقة 12-بت يعني أرقام من 0 إلى 4095) عبر بروتوكول <strong>SPI</strong> المتزامن ثنائي الاتجاه (Full-Duplex).",
+          "table": {
+            "headers": [
+              "SPI Signal",
+              "RPi BCM GPIO",
+              "MCP3208 Pin (16-Pin DIP)",
+              "Role (EN / AR)"
+            ],
+            "rows": [
+              [
+                "<strong>MOSI</strong> (PICO)",
+                "<code>GPIO 10</code>",
+                "Pin 11 (<code>D_IN</code>)",
+                "Master Out Slave In — sends channel command to ADC."
+              ],
+              [
+                "<strong>MISO</strong> (POCI)",
+                "<code>GPIO 9</code>",
+                "Pin 12 (<code>D_OUT</code>)",
+                "Master In Slave Out — receives 12-bit ADC result."
+              ],
+              [
+                "<strong>SCLK</strong>",
+                "<code>GPIO 11</code>",
+                "Pin 13 (<code>CLK</code>)",
+                "Clock generated by Master (1 MHz in code)."
+              ],
+              [
+                "<strong>CE0</strong> (CS)",
+                "<code>GPIO 8</code>",
+                "Pin 10 (<code>CS/SHDN</code>)",
+                "Active-LOW Chip Select (CE1 is GPIO 7 for a 2nd device)."
+              ],
+              [
+                "Power / Ref",
+                "<code>3.3V / GND</code>",
+                "Pin 16 (V_DD), 15 (V_REF) → 3.3V · Pin 9,14 → GND",
+                "Analog &amp; Digital supply/reference (CH0–CH7 = Pins 1–8)."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "2. Full Bit-Level Walkthrough (`SPI explanation.pdf` — Worked Example 0xABC = 2748)",
+          "titleAr": "2. الشرح الكامل لرسالة الـ 3 بايت في ملف `SPI explanation.pdf` (بالمثال المحلول 2748)",
+          "en": "Why does <code>ReadChannel3208(channel)</code> write <code>spi.xfer2([6 | (channel &gt;&gt; 2), channel &lt;&lt; 6, 0])</code> and <code>((adc[1] &amp; 15) &lt;&lt; 8) + adc[2]</code>? Here is the exact bit-packing breakdown from <code>SPI explanation.pdf</code>:",
+          "ar": "السطرين دول هما أهم سطرين في السكشن الخامس، ودول شرحهم البِتّي بالظبط زي ملف <code>SPI explanation.pdf</code>:",
+          "points": [
+            {
+              "head": "Step 1: Packing the 3 Outgoing Command Bytes (Example: channel = 0)",
+              "en": "• <strong>Byte 0:</strong> <code>0 0 0 0 0 [Start=1] [S/D=1 (Single-Ended)] [D2]</code> → <code>6 | (channel &gt;&gt; 2)</code> (since <code>6 = 0b00000110</code>). For CH0: <code>0x06</code>.<br>• <strong>Byte 1:</strong> <code>[D1] [D0] x x x x x x</code> → <code>channel &lt;&lt; 6</code>. For CH0: <code>0x00</code>.<br>• <strong>Byte 2:</strong> Dummy <code>0x00</code> just to generate 8 clock pulses so ADC clocks out its bottom 8 bits.",
+              "ar": "بنبعت 3 بايتات: البايت الأول فيه بت البداية <code>1</code> وبت Single-Ended <code>1</code> (دول مع بعض = 6) + أعلى بت في رقم القناة <code>D2</code>. البايت التاني فيه باقي رقم القناة <code>D1 D0</code> مزاحين لليسار 6 خانات. البايت التالت <code>0</code> عشان يولّد نبضات ساعة يستقبل بيها باقي الرقم."
+            },
+            {
+              "head": "Step 2 & 3: Unpacking the 12-Bit Reply (Example: ADC = 0xABC = 2748)",
+              "en": "Suppose the ADC reads <code>0xABC</code> (<code>1010 1011 1100</code> = <code>2748</code>). It replies with 3 bytes: <code>adc = [0x00 (garbage), 0x0A (top 4 bits), 0xBC (low 8 bits)]</code>:<br>1. <code>adc[1] &amp; 0x0F</code> (or <code>&amp; 15</code>) = <code>0x0A &amp; 0x0F = 10</code> — masks out upper 4 garbage/null bits!<br>2. <code>10 &lt;&lt; 8</code> = <code>10 × 256 = 2560</code> — shifts top 4 bits into positions B11..B8.<br>3. <code>2560 + adc[2]</code> = <code>2560 + 188 (0xBC) = <strong>2748 (0xABC)</strong></code>!",
+              "ar": "المستقبل بيرجع 3 بايت: <code>adc[0]</code> غير مستخدم، و<code>adc[1]</code> آخر 4 بتات فيه هم أعلى 4 بتات في القراءة (فنعمل <code>&amp; 15</code> أو <code>&amp; 0x0F</code> عشان نصفر أول 4 بتات)، وبعدين نعملها Shift لليسار 8 خانات (<code>× 256</code>) ونجمع عليها <code>adc[2]</code> (أقل 8 بتات) فتطلع القراءة الكاملة <strong>2748</strong>!"
+            }
+          ],
+          "formulas": [
+            {
+              "label": "Unipolar 12-Bit ADC to Voltage Formula",
+              "html": "V<sub>out</sub> = V<sub>ref</sub> × <span class=\"frac\"><span class=\"num\">value</span><span class=\"den\">2<sup>12</sup> − 1</span></span> = 3.3 × <span class=\"frac\"><span class=\"num\">value</span><span class=\"den\">4095</span></span> &nbsp;&nbsp;(for value = 2748 ⇒ V<sub>out</sub> = 2.215 V)",
+              "ar": "للتحويل من قيمة ديجيتال (0 إلى 4095) إلى فولت: نضرب في <code>V<sub>ref</sub> = 3.3V</code> ونقسم على <code>4095</code>."
+            }
+          ],
+          "code": {
+            "title": "Code 5B — Reading MCP3208 Over SPI (spidev)",
+            "text": "import spidev, time\nimport RPi.GPIO as GPIO\n\nCS_ADC = 8\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(CS_ADC, GPIO.OUT)\n\nspi = spidev.SpiDev()\nspi.open(0, 0)                  # Bus 0, Device CE0\nspi.max_speed_hz = 1000000      # 1 MHz (default is 125 MHz)\n\ndef ReadChannel3208(channel):\n    adc = spi.xfer2([6 | (channel >> 2), channel << 6, 0])\n    return ((adc[1] & 15) << 8) + adc[2]\n\ndef ConvertToVoltage(value, bitdepth=12, vref=3.3):\n    return vref * (value / (2**bitdepth - 1))\n\nwhile True:\n    GPIO.output(CS_ADC, GPIO.LOW)\n    val = ReadChannel3208(4)    # Read Channel 4\n    GPIO.output(CS_ADC, GPIO.HIGH)\n    print(f\"ADC={val}, Voltage={ConvertToVoltage(val):.3f} V\")\n    time.sleep(1)"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح بروتوكول SPI بالكامل (MOSI, MISO, SCLK, CS) بالعربي",
+          "note": "فهم الاتصال المتزامن وتوصيل الماستر والسليف",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A8%D8%B1%D9%88%D8%AA%D9%88%D9%83%D9%88%D9%84+SPI+MOSI+MISO+SCLK+CS+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "قراءة الإشارات التناظرية بالـ Raspberry Pi باستخدام MCP3008 / MCP3208 بالعربي",
+          "note": "توصيل محول ADC مع الراسبيري باي وكود spidev",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+ADC+MCP3008+MCP3208+SPI+Python+%D8%B4%D8%B1%D8%AD+%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "SPI Protocol & MCP3208 12-Bit ADC Bitwise Frame Explained",
+          "note": "How xfer2 sends start/channel bits and masks 12-bit replies",
+          "url": "https://www.youtube.com/results?search_query=MCP3208+Raspberry+Pi+spidev+xfer2+12-bit+ADC+explained"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the resolution (range of digital output values) of the 8-channel MCP3208 ADC?",
+          "qAr": "ما هي دقة التمييز ومدى القيم الرقمية الناتجة من شريحة MCP3208؟",
+          "options": [
+            "8-bit (0 to 255)",
+            "10-bit (0 to 1023)",
+            "12-bit (0 to 4095)",
+            "16-bit (0 to 65535)"
+          ],
+          "correct": 2,
+          "expEn": "MCP3208 is a 12-bit ADC, producing integers from 0 to 2¹² − 1 = 4095.",
+          "expAr": "شريحة MCP3208 دقتها 12-بت، فتُخرج أرقاماً صحيحة من 0 إلى 4095."
+        },
+        {
+          "q": "On Raspberry Pi SPI0 (BCM numbering), which GPIO pins correspond to MOSI, MISO, SCLK, and CE0?",
+          "qAr": "في ترقيم BCM على الراسبيري باي، ما هي أرقام أطراف MOSI و MISO و SCLK و CE0؟",
+          "options": [
+            "MOSI=10, MISO=9, SCLK=11, CE0=8",
+            "MOSI=18, MISO=19, SCLK=12, CE0=13",
+            "MOSI=2, MISO=3, SCLK=4, CE0=5",
+            "MOSI=14, MISO=15, SCLK=16, CE0=17"
+          ],
+          "correct": 0,
+          "expEn": "SPI0 BCM pins: MOSI = GPIO10, MISO = GPIO9, SCLK = GPIO11, CE0 = GPIO8 (and CE1 = GPIO7).",
+          "expAr": "أطراف SPI0 هي: MOSI=10، MISO=9، SCLK=11، CE0=8 (و CE1=7)."
+        },
+        {
+          "q": "In `data = ((adc[1] & 15) << 8) + adc[2]`, why do we mask `adc[1]` with `15` (`0x0F`)?",
+          "qAr": "في السطر data = ((adc[1] & 15) << 8) + adc[2]، لماذا نعمل AND مع الرقم 15 (0x0F)؟",
+          "options": [
+            "To multiply by 15",
+            "To keep only the lower 4 valid data bits (B11..B8) and clear upper null/garbage bits",
+            "To invert all bits",
+            "To select channel 15"
+          ],
+          "correct": 1,
+          "expEn": "15 = 0x0F = 0b00001111 masks out the top 4 unused/null bits of adc[1], preserving only B11..B8 before shifting left by 8.",
+          "expAr": "الرقم 15 بالثنائي هو 00001111، فيصفر أول 4 بتات غير مستخدمة ويحتفظ بأعلى 4 بتات صحيحة من القراءة فقط قبل إزاحتها 8 خانات."
+        },
+        {
+          "q": "If `adc = [0x00, 0x0A, 0xBC]` is received from MCP3208 (as in SPI explanation.pdf), what is the decoded 12-bit decimal integer?",
+          "qAr": "إذا استقبلت المصفوفة [0x00, 0x0A, 0xBC] من MCP3208 (مثال ملف SPI explanation.pdf)، فما القيمة العشرية الناتجة؟",
+          "options": [
+            "198",
+            "2560",
+            "2748 (0xABC)",
+            "4095"
+          ],
+          "correct": 2,
+          "expEn": "(0x0A & 0x0F) << 8 = 10 × 256 = 2560; 2560 + 0xBC (188) = 2748 (= 0xABC).",
+          "expAr": "10 × 256 + 188 = 2560 + 188 = 2748."
+        },
+        {
+          "q": "With V_ref = 3.3 V on a 12-bit unipolar MCP3208, what voltage corresponds to ADC reading 2047.5 (mid-scale)?",
+          "qAr": "مع جهد مرجعي 3.3 فولت لمحول 12-بت، كم فولت تقابل منتصف المدى (2047.5)؟",
+          "options": [
+            "0 V",
+            "1.65 V",
+            "3.3 V",
+            "5.0 V"
+          ],
+          "correct": 1,
+          "expEn": "V = 3.3 × (2047.5 / 4095) = 3.3 × 0.5 = 1.65 V.",
+          "expAr": "نصف المدى يعادل نصف الجهد المرجعي: 3.3 × 0.5 = 1.65 فولت."
+        }
+      ]
+    },
+    {
+      "id": "sec6",
+      "kind": "section",
+      "badge": "Section / Lab 6",
+      "shortTitle": "Sec 6: PWM & Bipolar ADC",
+      "shortTitleAr": "س6: تعديل عرض النبضة PWM",
+      "title": "Section & Lab 6: Pulse-Width Modulation (PWM), Hardware PWM Pins, Pot-to-LED Control & Bipolar ADC",
+      "titleAr": "السكشن والمعمل السادس: تعديل عرض النبضة (PWM)، أطراف PWM، التحكم في إضاءة الليد بالمقاومة المتغيرة، والـ Bipolar ADC",
+      "summary": "PWM as a Digital-to-Analog Converter (Duty Cycle & V_out formulas), RPi 4 hardware PWM pins (GPIO 12, 13, 18, 19), LED brightness fade, potentiometer-controlled PWM (with all 3 slide bugs fixed!), and bipolar −5V..+5V ADC conversion.",
+      "summaryAr": "استخدام الـ PWM كمحول DAC، قانون Duty Cycle والجهد المتوسط، أطراف Hardware PWM في الراسبيري باي (12, 13, 18, 19)، تدرج إضاءة الليد، التحكم في الليد عبر MCP3208 (مع تصحيح الأخطاء الثلاثة في السلايدز)، ومعادلة Bipolar ADC.",
+      "sources": [
+        "Eng Heba Sec 6.pptx",
+        "Sections(Eng Ahmed)/LAB_6.pdf"
+      ],
+      "tags": [
+        "PWM",
+        "duty cycle",
+        "DAC",
+        "GPIO18",
+        "GPIO12",
+        "GPIO13",
+        "GPIO19",
+        "ChangeDutyCycle",
+        "bipolar ADC"
+      ],
+      "blocks": [
+        {
+          "title": "1. PWM Fundamentals, Hardware Pins & Bipolar ADC Formula",
+          "titleAr": "1. أساسيات PWM وأطراف الهاردوير ومعادلة Bipolar ADC",
+          "en": "Because Raspberry Pi GPIOs output only <code>0V</code> or <code>3.3V</code>, we use <strong>PWM (Pulse-Width Modulation)</strong> as a <strong>DAC</strong> by rapidly switching the pin ON and OFF to control the average voltage.",
+          "ar": "بما أن أطراف الراسبيري باي بتخرج 0 فولت أو 3.3 فولت فقط، بنستخدم تقنية <strong>PWM</strong> لتشغيل وإطفاء الطرف بسرعة عالية فتتحكم في <strong>متوسط الجهد</strong> (زي التحكم في شدة إضاءة LED أو سرعة موتور).",
+          "formulas": [
+            {
+              "label": "PWM Duty Cycle, Average Voltage & Bipolar ADC Conversion (Lab 6 Exercise)",
+              "html": "Duty Cycle = <span class=\"frac\"><span class=\"num\">t<sub>H</sub></span><span class=\"den\">t<sub>H</sub> + t<sub>L</sub></span></span> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>out</sub> = Duty Cycle × V<sub>in</sub><br><br><b>Bipolar ADC Conversion (e.g. V<sub>ref</sub> ∈ [−5V, +5V]):</b><br>V<sub>out</sub> = <span class=\"frac\"><span class=\"num\">V<sub>ref,max</sub> − V<sub>ref,min</sub></span><span class=\"den\">2<sup>12</sup> − 1</span></span> × value + V<sub>ref,min</sub> &nbsp;&nbsp;⇒&nbsp;&nbsp; val=4095 → +5V ; val=2047.5 → 0V ; val=0 → −5V",
+              "ar": "في معادلة <strong>Bipolar ADC</strong> لمدى من <code>−5V</code> إلى <code>+5V</code>: القيمة 0 تساوي <code>−5V</code>، ومنتصف المدى (2047.5) يساوي <code>0V</code>، وأقصى قيمة (4095) تساوي <code>+5V</code>."
+            }
+          ],
+          "table": {
+            "headers": [
+              "Physical Pin (BOARD)",
+              "BCM GPIO",
+              "Hardware PWM Channel"
+            ],
+            "rows": [
+              [
+                "Pin 12",
+                "<code>GPIO 18</code>",
+                "<code>PWM0</code>"
+              ],
+              [
+                "Pin 32",
+                "<code>GPIO 12</code>",
+                "<code>PWM0</code>"
+              ],
+              [
+                "Pin 33",
+                "<code>GPIO 13</code>",
+                "<code>PWM1</code>"
+              ],
+              [
+                "Pin 35",
+                "<code>GPIO 19</code>",
+                "<code>PWM1</code>"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "2. Lab 6 Python Code (Fixed Potentiometer-Controlled LED Brightness)",
+          "titleAr": "2. كود المعمل السادس (مصحّح من أخطاء السلايدز الثلاثة!)",
+          "en": "Below is the clean, working Python script combining MCP3208 (SPI) + PWM LED brightness control:",
+          "ar": "الكود ده بيقرأ المقاومة المتغيرة من MCP3208 ويغيّر شدة إضاءة الليد بالـ PWM بشكل فوري وسلس:",
+          "code": {
+            "title": "Lab 6 Ex 2 (Fixed!) — Potentiometer (MCP3208) → PWM LED Brightness",
+            "text": "import RPi.GPIO as GPIO\nimport spidev, time\n\nPWM_PIN, CS_ADC, ADC_CHANNEL = 18, 8, 0\nGPIO.setwarnings(False)\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(PWM_PIN, GPIO.OUT)      # Fixed: was missing in slides!\nGPIO.setup(CS_ADC, GPIO.OUT)\n\npi_pwm = GPIO.PWM(PWM_PIN, 1000)   # 1000 Hz (slides used undefined 'ledpin'!)\npi_pwm.start(0)\n\nspi = spidev.SpiDev()\nspi.open(0, 0)\nspi.max_speed_hz = 1000000\n\ndef ReadChannel3208(ch):\n    adc = spi.xfer2([6 | (ch >> 2), ch << 6, 0])\n    return ((adc[1] & 15) << 8) + adc[2]\n\ntry:\n    while True:\n        GPIO.output(CS_ADC, GPIO.LOW)\n        val = ReadChannel3208(ADC_CHANNEL)\n        GPIO.output(CS_ADC, GPIO.HIGH)\n        duty = (val / 4095.0) * 100.0   # Fixed: 0..100% (slides forgot *100!)\n        pi_pwm.ChangeDutyCycle(duty)\n        time.sleep(0.05)                # Smooth update (slides had 100s!)\nexcept KeyboardInterrupt:\n    pi_pwm.stop()\n    GPIO.cleanup()"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "3 Bugs Found in Original Sec 6 / LAB 6 Slides · 3 أخطاء في السلايدز الأصلية",
+            "en": "Both Eng Heba &amp; Eng Ahmed's Ex 2 slides had: (1) C-style <code>//</code> comments instead of <code>#</code>; (2) defined <code>PWM_PIN = 18</code> without calling <code>GPIO.setup</code> then passed undefined <code>ledpin</code> to <code>GPIO.PWM</code>; (3) wrote <code>duty = voltage / 3.3</code> (giving 0..1 instead of 0..100%) and <code>time.sleep(100)</code>!",
+            "ar": "السلايدز الأصلية فيها 3 أخطاء لازم تاخد بالك منها لو اتسألت فيهم: تعليقات <code>//</code> بتاعة C، استخدام متغير غير معرف <code>ledpin</code> بدل <code>PWM_PIN</code>، وحساب <code>duty</code> بدون الضرب في 100!"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح PWM (تعديل عرض النبضة) و Duty Cycle مع Raspberry Pi بالعربي",
+          "note": "تطبيق التحكم في إضاءة الليد ببايثون",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+PWM+Duty+Cycle+Raspberry+Pi+Python+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "Raspberry Pi Hardware PWM Explained (GPIO.PWM & Duty Cycle)",
+          "note": "Clear oscilloscope demonstration of PWM average voltage",
+          "url": "https://www.youtube.com/results?search_query=Raspberry+Pi+PWM+duty+cycle+LED+brightness+Python+oscilloscope"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "If a 3.3V PWM signal is HIGH for 3 ms and LOW for 7 ms, what are the Duty Cycle and average V_out?",
+          "qAr": "إذا كانت إشارة PWM بجهد 3.3 فولت في حالة HIGH لمدة 3ms و LOW لمدة 7ms، فما قيمة Duty Cycle و V_out؟",
+          "options": [
+            "70%, 2.31 V",
+            "30%, 0.99 V",
+            "43%, 1.42 V",
+            "50%, 1.65 V"
+          ],
+          "correct": 1,
+          "expEn": "Duty = t_H / (t_H + t_L) = 3 / (3 + 7) = 0.30 = 30%; V_out = 0.30 × 3.3 = 0.99 V.",
+          "expAr": "Duty Cycle = 3 / (3 + 7) = 30%، ومتوسط الجهد V_out = 0.3 × 3.3 = 0.99 فولت."
+        },
+        {
+          "q": "Which 4 BCM GPIO pins support Hardware PWM on Raspberry Pi 4?",
+          "qAr": "ما هي أطراف BCM الأربعة التي تدعم Hardware PWM على Raspberry Pi 4؟",
+          "options": [
+            "GPIO 12, 13, 18, 19",
+            "GPIO 8, 9, 10, 11",
+            "GPIO 2, 3, 4, 5",
+            "GPIO 14, 15, 16, 17"
+          ],
+          "correct": 0,
+          "expEn": "PWM0 = GPIO 12 (Pin 32) & GPIO 18 (Pin 12); PWM1 = GPIO 13 (Pin 33) & GPIO 19 (Pin 35).",
+          "expAr": "أطراف PWM0 هي GPIO 12 و 18، وأطراف PWM1 هي GPIO 13 و 19."
+        },
+        {
+          "q": "What valid range does `pi_pwm.ChangeDutyCycle(duty)` accept in `RPi.GPIO`?",
+          "qAr": "ما هو المدى الصحيح الذي تقبله الدالة ChangeDutyCycle في مكتبة RPi.GPIO؟",
+          "options": [
+            "0.0 to 1.0",
+            "0 to 100 (percentage)",
+            "0 to 255",
+            "0 to 4095"
+          ],
+          "correct": 1,
+          "expEn": "`ChangeDutyCycle` takes a percentage from 0.0 to 100.0 (which is why `voltage / 3.3` in the slide needed `* 100`).",
+          "expAr": "تقبل نسبة مئوية من 0 إلى 100."
+        },
+        {
+          "q": "For a 12-bit bipolar ADC spanning −5V to +5V, what voltage corresponds to digital value `0` and digital value `2047.5`?",
+          "qAr": "لمحول Bipolar ADC بدقة 12-بت ومدى من −5V إلى +5V، كم فولت تقابل القيمة 0 والقيمة 2047.5؟",
+          "options": [
+            "0 V and +2.5 V",
+            "−5 V and 0 V",
+            "+5 V and 0 V",
+            "−2.5 V and +2.5 V"
+          ],
+          "correct": 1,
+          "expEn": "V = [(5 − (−5))/4095] × value + (−5): value = 0 gives −5 V, value = 2047.5 gives 0 V, value = 4095 gives +5 V.",
+          "expAr": "القيمة 0 تعطي أقل جهد (−5V)، ومنتصف المدى 2047.5 يعطي 0V."
+        },
+        {
+          "q": "In `pi_pwm = GPIO.PWM(18, 1000)`, what do the arguments `18` and `1000` represent?",
+          "qAr": "في السطر GPIO.PWM(18, 1000)، ماذا يمثل الرقم 18 والرقم 1000؟",
+          "options": [
+            "18 Hz frequency, 1000% duty",
+            "Pin number (GPIO 18), Frequency = 1000 Hz",
+            "18 ms period, 1000 ms delay",
+            "18V supply, 1000 Ω resistor"
+          ],
+          "correct": 1,
+          "expEn": "The first argument is the GPIO channel (18) and the second is the PWM frequency in Hertz (1000 Hz).",
+          "expAr": "الأول رقم الطرف (GPIO 18) والثاني تردد موجة الـ PWM بالهرتز (1000 Hz)."
+        }
+      ]
+    },
+    {
+      "id": "sec7",
+      "kind": "section",
+      "badge": "Section / Lab 7",
+      "shortTitle": "Sec 7: DC Motors & H-Bridge",
+      "shortTitleAr": "س7: محرك DC وقنطرة H و BA6208F",
+      "title": "Section & Lab 7: DC Motors, Transistor Drivers, Back EMF Protection, H-Bridge & BA6208F",
+      "titleAr": "السكشن والمعمل السابع: تركيب محرك الـ DC، الترانزستور، حماية الـ Back EMF، قنطرة H وشريحة BA6208F",
+      "summary": "4 parts of a DC motor (Stator, Armature, Brush, Commutator), NPN 2N3904 transistor switch, Back EMF & reverse-biased flyback diode, discrete 4-transistor H-bridge, BA6208F IC pinout, and Python direction control.",
+      "summaryAr": "مكونات محرك DC الأربعة، تشغيل الموتور بترانزستور NPN 2N3904، ظاهرة القوة الدافعة العكسية (Back EMF) وحمايتها بدايود التوصيل العكسي (Flyback Diode)، قنطرة H، شريحة BA6208F، وكود التحكم في الاتجاه.",
+      "sources": [
+        "Eng Heba Sec 7.pptx",
+        "Sections(Eng Ahmed)/LAB_7.pdf"
+      ],
+      "tags": [
+        "DC motor",
+        "stator",
+        "armature",
+        "brush",
+        "commutator",
+        "Back EMF",
+        "flyback diode",
+        "H-bridge",
+        "BA6208F",
+        "2N3904"
+      ],
+      "blocks": [
+        {
+          "title": "1. DC Motor Construction, Back EMF Protection & H-Bridge",
+          "titleAr": "1. تركيب محرك DC، الحماية من Back EMF، وفكرة الـ H-Bridge",
+          "en": "A DC motor converts DC electrical energy into mechanical rotation via magnetic field interaction. Never drive a DC motor directly from a Raspberry Pi GPIO pin (too little current + inductive spikes will fry the Pi!).",
+          "ar": "ممنوع تماماً توصل موتور DC مباشرة على طرف GPIO في الراسبيري باي لأن تياره عالي وبيولّد شرارة جهد عكسي (Back EMF) تحرق البوردة! لازم نستخدم درايفر وحماية:",
+          "points": [
+            {
+              "head": "4 Main Parts of a DC Motor",
+              "en": "1. <strong>Field System (Stator):</strong> Stationary coils/magnets creating the magnetic field.<br>2. <strong>Armature (Rotor):</strong> Rotating windings generating mechanical torque.<br>3. <strong>Brush:</strong> Conductive contacts supplying current to the spinning armature.<br>4. <strong>Commutator:</strong> Mechanical rotary switch reversing current in armature coils each half-turn.",
+              "ar": "1) <strong>Stator</strong>: الجزء الثابت المولّد للمجال المغناطيسي. 2) <strong>Armature</strong>: العضو الدوّار. 3) <strong>Brush</strong>: الفحمات التي توصل التيار. 4) <strong>Commutator</strong>: عضو التوحيد اللي بيعكس اتجاه التيار في ملفات الدوار."
+            },
+            {
+              "head": "Back EMF & Flyback Diode + Discrete H-Bridge + BA6208F IC",
+              "en": "• <strong>Back EMF:</strong> Opposing voltage spike generated by motor inductance when switched OFF → suppressed by a <strong>reverse-biased flyback (freewheeling) diode</strong> wired in parallel across the motor.<br>• <strong>Discrete H-Bridge:</strong> 4 transistors (2 PNP high-side + 2 NPN low-side) + 4 clamping diodes; turning ON diagonal pairs reverses current direction (CW ↔ CCW).<br>• <strong>BA6208F IC (on Hanback Kit):</strong> 8-pin driver IC (<code>Pin 1: VCC +5V, Pin 2: BOUT, Pin 4: AOUT, Pin 5: BIN, Pin 8: AIN, Pins 3&amp;7: GND</code>) with 4 external <code>LL4148</code> flyback diodes.",
+              "ar": "• <strong>Back EMF:</strong> جهد عكسي مفاجئ يظهر عند فصل الموتور؛ نحمي الدائرة بوضع <strong>دايود (Flyback Diode)</strong> على التوازي مع الموتور بانحياز عكسي.<br>• <strong>قنطرة H-Bridge:</strong> عبارة عن 4 ترانزستورات (كل زوج قطري بيشتغل مع بعض عشان يعكس اتجاه التيار وبالتالي يعكس اتجاه الدوران). في المعمل موجودة جاهزة في شريحة <strong>BA6208F</strong>."
+            }
+          ],
+          "code": {
+            "title": "dc_motor.py — DC Motor Direction Control (IN1=GPIO17, IN2=GPIO18)",
+            "text": "import RPi.GPIO as GPIO\nimport time\n\nIN1_PIN, IN2_PIN = 17, 18\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(IN1_PIN, GPIO.OUT)\nGPIO.setup(IN2_PIN, GPIO.OUT)\n\ndef clockwise():\n    GPIO.output(IN1_PIN, True)\n    GPIO.output(IN2_PIN, False)\n\ndef counterclockwise():\n    GPIO.output(IN1_PIN, False)\n    GPIO.output(IN2_PIN, True)\n\ndef stop():\n    GPIO.output(IN1_PIN, False)\n    GPIO.output(IN2_PIN, False)\n\ntry:\n    while True:\n        clockwise(); time.sleep(5)\n        stop(); time.sleep(1)\n        counterclockwise(); time.sleep(5)\n        stop(); time.sleep(1)\nexcept KeyboardInterrupt:\n    GPIO.cleanup()"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح H-Bridge و Back EMF Diode والتحكم في محرك DC بالعربي",
+          "note": "فهم فكرة القنطرة ودايود الحماية للتحكم في اتجاه الموتور",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+H-Bridge+Back+EMF+flyback+diode+DC+motor+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "How H-Bridge & Flyback Diodes Protect Microcontrollers Driving DC Motors",
+          "note": "Visual circuit animation of diagonal switches & inductive kickback",
+          "url": "https://www.youtube.com/results?search_query=H-bridge+DC+motor+direction+control+flyback+diode+back+EMF+animation"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What component is placed in parallel across a DC motor (reverse-biased) to protect transistors from Back EMF voltage spikes?",
+          "qAr": "ما العنصر الذي يوضع على التوازي مع محرك DC بانحياز عكسي لحماية الترانزستور من شرارة الـ Back EMF؟",
+          "options": [
+            "Pull-up resistor",
+            "Flyback (freewheeling) diode",
+            "Potentiometer",
+            "LDR sensor"
+          ],
+          "correct": 1,
+          "expEn": "A reverse-biased flyback diode provides a safe recirculation path for inductive current when the motor switches off, suppressing voltage spikes.",
+          "expAr": "دايود الحماية (Flyback Diode) يفرّغ الطاقة المغناطيسية المختزنة في ملفات الموتور بأمان عند الفصل."
+        },
+        {
+          "q": "Why do we need an H-Bridge instead of a single NPN transistor to control a DC motor?",
+          "qAr": "لماذا نحتاج قنطرة H-Bridge بدلاً من ترانزستور واحد للتحكم في محرك DC؟",
+          "options": [
+            "A single transistor cannot turn a motor ON",
+            "An H-Bridge allows reversing current direction to spin the motor both CW and CCW",
+            "H-Bridges convert AC to DC",
+            "H-Bridges measure motor temperature"
+          ],
+          "correct": 1,
+          "expEn": "A single transistor only controls ON/OFF (and speed via PWM) in ONE direction; an H-Bridge's 4 switches allow reversing polarity for bidirectional control.",
+          "expAr": "الترانزستور الواحد يشغّل الموتور في اتجاه واحد فقط، أما الـ H-Bridge فتعكس قطبية التيار لتدويره في الاتجاهين (مع وعكس عقارب الساعة)."
+        },
+        {
+          "q": "Which of the following is NOT one of the 4 basic parts of a brushed DC motor?",
+          "qAr": "أي مما يلي ليس من الأجزاء الأربعة الأساسية لمحرك الـ DC؟",
+          "options": [
+            "Stator (Field system)",
+            "Armature",
+            "Commutator & Brushes",
+            "Wheatstone Bridge"
+          ],
+          "correct": 3,
+          "expEn": "The 4 parts of a DC motor are Field System (Stator), Armature, Brush, and Commutator.",
+          "expAr": "الأجزاء الأربعة هي: Stator و Armature و Brush و Commutator (أما قنطرة ويتستون فهي لحساسات الإنفعال)."
+        },
+        {
+          "q": "In `dc_motor.py`, what signals on `(IN1_PIN, IN2_PIN)` spin the motor clockwise vs. stop it?",
+          "qAr": "في كود dc_motor.py، ما هي قيم (IN1, IN2) للدوران مع عقارب الساعة وللإيقاف؟",
+          "options": [
+            "(True, True) for CW; (False, True) for Stop",
+            "(True, False) for CW; (False, False) for Stop",
+            "(False, False) for CW; (True, True) for Stop",
+            "Both inputs must always be HIGH"
+          ],
+          "correct": 1,
+          "expEn": "(True, False) = clockwise, (False, True) = counterclockwise, (False, False) = stop.",
+          "expAr": "(True, False) للدوران مع عقارب الساعة، (False, True) لعكسها، و (False, False) للإيقاف."
+        },
+        {
+          "q": "On the Hanback Lab Kit, what 8-pin motor driver IC is used in Lab 7?",
+          "qAr": "ما رقم شريحة درايفر الموتور ذات الـ 8 أطراف الموجودة في حقيبة Hanback في المعمل السابع؟",
+          "options": [
+            "MCP3208",
+            "BA6208F",
+            "LM393",
+            "HCTL-2016"
+          ],
+          "correct": 1,
+          "expEn": "The Hanback kit uses the 8-pin BA6208F reversible motor driver IC protected by four LL4148 diodes.",
+          "expAr": "شريحة BA6208F ذات الـ 8 أطراف."
+        }
+      ]
+    },
+    {
+      "id": "sec8",
+      "kind": "section",
+      "badge": "Section / Lab 8",
+      "shortTitle": "Sec 8: L298N & Servo Motors",
+      "shortTitleAr": "س8: درايفر L298N ومحركات السيرفو",
+      "title": "Section & Lab 8: L298N Dual H-Bridge (Speed + Direction), Op-Amp Gain & Servo Motors (SG90 / MG996R)",
+      "titleAr": "السكشن والمعمل الثامن: درايفر L298N (سرعة واتجاه)، مكبر العمليات غير العاكس، ومحركات السيرفو SG90",
+      "summary": "L298N pinout, onboard 78M05 regulator, direction truth table, PWM speed control on ENA/ENB, non-inverting op-amp gain formula (LAB 8), SG90/MG996R servo specs, wire colors, and 50 Hz (1–2 ms / 5–10% duty) angle-to-PWM formula.",
+      "summaryAr": "توصيل وجدول حقيقة درايفر L298N والتحكم في السرعة عبر ENA بالـ PWM، قانون كسب المكبر غير العاكس، محرك السيرفو SG90 وألوان أسلاكه، ومعادلة تحويل الزاوية إلى Duty Cycle على تردد 50 Hz.",
+      "sources": [
+        "Eng Heba Sec 8.pptx",
+        "Sections(Eng Ahmed)/LAB_8.pdf",
+        "Sections(Eng Ahmed)/LAB_7.pdf (pp.14–22)"
+      ],
+      "tags": [
+        "L298N",
+        "ENA",
+        "ENB",
+        "78M05",
+        "op-amp",
+        "servo",
+        "SG90",
+        "MG996R",
+        "50 Hz",
+        "duty cycle"
+      ],
+      "blocks": [
+        {
+          "title": "1. L298N Dual H-Bridge Motor Driver & Non-Inverting Op-Amp",
+          "titleAr": "1. درايفر L298N المزدوج (سرعة + اتجاه) + معادلة مكبر العمليات",
+          "en": "<strong>L298N</strong> drives up to <strong>2 DC motors</strong> (Motor A: <code>IN1/IN2 → OUT1/OUT2</code>, <code>ENA</code>; Motor B: <code>IN3/IN4 → OUT3/OUT4</code>, <code>ENB</code>). Supply <code>VS = 5–12V</code> (motor power), <code>VSS = 5–7V</code> (logic via onboard <code>78M05</code>), and <strong>ALWAYS connect L298N GND to Raspberry Pi GND</strong>! Apply <strong>PWM to <code>ENA/ENB</code></strong> to control motor speed (e.g., <code>IN1=GPIO17, IN2=GPIO18, ENA=GPIO19</code>).",
+          "ar": "شريحة <strong>L298N</strong> تقدر تشغل موتورين DC معاً وتتحكم في <strong>اتجاههم</strong> عن طريق <code>IN1/IN2</code> وفي <strong>سرعتهم</strong> بتوصيل إشارة <strong>PWM على طرف <code>ENA</code></strong>! ولازم دايماً تربط <strong>GND الدرايفر مع GND الراسبيري باي</strong> (أرضي مشترك).",
+          "table": {
+            "headers": [
+              "IN1",
+              "IN2",
+              "Motor A Behavior (EN)",
+              "حالة الموتور (AR)"
+            ],
+            "rows": [
+              [
+                "<code>0</code> (LOW)",
+                "<code>0</code> (LOW)",
+                "Motor OFF (Coast)",
+                "متوقف (حُر)"
+              ],
+              [
+                "<code>1</code> (HIGH)",
+                "<code>0</code> (LOW)",
+                "Forward (CW)",
+                "دوران للأمام"
+              ],
+              [
+                "<code>0</code> (LOW)",
+                "<code>1</code> (HIGH)",
+                "Backward (CCW)",
+                "دوران للخلف"
+              ],
+              [
+                "<code>1</code> (HIGH)",
+                "<code>1</code> (HIGH)",
+                "Motor OFF (Brake)",
+                "متوقف (فرملة)"
+              ]
+            ]
+          },
+          "formulas": [
+            {
+              "label": "Non-Inverting Op-Amp Gain (Unique to Eng Ahmed LAB_8.pdf p.3)",
+              "html": "Gain = <span class=\"frac\"><span class=\"num\">V<sub>out</sub></span><span class=\"den\">V<sub>in</sub></span></span> = 1 + <span class=\"frac\"><span class=\"num\">R<sub>f</sub></span><span class=\"den\">R<sub>in</sub></span></span> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>out</sub> = Gain × V<sub>in</sub>",
+              "ar": "معادلة مكبر العمليات غير العاكس (Non-Inverting Op-Amp) الموجودة في بداية <code>LAB_8.pdf</code>."
+            }
+          ]
+        },
+        {
+          "title": "2. Servo Motors (SG90 & MG996R) & 50 Hz PWM Angle Formula",
+          "titleAr": "2. محركات السيرفو (SG90 / MG996R) ومعادلة الزاوية على 50 Hz",
+          "en": "A <strong>Servo Motor</strong> = DC motor + <strong>position feedback control loop</strong> + <strong>gearbox</strong>. Unlike a DC motor (controls speed/direction), a Servo controls exact <strong>angle</strong>!<br>• <strong>SG90 Micro Servo:</strong> ~180° range (±90°), 4.8–6V, ~1.8–2.2 kg·cm torque, ~0.1 s/60°. Wires: <strong>Brown = GND, Red = VCC, Orange = Signal</strong>.<br>• <strong>MG996R:</strong> 120° range (±60°).<br>• <strong>50 Hz PWM Control (Period T = 20 ms = 0.02 s):</strong> <code>1.0 ms (5%) = 0° (−90°)</code> · <code>1.5 ms (7.5%) = 90° (0° neutral)</code> · <code>2.0 ms (10%) = 180° (+90°)</code>!",
+          "ar": "محرك <strong>السيرفو</strong> عبارة عن موتور DC + تروس (Gearbox) + حساس موضع (Feedback) عشان يتحكم في <strong>الزاوية</strong> بدقة. ألوان أسلاك SG90: <strong>بني = GND، أحمر = VCC، برتقالي = Signal</strong>. بيشتغل بإشارة PWM ترددها <strong>50 Hz (الزمن الدوري 20 ms)</strong>: نبضة <code>1 ms (5%) = 0°</code>، و<code>1.5 ms (7.5%) = 90°</code>، و<code>2 ms (10%) = 180°</code>.",
+          "formulas": [
+            {
+              "label": "Servo Pulse Width & Duty Cycle Formula (50 Hz, T = 0.02 s)",
+              "html": "pulse(θ) = 0.001 + <span class=\"frac\"><span class=\"num\">θ</span><span class=\"den\">180</span></span> × (0.002 − 0.001) &nbsp;(sec) &nbsp;&nbsp;|&nbsp;&nbsp; <b>Duty (%) = <span class=\"frac\"><span class=\"num\">pulse(θ)</span><span class=\"den\">0.02</span></span> × 100 = 5 + <span class=\"frac\"><span class=\"num\">θ</span><span class=\"den\">36</span></span></b>",
+              "ar": "اختصار سريع للتحقق في الامتحان: <strong><code>Duty (%) = 5 + θ / 36</code></strong> (جرّبها: عند θ=0 ← 5%؛ عند θ=90 ← 7.5%؛ عند θ=180 ← 10%!)."
+            }
+          ],
+          "code": {
+            "title": "Lab 8 Servo Sweep Code (Fixed Missing ')' Bug from Slides!)",
+            "text": "import RPi.GPIO as GPIO\nimport time\n\nServo_pin = 18\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(Servo_pin, GPIO.OUT)\nservo = GPIO.PWM(Servo_pin, 50)   # 50 Hz -> Period = 20 ms\nservo.start(0)\n\ndef setAngle(angle):\n    pulse = 0.001 + (angle / 180.0) * (0.002 - 0.001)  # Fixed missing ')'!\n    return (pulse / 0.02) * 100.0\n\ntry:\n    while True:\n        for angle in range(0, 181, 20):\n            servo.ChangeDutyCycle(setAngle(angle))\n            time.sleep(2)\n        for angle in range(180, -1, -20):\n            servo.ChangeDutyCycle(setAngle(angle))\n            time.sleep(2)\nexcept KeyboardInterrupt:\n    servo.stop()\n    GPIO.cleanup()"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح درايفر L298N للتحكم في سرعة واتجاه موتور DC بالعربي",
+          "note": "توصيل IN1/IN2/ENA ومصدر الطاقة مع الراسبيري باي والأردوينو",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+L298N+motor+driver+Raspberry+Pi+Arduino+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "شرح محرك السيرفو SG90 وحساب Duty Cycle (50Hz) مع Raspberry Pi بالعربي",
+          "note": "التحكم في الزاوية ببايثون وتوصيل الأسلاك",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Servo+Motor+SG90+Raspberry+Pi+PWM+50Hz+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "L298N Dual H-Bridge & SG90 Servo 50Hz PWM Control on Raspberry Pi",
+          "note": "Practical wiring and duty-cycle math",
+          "url": "https://www.youtube.com/results?search_query=L298N+Raspberry+Pi+PWM+speed+control+SG90+servo+50Hz+Python"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "On an L298N driver, which pin receives the PWM signal to control Motor A's SPEED?",
+          "qAr": "في درايفر L298N، أي طرف يستقبل إشارة الـ PWM للتحكم في سرعة الموتور A؟",
+          "options": [
+            "IN1",
+            "OUT1",
+            "ENA",
+            "VSS"
+          ],
+          "correct": 2,
+          "expEn": "IN1/IN2 select direction, while ENA (Enable A) accepts a PWM signal to vary Motor A's speed (and ENB for Motor B).",
+          "expAr": "طرف ENA للتحكم في سرعة الموتور A بالـ PWM، بينما IN1 و IN2 لتحديد الاتجاه."
+        },
+        {
+          "q": "According to the L298N truth table, what happens when IN1 = HIGH and IN2 = HIGH?",
+          "qAr": "طبقاً لجدول حقيقة L298N، ماذا يحدث عندما يكون IN1 = 1 و IN2 = 1؟",
+          "options": [
+            "Maximum speed forward",
+            "Motor OFF (Brake)",
+            "Reverse at half speed",
+            "Driver explodes"
+          ],
+          "correct": 1,
+          "expEn": "Both (0, 0) and (1, 1) stop the motor (0,0 = coast; 1,1 = active brake).",
+          "expAr": "يتوقف الموتور (حالة فرملة Brake)، وكذلك عند (0, 0) يتوقف."
+        },
+        {
+          "q": "For a standard SG90 servo driven at 50 Hz (T = 20 ms), what pulse width and duty cycle command the neutral 90° (0° center) position?",
+          "qAr": "لمحرك سيرفو SG90 يعمل على تردد 50 Hz، ما عرض النبضة ونسبة الـ Duty Cycle لزاوية المنتصف 90°؟",
+          "options": [
+            "1.0 ms (5%)",
+            "1.5 ms (7.5%)",
+            "2.0 ms (10%)",
+            "10 ms (50%)"
+          ],
+          "correct": 1,
+          "expEn": "At 50 Hz (20 ms period): 1 ms (5%) = 0°, 1.5 ms (7.5%) = 90° neutral, 2 ms (10%) = 180°.",
+          "expAr": "عند 90° يكون عرض النبضة 1.5 ms أي Duty Cycle = 1.5/20 × 100 = 7.5%."
+        },
+        {
+          "q": "What are the wire colors of an SG90 servo motor for GND, VCC, and Signal?",
+          "qAr": "ما هي ألوان أسلاك محرك السيرفو SG90 لكل من GND و VCC و Signal؟",
+          "options": [
+            "Black=Signal, White=GND, Blue=VCC",
+            "Brown=GND, Red=VCC, Orange=Signal",
+            "Red=GND, Brown=VCC, Green=Signal",
+            "Yellow=GND, Red=Signal, Brown=VCC"
+          ],
+          "correct": 1,
+          "expEn": "SG90 wire code: Brown = GND, Red = VCC (4.8–6V), Orange = PWM Signal.",
+          "expAr": "البني للأرضي (GND)، الأحمر للباور (VCC)، والبرتقالي لإشارة التحكم (Signal)."
+        },
+        {
+          "q": "For a Non-Inverting Op-Amp (Lab 8) with R_f = 20 kΩ and R_in = 10 kΩ, what is the voltage gain?",
+          "qAr": "لمكبر عمليات غير عاكس (Non-Inverting Op-Amp) بمقاومات Rf = 20kΩ و Rin = 10kΩ، ما قيمة الكسب (Gain)؟",
+          "options": [
+            "2",
+            "3",
+            "−2",
+            "0.5"
+          ],
+          "correct": 1,
+          "expEn": "Gain = 1 + (R_f / R_in) = 1 + (20 / 10) = 3.",
+          "expAr": "الكسب = 1 + (Rf / Rin) = 1 + 2 = 3."
+        }
+      ]
+    },
+    {
+      "id": "sec9",
+      "kind": "section",
+      "badge": "Section / Lab 9",
+      "shortTitle": "Sec 9: Stepper Motors",
+      "shortTitleAr": "س9: محركات الخطوة (Stepper)",
+      "title": "Section & Lab 9: Stepper Motors (Unipolar vs Bipolar), Stepper vs Servo Comparison & Full-Step Code",
+      "titleAr": "السكشن والمعمل التاسع: محركات الخطوة (Unipolar و Bipolar)، المقارنة مع السيرفو، ودرايفر L293D / L298N",
+      "summary": "Stepper motor working principle, Unipolar (5/6 wires) vs Bipolar (4 wires), complete Stepper vs Servo comparison table, L293D & L298N stepper wiring, Full-Step two-phase-on sequence, and flagging Eng Heba's sleep indentation bug.",
+      "summaryAr": "فكرة عمل محرك الخطوة، الفرق بين Unipolar (5/6 أسلاك) و Bipolar (4 أسلاك)، جدول المقارنة الكامل بين Stepper و Servo، توصيلات L293D و L298N، تتابع الخطوة الكاملة (Full-Step)، وتنبيه خطأ الـ Indentation في كود السلايد.",
+      "sources": [
+        "Eng Heba Sec 9.pptx",
+        "Sections(Eng Ahmed)/LAB_9.pdf"
+      ],
+      "tags": [
+        "stepper motor",
+        "unipolar",
+        "bipolar",
+        "servo vs stepper",
+        "L293D",
+        "L298N",
+        "full-step",
+        "step sequence"
+      ],
+      "blocks": [
+        {
+          "title": "1. Unipolar vs. Bipolar Stepper & Stepper vs. Servo Comparison",
+          "titleAr": "1. الفرق بين Unipolar و Bipolar + المقارنة الشاملة بين Stepper و Servo",
+          "en": "A <strong>Stepper Motor</strong> is a brushless DC motor that rotates in discrete equal angular steps (smaller step angle ⇒ higher precision).<br>• <strong>Unipolar (5 or 6 wires):</strong> Has center taps on coils; unidirectional current; simpler to drive, lower torque.<br>• <strong>Bipolar (4 wires):</strong> No center tap; bidirectional current via an <strong>H-bridge (L293D / L298N)</strong>; <strong>higher torque</strong>!",
+          "ar": "محرك الخطوة بيدور في خطوات زاوية متساوية ودقيقة بدون الحاجة لحساس تغذية راجعة (Open-loop). النوع <strong>Unipolar</strong> (5 أو 6 أسلاك) أسهل في التشغيل، أما <strong>Bipolar</strong> (4 أسلاك) فبيحتاج H-Bridge لكنه بيدي <strong>عزم أعلى</strong>!",
+          "table": {
+            "headers": [
+              "Feature",
+              "Stepper Motor (محرك الخطوة)",
+              "Servo Motor (محرك السيرفو)"
+            ],
+            "rows": [
+              [
+                "Control Loop",
+                "<strong>Open-loop</strong> (no encoder feedback).",
+                "<strong>Closed-loop</strong> (with position encoder)."
+              ],
+              [
+                "Efficiency &amp; Power",
+                "Lower — draws constant current → generates more heat.",
+                "Higher — draws power only when correcting error → runs cooler."
+              ],
+              [
+                "High-Speed Torque",
+                "Drops significantly at high speed.",
+                "Maintains high torque at high speed."
+              ],
+              [
+                "Holding Torque",
+                "<strong>Very strong</strong> when energized at rest.",
+                "Good (depends on servo type)."
+              ],
+              [
+                "Precision",
+                "Good (fixed by step angle; can lose steps if overloaded).",
+                "Very high (closed-loop error correction)."
+              ],
+              [
+                "Cost &amp; Complexity",
+                "Simpler &amp; cheaper.",
+                "More complex &amp; more expensive."
+              ],
+              [
+                "Best Use Cases",
+                "3D printers, low-speed CNC, scanners.",
+                "Industrial robots, high-speed CNC &amp; automation."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "2. Drivers (L293D / L298N) & Full-Step Two-Phase-On Python Code",
+          "titleAr": "2. توصيلات L293D / L298N وكود الخطوة الكاملة (Full-Step)",
+          "en": "• <strong>L293D (16-pin DIP):</strong> <code>Pin 16 = VCC1 (3.3V logic)</code>, <code>Pin 8 = VCC2 (+9V motor)</code>, <code>Pins 4,5,12,13 = GND</code>, <code>Pins 1,9 = Enable A/B</code>.<br>• <strong>L298N Bipolar Stepper Wiring:</strong> RPi <code>GPIO 12, 13, 18, 19</code> → <code>IN1, IN2, IN3, IN4</code>; L298N <code>OUT1..OUT4</code> → Stepper <code>A+, A−, B+, B−</code>.<br>• <strong>Full-Step Sequence (2 coils energized per step):</strong> <code>[1,1,0,0] → [0,1,1,0] → [0,0,1,1] → [1,0,0,1]</code> (reverse list for CCW!).",
+          "ar": "في وضع <strong>Full-Step (Two-Phase-On)</strong> بنشغّل ملفين معاً في كل خطوة عشان نأخذ أقصى عزم، ولعكس الدوران بنعكس ترتيب القائمة باستخدام <code>step_sequence[::-1]</code>.",
+          "code": {
+            "title": "Lab 9 — Bipolar Stepper Full-Step Control (Correct Indentation!)",
+            "text": "import RPi.GPIO as GPIO\nimport time\n\npins = [12, 13, 18, 19]   # IN1, IN2, IN3, IN4\nGPIO.setmode(GPIO.BCM)\nfor p in pins:\n    GPIO.setup(p, GPIO.OUT)\n\nstep_sequence = [\n    [1, 1, 0, 0],\n    [0, 1, 1, 0],\n    [0, 0, 1, 1],\n    [1, 0, 0, 1]\n]\n\ndef move_stepper(steps, delay=0.1, forward=True):\n    seq = step_sequence if forward else step_sequence[::-1]\n    for _ in range(steps):\n        for step in seq:\n            for pin, val in zip(pins, step):\n                GPIO.output(pin, val)\n            time.sleep(delay)   # MUST be OUTSIDE the inner pin loop!\n\ntry:\n    while True:\n        move_stepper(20, delay=0.1, forward=True)\n        time.sleep(1)\n        move_stepper(20, delay=0.1, forward=False)\n        time.sleep(1)\nexcept KeyboardInterrupt:\n    GPIO.cleanup()"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "Indentation Bug in Sec 9.pptx Slide 16 · خطأ المسافات البادئة في سلايد 16",
+            "en": "In <code>Sec 9.pptx</code> Slide 16, <code>time.sleep(delay)</code> was accidentally indented <em>inside</em> the <code>for pin, val in zip(pins, step):</code> loop, causing a 4× delay and staggered coil switching! <code>LAB_9.pdf</code> p.13 has it properly indented outside the pin loop as shown above.",
+            "ar": "في سلايد م. هبة (Slide 16) سطر <code>time.sleep(delay)</code> دخل جوا حلقة الـ <code>zip</code> بالغلط وده بيأخر تفعيل كل بن عن التاني ويضرب الزمن ×4! الكود فوق متصحح زي <code>LAB_9.pdf</code>."
+          }
+        }
+      ],
+      "videos": [
+        {
+          "lang": "AR",
+          "title": "شرح Stepper Motor (Unipolar vs Bipolar) وتشغيله بـ L298N / L293D بالعربي",
+          "note": "فهم تتابع الخطوات والفرق بين أنواع محرك الخطوة",
+          "url": "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+Stepper+Motor+Unipolar+Bipolar+L298N+L293D+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "AR",
+          "title": "الفرق بين Stepper Motor و Servo Motor بالعربي",
+          "note": "مقارنة عملية متى نختار كل محرك في مشاريع الروبوتات",
+          "url": "https://www.youtube.com/results?search_query=%D8%A7%D9%84%D9%81%D8%B1%D9%82+%D8%A8%D9%8A%D9%86+Stepper+Motor+%D9%88+Servo+Motor+%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"
+        },
+        {
+          "lang": "EN",
+          "title": "How Stepper Motors Work (Full-Step, Unipolar vs Bipolar, Stepper vs Servo)",
+          "note": "Clear visual animation of stator coil energizing sequence",
+          "url": "https://www.youtube.com/results?search_query=how+stepper+motors+work+full+step+sequence+unipolar+bipolar+vs+servo"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "How many wires does a Bipolar stepper motor have, and why does it require an H-bridge driver?",
+          "qAr": "كم عدد أسلاك محرك الخطوة Bipolar، ولماذا يحتاج لدرايفر H-Bridge؟",
+          "options": [
+            "6 wires; unidirectional current",
+            "4 wires; no center tap so current must reverse direction in each coil",
+            "2 wires; runs on AC",
+            "3 wires; needs 50 Hz PWM"
+          ],
+          "correct": 1,
+          "expEn": "Bipolar steppers have 4 wires (2 coils, no center taps) and require reversing current polarity in each coil via H-bridges (delivering higher torque).",
+          "expAr": "له 4 أسلاك بدون طرف أوسط (Center Tap)، فيحتاج لعكس اتجاه التيار في كل ملف باستخدام H-Bridge مما يعطي عزماً أعلى."
+        },
+        {
+          "q": "Which motor operates OPEN-LOOP with strong holding torque at low speed, but loses torque at high speed and runs hotter?",
+          "qAr": "أي محرك يعمل بدائرة مفتوحة (Open-Loop) بعزم تثبيت قوي عند السرعات المنخفضة لكنه يسخن ويفقد عزمه في السرعات العالية؟",
+          "options": [
+            "Servo Motor",
+            "Stepper Motor",
+            "LVDT",
+            "Potentiometer"
+          ],
+          "correct": 1,
+          "expEn": "Stepper motors are open-loop and stay continuously energized (strong holding torque, more heat, torque drops at high speed).",
+          "expAr": "محرك الخطوة (Stepper Motor) يعمل Open-Loop ويسحب تياراً مستمراً فيعطي عزم تثبيت قوي لكنه يسخن ويضعف عزمه مع السرعة العالية."
+        },
+        {
+          "q": "In the Lab 9 Full-Step sequence `[[1,1,0,0], [0,1,1,0], [0,0,1,1], [1,0,0,1]]`, how do you reverse the stepper rotation direction in Python?",
+          "qAr": "في كود الخطوة الكاملة بالمعمل التاسع، كيف نعكس اتجاه دوران محرك الخطوة؟",
+          "options": [
+            "Change delay to negative",
+            "Iterate through the reversed sequence `step_sequence[::-1]`",
+            "Disconnect GPIO 12",
+            "Set all pins to 1"
+          ],
+          "correct": 1,
+          "expEn": "Reversing the coil energization order (`step_sequence[::-1]`) reverses the rotating magnetic field and motor rotation direction.",
+          "expAr": "بعكس ترتيب خطوات تنشيط الملفات باستخدام step_sequence[::-1]."
+        },
+        {
+          "q": "What bug occurs if `time.sleep(delay)` is mistakenly indented INSIDE the `for pin, val in zip(pins, step):` loop?",
+          "qAr": "ماذا يحدث إذا كُتب سطر time.sleep(delay) خطأً داخل حلقة for pin, val in zip(pins, step)؟",
+          "options": [
+            "The motor runs 4× faster",
+            "Each coil pin updates with a delay between pins (4× slower & staggered switching)",
+            "Syntax error",
+            "The motor reverses"
+          ],
+          "correct": 1,
+          "expEn": "All 4 pins of a step must be updated simultaneously before waiting `delay`; sleeping inside the pin loop pauses after every single pin!",
+          "expAr": "تتأخر كل بن عن التانية بمدة delay بدل ما يتحدثوا الأربعة مع بعض، ويبقى الزمن أبطأ 4 مرات!"
+        },
+        {
+          "q": "On the 16-pin L293D driver used in Lab 9, what are Pins 8 (VCC2) and 16 (VCC1) connected to?",
+          "qAr": "في شريحة L293D ذات الـ 16 طرفاً في المعمل التاسع، بماذا يتصل الطرف 8 (VCC2) والطرف 16 (VCC1)؟",
+          "options": [
+            "Pin 8 = Motor supply (+9V), Pin 16 = Logic supply (3.3V from RPi)",
+            "Both connected to GND",
+            "Pin 8 = Signal, Pin 16 = Analog input",
+            "Pin 8 = 3.3V, Pin 16 = 24V"
+          ],
+          "correct": 0,
+          "expEn": "On L293D, Pin 16 (VCC1) powers internal logic (3.3V/5V), while Pin 8 (VCC2) supplies higher motor power (+9V battery in Lab 9).",
+          "expAr": "الطرف 8 (VCC2) لتغذية الموتور (+9V) والطرف 16 (VCC1) لتغذية الدائرة المنطقية (3.3V من الراسبيري باي)."
+        }
+      ]
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "mid22-q1",
+      "source": "Midterm 2022 · Q1",
+      "examGroup": "Midterm 2022 (ACE 322)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "marks": "6 Marks",
+      "shortLabel": "Planar RRP Robot D-H Frames & Table",
+      "question": "<strong>Planar 3-DOF RRP Robot</strong> (grounded revolute joint 1 with θ₁ and link L₁ → parallel revolute joint 2 with θ₂ and link L₂ → prismatic extension d₃ along link 2 to gripper):<br>A) Draw the suitable coordinate frames for each joint according to D-H representation.<br>B) Fill out the D-H parameters table for that robot.",
+      "questionAr": "للروبوت المستوي RRP الموضح (مفصلين دورانيين θ₁ و θ₂ بأطوال L₁ و L₂ ثم مفصل خطي d₃ بطول الوصلة الثانية): (أ) ارسم محاور D-H لكل مفصل، (ب) املأ جدول معاملات D-H.",
+      "answer": "<strong>(A) Frame Assignment:</strong> z₀ and z₁ point out of page (⊙) at joints 1 &amp; 2; x₀ horizontal, x₁ along L₁. Because joint 3 is prismatic, z₂ = z₃ lies ALONG link 2 (direction of d₃). Since z₁ and z₂ intersect at joint 2, x₂ = x₃ = z₁ × z₂ points 90° CCW from link 2 (so a₂ = 0 and L₂ combines with d₃ along z₂!).<br><br><strong>(B) D-H Parameters Table:</strong><div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0 → 1</td><td>θ₁ (var)</td><td>0</td><td>L₁</td><td>0°</td></tr><tr><td>1 → 2</td><td>θ₂ + 90° (var)</td><td>0</td><td>0</td><td>+90°</td></tr><tr><td>2 → 3</td><td>0°</td><td>L₂ + d₃ (var)</td><td>0</td><td>0°</td></tr></tbody></table></div><strong>FK Check:</strong> p<sub>x</sub> = L₁C₁ + (L₂+d₃)C₁₂, p<sub>y</sub> = L₁S₁ + (L₂+d₃)S₁₂, p<sub>z</sub> = 0. Exact!",
+      "answerAr": "الفكرة المهمة هنا: لأن المفصل الثالث خطي (Prismatic)، لازم محور z₂ يمشي بطول الوصلة التانية نفسها، فيتقاطع مع z₁ عند المفصل التاني! عشان كده a₂ = 0 والزاوية θ بتاخد إزاحة +90° والالتواء α = +90°، وطول L₂ بيتجمع مع d₃ في عمود d بالصف الثالث."
+    },
+    {
+      "id": "mid22-q2",
+      "source": "Midterm 2022 · Q2",
+      "examGroup": "Midterm 2022 (ACE 322)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "marks": "6 Marks",
+      "shortLabel": "3 Robots Configs, Workspaces & Programming Modes",
+      "question": "For the 3 robots shown in the Midterm 2022 figure — (1) Rotating base (120°) + pitching shoulder (40°) + telescoping arm; (2) Cylindrical robot; (3) Spherical robot:<br>A) Describe the type of joints (Robot Configuration) for each.<br>B) Draw the approximate workspace for each.<br>C) Explain briefly two of the programming modes of the robot.",
+      "questionAr": "للروبوتات الثلاثة في الرسم: (أ) حدد نوع المفاصل والتكوين، (ب) ارسم مساحة العمل التقريبية لكل روبوت، (ج) اشرح باختصار وضعين من أوضاع برمجة الروبوت.",
+      "answer": "<div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Robot</th><th>Configuration</th><th>Approximate Workspace</th></tr></thead><tbody><tr><td>1</td><td><strong>RRP (Spherical / Polar)</strong> with angular limits (120°, 40°)</td><td>Partial <strong>hollow spherical wedge/sector</strong> sweeping 120° azimuth × 40° elevation between r<sub>min</sub> and r<sub>max</sub>.</td></tr><tr><td>2</td><td><strong>RPP (Cylindrical)</strong></td><td><strong>Hollow cylinder</strong> (annular ring × vertical stroke).</td></tr><tr><td>3</td><td><strong>RRP (Spherical / Polar)</strong></td><td><strong>Hollow spherical shell</strong> (partial sphere).</td></tr></tbody></table></div><strong>(C) Programming Modes (any 2):</strong> (1) <em>Physical setup</em> (limit switches/hard stops); (2) <em>Lead-through/Teach</em> (teach pendant, point-to-point); (3) <em>Continuous walk-through</em> (continuous trajectory recording); (4) <em>Software mode</em> (offline/online code with sensors &amp; conditionals).",
+      "answerAr": "الروبوت الأول كروي (2RP) بحدود زاوية 120° و40° فمساحة عمله قطاع من كرة مفرغة؛ الثاني أسطواني (R2P) أسطوانة مفرغة؛ الثالث كروي (2RP) كرة مفرغة. واكتب شرح مختصر لوضعين من أوضاع البرمجة الأربعة."
+    },
+    {
+      "id": "mid22-q3",
+      "source": "Midterm 2022 · Q3",
+      "examGroup": "Midterm 2022 (ACE 322)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "8 Marks",
+      "freq": "Core Pattern (All 6 Exams)",
+      "shortLabel": "5-Step Mixed Transformations on Point P=(1,2,3)^T & Frame F",
+      "question": "A point P = (1, 2, 3)<sup>T</sup> is attached to a frame F. The frame is subjected to:<br>1) Rot(Y, 90°) &nbsp; 2) Trans<sub>(n,o,a)</sub>(3, 2, 1) &nbsp; 3) Trans<sub>(x,y,z)</sub>(4, 5, 3) &nbsp; 4) Rot(n, 30°) &nbsp; 5) Rot(Z, 90°).<br>(A) Find each transformation matrix. (B) Equation &amp; final position of P. (C) Equation of final frame F.",
+      "questionAr": "النقطة P=(1,2,3) مرتبطة بالإطار F وتعرضت لـ 5 تحويلات مختلطة (ثابت ومتحرك). أوجد مصفوفة كل تحويل ومعادلة الموقع النهائي للنقطة والإطار.",
+      "answer": "<strong>(A) Classification &amp; Matrices:</strong><br>T₁ = Rot(y,90°) [FIXED, left] = <table class=\"mat\"><tbody><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; T₂ = Trans<sub>noa</sub>(3,2,1) [MOVING, right] = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>3</td></tr><tr><td>0</td><td>1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br>T₃ = Trans<sub>xyz</sub>(4,5,3) [FIXED, left] = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>4</td></tr><tr><td>0</td><td>1</td><td>0</td><td>5</td></tr><tr><td>0</td><td>0</td><td>1</td><td>3</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; T₄ = Rot(n,30°) [MOVING, right] = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0.866</td><td>−0.5</td><td>0</td></tr><tr><td>0</td><td>0.5</td><td>0.866</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br>T₅ = Rot(z,90°) [FIXED, left] = <table class=\"mat\"><tbody><tr><td>0</td><td>−1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><br><strong>(B) Point P:</strong> <code>p<sub>new</sub> = T₅ · T₃ · T₁ · T₂ · T₄ · p<sub>old</sub></code> ⇒ <strong><code>p<sub>new</sub> = (−7.232, 8.598, −1)<sup>T</sup></code></strong>.<br><strong>(C) Frame F:</strong> <code>F<sub>new</sub> = T₅ · T₃ · T₁ · F<sub>old</sub> · T₂ · T₄</code>.",
+      "answerAr": "التحويلات الثابتة (T₁, T₃, T₅) تروح شمال بالترتيب العكسي <code>T₅·T₃·T₁</code>، والتحويلات المتحركة (T₂, T₄) تروح يمين بنفس الترتيب <code>T₂·T₄</code>. وبضرب النقطة من اليمين لليسار خطوة بخطوة نصل للناتج <code>(−7.232, 8.598, −1)</code>."
+    },
+    {
+      "id": "fin22-q1",
+      "source": "Final 2022 · Q1 = Final 2023 · Q1",
+      "examGroup": "Final 2022 (ACE 322)",
+      "examGroups": [
+        "Final 2022 (ACE 322)",
+        "Final 2023 (ACE 322)"
+      ],
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "14 Marks",
+      "freq": "Repeated Verbatim in 2022 & 2023!",
+      "shortLabel": "5-Step Mixed Transformations on Frame B & P=(1,2,3)^T",
+      "question": "A point P = (1, 2, 3)<sup>T</sup> is attached to a frame B. Frame B undergoes:<br>1) Rot(o, 90°) &nbsp; 2) Trans<sub>(n,o,a)</sub>(2, 4, 6) &nbsp; 3) Rot(Y, 90°) &nbsp; 4) Rot(n, 90°) &nbsp; 5) Trans<sub>(x,y,z)</sub>(1, 3, 5).<br>(a) Write each transformation matrix. (b) Equation for final position of P. (c) Equation for final frame B.",
+      "questionAr": "هذا السؤال جاء بالنص في فاينل 2022 وفاينل 2023! النقطة P=(1,2,3) على الإطار B وتعرضت لـ 5 تحويلات مختلطة.",
+      "answer": "<strong>(a) Matrices:</strong> Fixed (left) = T₃ = Rot(y,90°), T₅ = Trans<sub>xyz</sub>(1,3,5). Moving (right) = T₁ = Rot(o,90°), T₂ = Trans<sub>noa</sub>(2,4,6), T₄ = Rot(n,90°).<br><strong>(b) Point Equation:</strong> <code>p<sub>new</sub> = T₅ · T₃ · T₁ · T₂ · T₄ · p<sub>old</sub></code> (for B<sub>old</sub> = I).<br>Total matrix T = <table class=\"mat\"><tbody><tr><td>−1</td><td>0</td><td>0</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>7</td></tr><tr><td>0</td><td>−1</td><td>0</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> ⇒ <strong><code>p<sub>new</sub> = (−2, 4, −3)<sup>T</sup></code></strong>.<br><strong>(c) Frame Equation:</strong> <code>B<sub>new</sub> = T₅ · T₃ · B<sub>old</sub> · T₁ · T₂ · T₄</code>.",
+      "answerAr": "الثابت (T₃ ثم T₅) شمال: <code>T₅·T₃</code>؛ والمتحرك (T₁ ثم T₂ ثم T₄) يمين: <code>T₁·T₂·T₄</code>. والناتج العددي للنقطة عند B<sub>old</sub>=I هو <code>(−2, 4, −3)</code>."
+    },
+    {
+      "id": "fin22-q2",
+      "source": "Final 2022 · Q2",
+      "examGroup": "Final 2022 (ACE 322)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "marks": "14 Marks",
+      "shortLabel": "3-DOF SCARA (RRP) Robot D-H Frames & Table",
+      "question": "For the 3-DOF <strong>SCARA (RRP)</strong> robot shown (column height d₁, arm step d₂, arm 1 length d₃ with θ₁, arm 2 length d₄ with θ₂, vertical downward quill d₅):<br>2.a) Draw the suitable coordinate frames for each joint using D-H representation.<br>2.b) Fill out the D-H parameters table.",
+      "questionAr": "لروبوت SCARA الموضح (ارتفاع القاعدة d₁، فرق ارتفاع الذراعين d₂، طول الذراع الأول d₃، الثاني d₄، والإزاحة الرأسية لأسفل d₅): ارسم محاور D-H واملأ الجدول.",
+      "answer": "<strong>(2.a) Frames:</strong> z₀ and z₁ point vertically UP along joints 1 &amp; 2; x₁ along arm 1 (d₃), x₂ along arm 2 (d₄); z₂ and z₃ point vertically <strong>DOWN</strong> along the downward quill d₅ (creating α₂ = 180°).<br><strong>(2.b) D-H Table:</strong><div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0 → 1</td><td>θ₁ (var)</td><td>d₁</td><td>d₃</td><td>0°</td></tr><tr><td>1 → 2</td><td>θ₂ (var)</td><td>d₂</td><td>d₄</td><td>180°</td></tr><tr><td>2 → 3</td><td>0°</td><td>d₅ (var)</td><td>0</td><td>0°</td></tr></tbody></table></div><strong>FK Check:</strong> p<sub>x</sub> = d₃C₁ + d₄C₁₂, p<sub>y</sub> = d₃S₁ + d₄S₁₂, p<sub>z</sub> = d₁ + d₂ − d₅.",
+      "answerAr": "محاور z₀ و z₁ لأعلى، ومحور z₂ لأسفل مع حركة المفصل الخطي d₅ فتكون زاوية الالتواء <code>α₂ = 180°</code>. (ولو اخترت z₂ لأعلى فتكون <code>α₂ = 0°</code> و <code>d = −d₅</code> وكلاهما صحيح تماماً!)."
+    },
+    {
+      "id": "fin22-q3",
+      "source": "Final 2022 · Q3 (a, b, c)",
+      "examGroup": "Final 2022 (ACE 322)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Diagram / Control",
+      "marks": "14 Marks",
+      "shortLabel": "7 Robot Components + Feedback Block Diagram + Inverse of T",
+      "question": "3.a) Explain briefly the components of the robot.<br>3.b) Draw a block diagram showing the feedback loop of a robot controller.<br>3.c) Given T = <table class=\"mat\"><tbody><tr><td>0.9</td><td>0</td><td>0.3</td><td>5</td></tr><tr><td>0</td><td>1</td><td>0</td><td>6</td></tr><tr><td>−0.3</td><td>0</td><td>0.9</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> , find T<sup>−1</sup>.",
+      "questionAr": "(أ) اشرح باختصار مكونات الروبوت الـ 7. (ب) ارسم مخطط دائرة التغذية الراجعة (Feedback Loop) لمتحكم الروبوت. (ج) أوجد معكوس المصفوفة T.",
+      "answer": "<strong>3.a) 7 Components:</strong> Manipulator/rover (bones), End effector (hand), Actuators (muscles), Controller (cerebellum), Sensors (eyes/ears), Processor (brain), Software (the book).<br><br><strong>3.b) Closed-Loop Controller Feedback Block Diagram:</strong><div class=\"diagram-box\"><svg viewBox=\"0 0 780 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Controller Closed-Loop Feedback Block Diagram\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <style>\n    .box{fill:var(--surface,#fff);stroke:#2563eb;stroke-width:2;rx:8}\n    .sbox{fill:var(--surface,#fff);stroke:#0d9488;stroke-width:2;rx:8}\n    .lbl{font:700 12px Inter,sans-serif;fill:currentColor}\n    .sub{font:500 10.5px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#arr)}\n  </style>\n  <!-- Input -->\n  <text x=\"14\" y=\"54\" class=\"lbl\">Desired θd</text>\n  <text x=\"14\" y=\"69\" class=\"sub\">(Reference)</text>\n  <line x1=\"88\" y1=\"62\" x2=\"124\" y2=\"62\" class=\"ln\"/>\n  <!-- Comparator -->\n  <circle cx=\"142\" cy=\"62\" r=\"16\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"67\" text-anchor=\"middle\" class=\"lbl\">Σ</text>\n  <text x=\"116\" y=\"52\" class=\"lbl\">+</text>\n  <text x=\"150\" y=\"92\" class=\"lbl\">−</text>\n  <!-- Error arrow -->\n  <line x1=\"158\" y1=\"62\" x2=\"218\" y2=\"62\" class=\"ln\"/>\n  <text x=\"188\" y=\"52\" text-anchor=\"middle\" class=\"sub\">Error e</text>\n  <!-- Controller -->\n  <rect x=\"220\" y=\"38\" width=\"115\" height=\"48\" class=\"box\"/>\n  <text x=\"277\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Controller</text>\n  <text x=\"277\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Processor / PID)</text>\n  <line x1=\"335\" y1=\"62\" x2=\"373\" y2=\"62\" class=\"ln\"/>\n  <!-- Amplifier -->\n  <rect x=\"375\" y=\"38\" width=\"98\" height=\"48\" class=\"box\"/>\n  <text x=\"424\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Amplifier</text>\n  <text x=\"424\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Power Drive)</text>\n  <line x1=\"473\" y1=\"62\" x2=\"510\" y2=\"62\" class=\"ln\"/>\n  <!-- Actuator -->\n  <rect x=\"512\" y=\"38\" width=\"96\" height=\"48\" class=\"box\"/>\n  <text x=\"560\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Actuator</text>\n  <text x=\"560\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Motor)</text>\n  <line x1=\"608\" y1=\"62\" x2=\"642\" y2=\"62\" class=\"ln\"/>\n  <!-- Plant -->\n  <rect x=\"644\" y=\"38\" width=\"112\" height=\"48\" class=\"box\"/>\n  <text x=\"700\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Robot Joint</text>\n  <text x=\"700\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Link + Load)</text>\n  <!-- Output & Feedback Branch -->\n  <line x1=\"756\" y1=\"62\" x2=\"775\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"712\" y=\"25\" class=\"lbl\">Actual Output θ</text>\n  <path d=\"M 766 62 L 766 164 L 495 164\" class=\"ln\"/>\n  <!-- Sensor -->\n  <rect x=\"330\" y=\"140\" width=\"162\" height=\"48\" class=\"sbox\"/>\n  <text x=\"411\" y=\"161\" text-anchor=\"middle\" class=\"lbl\">Feedback Sensor</text>\n  <text x=\"411\" y=\"176\" text-anchor=\"middle\" class=\"sub\">Encoder / Tachometer / Pot</text>\n  <!-- Return to comparator -->\n  <path d=\"M 330 164 L 142 164 L 142 80\" class=\"ln\"/>\n  <text x=\"235\" y=\"154\" text-anchor=\"middle\" class=\"sub\">Measured θ (Negative Feedback)</text>\n</svg></div><strong>3.c) Matrix Inverse T<sup>−1</sup>:</strong><br>n=(0.9,0,−0.3)<sup>T</sup>, o=(0,1,0)<sup>T</sup>, a=(0.3,0,0.9)<sup>T</sup>, p=(5,6,2)<sup>T</sup>.<br>−(p·n) = −(4.5+0−0.6) = −3.9; &nbsp; −(p·o) = −6; &nbsp; −(p·a) = −(1.5+0+1.8) = −3.3.<br>T<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>0.9</td><td>0</td><td>−0.3</td><td>−3.9</td></tr><tr><td>0</td><td>1</td><td>0</td><td>−6</td></tr><tr><td>0.3</td><td>0</td><td>0.9</td><td>−3.3</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "نطبق قانون معكوس مصفوفة التحويل مباشرة (مدوّر الـ 3×3 مع سالب الضرب القياسي في العمود الرابع) فنحصل على <code>−3.9, −6, −3.3</code>.",
+      "note": {
+        "en": "The printed exam entries 0.9 and 0.3 are rounded (0.9²+0.3² = 0.90 ≠ 1), so the exact algebraic inverse would divide rows 1 &amp; 3 by 0.9. The exam expects the standard robotics orthogonal-inverse formula shown above.",
+        "ar": "الأرقام 0.9 و 0.3 في ورقة الامتحان مقربة، والمطلوب في الامتحان تطبيق قانون معكوس مصفوفات الروبوتات القياسي كما هو موضح أعلاه."
+      }
+    },
+    {
+      "id": "fin22-q4",
+      "source": "Final 2022 · Q4",
+      "examGroup": "Final 2022 (ACE 322)",
+      "lecture": "Lec 8: Trajectory & Control",
+      "type": "Problem / Calculation",
+      "marks": "14 Marks",
+      "shortLabel": "Via-Point Trajectory (0→8s) & 1st Segment Cubic Curves",
+      "question": "A rotary joint starts at rest at 10° and moves smoothly to rest at 45° after 8 s via three points: (t=2s → 20°), (t=4s → 15°), (t=6s → 35°).<br>4.a) Suggest suitable velocities at 2 s, 4 s, and 6 s and explain why.<br>4.b) Choose a suitable equation for the 1st segment (0 → 2 s), solve it, and draw position, velocity, and acceleration.",
+      "questionAr": "مفصل دوراني يبدأ من السكون عند 10° ويصل للسكون عند 45° بعد 8 ثوانٍ مروراً بـ 3 نقاط بينية (20°, 15°, 35°). اقترح السرعات عند اللحظات 2 و4 و6 ثوانٍ، ثم أوجد معادلات ومنحنيات الفترة الأولى (0 إلى 2 ثانية).",
+      "answer": "<strong>(4.a) Segment Slopes &amp; Via-Point Velocities:</strong><br>m₁(0→2) = (20−10)/2 = +5°/s · m₂(2→4) = (15−20)/2 = −2.5°/s · m₃(4→6) = (35−15)/2 = +10°/s · m₄(6→8) = (45−35)/2 = +5°/s.<br>• <strong>At t = 2 s:</strong> v = <strong>0°/s</strong> (slopes change sign +5 → −2.5, direction reversal/peak).<br>• <strong>At t = 4 s:</strong> v = <strong>0°/s</strong> (slopes change sign −2.5 → +10, direction reversal/valley).<br>• <strong>At t = 6 s:</strong> v = (10 + 5)/2 = <strong>+7.5°/s</strong> (same sign → average for smooth continuity).<br><br><strong>(4.b) 1st Segment (0 ≤ t ≤ 2 s) — Cubic Polynomial:</strong><br>θ(0)=10°, θ̇(0)=0, θ(2)=20°, θ̇(2)=0 ⇒ c₀=10, c₁=0, c₂=3(10)/4 = 7.5, c₃=−2(10)/8 = −2.5.<br>• <strong>Position:</strong> <code>θ(t) = 10 + 7.5t² − 2.5t³</code> (S-curve: 10° → 15° at 1s → 20° at 2s)<br>• <strong>Velocity:</strong> <code>θ̇(t) = 15t − 7.5t²</code> (parabola: 0 → peak <strong>7.5°/s</strong> at 1s → 0)<br>• <strong>Acceleration:</strong> <code>θ̈(t) = 15 − 15t</code> (straight line: +15 → 0 at 1s → −15°/s²)",
+      "answerAr": "عند t=2 و t=4 إشارة الميل اتعكست فخلّينا السرعة 0 عشان يقف بنعومة قبل ما يعكس اتجاهه؛ أما عند t=6 فالميلين موجبين فخدنا متوسطهم = 7.5°/s. ثم حلّينا معادلة تكعيبية للفترة الأولى من 10° لـ 20° في ثانيتين."
+    },
+    {
+      "id": "fin22-q5",
+      "source": "Final 2022 · Q5",
+      "examGroup": "Final 2022 (ACE 322)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "marks": "14 Marks",
+      "shortLabel": "Workspace Dependency Fill-in-Blank + 3 Robots Configs & Workspaces",
+      "question": "5.a) Complete: <em>'The shape of workspace depends on _________, while the dimensions of workspace depend on _________.'</em><br>5.b) Draw the workspace for the 3 robots shown (1: rotary base + 2 horizontal slides; 2: cylindrical; 3: spherical).<br>5.c) Write the configuration of each robot.",
+      "questionAr": "(أ) أكمل: يعتمد شكل مساحة العمل على ...... بينما تعتمد أبعادها على ...... (ب، ج) ارسم مساحة العمل واكتب التكوين للروبوتات الثلاثة.",
+      "answer": "<strong>(5.a)</strong> Shape depends on <strong>the robot configuration (joint types &amp; arrangement)</strong>; dimensions depend on <strong>link lengths and joint travel limits</strong>.<br><strong>(5.b &amp; 5.c):</strong><br>1. <strong>RPP (horizontal/planar R+2P):</strong> Flat 2D circular annular disk (ring with central hole).<br>2. <strong>RPP (Cylindrical):</strong> Hollow cylinder.<br>3. <strong>RRP (Spherical / Polar):</strong> Hollow spherical shell.",
+      "answerAr": "الشكل يعتمد على نوع وترتيب المفاصل (Configuration)، والأبعاد تعتمد على أطوال الأذرع وحدود الحركة. الروبوت 1 حركته أفقية فمساحته قرص دائري مفرغ، والتاني أسطوانة مفرغة، والتالت كرة مفرغة."
+    },
+    {
+      "id": "fin23-q2",
+      "source": "Final 2023 · Q2 = Final 2025 · Q2",
+      "examGroup": "Final 2023 (ACE 322)",
+      "examGroups": [
+        "Final 2023 (ACE 322)",
+        "Final 2025 (MEC 403 Shebin)"
+      ],
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "marks": "14 Marks (2023) / 10 Marks (2025)",
+      "freq": "Repeated Verbatim in 2023 & 2025!",
+      "shortLabel": "3-DOF RRR Articulated Arm D-H Frames, Comment & Table",
+      "question": "For the 3-DOF <strong>RRR Articulated (Elbow)</strong> robot shown (vertical base rotation θ₁, column height L₁, horizontal shoulder θ₂ with link L₂, parallel elbow θ₃ with link L₃ to hand H):<br>a) Choose &amp; draw suitable D-H coordinate frames and comment on your answer.<br>b) Fill out the D-H parameters table.",
+      "questionAr": "هذا السؤال تكرر بالنص في فاينل 2023 وفاينل 2025! لذراع الروبوت 3R المفصلي (θ₁, L₁, θ₂, L₂, θ₃, L₃): ارسم محاور D-H وعلّق على إجابتك واملأ الجدول.",
+      "answer": "<strong>(a) Frames &amp; Comment:</strong><br>• z₀ points vertically UP along base axis; x₀ parallel to x<sub>u</sub>.<br>• z₁, z₂, z<sub>H</sub> all point perpendicular to the arm plane (out of page ⊙).<br>• z₀ and z₁ intersect at shoulder ⇒ <code>a₁ = 0</code>, <code>d₁ = L₁</code>, twist <code>α₁ = +90°</code> (right-hand rule about x₁).<br>• z₁ ∥ z₂ ∥ z<sub>H</sub> ⇒ <code>α₂ = α₃ = 0°</code>, <code>d₂ = d₃ = 0</code>, with x₂ along L₂ and x<sub>H</sub> along L₃.<br>• <em>Comment:</em> D-H frames are not unique — pointing z₁,z₂,z<sub>H</sub> INTO the page flips α₁ to −90°, yet produces the identical <sup>0</sup>T<sub>H</sub>!<br><br><strong>(b) D-H Table:</strong><div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0 → 1</td><td>θ₁ (var)</td><td>L₁</td><td>0</td><td>+90°</td></tr><tr><td>1 → 2</td><td>θ₂ (var)</td><td>0</td><td>L₂</td><td>0°</td></tr><tr><td>2 → H</td><td>θ₃ (var)</td><td>0</td><td>L₃</td><td>0°</td></tr></tbody></table></div>",
+      "answerAr": "لاحظ إن الورقة اليدوية في ملف 2025 نسيت تكتب الـ Comment! لازم تكتب تعليقك: إن محاور z₁ و z₂ و z_H متوازية وعمودية خارج الصفحة (لو دخلتها لجوه α₁ تبقى −90°)، وتقاطع z₀ مع z₁ خلى a₁=0."
+    },
+    {
+      "id": "mid24-q1",
+      "source": "Midterm 2024 · Q1 (ACE 351)",
+      "examGroup": "Midterm 2024 (ACE 351)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "ACE 351 Mid 2024",
+      "shortLabel": "4-Step Mixed Transformations on P=(1,2,1)^T & Frame F",
+      "question": "A point P = (1, 2, 1)<sup>T</sup> is attached to a frame F. Frame F undergoes:<br>1) Rot(Y, 90°) &nbsp; 2) Rot(n, 90°) &nbsp; 3) Trans<sub>(x,y,z)</sub>(0, 2, 4) &nbsp; 4) Trans<sub>(x,y,z)</sub>(4, 6, 5).<br>(A) Each transformation matrix. (B) Equation for final position of P. (C) Equation for final frame F.",
+      "questionAr": "من صور امتحان ميدتيرم 2024 (IMG-20250410-WA0044): النقطة P=(1,2,1) على الإطار F وتعرضت لـ 4 تحويلات.",
+      "answer": "<strong>(A) Classification:</strong> Fixed (left) = T₁=Rot(y,90°), T₃=Trans<sub>xyz</sub>(0,2,4), T₄=Trans<sub>xyz</sub>(4,6,5). Moving (right) = T₂=Rot(n,90°).<br><strong>(B) Point P:</strong> <code>p<sub>new</sub> = T₄ · T₃ · T₁ · T₂ · p<sub>old</sub></code>.<br>Total T = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>4</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>8</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>9</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> ⇒ <strong><code>p<sub>new</sub> = (6, 7, 8)<sup>T</sup></code></strong>.<br><strong>(C) Frame F:</strong> <code>F<sub>new</sub> = T₄ · T₃ · T₁ · F<sub>old</sub> · T₂</code>.",
+      "answerAr": "التحويل الوحيد المتحرك هو T₂ (يروح يمين)، والباقي T₁, T₃, T₄ ثابتين (يروحوا شمال بالترتيب العكسي T₄·T₃·T₁)، والناتج العددي للنقطة هو <code>(6, 7, 8)</code>."
+    },
+    {
+      "id": "mid24-q2",
+      "source": "Midterm 2024 · Q2 (ACE 351)",
+      "examGroup": "Midterm 2024 (ACE 351)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Theory / Short Answer",
+      "marks": "ACE 351 Mid 2024",
+      "freq": "Repeated in 4 Exams!",
+      "shortLabel": "3 Programming Modes & 7 Robot Components",
+      "question": "A) Explain briefly three of the programming modes of the robot.<br>B) Explain briefly the components of the robot.",
+      "questionAr": "من صور امتحان ميدتيرم 2024 (IMG-20250410-WA0042): (أ) اشرح 3 أوضاع لبرمجة الروبوت، (ب) اشرح مكونات الروبوت.",
+      "answer": "<strong>(A) Programming Modes (any 3):</strong><br>1. <strong>Physical setup:</strong> Manual limit switches &amp; hard stops.<br>2. <strong>Lead-through (Teach):</strong> Teach pendant records discrete poses; playback is Point-to-Point (path between points uncontrolled).<br>3. <strong>Continuous walk-through:</strong> Manually guide arm along exact path while controller continuously records &amp; replays exact trajectory.<br>4. <strong>Software mode:</strong> Offline/online programming supporting sensors, conditionals (<code>if...then</code>), and branching.<br><br><strong>(B) 7 Robot Components:</strong> Manipulator (bones), End Effector (hand), Actuators (muscles), Controller (cerebellum), Sensors (eyes/ears), Processor (brain), Software (the book).",
+      "answerAr": "اذكر 3 من أوضاع البرمجة (Physical setup, Lead-through, Continuous walk-through, Software) مع شرح سطر لكل وضع، واشرح المكونات السبعة للروبوت باختصار."
+    },
+    {
+      "id": "mid24-q3",
+      "source": "Midterm 2024 · Q3 (ACE 351)",
+      "examGroup": "Midterm 2024 (ACE 351)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "marks": "ACE 351 Mid 2024",
+      "shortLabel": "3 Robots: Cartesian 3P, Quarter-Cylinder (90°) & Spherical 2RP",
+      "question": "For the 3 robots shown in Midterm 2024 (IMG-20250410-WA0043): (1) 3 perpendicular linear beams; (2) Vertical column rotating 90° with vertical stroke L₂ &amp; horizontal stroke L₁; (3) Spherical robot.<br>A) State joint types / configuration. B) Draw approximate workspace.",
+      "questionAr": "للروبوتات الثلاثة في صورة ميدتيرم 2024 (WA0043): حدد نوع المفاصل والتكوين وارسم مساحة العمل التقريبية.",
+      "answer": "1. <strong>Robot 1:</strong> <code>PPP (3P)</code> — <strong>Cartesian (Gantry)</strong> ⇒ Workspace = <strong>Rectangular box (cuboid)</strong>.<br>2. <strong>Robot 2:</strong> <code>RPP (R2P)</code> with 90° limit — <strong>Cylindrical</strong> ⇒ Workspace = <strong>Quarter of a hollow cylinder</strong> (90° sector, height L₂, radial stroke L₁).<br>3. <strong>Robot 3:</strong> <code>RRP (2RP)</code> — <strong>Spherical (Polar)</strong> ⇒ Workspace = <strong>Hollow spherical shell</strong>.",
+      "answerAr": "الروبوت الأول 3P ديكارتي (متوازي مستطيلات)، الثاني R2P أسطواني بزاوية 90° فقط (ربع أسطوانة مفرغة بارتفاع L₂ وشوط أفقي L₁)، والثالث 2RP كروي (كرة مفرغة)."
+    },
+    {
+      "id": "fin25-q1",
+      "source": "Final 2025 · Q1 (Shebin Credit)",
+      "examGroup": "Final 2025 (MEC 403 Shebin)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "10 Marks (6+2+2)",
+      "shortLabel": "6-Step Mixed Transformations on P=(1,2,3)^T & Frame F",
+      "question": "A point P = (1, 2, 3)<sup>T</sup> is attached to frame F. Apply:<br>1) Rot(Z,90°) &nbsp; 2) Trans<sub>noa</sub>(3,3,3) &nbsp; 3) Trans<sub>xyz</sub>(2,2,2) &nbsp; 4) Rot(o,90°) &nbsp; 5) Rot(X,90°) &nbsp; 6) Trans<sub>xyz</sub>(1,1,1).<br>(1-a) Each matrix (6m). (1-b) Equation for final P (2m). (1-c) Equation for final Frame F (2m).",
+      "questionAr": "السؤال الأول في امتحان كريدت شبين 2025: ست تحويلات متتالية مختلطة على الإطار F والنقطة P=(1,2,3).",
+      "answer": "<strong>(1-a)</strong> Fixed (left): T₁=Rot(z,90°), T₃=Trans<sub>xyz</sub>(2,2,2), T₅=Rot(x,90°), T₆=Trans<sub>xyz</sub>(1,1,1). Moving (right): T₂=Trans<sub>noa</sub>(3,3,3), T₄=Rot(o,90°).<br><strong>(1-b)</strong> <code>p<sub>new</sub> = T₆ · T₅ · T₃ · T₁ · T₂ · T₄ · p<sub>old</sub></code> ⇒ T = <table class=\"mat\"><tbody><tr><td>0</td><td>−1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>−4</td></tr><tr><td>0</td><td>0</td><td>1</td><td>6</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> ⇒ <strong><code>p<sub>new</sub> = (−2, −3, 9)<sup>T</sup></code></strong>.<br><strong>(1-c)</strong> <code>F<sub>new</sub> = T₆ · T₅ · T₃ · T₁ · F<sub>old</sub> · T₂ · T₄</code>.",
+      "answerAr": "الثابت (T₆·T₅·T₃·T₁) على اليسار، والمتحرك (T₂·T₄) على اليمين، والحل اليدوي في ملف 2025 للسؤال ده صحيح 100%."
+    },
+    {
+      "id": "fin25-q3",
+      "source": "Final 2025 · Q3 (a, b)",
+      "examGroup": "Final 2025 (MEC 403 Shebin)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "10 Marks (5+5)",
+      "shortLabel": "Camera on Link 4 Equation + General & Numeric Matrix Inverse T⁻¹",
+      "question": "3-a) A camera is attached to the 4th link. Given <sup>5</sup>T<sub>4</sub>, <sup>4</sup>T<sub>cam</sub>, <sup>4</sup>T<sub>H</sub>, <sup>cam</sup>T<sub>obj</sub>, <sup>H</sup>T<sub>E</sub>, derive the equation for the end-effector to reach the object.<br>3-b) Find T₁<sup>−1</sup> (general n,o,a,p) and T₂<sup>−1</sup> for T₂ = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>6</td></tr><tr><td>0</td><td>0.7071</td><td>0.7071</td><td>5</td></tr><tr><td>0</td><td>−0.7071</td><td>0.7071</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>.",
+      "questionAr": "(أ) كاميرا على الوصلة الرابعة — اشتق معادلة <sup>E</sup>T<sub>obj</sub>. (ب) أوجد معكوس المصفوفة العامة T₁ والمصفوفة العددية T₂.",
+      "answer": "<strong>(3-a) Camera Equation:</strong><br><sup>R</sup>T<sub>5</sub>·<sup>5</sup>T<sub>4</sub>·<sup>4</sup>T<sub>H</sub>·<sup>H</sup>T<sub>E</sub>·<sup>E</sup>T<sub>obj</sub> = <sup>R</sup>T<sub>5</sub>·<sup>5</sup>T<sub>4</sub>·<sup>4</sup>T<sub>cam</sub>·<sup>cam</sup>T<sub>obj</sub> (note <sup>5</sup>T<sub>4</sub> cancels out!)<br>⇒ <strong><code><sup>E</sup>T<sub>obj</sub> = (<sup>H</sup>T<sub>E</sub>)<sup>−1</sup> · (<sup>4</sup>T<sub>H</sub>)<sup>−1</sup> · <sup>4</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub> = <sup>E</sup>T<sub>H</sub> · <sup>H</sup>T<sub>4</sub> · <sup>4</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></code></strong>.<br><br><strong>(3-b) Inverses:</strong><br>T₁<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>n<sub>y</sub></td><td>n<sub>z</sub></td><td>−(p·n)</td></tr><tr><td>o<sub>x</sub></td><td>o<sub>y</sub></td><td>o<sub>z</sub></td><td>−(p·o)</td></tr><tr><td>a<sub>x</sub></td><td>a<sub>y</sub></td><td>a<sub>z</sub></td><td>−(p·a)</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br>For T₂: −(p·n)=−6; −(p·o)=−(3.5355−1.4142)=−2.1213; −(p·a)=−(3.5355+1.4142)=−4.9497:<br>T₂<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>−6</td></tr><tr><td>0</td><td>0.7071</td><td>−0.7071</td><td>−2.1213</td></tr><tr><td>0</td><td>0.7071</td><td>0.7071</td><td>−4.9497</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "لاحظ إن <sup>5</sup>T<sub>4</sub> مجرد معطى زيادة للتشتيت وبتطير من الطرفين! ومعكوس T₂ بيطلع <code>−6, −2.121, −4.950</code> في العمود الرابع."
+    },
+    {
+      "id": "fin25-q4",
+      "source": "Final 2025 · Q4 (a, b, c)",
+      "examGroup": "Final 2025 (MEC 403 Shebin)",
+      "lecture": "Lec 8: Trajectory & Control",
+      "type": "Problem / Calculation",
+      "marks": "10 Marks (6+2+2)",
+      "shortLabel": "Cubic Trajectory (30° → 50° in 4s) & Curves [Errata Fixed!]",
+      "question": "Move a robot joint from 30° to 50° in 4 seconds, starting from rest and stopping at rest.<br>4-a) Choose a suitable equation &amp; calculate its coefficients (6m).<br>4-b) Write velocity &amp; acceleration equations (2m).<br>4-c) Draw curves for angle, velocity, and acceleration (2m).",
+      "questionAr": "تحريك مفصل من 30° إلى 50° خلال 4 ثوانٍ (من السكون للسكون): أوجد معادلة الزاوية وثوابتها، ومعادلات السرعة والتسارع، وارسم المنحنيات.",
+      "answer": "<strong>(4-a) Cubic Polynomial:</strong> θ(0)=30°, θ̇(0)=0, θ(4)=50°, θ̇(4)=0 ⇒ c₀=30, c₁=0, c₂=3(20)/16=<strong>3.75</strong>, c₃=−2(20)/64=<strong>−0.625</strong>.<br><code>θ(t) = 30 + 3.75t² − 0.625t³</code> (deg).<br><strong>(4-b) Velocity &amp; Acceleration:</strong><br><code>θ̇(t) = 7.5t − 1.875t²</code> (deg/s) &nbsp;|&nbsp; <code>θ̈(t) = 7.5 − 3.75t</code> (deg/s²).<br><strong>(4-c) Verified Curves (t = 0, 1, 2, 3, 4 s):</strong><div class=\"diagram-box\"><svg viewBox=\"0 0 760 195\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cubic Polynomial Position, Velocity and Acceleration Curves\">\n  <style>\n    .ax{stroke:#64748b;stroke-width:1.6}\n    .g{stroke:#cbd5e1;stroke-width:1;stroke-dasharray:3 3}\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 10px Inter,sans-serif;fill:#64748b}\n  </style>\n  <!-- Position -->\n  <g transform=\"translate(24,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Position θ(t) — S-Curve</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 125 C 85 125, 135 28, 195 28\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"125\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"110\" cy=\"76.5\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"195\" cy=\"28\" r=\"3.5\" fill=\"#2563eb\"/>\n    <text x=\"18\" y=\"128\" text-anchor=\"end\" class=\"s\">30°</text>\n    <text x=\"18\" y=\"32\" text-anchor=\"end\" class=\"s\">50°</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s (40°)</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Velocity -->\n  <g transform=\"translate(274,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Velocity θ̇(t) — Parabola</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 145 Q 110 -80 195 145\" fill=\"#0d9488\" fill-opacity=\".14\" stroke=\"#0d9488\" stroke-width=\"3\"/>\n    <circle cx=\"110\" cy=\"32.5\" r=\"4\" fill=\"#0d9488\"/>\n    <text x=\"110\" y=\"22\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488;font-weight:700\">Peak = 7.5°/s</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Acceleration -->\n  <g transform=\"translate(524,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Acceleration θ̈(t) — Linear</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"80\" x2=\"205\" y2=\"80\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"25\" x2=\"195\" y2=\"135\" stroke=\"#d97706\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"25\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"110\" cy=\"80\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"195\" cy=\"135\" r=\"3.5\" fill=\"#d97706\"/>\n    <text x=\"20\" y=\"29\" text-anchor=\"end\" class=\"s\">+7.5</text>\n    <text x=\"20\" y=\"84\" text-anchor=\"end\" class=\"s\">0</text>\n    <text x=\"20\" y=\"139\" text-anchor=\"end\" class=\"s\">−7.5</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n</svg></div>",
+      "answerAr": "قيمة الزاوية عند <code>t = 0,1,2,3,4</code> هي <code>30, 33.125, 40, 46.875, 50</code> (منحنى S ناعم)، والسرعة <code>0, 5.625, 7.5, 5.625, 0</code>، والتسارع خط مستقيم من <code>+7.5</code> إلى <code>−7.5</code>.",
+      "note": {
+        "en": "The uploaded handwritten PDF (`حل امتحان كريدت شبين 2025.pdf` p. 6) had TWO errors on Q4-c: (1) drew wiggles in θ(t) instead of a smooth S-curve, and (2) labeled peak velocity as 5.875 instead of the true peak 7.5°/s!",
+        "ar": "تصحيح مهم للحل اليدوي في ملف 2025: الطالب غلط في الرسمة وكتب قمة السرعة 5.875 ورسم الزاوية متعرجة! القيمة الصحيحة لأقصى سرعة هي 7.5°/s ومنحنى الزاوية ناعم بدون تعرجات."
+      }
+    },
+    {
+      "id": "fin25-q5",
+      "source": "Final 2025 · Q5 (a, b, c)",
+      "examGroup": "Final 2025 (MEC 403 Shebin)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "marks": "10 Marks (4+3+3)",
+      "shortLabel": "Cylindrical IK for (1, −1, 2) [Major Student Error Fixed!]",
+      "question": "5-a) Given T<sub>cyl</sub>(r, α, ℓ) = <table class=\"mat\"><tbody><tr><td>Cα</td><td>−Sα</td><td>0</td><td>rCα</td></tr><tr><td>Sα</td><td>Cα</td><td>0</td><td>rSα</td></tr><tr><td>0</td><td>0</td><td>1</td><td>ℓ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, move the hand to <strong>(1, −1, 2)</strong>. Write the equations and solve for (r, α, ℓ).<br>5-b) Explain briefly three programming modes. (3m)<br>5-c) Explain briefly the robot components. (3m)",
+      "questionAr": "(أ) لروبوت أسطواني مطلوب تحريك اليد للنقطة (1, −1, 2) — اكتب المعادلات وأوجد (r, α, ℓ). (ب) اشرح 3 أوضاع للبرمجة. (ج) اشرح مكونات الروبوت.",
+      "answer": "<strong>(5-a) Verified Cylindrical IK for (1, −1, 2):</strong><br>Equations: <code>r cos α = 1</code>, <code>r sin α = −1</code>, <code>ℓ = 2</code>.<br>• <code>ℓ = 2</code><br>• <code>tan α = −1 / 1 = −1</code> ⇒ α = −45° or 135°. Since r &gt; 0, cos α &gt; 0 and sin α &lt; 0 (<strong>Quadrant IV</strong>) ⇒ <strong><code>α = −45°</code></strong> (or 315°; reject 135°).<br>• <code>r = √(1² + (−1)²) = √2 ≈ <strong>1.4142</strong></code>.<br><strong>(5-b &amp; 5-c):</strong> Full explanations of 3 programming modes and all 7 robot components (see Lecture 1).",
+      "answerAr": "النقطة هي <code>(1, −1, 2)</code> في الربع الرابع، إذن <code>ℓ = 2</code> و <code>α = −45°</code> و <code>r = √2 = 1.414</code> (ونرفض 135° لأن r طول موجب).",
+      "note": {
+        "en": "MAJOR ERROR IN HANDWRITTEN 2025 PDF (p. 6): The student accidentally substituted X = 3 (from the lecture example) instead of X = 1, getting wrong r = 3.16 and α = −18.4°! Also on Q5-b/c they listed names without brief explanations.",
+        "ar": "خطأ كبير في ملف الحل اليدوي (ص 6): الطالب عوض عن X=3 بالغلط بدل X=1 فطلعله r=3.16 و α=−18.4°! الحل الصحيح هو r=1.414 و α=−45° و ℓ=2."
+      }
+    },
+    {
+      "id": "fin26-q2",
+      "source": "Final 2026 · Q2 (AI312 · 5/1/2026)",
+      "examGroup": "Final 2026 (AI312)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "9 Marks",
+      "shortLabel": "5-Step Mixed Transformations on P=(2,1,1)^T & Frame F",
+      "question": "A point P = (2, 1, 1)<sup>T</sup> is attached to frame F. Apply:<br>1) Rot(n, 90°) &nbsp; 2) Trans<sub>(x,y,z)</sub>(1, 2, 3) &nbsp; 3) Trans<sub>(n,o,a)</sub>(6, 5, 4) &nbsp; 4) Rot(Z, 90°) &nbsp; 5) Rot(o, 90°).<br>2.A) Each transformation matrix. 2.B) Equation for final P. 2.C) Equation for final Frame F.",
+      "questionAr": "من صور امتحان فاينل يناير 2026 (AI312 · د. طارق خضر): النقطة P=(2,1,1) على الإطار F وتعرضت لـ 5 تحويلات مختلطة.",
+      "answer": "<strong>(2.A)</strong> Fixed (left): T₂=Trans<sub>xyz</sub>(1,2,3), T₄=Rot(z,90°). Moving (right): T₁=Rot(n,90°), T₃=Trans<sub>noa</sub>(6,5,4), T₅=Rot(o,90°).<br><strong>(2.B) Point P:</strong> <code>p<sub>new</sub> = T₄ · T₂ · T₁ · T₃ · T₅ · p<sub>old</sub></code>.<br>Step-by-step (for F<sub>old</sub> = I): (2,1,1) →<sup>T5</sup> (1,1,−2) →<sup>T3</sup> (7,6,2) →<sup>T1</sup> (7,−2,6) →<sup>T2</sup> (8,0,9) →<sup>T4</sup> <strong><code>(0, 8, 9)<sup>T</sup></code></strong>.<br><strong>(2.C) Frame F:</strong> <code>F<sub>new</sub> = T₄ · T₂ · F<sub>old</sub> · T₁ · T₃ · T₅</code>.",
+      "answerAr": "الثابت (T₂ ثم T₄) شمال: <code>T₄·T₂</code>، والمتحرك (T₁ ثم T₃ ثم T₅) يمين: <code>T₁·T₃·T₅</code>. وبالتعويض خطوة بخطوة نجد <code>p<sub>new</sub> = (0, 8, 9)<sup>T</sup></code>."
+    },
+    {
+      "id": "fin26-q3",
+      "source": "Final 2026 · Q3 (AI312 · 5/1/2026)",
+      "examGroup": "Final 2026 (AI312)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "marks": "8 Marks (3+2+3)",
+      "shortLabel": "Camera on Link 3 + General Matrix Inverse T⁻¹ + 7 Components",
+      "question": "3-A) A camera is attached to the 3rd link; known: <sup>3</sup>T<sub>cam</sub>, <sup>3</sup>T<sub>H</sub>, <sup>cam</sup>T<sub>obj</sub>, <sup>H</sup>T<sub>E</sub>. Derive the motion equation for the end-effector to reach the object. (3m)<br>3-B) What is the inverse of the general transformation matrix T? (2m)<br>3-C) Explain briefly the components of the robot. (3m)",
+      "questionAr": "فاينل 2026 (Q3): (أ) كاميرا على الوصلة الثالثة — اشتق معادلة <sup>E</sup>T<sub>obj</sub>. (ب) معكوس المصفوفة العامة T. (ج) اشرح مكونات الروبوت.",
+      "answer": "<strong>(3-A):</strong> From link 3: <code><sup>3</sup>T<sub>H</sub> · <sup>H</sup>T<sub>E</sub> · <sup>E</sup>T<sub>obj</sub> = <sup>3</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></code><br>⇒ <strong><code><sup>E</sup>T<sub>obj</sub> = (<sup>H</sup>T<sub>E</sub>)<sup>−1</sup> · (<sup>3</sup>T<sub>H</sub>)<sup>−1</sup> · <sup>3</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub> = <sup>E</sup>T<sub>H</sub> · <sup>H</sup>T<sub>3</sub> · <sup>3</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></code></strong>.<br><strong>(3-B):</strong> T<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>n<sub>y</sub></td><td>n<sub>z</sub></td><td>−(p·n)</td></tr><tr><td>o<sub>x</sub></td><td>o<sub>y</sub></td><td>o<sub>z</sub></td><td>−(p·o)</td></tr><tr><td>a<sub>x</sub></td><td>a<sub>y</sub></td><td>a<sub>z</sub></td><td>−(p·a)</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><strong>(3-C):</strong> All 7 components (Manipulator, End Effector, Actuators, Controller, Sensors, Processor, Software).",
+      "answerAr": "نفس فكرة مسألة الكاميرا لكن على الوصلة التالتة: <code><sup>E</sup>T<sub>obj</sub> = (<sup>H</sup>T<sub>E</sub>)⁻¹ (<sup>3</sup>T<sub>H</sub>)⁻¹ · <sup>3</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></code>."
+    },
+    {
+      "id": "fin26-q4",
+      "source": "Final 2026 · Q4 (AI312 · 5/1/2026)",
+      "examGroup": "Final 2026 (AI312)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "marks": "8 Marks (5+3)",
+      "shortLabel": "Spherical Robot IK for (1, 2, −3) + 3 Programming Modes",
+      "question": "4-A) Given T<sub>Sph</sub>(r, β, γ) = <table class=\"mat\"><tbody><tr><td>CβCγ</td><td>−Sγ</td><td>SβCγ</td><td>rSβCγ</td></tr><tr><td>CβSγ</td><td>Cγ</td><td>SβSγ</td><td>rSβSγ</td></tr><tr><td>−Sβ</td><td>0</td><td>Cβ</td><td>rCβ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, move the hand to <strong>(1, 2, −3)</strong>. Write the equations and solve for (r, β, γ). (5m)<br>4-B) Explain briefly three of the programming modes of the robot. (3m)",
+      "questionAr": "فاينل 2026 (Q4): (أ) لروبوت كروي مطلوب تحريك اليد للنقطة (1, 2, −3) — اكتب المعادلات وأوجد (r, β, γ). (ب) اشرح 3 أوضاع لبرمجة الروبوت.",
+      "answer": "<strong>(4-A) Verified Spherical IK for (1, 2, −3):</strong><br>Equations: (1) <code>r sin β cos γ = 1</code>, (2) <code>r sin β sin γ = 2</code>, (3) <code>r cos β = −3</code>.<br>• <code>r = √(1² + 2² + (−3)²) = √14 ≈ <strong>3.7417</strong></code>.<br>• <strong>Primary physical branch (sin β &gt; 0):</strong><br>&nbsp;&nbsp;– <code>tan γ = 2 / 1 = 2</code> (Quadrant I, p<sub>x</sub>&gt;0, p<sub>y</sub>&gt;0) ⇒ <strong><code>γ = 63.43°</code></strong>.<br>&nbsp;&nbsp;– <code>cos β = −3 / √14 = −0.8018</code> (Quadrant II since cos β &lt; 0, sin β &gt; 0) ⇒ <strong><code>β = 143.30°</code></strong>.<br>• <em>Alternate math branch (sin β &lt; 0):</em> <code>r = 3.7417, γ = 243.43° (−116.57°), β = −143.30°</code>.<br><strong>(4-B):</strong> Explain any 3 of Physical Setup, Lead-Through (Teach), Continuous Walk-Through, Software Mode.",
+      "answerAr": "أولاً نحسب <code>r = √(1+4+9) = √14 = 3.742</code>. وبما أن p<sub>x</sub>=1 و p<sub>y</sub>=2 موجبان (الربع الأول) إذن <code>γ = tan⁻¹(2) = 63.43°</code>. وبما أن <code>p<sub>z</sub> = −3</code> سالبة إذن <code>cos β = −3/√14</code> ومنها <strong><code>β = 143.3°</code></strong> (الربع الثاني)!"
+    },
+    {
+      "id": "ch9-q1",
+      "source": "Ch. 9 · Discussion 9.4 & 9.5",
+      "examGroup": "Sensors & Labs Bank",
+      "lecture": "Lec 5–6: Sensors (Ch. 9)",
+      "type": "Problem / Calculation",
+      "shortLabel": "4-Bit Gray Code vs Natural Binary Error & XOR Conversion",
+      "question": "(a) What is the maximum transition count error of a 4-bit Natural Binary encoder vs. a 4-bit Gray code encoder?<br>(b) Convert Gray code <code>G = 1010</code> to Natural Binary using Eq. (9.1), and find the sector angle range.",
+      "questionAr": "(أ) ما هو أقصى خطأ ممكن عند الانتقال بين قطاعين لإنكودر 4-بت بالثنائي الطبيعي مقابل كود جراي؟ (ب) حوّل كود جراي G=1010 لثنائي طبيعي وأوجد مدى الزاوية.",
+      "answer": "<strong>(a)</strong> Natural Binary flips all 4 bits at 15↔0 (<code>1111↔0000</code>) and 7↔8 (<code>0111↔1000</code>), causing up to <strong>15 counts</strong> error! Gray code changes only 1 bit per boundary, limiting uncertainty to <strong>1 count</strong>.<br><strong>(b)</strong> B₃ = G₃ = 1; B₂ = 1⊕0 = 1; B₁ = 1⊕1 = 0; B₀ = 0⊕0 = 0 ⇒ Binary = <strong><code>1100</code> (Decimal 12)</strong>.<br>Sector width = 360°/16 = 22.5° ⇒ Sector 12 spans <code>12×22.5° = 270°</code> to <code>292.5°</code>.",
+      "answerAr": "في الثنائي الطبيعي ممكن الخطأ يوصل لـ 15 خطوة عند انقلاب كل البتات، أما في جراي فأقصى خطأ خطوة واحدة بس. وبتطبيق XOR المتتالي على <code>1010</code> يطلع الثنائي <code>1100</code> (رقم 12، زاوية 270° إلى 292.5°)."
+    },
+    {
+      "id": "ch9-q2",
+      "source": "Ch. 9 · Example 9.1 & Bridge",
+      "examGroup": "Sensors & Labs Bank",
+      "lecture": "Lec 5–6: Sensors (Ch. 9)",
+      "type": "Problem / Calculation",
+      "shortLabel": "Strain Gage ΔR + Wheatstone Bridge Temperature & 3-Wire Compensation",
+      "question": "(a) A strain gage (R = 120 Ω, F = 2.0) experiences 100 με axial strain and 1% transverse sensitivity with 200 με transverse strain. Calculate ΔR for pure axial strain and the indicated strain with transverse error.<br>(b) Explain how 3-wire quarter bridge and half-bridge dummy gage cancel leadwire and temperature errors.",
+      "questionAr": "(أ) احسب ΔR لمقياس إنفعال (R=120Ω, F=2) عند 100 με، واحسب الخطأ العرضي. (ب) كيف يعالج توصيل الـ 3 أسلاك والـ Dummy Gage أخطاء الأسلاك والحرارة؟",
+      "answer": "<strong>(a)</strong> Pure axial: <code>ΔR = R·F·ε = 120 × 2.0 × 10⁻⁴ = <strong>0.024 Ω</strong></code>. With 1% transverse sensitivity: indicated strain = <code>100 + 0.01(200) = <strong>102 με</strong></code>.<br><strong>(b)</strong> <em>3-wire:</em> puts identical lead resistances R' in adjacent legs R₁ and R₄ so thermal changes cancel (3rd wire goes to high-Z voltmeter). <em>Dummy gage:</em> mounts an identical unloaded gage on the same material at the same temperature in adjacent leg R₄ so thermal ΔR cancels completely.",
+      "answerAr": "التغير <code>ΔR = 0.024 Ω</code>، ومع الحساسية العرضية 1% تزيد القراءة بـ 2 ميكروسترين لتصبح <code>102 με</code>. وفي قنطرة ويتستون وضع سلك مماثل أو Dummy Gage غير محمل في الفرع المجاور R₄ يلغي أخطاء الحرارة تماماً."
+    },
+    {
+      "id": "lab-q1",
+      "source": "Labs 4, 5, 6, 8, 9 · Practical Bank",
+      "examGroup": "Sensors & Labs Bank",
+      "lecture": "Sections 1–9: RPi & Labs",
+      "type": "Code / Lab",
+      "shortLabel": "Practical Exam Formulas: MCP3208 SPI, Servo 50Hz, DHT11+Ultrasonic & Slide Bugs",
+      "question": "Answer these 4 common Robotics Lab practical questions:<br>1) Decode MCP3208 SPI reply <code>adc = [0x00, 0x0A, 0xBC]</code> and find voltage (V<sub>ref</sub> = 3.3V).<br>2) Calculate SG90 Servo Duty Cycle for θ = 45° at 50 Hz.<br>3) Find speed of sound &amp; distance (cm) if T<sub>echo</sub> = 0.002 s at 25°C.<br>4) Identify the 3 critical bugs across Lab 4/5, Lab 6, and Lab 9 slides.",
+      "questionAr": "4 أسئلة عملية متوقعة في امتحان السكشن والمعمل (فك شفرة SPI، زاوية السيرفو 45°، مسافة الألتراسونيك مع الحرارة، وتصحيح أخطاء أكواد السلايدز).",
+      "answer": "1. <strong>MCP3208:</strong> <code>((0x0A &amp; 15) &lt;&lt; 8) + 0xBC = 10×256 + 188 = <strong>2748</strong></code> ⇒ <code>V = 3.3 × 2748 / 4095 = <strong>2.215 V</strong></code>.<br>2. <strong>Servo 45°:</strong> <code>pulse = 0.001 + (45/180)(0.001) = 0.00125 s</code> ⇒ <code>Duty = (0.00125/0.02)×100 = <strong>6.25%</strong></code> (shortcut: 5 + 45/36 = 6.25%).<br>3. <strong>Ultrasonic at 25°C:</strong> <code>v = 331 + 0.6(25) = 346 m/s</code> ⇒ <code>Dist = (0.002/2)×346×100 = <strong>34.6 cm</strong></code>.<br>4. <strong>3 Slide Bugs:</strong> (i) Lab 5 DHT11+Ultrasonic omitted <code>*100</code> (returned meters as cm); (ii) Lab 6 Ex 2 used undefined <code>ledpin</code> and forgot <code>*100</code> on duty; (iii) Sec 9 Slide 16 indented <code>time.sleep(delay)</code> inside the inner pin loop!",
+      "answerAr": "1) القراءة 2748 والجهد 2.215 فولت. 2) Duty Cycle لزاوية 45° هي 6.25%. 3) سرعة الصوت عند 25° هي 346 m/s والمسافة 34.6 سم. 4) أهم 3 أخطاء في السلايدز: نسيان *100 في معمل 5، استخدام ledpin ونسيان *100 في معمل 6، وإدخال sleep داخل حلقة البنات في سكشن 9."
+    },
+    {
+      "id": "sh-1-1",
+      "source": "Sheet Ch. 1 · Pr. 1.1",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "shortLabel": "Workspace of 3-DOF R-P-R Vertical-Column Pivoting Arm",
+      "question": "Draw the approximate workspace for the R-P-R robot shown (vertical rotating column R, vertical sliding carriage P, horizontal-axis pivoting arm R ending at point A).",
+      "questionAr": "ارسم مساحة العمل التقريبية للروبوت R-P-R (عمود رأسي دوّار + عربة منزلقة رأسياً + ذراع يتأرجح لأعلى ولأسفل).",
+      "answer": "Axisymmetric <strong>hollow domed cylinder / bullet-shaped shell</strong> around the central column: cylindrical vertical outer wall swept by full 360° rotation &amp; vertical stroke, capped by a rounded dome at top, concave upward indentation at bottom around the base pedestal, and a hollow central vertical cylindrical void for the column.",
+      "answerAr": "شكل أسطواني مفرغ من الداخل (مكان العمود) بقبة دائرية من الأعلى وتجويف مقعر من الأسفل حول القاعدة."
+    },
+    {
+      "id": "sh-1-2",
+      "source": "Sheet Ch. 1 · Pr. 1.2",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "shortLabel": "Workspace of 3-DOF Articulated (3R) Robot Arm",
+      "question": "Draw the approximate workspace for the 3-DOF Articulated (3R) robot arm (waist R, shoulder R, elbow R ending at A).",
+      "questionAr": "ارسم مساحة العمل التقريبية للذراع المفصلي Articulated 3R.",
+      "answer": "<strong>Large sphere-like envelope</strong> centered near the shoulder (radius = outstretched upper arm + forearm), with an <strong>indented cone/funnel dead zone at the bottom</strong> around the base pedestal where links physically collide with the base.",
+      "answerAr": "حجم شبه كروي كبير مركزه عند مفصل الكتف، مع منطقة ميتة مخروطية من الأسفل حول القاعدة."
+    },
+    {
+      "id": "sh-1-3",
+      "source": "Sheet Ch. 1 · Pr. 1.3",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Workspace & Config",
+      "shortLabel": "Workspace of 3-DOF Horizontal R-P-P Robot",
+      "question": "Draw the approximate workspace for the 3-DOF robot with a rotating vertical column (R) and two perpendicular horizontal sliding prismatic bars (P, P).",
+      "questionAr": "ارسم مساحة العمل التقريبية للروبوت ذي القاعدة الدوارة (R) وذراعين منزلقين أفقيين متعامدين (P, P).",
+      "answer": "Because all translation occurs in a single horizontal plane and the base rotates 360°, the workspace is a <strong>flat 2D horizontal circular annulus (flat disk/ring with a central circular hole)</strong> bounded by min &amp; max radial reach.",
+      "answerAr": "قرص دائري أفقي مسطح مفرغ من المنتصف (حَلَقة / CD) لأن كل الحركة الخطية في مستوى أفقي واحد."
+    },
+    {
+      "id": "sh-2-1",
+      "source": "Sheet Ch. 2 · Pr. 2.1",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Problem / Calculation",
+      "shortLabel": "Unit Vector of Cross Product p × q",
+      "question": "Write a unit vector in matrix form describing the direction of the cross product of <code>p = 5i + 3k</code> and <code>q = 3i + 4j + 5k</code>.",
+      "questionAr": "اكتب متجه الوحدة في صورة مصفوفة لاتجاه الضرب الاتجاهي p × q.",
+      "answer": "r = p × q = −12i − 16j + 20k; &nbsp; ||r|| = √(144 + 256 + 400) = √800 = 28.28 ⇒ r<sub>unit</sub> = <table class=\"mat\"><tbody><tr><td>−0.424</td></tr><tr><td>−0.566</td></tr><tr><td>0.707</td></tr></tbody></table>",
+      "answerAr": "نحسب المحدد p × q = (−12, −16, 20) ثم نقسم على المعيار √800 = 28.28 فنحصل على [−0.424, −0.566, 0.707]ᵀ."
+    },
+    {
+      "id": "sh-2-2",
+      "source": "Sheet Ch. 2 · Pr. 2.2",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Problem / Calculation",
+      "shortLabel": "Vector p (Length 8) Perpendicular to q_unit and r_unit",
+      "question": "Vector p is 8 units long and perpendicular to <code>q<sub>unit</sub> = [0.3, q<sub>y</sub>, 0.4, 0]<sup>T</sup></code> and <code>r<sub>unit</sub> = [r<sub>x</sub>, 0.5, 0.4, 0]<sup>T</sup></code>. Express p in matrix form.",
+      "questionAr": "متجه p طوله 8 وعمودي على متجهي الوحدة q و r — أوجد p في صورة مصفوفة.",
+      "answer": "q<sub>y</sub> = √(1 − 0.09 − 0.16) = 0.866; &nbsp; r<sub>x</sub> = √(1 − 0.25 − 0.16) = 0.768.<br>λ<sub>p</sub> = q × r = 0.146i + 0.187j − 0.515k; &nbsp; |λ<sub>p</sub>| = 0.567.<br>Scale to length 8: w = 8/0.567 = 14.1 ⇒ p = <table class=\"mat\"><tbody><tr><td>2.06</td></tr><tr><td>2.64</td></tr><tr><td>−7.27</td></tr><tr><td>0</td></tr></tbody></table>",
+      "answerAr": "نجيب المركبات الناقصة من شرط طول الوحدة = 1، ثم نضرب q × r ونقسم على طوله ونضرب في 8."
+    },
+    {
+      "id": "sh-2-3",
+      "source": "Sheet Ch. 2 · Pr. 2.3",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Problem / Calculation",
+      "shortLabel": "Check if p, q, r Form a Frame & Find Orthogonal Vector s",
+      "question": "Will p, q, and r in Problem 2.2 form a traditional frame? If not, find unit vector s to form a frame with p and q.",
+      "questionAr": "هل المتجهات p و q و r في المسألة السابقة تكوّن إطاراً متعامداً؟ وإذا لا فأوجد متجه الوحدة s ليكمل الإطار مع p و q.",
+      "answer": "<strong>No</strong>, because |q × r| = 0.567 ≠ 1 (q and r are not perpendicular).<br>Normalize p: p<sub>unit</sub> = 0.257i + 0.33j − 0.908k ⇒ <strong>s = p<sub>unit</sub> × q<sub>unit</sub> = 0.918i − 0.375j + 0.124k</strong>.",
+      "answerAr": "لا تكوّن إطاراً لأن q و r غير متعامدين. نطبّع p ثم نضرب p<sub>unit</sub> × q<sub>unit</sub> فنحصل على s."
+    },
+    {
+      "id": "sh-2-4",
+      "source": "Sheet Ch. 2 · Pr. 2.4",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Translate Point P=(3,5,7)^T by d=(2,3,4)^T",
+      "question": "Point P = (3, 5, 7)<sup>T</sup> is translated by d = (2, 3, 4)<sup>T</sup>. Find P<sub>new</sub>.",
+      "questionAr": "أوجد الموقع الجديد للنقطة P=(3,5,7) بعد إزاحتها بمقدار (2,3,4).",
+      "answer": "P<sub>new</sub> = Trans(2,3,4) · [3,5,7,1]<sup>T</sup> = <strong>[5, 8, 11, 1]<sup>T</sup></strong>.",
+      "answerAr": "الإزاحة تضيف (2,3,4) مباشرة لإحداثيات النقطة فتصبح (5, 8, 11)."
+    },
+    {
+      "id": "sh-2-5",
+      "source": "Sheet Ch. 2 · Pr. 2.5",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Translate Frame B by d=(5,2,6)^T",
+      "question": "Frame B = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>2</td></tr><tr><td>1</td><td>0</td><td>0</td><td>4</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>6</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> moves by d = (5, 2, 6)<sup>T</sup>. Find B<sub>new</sub>.",
+      "questionAr": "أوجد مصفوفة الإطار B الجديدة بعد إزاحته بمقدار (5, 2, 6).",
+      "answer": "B<sub>new</sub> = Trans(5,2,6) · B = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>7</td></tr><tr><td>1</td><td>0</td><td>0</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>12</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "التوجيه (أول 3 أعمدة) يظل كما هو، ويُضاف (5,2,6) على عمود الموقع ليصبح (7,6,12)."
+    },
+    {
+      "id": "sh-2-6",
+      "source": "Sheet Ch. 2 · Pr. 2.6",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Problem / Calculation",
+      "shortLabel": "Complete Missing Column n of Frame F",
+      "question": "Find missing elements of F = <table class=\"mat\"><tbody><tr><td>?</td><td>0</td><td>−1</td><td>5</td></tr><tr><td>?</td><td>0</td><td>0</td><td>3</td></tr><tr><td>?</td><td>−1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>.",
+      "questionAr": "أكمل العناصر الناقصة في الإطار F.",
+      "answer": "From n × o = a (or n = o × a = [0,0,−1]<sup>T</sup> × [−1,0,0]<sup>T</sup>): n = <strong>[0, 1, 0]<sup>T</sup></strong> ⇒ F = <table class=\"mat\"><tbody><tr><td>0</td><td>0</td><td>−1</td><td>5</td></tr><tr><td>1</td><td>0</td><td>0</td><td>3</td></tr><tr><td>0</td><td>−1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "باستخدام n = o × a ينتج العمود الأول [0, 1, 0]ᵀ."
+    },
+    {
+      "id": "sh-2-7",
+      "source": "Sheet Ch. 2 · Pr. 2.7",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 1–2: Fundamentals & Workspace",
+      "type": "Problem / Calculation",
+      "shortLabel": "Complete Missing Elements of Frame B (Two Valid Solutions)",
+      "question": "Find missing elements of B = <table class=\"mat\"><tbody><tr><td>0.707</td><td>?</td><td>0</td><td>2</td></tr><tr><td>?</td><td>0</td><td>1</td><td>4</td></tr><tr><td>?</td><td>−0.707</td><td>0</td><td>5</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>.",
+      "questionAr": "أوجد القيم الناقصة في الإطار B (لاحظ وجود حلّين صحيحين!).",
+      "answer": "From n×o = a = j: n<sub>y</sub> = 0 and n<sub>z</sub>·o<sub>x</sub> = +0.5 (same sign). Unit length ⇒ n<sub>z</sub> = o<sub>x</sub> = ±0.707. <strong>Two valid solutions:</strong><br><table class=\"mat\"><tbody><tr><td>0.707</td><td>0.707</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>1</td><td>4</td></tr><tr><td>0.707</td><td>−0.707</td><td>0</td><td>5</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;and&nbsp; <table class=\"mat\"><tbody><tr><td>0.707</td><td>−0.707</td><td>0</td><td>2</td></tr><tr><td>0</td><td>0</td><td>1</td><td>4</td></tr><tr><td>−0.707</td><td>−0.707</td><td>0</td><td>5</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "من شرط التعامد n·o=0 و n×o=a ينتج n_y=0 وأن o_x و n_z متساويان في الإشارة (±0.707)، فهناك حلان صحيحان."
+    },
+    {
+      "id": "sh-2-8",
+      "source": "Sheet Ch. 2 · Pr. 2.8 & 2.9",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Theory / Short Answer",
+      "shortLabel": "Derive Pure Rotation Matrices Rot(y, θ) and Rot(z, θ)",
+      "question": "Derive the 3×3 pure rotation matrices about the reference y-axis (Pr. 2.8) and z-axis (Pr. 2.9).",
+      "questionAr": "اشتق مصفوفتي الدوران النقي حول محور y (مسألة 2.8) وحول محور z (مسألة 2.9).",
+      "answer": "<strong>Rot(y, θ):</strong> Projecting in x–z plane: p<sub>x</sub> = p<sub>n</sub>Cθ + p<sub>a</sub>Sθ, p<sub>y</sub> = p<sub>o</sub>, p<sub>z</sub> = −p<sub>n</sub>Sθ + p<sub>a</sub>Cθ ⇒ <table class=\"mat\"><tbody><tr><td>Cθ</td><td>0</td><td>Sθ</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>−Sθ</td><td>0</td><td>Cθ</td></tr></tbody></table><br><strong>Rot(z, θ):</strong> Projecting in x–y plane: p<sub>x</sub> = p<sub>n</sub>Cθ − p<sub>o</sub>Sθ, p<sub>y</sub> = p<sub>n</sub>Sθ + p<sub>o</sub>Cθ, p<sub>z</sub> = p<sub>a</sub> ⇒ <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ</td><td>0</td></tr><tr><td>Sθ</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "بإسقاط إحداثيات النقطة المحلية على المحاور المرجعية في المستوى العمودي على محور الدوران نحصل على مصفوفتي الدوران حول y و z."
+    },
+    {
+      "id": "sh-2-10",
+      "source": "Sheet Ch. 2 · Pr. 2.10 & 2.18",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Theory / Short Answer",
+      "shortLabel": "Verify Orthogonality (Pr. 2.10) & Unitary Property R⁻¹ = Rᵀ (Pr. 2.18)",
+      "question": "Verify that principal rotation matrices satisfy the 6 orthonormality constraints (Pr. 2.10) and are unitary, i.e. A<sup>−1</sup> = A<sup>T</sup> (Pr. 2.18).",
+      "questionAr": "أثبت أن مصفوفات الدوران تحقق قيود التعامد وطول الوحدة (2.10) وأنها مصفوفات أحادية A⁻¹ = Aᵀ (2.18).",
+      "answer": "For Rot(x,θ): n=[1,0,0]<sup>T</sup>, o=[0,C,S]<sup>T</sup>, a=[0,−S,C]<sup>T</sup> → dot products are 0 and lengths are √(C²+S²) = 1.<br>For A = Rot(y,θ): det(A) = C²+S² = 1 and adj(A) = A<sub>cofactor</sub><sup>T</sup> = A<sup>T</sup> ⇒ A<sup>−1</sup> = adj(A)/det(A) = A<sup>T</sup>. Same holds for Rot(z,θ).",
+      "answerAr": "محدد أي مصفوفة دوران = C²+S² = 1، والمصفوفة الملحقة تساوي المدور Aᵀ، إذن A⁻¹ = Aᵀ (مصفوفة أحادية Unitary)."
+    },
+    {
+      "id": "sh-2-11",
+      "source": "Sheet Ch. 2 · Pr. 2.11, 2.12 & 2.13",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Single & Combined Fixed-Axis Point Rotations",
+      "question": "• <strong>Pr. 2.11:</strong> Rotate P(2,3,4)<sup>T</sup> by 45° about x.<br>• <strong>Pr. 2.12:</strong> Rotate P(3,5,7)<sup>T</sup> by 30° about z.<br>• <strong>Pr. 2.13:</strong> Rotate P(1,2,3)<sup>T</sup> by 30° about z, then 60° about y.",
+      "questionAr": "مسائل 2.11 و 2.12 و 2.13: تدوير نقاط حول المحاور الثابتة (دوران منفرد ومركب).",
+      "answer": "• <strong>Pr. 2.11:</strong> Rot(x,45°)[2,3,4]<sup>T</sup> = <strong>[2, −0.707, 4.95]<sup>T</sup></strong>.<br>• <strong>Pr. 2.12:</strong> Rot(z,30°)[3,5,7]<sup>T</sup> = <strong>[0.1, 5.83, 7]<sup>T</sup></strong>.<br>• <strong>Pr. 2.13:</strong> Rot(y,60°)·Rot(z,30°)·[1,2,3,1]<sup>T</sup> = <strong>[2.531, 2.232, 1.616, 1]<sup>T</sup></strong>.",
+      "answerAr": "في 2.13 الدورانان حول المحاور الثابتة فيتم الضرب من اليسار: <code>Rot(y,60°)·Rot(z,30°)·P</code>."
+    },
+    {
+      "id": "sh-2-14",
+      "source": "Sheet Ch. 2 · Pr. 2.14 & 2.15",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Fixed-Only (Pr. 2.14) vs Mixed Fixed+Local (Pr. 2.15) Transformations",
+      "question": "• <strong>Pr. 2.14:</strong> <sup>B</sup>P=(5,3,4)<sup>T</sup>; fixed: Rot(x,90°) → Trans(5,3,6) → Rot(z,90°). Find <sup>A</sup>P.<br>• <strong>Pr. 2.15:</strong> <sup>B</sup>P=(2,3,5)<sup>T</sup>; Rot(x,90°) [fixed] → Rot(a,90°) [local] → Trans(5,3,6) [fixed]. Find <sup>A</sup>P.",
+      "questionAr": "مسألتان لمقارنة التحويلات الثابتة فقط (2.14) مع التحويلات المختلطة (2.15).",
+      "answer": "• <strong>Pr. 2.14:</strong> <sup>A</sup>P = Rot(z,90°)·Trans(5,3,6)·Rot(x,90°)·[5,3,4,1]<sup>T</sup> = <strong>[1, 10, 9, 1]<sup>T</sup></strong>.<br>• <strong>Pr. 2.15:</strong> <sup>A</sup>P = Trans(5,3,6)·Rot(x,90°)·Rot(a,90°)·[2,3,5,1]<sup>T</sup> = <strong>[2, −2, 8, 1]<sup>T</sup></strong>.",
+      "answerAr": "في 2.14 الكل ثابت فضربنا الكل شمال؛ في 2.15 التحويل المحلي <code>Rot(a,90°)</code> راح يمين والباقي شمال."
+    },
+    {
+      "id": "sh-2-16",
+      "source": "Sheet Ch. 2 · Pr. 2.16 & 2.17",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Mixed Transformations on Frame B",
+      "question": "Given B = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>:<br>• <strong>Pr. 2.16:</strong> Rot(z,90°) → Trans<sub>no</sub>(3,5,0) → Rot(n,90°) → Rot(y,90°).<br>• <strong>Pr. 2.17:</strong> Rot(a,90°) → Rot(y,90°) → Trans<sub>xy</sub>(2,4,0) → Rot(n,90°).",
+      "questionAr": "تحويلات مختلطة على الإطار B (مسألتي 2.16 و 2.17).",
+      "answer": "• <strong>Pr. 2.16:</strong> B<sub>new</sub> = Rot(y,90°)·Rot(z,90°)·B·Trans(3,5,0)·Rot(n,90°) = <table class=\"mat\"><tbody><tr><td>0</td><td>−1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>6</td></tr><tr><td>1</td><td>0</td><td>0</td><td>4</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br>• <strong>Pr. 2.17:</strong> B<sub>new</sub> = Trans(2,4,0)·Rot(y,90°)·B·Rot(a,90°)·Rot(n,90°) = <table class=\"mat\"><tbody><tr><td>0</td><td>−1</td><td>0</td><td>3</td></tr><tr><td>0</td><td>0</td><td>1</td><td>5</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "ضع B في المنتصف، والثابت شمال والمتحرك يمين — تدريب ممتاز على سؤال 1 في الامتحان!"
+    },
+    {
+      "id": "sh-2-19",
+      "source": "Sheet Ch. 2 · Pr. 2.19 & 2.20",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "shortLabel": "Inverses of T1, T2 (Pr. 2.19) and B (Pr. 2.20)",
+      "question": "Find inverses of T₁ = <table class=\"mat\"><tbody><tr><td>0.527</td><td>−0.574</td><td>0.628</td><td>2</td></tr><tr><td>0.369</td><td>0.819</td><td>0.439</td><td>5</td></tr><tr><td>−0.766</td><td>0</td><td>0.643</td><td>3</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, T₂ = <table class=\"mat\"><tbody><tr><td>0.92</td><td>0</td><td>0.39</td><td>5</td></tr><tr><td>0</td><td>1</td><td>0</td><td>6</td></tr><tr><td>−0.39</td><td>0</td><td>0.92</td><td>2</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, and B from Pr. 2.17.",
+      "questionAr": "احسب معكوس المصفوفات T₁ و T₂ و B.",
+      "answer": "T₁<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>0.527</td><td>0.369</td><td>−0.766</td><td>−0.601</td></tr><tr><td>−0.574</td><td>0.819</td><td>0</td><td>−2.947</td></tr><tr><td>0.628</td><td>0.439</td><td>0.643</td><td>−5.38</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br>T₂<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>0.92</td><td>0</td><td>−0.39</td><td>−3.82</td></tr><tr><td>0</td><td>1</td><td>0</td><td>−6</td></tr><tr><td>0.39</td><td>0</td><td>0.92</td><td>−3.79</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; B<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "لاحظ إن T₂ شبيهة جداً بمصفوفة فاينل 2022 Q3-c! دوّر الجزء 3×3 واحسب سالب الضرب القياسي للعمود الرابع."
+    },
+    {
+      "id": "sh-2-21",
+      "source": "Sheet Ch. 2 · Pr. 2.21 & 2.22",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "shortLabel": "Spherical Orientation Restoration & Finding (r, β, γ) + Original (n, o, a)",
+      "question": "• <strong>Pr. 2.21:</strong> Sequence &amp; axes to restore spherical coordinate orientation parallel to reference.<br>• <strong>Pr. 2.22:</strong> Restored spherical matrix has position (3.1375, 2.195, 3.214). Find (a) (r, β, γ) and (b) original n, o, a vectors before restoration.",
+      "questionAr": "(2.21) ما حركات استعادة توجيه الروبوت الكروي؟ (2.22) أوجد (r, β, γ) ومتجهات n,o,a الأصلية للنقطة (3.1375, 2.195, 3.214).",
+      "answer": "• <strong>Pr. 2.21:</strong> <code>T<sub>sph</sub>(r,β,γ) · Rot(o, −β) · Rot(a, −γ)</code> (moving axes o then a so origin doesn't move!).<br>• <strong>Pr. 2.22(a):</strong> Case I (Sβ&gt;0): <strong>r = 5, β = 50°, γ = 35°</strong>; Case II (Sβ&lt;0): r = 5, β = −50°, γ = 215°.<br>• <strong>(b) Original (Case I):</strong> n=[0.5265, 0.3687, −0.766]<sup>T</sup>, o=[−0.5735, 0.819, 0]<sup>T</sup>, a=[0.6275, 0.439, 0.6428]<sup>T</sup>.",
+      "answerAr": "نستعيد التوجيه بالضرب يميناً في <code>Rot(o, −β)·Rot(a, −γ)</code>. ومن معادلات الموقع نحصل على <code>r=5, β=50°, γ=35°</code> ونعوض في <code>T_sph</code> لإيجاد n, o, a الأصلية."
+    },
+    {
+      "id": "sh-2-23",
+      "source": "Sheet Ch. 2 · Pr. 2.23, 2.24 & 2.25",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "shortLabel": "RPY IK (2.23), Euler IK (2.24) & Converting Euler (30°,40°,50°) → RPY (2.25)",
+      "question": "• <strong>Pr. 2.23 &amp; 2.24:</strong> For T = <table class=\"mat\"><tbody><tr><td>0.527</td><td>−0.574</td><td>0.628</td><td>4</td></tr><tr><td>0.369</td><td>0.819</td><td>0.439</td><td>6</td></tr><tr><td>−0.766</td><td>0</td><td>0.643</td><td>9</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, find Cartesian + RPY angles (2.23) and Cartesian + Euler angles (2.24).<br>• <strong>Pr. 2.25:</strong> Convert Euler angles (30°, 40°, 50°) into equivalent RPY angles.",
+      "questionAr": "إيجاد زوايا RPY (مسألة 2.23) وزوايا Euler (2.24) لنفس المصفوفة، وتحويل Euler (30°,40°,50°) إلى RPY (مسألة 2.25).",
+      "answer": "• <strong>Pr. 2.23 (RPY):</strong> p=(4,6,9); (φ<sub>a</sub>, φ<sub>o</sub>, φ<sub>n</sub>) = <strong>(35°, 50°, 0°)</strong> or <strong>(215°, 130°, 180°)</strong>.<br>• <strong>Pr. 2.24 (Euler):</strong> p=(4,6,9); (φ, θ, ψ) = <strong>(35°, 50°, 0°)</strong> or <strong>(215°, −50°, 180°)</strong>.<br>• <strong>Pr. 2.25 (Euler → RPY):</strong> Multiply Euler(30°,40°,50°), then extract RPY ⇒ <strong>(87.26°, 24.5°, 32.7°)</strong> or <strong>(267.26°, 155.5°, 212.7°)</strong>.",
+      "answerAr": "لتحويل Euler إلى RPY (أو العكس): احسب المصفوفة 3×3 من Euler أولاً ثم استخدم قوانين ATAN2 العكسية للـ RPY لاستخراج الزوايا المكافئة."
+    },
+    {
+      "id": "sh-2-26",
+      "source": "Sheet Ch. 2 · Pr. 2.26 & 2.27",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "shortLabel": "Mixed Transform + Equivalent Cartesian-Euler (2.26) & Cartesian-RPY (2.27)",
+      "question": "• <strong>Pr. 2.26:</strong> Frame B: Trans<sub>o</sub>(6) → Rot(n,60°) → Trans<sub>z</sub>(3) → Rot(z,60°) → Rot(x,45°). Find total T and equivalent Cartesian + Euler.<br>• <strong>Pr. 2.27:</strong> Frame F: Trans<sub>n</sub>(5) → Rot(o,60°) → Rot(z,60°) → Trans<sub>a</sub>(3) → Rot(x,45°). Find total T and equivalent Cartesian + RPY.",
+      "questionAr": "إيجاد التحويل الكلي لعمليات مختلطة ثم تمثيله بنظام ديكارتي+Euler (مسألة 2.26) وديكارتي+RPY (مسألة 2.27).",
+      "answer": "• <strong>Pr. 2.26:</strong> T = Rot(x,45°)Rot(z,60°)Trans(0,0,3)Trans(0,6,0)Rot(n,60°) → p=(−5.196, 0, 4.242); Euler (φ,θ,ψ) = <strong>(−41.33°, 87.28°, 127.8°)</strong> or <strong>(138.67°, −87.28°, −52.2°)</strong>.<br>• <strong>Pr. 2.27:</strong> T = Rot(x,45°)Rot(z,60°)Trans(5,0,0)Rot(o,60°)Trans(0,0,3) → p=(3.8, 3.59, 5.71); RPY (φ<sub>a</sub>,φ<sub>o</sub>,φ<sub>n</sub>) = <strong>(74.8°, 17.8°, 21.8°)</strong> or <strong>(254.8°, 162.2°, 201.8°)</strong>.",
+      "answerAr": "نرتب التحويلات (الثابت شمال والمتحرك يمين) ونحسب المصفوفة الكلية ثم نستخرج الموقع وزوايا التوجيه من قوانين Euler و RPY."
+    },
+    {
+      "id": "sh-2-28",
+      "source": "Sheet Ch. 2 · Pr. 2.28",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 4: Position & Orientation IK",
+      "type": "Problem / Calculation",
+      "shortLabel": "Base-to-Object Chain ^R T_H + Spherical Inspection + Cartesian/Euler IK",
+      "question": "Given <sup>U</sup>T<sub>obj</sub> = <table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>4</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> and <sup>U</sup>T<sub>R</sub> = <table class=\"mat\"><tbody><tr><td>0</td><td>−1</td><td>0</td><td>2</td></tr><tr><td>1</td><td>0</td><td>0</td><td>−1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>:<br>(a) Find <sup>R</sup>T<sub>H</sub> to place hand on object. (b) Can it be a 3-axis spherical robot? (c) Find Cartesian + Euler (p<sub>x</sub>,p<sub>y</sub>,p<sub>z</sub>,φ,θ,ψ).",
+      "questionAr": "(أ) أوجد <sup>R</sup>T<sub>H</sub>. (ب) هل يصلح روبوت كروي 3 محاور؟ (ج) أوجد معاملات ديكارتي + Euler.",
+      "answer": "<strong>(a)</strong> <sup>R</sup>T<sub>H</sub> = (<sup>U</sup>T<sub>R</sub>)<sup>−1</sup> · <sup>U</sup>T<sub>obj</sub> = <table class=\"mat\"><tbody><tr><td>0</td><td>0</td><td>−1</td><td>5</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><br><strong>(b) No!</strong> In a 3-axis spherical matrix, element (3,2) must be 0, but here (3,2) = 1 ≠ 0.<br><strong>(c)</strong> p = (5, 1, 0); (φ, ψ, θ) = <strong>(180°, 90°, 90°)</strong> or <strong>(0°, 270°, 270°)</strong>.",
+      "answerAr": "نحسب <sup>R</sup>T<sub>H</sub> بضرب معكوس القاعدة × الجسم. ولا يمكن للروبوت الكروي تحقيق هذا الوضع لأن العنصر (3,2) يساوي 1 وليس صفراً."
+    },
+    {
+      "id": "sh-2-29",
+      "source": "Sheet Ch. 2 · Pr. 2.29",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "D-H & FK of 3-DOF Wall-Painting R-P-P Robot (Covered in Lec 8!)",
+      "question": "3-DOF wall-painting robot (base offset l₁,l₂,l₃; vertical rotary column θ₁ height l₄; horizontal offset l₅; perpendicular horizontal slide l₆). Find D-H table and <sup>U</sup>T<sub>H</sub>.",
+      "questionAr": "روبوت دهان الحوائط (3-DOF) — نفس المسألة المشروحة في تسجيل المحاضرة 8! أوجد جدول D-H ومصفوفة <sup>U</sup>T<sub>H</sub>.",
+      "answer": "<div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0–1</td><td>θ₁</td><td>l₄</td><td>0</td><td>0°</td></tr><tr><td>1–2</td><td>0°</td><td>0</td><td>l₅</td><td>−90°</td></tr><tr><td>2–H</td><td>90°</td><td>l₆</td><td>0</td><td>0°</td></tr></tbody></table></div><sup>U</sup>T<sub>H</sub> = <sup>U</sup>T<sub>R</sub>·A₁A₂A₃ = <table class=\"mat\"><tbody><tr><td>0</td><td>−C₁</td><td>−S₁</td><td>−S₁l₆+C₁l₅+l₁</td></tr><tr><td>0</td><td>−S₁</td><td>C₁</td><td>C₁l₆+S₁l₅+l₂</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>l₄+l₃</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "نفس المسألة التي شرحها د. طارق في المحاضرة الثامنة على السبورة!",
+      "note": {
+        "en": "Erratum in printed Niku solution manual (p. 32): element (2,2) accidentally dropped the minus sign (+S₁ instead of −S₁). Corrected to −S₁ above for orthogonality!",
+        "ar": "تصحيح لخطأ مطبعي في ملف الشيت ص 32: العنصر (2,2) لازم يكون −S₁ مش +S₁ عشان شرط التعامد يتحقق."
+      }
+    },
+    {
+      "id": "sh-2-30",
+      "source": "Sheet Ch. 2 · Pr. 2.30",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "Problem / Calculation",
+      "shortLabel": "Inverse Kinematics of 2-DOF Planar 2R Arm (l1=l2=1 ft)",
+      "question": "Given 2-DOF planar arm (l₁=l₂=1 ft) with <sup>0</sup>T<sub>H</sub> = <table class=\"mat\"><tbody><tr><td>−0.2924</td><td>−0.9563</td><td>0</td><td>0.6978</td></tr><tr><td>0.9563</td><td>−0.2924</td><td>0</td><td>0.8172</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, calculate θ₁ and θ₂.",
+      "questionAr": "أوجد زاويتي المفصلين θ₁ و θ₂ لذراع مستوي 2R بمعلومية مصفوفة التحويل العددية.",
+      "answer": "1. θ₁ + θ₂ = ATAN2(S₁₂, C₁₂) = ATAN2(0.9563, −0.2924) = <strong>107°</strong>.<br>2. θ₁ = ATAN2(p<sub>y</sub> − l₂S₁₂, p<sub>x</sub> − l₂C₁₂) = ATAN2(−0.1391, 0.9902) = <strong>−8°</strong>.<br>3. θ₂ = 107° − (−8°) = <strong>115°</strong>.",
+      "answerAr": "أولاً نوجد مجموع الزاويتين θ₁+θ₂ = 107° من عنصري الدوران، ثم نوجد θ₁ = −8° من معادلتي الموقع، فتكون θ₂ = 115°."
+    },
+    {
+      "id": "sh-2-31",
+      "source": "Sheet Ch. 2 · Pr. 2.31",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "D-H Table & A-Matrices for 4-DOF SCARA Robot (d1..d5)",
+      "question": "4-DOF SCARA robot (base height d₁+d₂, arms d₃ &amp; d₄, vertical quill rotating by θ₃ &amp; translating by d₅). Find D-H table, A matrices, and <sup>U</sup>T<sub>H</sub>.",
+      "questionAr": "روبوت SCARA رباعي درجات الحرية (4-DOF) — أوجد جدول D-H ومصفوفات A ومعادلة <sup>U</sup>T<sub>H</sub>.",
+      "answer": "<div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0–1</td><td>θ₁</td><td>0</td><td>d₃</td><td>0°</td></tr><tr><td>1–2</td><td>θ₂</td><td>0</td><td>d₄</td><td>180°</td></tr><tr><td>2–H</td><td>θ₃</td><td>d₅</td><td>0</td><td>0°</td></tr></tbody></table></div><sup>U</sup>T<sub>H</sub> = <sup>U</sup>T<sub>0</sub> · A₁ · A₂ · A₃, where <sup>U</sup>T<sub>0</sub> = Trans(0, 0, d₁ + d₂).",
+      "answerAr": "هنا وضعنا الإزاحة الرأسية d₁+d₂ في <sup>U</sup>T<sub>0</sub> فصار d=0 في أول صفين، و α=180° في الصف الثاني لانعكاس z₂ لأسفل."
+    },
+    {
+      "id": "sh-2-32",
+      "source": "Sheet Ch. 2 · Pr. 2.32",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "D-H Table & Matrices for 3-DOF Spraying Robot (R-P-R)",
+      "question": "3-DOF spraying robot (base offset l₁ along x<sub>U</sub>, revolute θ₁, telescoping link l₂, wrist revolute θ₃, nozzle length l₃). Find D-H table &amp; A matrices.",
+      "questionAr": "روبوت الرش ثلاثي درجات الحرية (R-P-R): أوجد جدول D-H ومصفوفات A.",
+      "answer": "<div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0–1</td><td>90° + θ₁</td><td>0</td><td>0</td><td>90°</td></tr><tr><td>1–2</td><td>0°</td><td>l₂</td><td>0</td><td>−90°</td></tr><tr><td>2–3</td><td>θ₃</td><td>0</td><td>0</td><td>90°</td></tr><tr><td>3–H</td><td>0°</td><td>l₃</td><td>0</td><td>0°</td></tr></tbody></table></div><sup>U</sup>T<sub>H</sub> = Trans(l₁, 0, 0) · A₁ · A₂ · A₃ · A₄. (Manual erratum p.35: bottom row of A₁ must be [0,0,0,1], not [0,0,1,1].)",
+      "answerAr": "بسبب التوجيه الخاص للذراع التلسكوبي l₂ وفوهة الرش l₃ نستخدم 4 صفوف في الجدول، و <sup>U</sup>T<sub>0</sub> تنقلنا بمقدار l₁ على محور x."
+    },
+    {
+      "id": "sh-2-33",
+      "source": "Sheet Ch. 2 · Pr. 2.33",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "6-DOF Unimation PUMA 562 D-H Table & Numerical ^0 T_6",
+      "question": "Unimation PUMA 562 (6-axis robot): base=27\", d₂=6\", a₂=15\", a₃=1\", d₄=18\"; θ = (0°, 45°, 0°, 0°, −45°, 0°). Find D-H table and <sup>0</sup>T<sub>6</sub>.",
+      "questionAr": "الروبوت الصناعي الشهير PUMA 562 (ست درجات حرية): أوجد جدول D-H ومصفوفة التحويل العددية <sup>0</sup>T<sub>6</sub>.",
+      "answer": "<div class=\"table-wrap\"><table class=\"study-table\"><thead><tr><th>Link</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody><tr><td>0–1</td><td>θ₁ + 90°</td><td>0</td><td>0</td><td>−90°</td></tr><tr><td>1–2</td><td>θ₂</td><td>6\"</td><td>15\"</td><td>0°</td></tr><tr><td>2–3</td><td>θ₃</td><td>0</td><td>1\"</td><td>−90°</td></tr><tr><td>3–4</td><td>θ₄</td><td>18\"</td><td>0</td><td>90°</td></tr><tr><td>4–5</td><td>θ₅</td><td>0</td><td>0</td><td>−90°</td></tr><tr><td>5–6</td><td>θ₆</td><td>0</td><td>0</td><td>0°</td></tr></tbody></table></div><sup>0</sup>T<sub>6</sub> = A₁A₂A₃A₄A₅A₆ = <table class=\"mat\"><tbody><tr><td>0</td><td>1</td><td>0</td><td>−6</td></tr><tr><td>1</td><td>0</td><td>0</td><td>−1.41</td></tr><tr><td>0</td><td>0</td><td>−1</td><td>−24</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> (Height above table = 27 − 24 = 3 in.)",
+      "answerAr": "أشهر مثال 6-DOF في كتاب سعيد نيكو! لاحظ إن ارتفاع اليد عن الطاولة = 27 − 24 = 3 بوصة."
+    },
+    {
+      "id": "sh-2-34",
+      "source": "Sheet Ch. 2 · Pr. 2.34 & 2.35",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "4-DOF Horizontal R-P-P-R (2.34) & 4-DOF Tilted-Link 4R (2.35) D-H Tables",
+      "question": "Find D-H tables and <sup>U</sup>T<sub>H</sub> for:<br>• <strong>Pr. 2.34:</strong> 4-DOF R-P-P-R (base l₁,l₂,l₃; θ₁ height l₄; slide l₅ with offset l₆; slide l₇; wrist θ₄ height l₈).<br>• <strong>Pr. 2.35:</strong> 4-DOF 4R tilted-link robot (inclined by β, vertical rise l₄+l₅ ⇒ slanted length L* = (l₄+l₅)/sin β).",
+      "questionAr": "جداول D-H لمسألتي الشيت 2.34 (رباعي R-P-P-R) و 2.35 (رباعي 4R بذراع مائل بزاوية β).",
+      "answer": "<strong>Pr. 2.34 Table:</strong> <code>0–1:(θ₁, l₄, 0, −90°)</code> · <code>1–2:(−90°, l₅, l₆, 90°)</code> · <code>2–3:(90°, l₇, 0, 90°)</code> · <code>3–H:(θ₄, l₈, 0, 0°)</code>. <sup>U</sup>T<sub>H</sub> = Trans(l₁,l₂,l₃)·A₁A₂A₃A₄.<br><br><strong>Pr. 2.35 Table:</strong> <code>0–1:(θ₁, l₂+l₃, 0, −90°)</code> · <code>1–2:(θ₂, l₆+l₇, 0, β)</code> · <code>2–3:(θ₃, L*, 0, −β)</code> · <code>3–H:(θ₄, l₉, 0, 0°)</code> where L*=(l₄+l₅)/sin β. <sup>U</sup>T<sub>H</sub> = Trans(l₁,0,0)·A₁A₂A₃A₄.",
+      "answerAr": "في 2.35 لاحظ كيف حوّلنا الارتفاع الرأسي للذراع المائل لطوله الحقيقي على محور z₂ بقسمته على <code>sin β</code>، وزوايا الالتواء هي <code>+β</code> ثم <code>−β</code>."
+    },
+    {
+      "id": "sh-2-36",
+      "source": "Sheet Ch. 2 · Pr. 2.36 & 2.39",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "4-DOF Specialty Robot D-H (2.36) + Analytical Inverse Kinematics (2.39)",
+      "question": "For the 4-DOF robot of Pr. 2.36 (base offset l₁,l₂; vertical θ₁ height l₃+l₄; shoulder θ₂ offset l₅; combined telescopic slide l₆+l₇ &amp; roll θ₃ along z₂):<br>(Pr. 2.36) Fill D-H table &amp; <sup>U</sup>T<sub>H</sub>.<br>(Pr. 2.39) Derive the Inverse Kinematics equations for θ₁, θ₂, θ₃.",
+      "questionAr": "(2.36) أوجد جدول D-H للروبوت الرباعي. (2.39) اشتق معادلات الكينماتيكس العكسية لـ θ₁ و θ₂ و θ₃.",
+      "answer": "<strong>D-H Table (Pr. 2.36):</strong> <code>0–1:(θ₁, l₃+l₄, 0, 90°)</code> · <code>1–2:(θ₂, 0, l₅, −90°)</code> · <code>2–H:(180°+θ₃, l₆+l₇, 0, 0°)</code>. <sup>U</sup>T<sub>H</sub> = Trans(l₁,l₂,0)·A₁A₂A₃.<br><br><strong>Inverse Kinematics (Pr. 2.39):</strong> Premultiply <sup>0</sup>T<sub>H</sub> = A₁A₂A₃ by A₁<sup>−1</sup> → equate elements of <code>A₁<sup>−1</sup>·<sup>0</sup>T<sub>H</sub> = A₂A₃</code>:<br>• From (3,3) or (3,4): <strong><code>θ₁ = tan⁻¹(a<sub>y</sub>/a<sub>x</sub>) = tan⁻¹(p<sub>y</sub>/p<sub>x</sub>)</code></strong><br>• From (1,3) &amp; (2,3): <strong><code>θ₂ = ATAN2(−C₁a<sub>x</sub> − S₁a<sub>y</sub>, a<sub>z</sub>)</code></strong><br>• From (3,1) &amp; (3,2): <strong><code>θ₃ = ATAN2(S₁n<sub>x</sub> − C₁n<sub>y</sub>, S₁o<sub>x</sub> − C₁o<sub>y</sub>)</code></strong>",
+      "answerAr": "في الكينماتيكس العكسية التحليلية نضرب الطرفين من اليسار في <code>A₁⁻¹</code> لعزل <code>θ₁</code> ثم نساوي العناصر المتقابلة لاستخراج <code>θ₁, θ₂, θ₃</code> بـ ATAN2."
+    },
+    {
+      "id": "sh-2-37",
+      "source": "Sheet Ch. 2 · Pr. 2.37, 2.38 & 2.40",
+      "examGroup": "Sheet Solutions (Ch. 1–2)",
+      "lecture": "Lec 7–8: D-H Representation",
+      "type": "D-H Modeling",
+      "shortLabel": "Ceiling 3-DOF D-H + IK (2.37 & 2.40) + Cylindrical-Base 4-DOF D-H (2.38)",
+      "question": "• <strong>Pr. 2.37 &amp; 2.40:</strong> Ceiling-mounted 3-DOF robot (hanging −(l₃+l₄), horizontal slide l₅+l₆+l₇ + roll θ₂). Find D-H table (2.37) and Inverse Kinematics (2.40).<br>• <strong>Pr. 2.38:</strong> 4-DOF cylindrical-base robot (θ₁ + vertical slide l₃, offset l₄, shoulder θ₂ with lateral −l₅, wrist θ₃ along l₆). Find D-H table.",
+      "questionAr": "جداول D-H لمسألتي 2.37 و 2.38، ومعادلات الكينماتيكس العكسية لمسألة 2.40.",
+      "answer": "<strong>Pr. 2.37 Table:</strong> <code>0–1:(−90°+θ₁, −l₃−l₄, 0, −90°)</code> · <code>1–H:(θ₂, l₅+l₆+l₇, 0, 0°)</code>; <sup>U</sup>T<sub>H</sub> = Trans(l₁,−l₂,0)·A₁A₂.<br><strong>Pr. 2.40 IK (from <sup>0</sup>T<sub>H</sub> = A₁A₂):</strong> <strong><code>θ₁ = ATAN2(a<sub>y</sub>, a<sub>x</sub>)</code></strong>, <strong><code>θ₂ = ATAN2(−n<sub>z</sub>, −o<sub>z</sub>)</code></strong>, and <strong><code>l₅+l₆+l₇ = p<sub>x</sub> / C₁</code></strong>.<br><br><strong>Pr. 2.38 Table:</strong> <code>0–1:(θ₁, l₃, l₄, 90°)</code> · <code>1–2:(90°+θ₂, −l₅, 0, 90°)</code> · <code>2–H:(θ₃, l₆, 0, 0°)</code>; <sup>U</sup>T<sub>H</sub> = Trans(l₁,l₂,0)·A₁A₂A₃.",
+      "answerAr": "بدمج الدوران والإزاحة على نفس المحور في صف واحد (زي 2.37 و 2.38) نختصر عدد مصفوفات A وتصبح الكينماتيكس العكسية مباشرة جداً!"
+    }
+  ],
+  "cheatsheet": [
+    {
+      "id": "exam-map",
+      "short": "🔥 Exam Pattern & Traps",
+      "title": "1. Past Exams Pattern & Top Exam-Day Traps (2022–2026)",
+      "titleAr": "1. خريطة الامتحانات المتكررة وأهم الكمائن ليلة الامتحان",
+      "en": "Every exam by Dr. Tarek Khedr follows a very consistent pattern:<br>• <strong>Guaranteed Question 1:</strong> Mixed Fixed (x,y,z) + Moving (n,o,a) transformations → matrices, <code>p<sub>new</sub></code> equation, and <code>F<sub>new</sub></code> equation (appeared in <strong>ALL 6 exams!</strong>).<br>• <strong>Guaranteed D-H Question:</strong> Draw frames + D-H table (3R Articulated in Final 2023 &amp; 2025; SCARA in Final 2022; Planar RRP in Mid 2022).<br>• <strong>High-Frequency Theory:</strong> 7 Robot Components, 4 Programming Modes, Configurations &amp; Workspaces, Closed-Loop Feedback Block Diagram.<br>• <strong>High-Frequency Math:</strong> Matrix Inverse <code>T⁻¹</code>, Camera Equation <code><sup>E</sup>T<sub>obj</sub></code>, Cylindrical/Spherical IK (check quadrant!), Cubic &amp; Via-Point Trajectory Planning.",
+      "ar": "<strong>أهم 4 كمائن اوعى تقع فيها في الامتحان:</strong><br>1. في التحويلات المختلطة: الثابت (x,y,z) <strong>شمال</strong>، والمتحرك (n,o,a) <strong>يمين</strong>.<br>2. في <code>T⁻¹</code>: ما تنساش <strong>إشارة السالب</strong> قبل نواتج الضرب القياسي <code>−(p·n), −(p·o), −(p·a)</code>.<br>3. في الأسطواني والكروي: اعمل <strong>فحص الربع (Quadrant Check)</strong>! مثلاً <code>(1, −1, 2)</code> في الربع الرابع <code>α = −45°</code> مش <code>135°</code>!<br>4. في المسار التكعيبي (30°→50° في 4s): أقصى سرعة عند <code>t=2s</code> هي <strong><code>7.5°/s</code></strong> (مش 5.875 زي الورقة اليدوية الغلط!)."
+    },
+    {
+      "id": "ch1-basics",
+      "short": "Ch.1: Basics & Configs",
+      "title": "2. Chapter 1: Classifications, 7 Components, DOF, Configs & Specs",
+      "titleAr": "2. الفصل الأول: التصنيفات، المكونات الـ 7، التكوينات، والمواصفات",
+      "en": "• <strong>Classifications:</strong> JIRA (1 Manual, 2 Fixed Seq, 3 Variable Seq, 4 Playback, 5 NC, 6 Intelligent) | RIA (<strong>Classes 3–6 only</strong>) | AFR (Types A, B, C, D).<br>• <strong>7 Components:</strong> Manipulator (bones), End Effector (hand), Actuators (muscles), Controller (cerebellum), Sensors (eyes/ears), Processor (brain), Software (the book: OS + Robotic + Application).<br>• <strong>DOF:</strong> 3D rigid body = <strong>6 DOF</strong> (3 pos + 3 orient). End effector NOT counted. &gt;6 DOF = redundant (infinite solutions). Human arm = <strong>7 DOF</strong> (3+1+3).<br>• <strong>Specs:</strong> <strong>Repeatability</strong> (random error) is MUCH MORE IMPORTANT than <strong>Precision</strong> (fixed error, correctable).<br>• <strong>Workspace:</strong> Shape depends on <strong>configuration (joints)</strong>; dimensions depend on <strong>link lengths &amp; joint limits</strong>.",
+      "ar": "• <strong>أوضاع البرمجة الـ 4:</strong> Physical Setup (مفاتيح حدية) · Lead-Through/Teach (نقطة لنقطة بدون تحكم في المسار البيني) · Continuous Walk-Through (تسجيل المسار بالكامل) · Software Mode (كود وحساسات وشروط).<br>• <strong>التكوينات الـ 5:</strong> Cartesian <code>3P</code> (صندوق) · Cylindrical <code>R2P</code> (أسطوانة مفرغة) · Spherical <code>2RP</code> (كرة مفرغة) · Articulated <code>3R</code> (الأكثر شيوعاً) · SCARA (مفاصل دورانية أفقية متوازية + مفصل رأسي P).",
+      "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 760 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Workspaces\">\n  <style>\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11px Inter,sans-serif;fill:#64748b}\n    .sh{fill:#3b82f6;fill-opacity:.16;stroke:#2563eb;stroke-width:2}\n    .sh2{fill:#0d9488;fill-opacity:.16;stroke:#0d9488;stroke-width:2}\n    .dash{stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:4 3;fill:none}\n  </style>\n  <!-- Cartesian -->\n  <g transform=\"translate(20,18)\">\n    <polygon points=\"25,45 115,45 140,22 50,22\" class=\"sh\"/>\n    <rect x=\"25\" y=\"45\" width=\"90\" height=\"75\" class=\"sh\"/>\n    <polygon points=\"115,45 140,22 140,97 115,120\" class=\"sh\"/>\n    <line x1=\"50\" y1=\"22\" x2=\"50\" y2=\"97\" class=\"dash\"/>\n    <line x1=\"25\" y1=\"120\" x2=\"50\" y2=\"97\" class=\"dash\"/>\n    <line x1=\"50\" y1=\"97\" x2=\"140\" y2=\"97\" class=\"dash\"/>\n    <text x=\"82\" y=\"144\" text-anchor=\"middle\" class=\"t\">Cartesian (3P)</text>\n    <text x=\"82\" y=\"160\" text-anchor=\"middle\" class=\"s\">Rectangular Box</text>\n  </g>\n  <!-- Cylindrical -->\n  <g transform=\"translate(205,18)\">\n    <ellipse cx=\"80\" cy=\"36\" rx=\"52\" ry=\"16\" class=\"sh2\"/>\n    <ellipse cx=\"80\" cy=\"36\" rx=\"18\" ry=\"6\" fill=\"var(--surface,#fff)\" stroke=\"#0d9488\" stroke-width=\"1.6\"/>\n    <path d=\"M28,36 L28,108 A52,16 0 0,0 132,108 L132,36\" class=\"sh2\"/>\n    <line x1=\"62\" y1=\"36\" x2=\"62\" y2=\"108\" class=\"dash\"/>\n    <line x1=\"98\" y1=\"36\" x2=\"98\" y2=\"108\" class=\"dash\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Cylindrical (R2P)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Hollow Cylinder</text>\n  </g>\n  <!-- Spherical -->\n  <g transform=\"translate(390,18)\">\n    <circle cx=\"80\" cy=\"72\" r=\"52\" class=\"sh\"/>\n    <circle cx=\"80\" cy=\"72\" r=\"20\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n    <ellipse cx=\"80\" cy=\"72\" rx=\"52\" ry=\"15\" class=\"dash\"/>\n    <polygon points=\"80,72 58,120 102,120\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Spherical (2RP)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Hollow Sphere</text>\n  </g>\n  <!-- Articulated -->\n  <g transform=\"translate(575,18)\">\n    <path d=\"M80,20 C128,20 142,68 124,104 C112,122 96,120 92,100 L92,76 C92,62 68,62 68,76 L68,100 C64,120 48,122 36,104 C18,68 32,20 80,20 Z\" class=\"sh2\"/>\n    <rect x=\"68\" y=\"96\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#64748b\" fill-opacity=\".35\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <text x=\"80\" y=\"144\" text-anchor=\"middle\" class=\"t\">Articulated (3R)</text>\n    <text x=\"80\" y=\"160\" text-anchor=\"middle\" class=\"s\">Complex Dome</text>\n  </g>\n</svg></div>"
+    },
+    {
+      "id": "ch2-transforms",
+      "short": "Ch.2: Matrices & T⁻¹",
+      "title": "3. Homogeneous Matrices, Order Rule, Inverse T⁻¹ & Camera Loop",
+      "titleAr": "3. مصفوفات التحويل، قاعدة الترتيب، المعكوس T⁻¹، ومعادلة الكاميرا",
+      "en": "Rot(x/n) &amp; Rot(z/a) have <code>−Sθ</code> above the diagonal; <strong>Rot(y/o) is reversed</strong> (<code>+Sθ</code> top-right, <code>−Sθ</code> bottom-left)!",
+      "ar": "احفظ مصفوفات الدوران الـ 3 وقانون المعكوس وقاعدة الضرب (الثابت شمال والمتحرك يمين):",
+      "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 740 135\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Fixed Pre-Multiply vs Moving Post-Multiply Order Rule\">\n  <style>\n    .t{font:700 13px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11.5px Inter,sans-serif;fill:#64748b}\n    .fbox{fill:rgba(37,99,235,.13);stroke:#2563eb;stroke-width:2;rx:10}\n    .mbox{fill:rgba(13,148,136,.13);stroke:#0d9488;stroke-width:2;rx:10}\n    .cbox{fill:rgba(124,58,237,.14);stroke:#7c3aed;stroke-width:2;rx:10}\n  </style>\n  <rect x=\"14\" y=\"18\" width=\"248\" height=\"96\" class=\"fbox\"/>\n  <text x=\"138\" y=\"45\" text-anchor=\"middle\" class=\"t\" style=\"fill:#2563eb\">← PRE-MULTIPLY (LEFT)</text>\n  <text x=\"138\" y=\"67\" text-anchor=\"middle\" class=\"t\">Fixed Axes (x, y, z)</text>\n  <text x=\"138\" y=\"88\" text-anchor=\"middle\" class=\"s\">Latest fixed move goes furthest LEFT</text>\n  <text x=\"138\" y=\"104\" text-anchor=\"middle\" class=\"s\">... · T_fixed2 · T_fixed1</text>\n\n  <rect x=\"282\" y=\"34\" width=\"176\" height=\"64\" class=\"cbox\"/>\n  <text x=\"370\" y=\"62\" text-anchor=\"middle\" class=\"t\" style=\"fill:#7c3aed\">Initial Frame B_old</text>\n  <text x=\"370\" y=\"82\" text-anchor=\"middle\" class=\"s\">(Omit if B_old = I)</text>\n\n  <rect x=\"478\" y=\"18\" width=\"248\" height=\"96\" class=\"mbox\"/>\n  <text x=\"602\" y=\"45\" text-anchor=\"middle\" class=\"t\" style=\"fill:#0d9488\">POST-MULTIPLY (RIGHT) →</text>\n  <text x=\"602\" y=\"67\" text-anchor=\"middle\" class=\"t\">Moving Axes (n, o, a)</text>\n  <text x=\"602\" y=\"88\" text-anchor=\"middle\" class=\"s\">Latest moving move goes furthest RIGHT</text>\n  <text x=\"602\" y=\"104\" text-anchor=\"middle\" class=\"s\">T_mov1 · T_mov2 · ...</text>\n</svg></div><div class=\"formula-box\"><div class=\"math-line\">Rot(x/n,θ)=<table class=\"mat\"><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>Cθ</td><td>−Sθ</td><td>0</td></tr><tr><td>0</td><td>Sθ</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; Rot(y/o,θ)=<table class=\"mat\"><tbody><tr><td>Cθ</td><td>0</td><td>Sθ</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>−Sθ</td><td>0</td><td>Cθ</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp; Rot(z/a,θ)=<table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ</td><td>0</td><td>0</td></tr><tr><td>Sθ</td><td>Cθ</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div><div class=\"math-line\" style=\"margin-top:10px;\">T<sup>−1</sup> = <table class=\"mat\"><tbody><tr><td>n<sub>x</sub></td><td>n<sub>y</sub></td><td>n<sub>z</sub></td><td>−(p·n)</td></tr><tr><td>o<sub>x</sub></td><td>o<sub>y</sub></td><td>o<sub>z</sub></td><td>−(p·o)</td></tr><tr><td>a<sub>x</sub></td><td>a<sub>y</sub></td><td>a<sub>z</sub></td><td>−(p·a)</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;&nbsp;|&nbsp;&nbsp; <b>Camera on Link k:</b> &nbsp; <sup>E</sup>T<sub>obj</sub> = (<sup>H</sup>T<sub>E</sub>)<sup>−1</sup> (<sup>k</sup>T<sub>H</sub>)<sup>−1</sup> · <sup>k</sup>T<sub>cam</sub> · <sup>cam</sup>T<sub>obj</sub></div></div>"
+    },
+    {
+      "id": "ch2-pos-orient",
+      "short": "Ch.2: Cyl/Sph/RPY/Euler",
+      "title": "4. Cylindrical, Spherical, RPY & Euler Matrices + Inverse Formulas",
+      "titleAr": "4. مصفوفات الأسطواني والكروي و RPY و Euler وحلولها العكسية",
+      "en": "• <strong>Cylindrical:</strong> <code>T<sub>cyl</sub> = Trans(0,0,ℓ)·Rot(z,α)·Trans(r,0,0)</code> · Restore: <code>·Rot(a,−α)</code> · IK: <code>ℓ=p<sub>z</sub>, r=√(p<sub>x</sub>²+p<sub>y</sub>²), α=ATAN2(p<sub>y</sub>,p<sub>x</sub>)</code>.<br>• <strong>Spherical:</strong> <code>T<sub>sph</sub> = Rot(z,γ)·Rot(y,β)·Trans(0,0,r)</code> · Restore: <code>·Rot(o,−β)·Rot(a,−γ)</code> · IK: <code>r=√(p<sub>x</sub>²+p<sub>y</sub>²+p<sub>z</sub>²), cos β=p<sub>z</sub>/r, tan γ=p<sub>y</sub>/p<sub>x</sub></code> (element (3,2) is always 0!).<br>• <strong>RPY (a→o→n):</strong> <code>Rot(a,φ<sub>a</sub>)·Rot(o,φ<sub>o</sub>)·Rot(n,φ<sub>n</sub>)</code> · <code>φ<sub>a</sub>=ATAN2(n<sub>y</sub>,n<sub>x</sub>)</code>, <code>φ<sub>o</sub>=ATAN2(−n<sub>z</sub>, n<sub>x</sub>Cφ<sub>a</sub>+n<sub>y</sub>Sφ<sub>a</sub>)</code>.<br>• <strong>Euler (a→o→a):</strong> <code>Rot(a,φ)·Rot(o,θ)·Rot(a,ψ)</code> · <code>φ=ATAN2(a<sub>y</sub>,a<sub>x</sub>)</code>, <code>θ=ATAN2(a<sub>x</sub>Cφ+a<sub>y</sub>Sφ, a<sub>z</sub>)</code>.",
+      "ar": "تذكّر: في RPY و Euler الدورانات كلها حول المحاور المتحركة <code>(n, o, a)</code> حتى لا يتغير موقع نقطة الأصل. ولروبوت 6 محاور نضرب مصفوفة الموقع × مصفوفة التوجيه.",
+      "extraHtml": "<div class=\"formula-box\"><div class=\"math-line\">T<sub>cyl</sub>=<table class=\"mat\"><tbody><tr><td>Cα</td><td>−Sα</td><td>0</td><td>rCα</td></tr><tr><td>Sα</td><td>Cα</td><td>0</td><td>rSα</td></tr><tr><td>0</td><td>0</td><td>1</td><td>ℓ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table> &nbsp;&nbsp; T<sub>sph</sub>=<table class=\"mat\"><tbody><tr><td>CβCγ</td><td>−Sγ</td><td>SβCγ</td><td>rSβCγ</td></tr><tr><td>CβSγ</td><td>Cγ</td><td>SβSγ</td><td>rSβSγ</td></tr><tr><td>−Sβ</td><td>0</td><td>Cβ</td><td>rCβ</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></div>"
+    },
+    {
+      "id": "ch2-dh",
+      "short": "Ch.2: D-H Table & A_n",
+      "title": "5. Denavit–Hartenberg (D-H) 4 Steps, Parameters & Standard Matrix A_{n+1}",
+      "titleAr": "5. جدول ومصفوفة دينافيت-هارتنبرج (D-H) والقواعد الأربع",
+      "en": "1. Number joints 0 → H. &nbsp; 2. Assign Z along rotation axis (R) or sliding axis (P); Z<sub>H</sub> ∥ prev Z.<br>3. X<sub>n</sub> = common normal from Z<sub>n−1</sub> to Z<sub>n</sub> (Intersecting ⇒ a=0, X⊥plane; Parallel ⇒ along link; X<sub>0</sub> ∥ X<sub>u</sub>).<br>4. Parameters (n → n+1): <strong>θ</strong> (rot Z<sub>n</sub>: X<sub>n</sub>∥X<sub>n+1</sub>, R-var) · <strong>d</strong> (trans Z<sub>n</sub>: X<sub>n</sub>=X<sub>n+1</sub>, P-var) · <strong>a</strong> (trans X<sub>n+1</sub>: O<sub>n</sub>=O<sub>n+1</sub>) · <strong>α</strong> (rot X<sub>n+1</sub>: Z<sub>n</sub>=Z<sub>n+1</sub>).<br><strong>Never move along Y!</strong> Total: <code><sup>0</sup>T<sub>H</sub> = A<sub>1</sub>A<sub>2</sub>…A<sub>n</sub></code>.",
+      "ar": "ترتيب المعاملات ثابت دائماً: <code>θ → d → a → α</code>. تأكد دائماً أن عدد المتغيرات في الجدول = عدد درجات الحرية (DOF) وأنه لا توجد أي حركة على محور Y!",
+      "extraHtml": "<div class=\"formula-box\"><div class=\"math-line\">A<sub>n+1</sub> = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ Cα</td><td>Sθ Sα</td><td>a Cθ</td></tr><tr><td>Sθ</td><td>Cθ Cα</td><td>−Cθ Sα</td><td>a Sθ</td></tr><tr><td>0</td><td>Sα</td><td>Cα</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></div>"
+    },
+    {
+      "id": "trajectory-control",
+      "short": "Trajectory & Control",
+      "title": "6. Trajectory Planning (Cubic & Via-Points) + Feedback Loop Diagram",
+      "titleAr": "6. تخطيط المسار (المعادلة التكعيبية والنقاط البينية) ودائرة التحكم المغلقة",
+      "en": "• <strong>Cubic Polynomial:</strong> <code>θ(t) = c<sub>0</sub> + c<sub>1</sub>t + c<sub>2</sub>t² + c<sub>3</sub>t³</code> · <code>θ̇(t) = c<sub>1</sub> + 2c<sub>2</sub>t + 3c<sub>3</sub>t²</code> · <code>θ̈(t) = 2c<sub>2</sub> + 6c<sub>3</sub>t</code>.<br>• <strong>Rest-to-Rest (θ̇(0)=θ̇(t<sub>f</sub>)=0):</strong> <code>c<sub>0</sub> = θ<sub>i</sub></code>, <code>c<sub>1</sub> = 0</code>, <code>c<sub>2</sub> = 3Δθ/t<sub>f</sub>²</code>, <code>c<sub>3</sub> = −2Δθ/t<sub>f</sub>³</code>, Peak velocity <code>θ̇<sub>max</sub> = 3Δθ/(2t<sub>f</sub>)</code> at <code>t = t<sub>f</sub>/2</code>.<br>• <strong>Via-Point Velocity Rule:</strong> Slopes change sign ⇒ <strong>v = 0</strong>; same sign ⇒ <strong>v = (m<sub>1</sub> + m<sub>2</sub>)/2</strong>.",
+      "ar": "• عند التحرك من السكون للسكون: منحنى الزاوية S ناعم، منحنى السرعة قطع مكافئ قمته في منتصف الزمن، ومنحنى التسارع خط مستقيم يبدأ موجباً وينتهي سالباً.<br>• عند النقاط البينية: تغير الإشارة ← السرعة صفر؛ نفس الإشارة ← متوسط الميلين.",
+      "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 780 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Controller Closed-Loop Feedback Block Diagram\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <style>\n    .box{fill:var(--surface,#fff);stroke:#2563eb;stroke-width:2;rx:8}\n    .sbox{fill:var(--surface,#fff);stroke:#0d9488;stroke-width:2;rx:8}\n    .lbl{font:700 12px Inter,sans-serif;fill:currentColor}\n    .sub{font:500 10.5px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#arr)}\n  </style>\n  <!-- Input -->\n  <text x=\"14\" y=\"54\" class=\"lbl\">Desired θd</text>\n  <text x=\"14\" y=\"69\" class=\"sub\">(Reference)</text>\n  <line x1=\"88\" y1=\"62\" x2=\"124\" y2=\"62\" class=\"ln\"/>\n  <!-- Comparator -->\n  <circle cx=\"142\" cy=\"62\" r=\"16\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"67\" text-anchor=\"middle\" class=\"lbl\">Σ</text>\n  <text x=\"116\" y=\"52\" class=\"lbl\">+</text>\n  <text x=\"150\" y=\"92\" class=\"lbl\">−</text>\n  <!-- Error arrow -->\n  <line x1=\"158\" y1=\"62\" x2=\"218\" y2=\"62\" class=\"ln\"/>\n  <text x=\"188\" y=\"52\" text-anchor=\"middle\" class=\"sub\">Error e</text>\n  <!-- Controller -->\n  <rect x=\"220\" y=\"38\" width=\"115\" height=\"48\" class=\"box\"/>\n  <text x=\"277\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Controller</text>\n  <text x=\"277\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Processor / PID)</text>\n  <line x1=\"335\" y1=\"62\" x2=\"373\" y2=\"62\" class=\"ln\"/>\n  <!-- Amplifier -->\n  <rect x=\"375\" y=\"38\" width=\"98\" height=\"48\" class=\"box\"/>\n  <text x=\"424\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Amplifier</text>\n  <text x=\"424\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Power Drive)</text>\n  <line x1=\"473\" y1=\"62\" x2=\"510\" y2=\"62\" class=\"ln\"/>\n  <!-- Actuator -->\n  <rect x=\"512\" y=\"38\" width=\"96\" height=\"48\" class=\"box\"/>\n  <text x=\"560\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Actuator</text>\n  <text x=\"560\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Motor)</text>\n  <line x1=\"608\" y1=\"62\" x2=\"642\" y2=\"62\" class=\"ln\"/>\n  <!-- Plant -->\n  <rect x=\"644\" y=\"38\" width=\"112\" height=\"48\" class=\"box\"/>\n  <text x=\"700\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Robot Joint</text>\n  <text x=\"700\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Link + Load)</text>\n  <!-- Output & Feedback Branch -->\n  <line x1=\"756\" y1=\"62\" x2=\"775\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"712\" y=\"25\" class=\"lbl\">Actual Output θ</text>\n  <path d=\"M 766 62 L 766 164 L 495 164\" class=\"ln\"/>\n  <!-- Sensor -->\n  <rect x=\"330\" y=\"140\" width=\"162\" height=\"48\" class=\"sbox\"/>\n  <text x=\"411\" y=\"161\" text-anchor=\"middle\" class=\"lbl\">Feedback Sensor</text>\n  <text x=\"411\" y=\"176\" text-anchor=\"middle\" class=\"sub\">Encoder / Tachometer / Pot</text>\n  <!-- Return to comparator -->\n  <path d=\"M 330 164 L 142 164 L 142 80\" class=\"ln\"/>\n  <text x=\"235\" y=\"154\" text-anchor=\"middle\" class=\"sub\">Measured θ (Negative Feedback)</text>\n</svg></div>"
+    },
+    {
+      "id": "ch9-sensors",
+      "short": "Ch.9: Sensors Formulas",
+      "title": "7. Chapter 9 Sensors: LVDT, Encoders, Strain Gages, Bridge & Rosettes",
+      "titleAr": "7. الفصل التاسع: قوانين الحساسات (LVDT والإنكودر ومقياس الإنفعال وقنطرة ويتستون)",
+      "en": "• <strong>LVDT:</strong> 1 primary + 2 series-opposing secondaries; 180° phase flip across null; diode demodulator + RC LPF; <code>f<sub>ex</sub> ≥ 10 f<sub>core,max</sub></code>.<br>• <strong>Absolute Encoder:</strong> Resolution = <code>360° / 2<sup>N</sup></code>; Gray code limits transition error to 1 count; Gray→Binary: <code>B<sub>N−1</sub>=G<sub>N−1</sub></code>, <code>B<sub>i</sub>=B<sub>i+1</sub> ⊕ G<sub>i</sub></code>.<br>• <strong>Incremental Encoder:</strong> Channels A &amp; B 90° apart (+ Index Z); 1X/2X/4X decoding; zero net jitter error; needs homing after power loss.<br>• <strong>Strain Gage:</strong> <code>F = (ΔR/R)/ε = 1 + 2ν + (dρ/ρ)/ε ≈ 2.0</code>, <code>R ≈ 120 Ω</code>, <code>ΔR = R·F·ε</code>.<br>• <strong>Wheatstone Bridge:</strong> Balance <code>R<sub>1</sub>/R<sub>4</sub> = R<sub>2</sub>/R<sub>3</sub></code>; Unbalanced <code>V<sub>out</sub> = V<sub>ex</sub>[R<sub>1</sub>/(R<sub>1</sub>+R<sub>4</sub>) − R<sub>2</sub>/(R<sub>2</sub>+R<sub>3</sub>)]</code>; 3-wire cancels leadwire drift; adjacent dummy gage cancels temperature.<br>• <strong>Stress States:</strong> Uniaxial <code>P = AEε<sub>x</sub></code> · Biaxial <code>σ<sub>x</sub> = E/(1−ν²)·(ε<sub>x</sub>+νε<sub>y</sub>)</code> · Pressure vessel <code>σ<sub>hoop</sub>=pr/t</code>, <code>σ<sub>axial</sub>=pr/(2t)</code> · 45° Rosette uses 3 gages (<code>ε<sub>a</sub>, ε<sub>b</sub>, ε<sub>c</sub></code>).",
+      "ar": "ملخص سريع: كود جراي بيغيّر بت واحد بس لكل خطوة؛ الـ Dummy Gage بيتوصل في الفرع المجاور R4 على قطعة غير محمّلة لإلغاء الحرارة؛ والإجهاد المحيطي في الأسطوانة ضعف الإجهاد الطولي.",
+      "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 700 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Wheatstone Bridge and Gray-to-Binary XOR\">\n  <style>\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:currentColor;stroke-width:2;fill:none}\n    .acc{stroke:#2563eb;stroke-width:2;fill:rgba(37,99,235,.12)}\n    .teal{stroke:#0d9488;stroke-width:2;fill:rgba(13,148,136,.12)}\n  </style>\n  <!-- Wheatstone Bridge -->\n  <g transform=\"translate(20,10)\">\n    <text x=\"145\" y=\"14\" text-anchor=\"middle\" class=\"t\">Wheatstone Bridge (Quarter / Half Bridge)</text>\n    <polygon points=\"145,32 230,95 145,158 60,95\" class=\"ln\"/>\n    <circle cx=\"145\" cy=\"32\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"36\" class=\"s\">+Vex</text>\n    <circle cx=\"145\" cy=\"158\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"164\" class=\"s\">GND</text>\n    <circle cx=\"60\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"42\" y=\"99\" class=\"t\">A</text>\n    <circle cx=\"230\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"242\" y=\"99\" class=\"t\">B</text>\n    <line x1=\"64\" y1=\"95\" x2=\"226\" y2=\"95\" stroke=\"#0d9488\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n    <rect x=\"116\" y=\"82\" width=\"58\" height=\"26\" rx=\"6\" class=\"teal\"/>\n    <text x=\"145\" y=\"99\" text-anchor=\"middle\" class=\"t\">V_out</text>\n    <text x=\"86\" y=\"57\" class=\"t\" style=\"fill:#2563eb\">R1 (Active)</text>\n    <text x=\"195\" y=\"57\" class=\"t\">R2</text>\n    <text x=\"72\" y=\"142\" class=\"t\" style=\"fill:#0d9488\">R4 (Dummy/Pot)</text>\n    <text x=\"198\" y=\"142\" class=\"t\">R3</text>\n  </g>\n  <!-- Servo PWM Waveform -->\n  <g transform=\"translate(355,10)\">\n    <text x=\"165\" y=\"14\" text-anchor=\"middle\" class=\"t\">50 Hz Servo PWM Signal (T = 20 ms)</text>\n    <line x1=\"20\" y1=\"65\" x2=\"315\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,65 L40,65 L40,32 L72,32 L72,65 L260,65 L260,32 L292,32 L292,65 L315,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n    <text x=\"56\" y=\"27\" text-anchor=\"middle\" class=\"s\" style=\"fill:#2563eb\">1.0 ms → 0° (5%)</text>\n    <line x1=\"20\" y1=\"115\" x2=\"315\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,115 L40,115 L40,82 L88,82 L88,115 L260,115 L260,82 L308,82 L308,115 L315,115\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2.4\"/>\n    <text x=\"70\" y=\"77\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488\">1.5 ms → 90° (7.5%)</text>\n    <line x1=\"20\" y1=\"165\" x2=\"315\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,165 L40,165 L40,132 L104,132 L104,165 L260,165 L260,132 L315,132\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.4\"/>\n    <text x=\"76\" y=\"127\" text-anchor=\"middle\" class=\"s\" style=\"fill:#d97706\">2.0 ms → 180° (10%)</text>\n    <text x=\"168\" y=\"180\" text-anchor=\"middle\" class=\"s\">Period T = 20 ms (Frequency f = 50 Hz)</text>\n  </g>\n</svg></div>"
+    },
+    {
+      "id": "labs-cheatsheet",
+      "short": "Labs 1–9: RPi & Motors",
+      "title": "8. Sections & Labs 1–9: Raspberry Pi GPIO, SPI, PWM, Sensors & Motor Drivers",
+      "titleAr": "8. ملخص السكاشن والمعامل (1–9): أطراف الراسبيري باي والحساسات والمحركات",
+      "en": "• <strong>LED Resistor:</strong> <code>R = (5−3)/0.02 = 100 Ω</code> · Pull-Up (<code>PUD_UP</code>): Pressed = <code>LOW</code>.<br>• <strong>Ultrasonic HC-SR04:</strong> <code>≥10 µs</code> Trig, 40 kHz, <code>Dist(cm) = 0.5 · T · (331 + 0.6·Temp) · 100</code>.<br>• <strong>DHT11:</strong> 40-bit 1-wire (5 bytes incl. checksum); <code>50 µs LOW</code> + <code>26–28 µs HIGH = 0</code> vs <code>70 µs HIGH = 1</code>.<br>• <strong>SPI0 (MCP3208 12-bit 0–4095):</strong> <code>MOSI=GPIO10, MISO=GPIO9, SCLK=GPIO11, CE0=GPIO8</code> · <code>spi.xfer2([6|(ch&gt;&gt;2), ch&lt;&lt;6, 0])</code> → <code>((adc[1]&amp;15)&lt;&lt;8)+adc[2]</code> · <code>V = 3.3 × val / 4095</code>.<br>• <strong>Hardware PWM:</strong> <code>GPIO 12, 18 (PWM0)</code> &amp; <code>GPIO 13, 19 (PWM1)</code> · <code>Duty = t<sub>H</sub>/(t<sub>H</sub>+t<sub>L</sub>)</code>.<br>• <strong>DC Motor / L298N:</strong> Flyback diode protects from Back EMF; L298N <code>IN1,IN2</code> (1,0=Fwd; 0,1=Rev; 0,0/1,1=Stop), PWM on <code>ENA</code>.<br>• <strong>Servo (SG90):</strong> 50 Hz (20 ms): <code>1ms(5%)=0°</code>, <code>1.5ms(7.5%)=90°</code>, <code>2ms(10%)=180°</code> → <code>Duty% = 5 + θ/36</code>. Brown=GND, Red=VCC, Orange=Sig.<br>• <strong>Stepper (Bipolar 4-wire):</strong> Full-step <code>[[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,1]]</code> (reverse with <code>[::-1]</code>); Open-loop vs Servo Closed-loop.",
+      "ar": "كل أطراف وقوانين المعامل الـ 9 في سطور مركزة جاهزة لمراجعة امتحان العملي والشفوي!"
+    }
+  ]
+};

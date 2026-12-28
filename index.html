@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub · بوابة المواد الدراسية</title>
+  <meta name="description" content="Personal bilingual university Study Hub dashboard organizing all course websites in one place." />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- Optional online fonts with crisp offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme & language before paint to prevent flicker -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("study_hub_portal_v1");
+        var saved = raw ? JSON.parse(raw) : {};
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved.theme === "dark" || saved.theme === "light" ? saved.theme : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var lang = saved.lang === "en" || saved.lang === "ar" || saved.lang === "both" ? saved.lang : "both";
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("lang", lang === "ar" ? "ar" : "en");
+        document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =================================================================
+       Design System — Light & Dark Tokens (Harmonized with Course Hubs)
+       ================================================================= */
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --bg-subtle: #eef2f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafd;
+      --surface-hover: #f1f5fb;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      --ready: #15803d;
+      --ready-dot: #22c55e;
+      --ready-soft: #f0fdf4;
+      --ready-border: #bbf7d0;
+
+      --soon: #64748b;
+      --soon-soft: #f1f5f9;
+      --soon-border: #e2e8f0;
+
+      --topbar-bg: rgba(246, 248, 252, 0.84);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.11), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --font-en: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-ar: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --max-w: 1180px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --bg-subtle: #11192c;
+      --surface: #111827;
+      --surface-muted: #0f172a;
+      --surface-hover: #1a2438;
+      --border: #233046;
+      --border-strong: #334561;
+
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.34);
+
+      --ready: #4ade80;
+      --ready-dot: #4ade80;
+      --ready-soft: rgba(34, 197, 94, 0.13);
+      --ready-border: rgba(74, 222, 128, 0.32);
+
+      --soon: #94a3b8;
+      --soon-soft: rgba(148, 163, 184, 0.11);
+      --soon-border: rgba(148, 163, 184, 0.22);
+
+      --topbar-bg: rgba(11, 17, 32, 0.84);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    /* =================================================================
+       Base & Typography
+       ================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.065), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(13, 148, 136, 0.055), transparent 32%);
+      color: var(--text);
+      font-family: var(--font-en);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.09), transparent 34%);
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+    }
+
+    .ar-text {
+      font-family: var(--font-ar);
+      letter-spacing: 0 !important;
+    }
+
+    .en-text {
+      font-family: var(--font-en);
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* =================================================================
+       Sticky Topbar
+       ================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    html[dir="rtl"] .brand-title {
+      letter-spacing: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Language segmented control */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    /* =================================================================
+       Main Content — Compact Header & Stats Strip
+       ================================================================= */
+    main {
+      flex: 1;
+      padding-block: 28px 48px;
+    }
+
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    html[dir="rtl"] .hero-title {
+      letter-spacing: 0;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .hero-desc-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Stats Counter Strip */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      min-width: 122px;
+    }
+
+    .stat-pill.stat-ready {
+      border-color: var(--ready-border);
+      background: var(--ready-soft);
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-pill.stat-ready .stat-num {
+      color: var(--ready);
+    }
+
+    .stat-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* =================================================================
+       Toolbar: Search + Filter Pills
+       ================================================================= */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 480px;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 14px;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding-inline: 42px 72px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.92rem;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-shortcut {
+      position: absolute;
+      top: 50%;
+      inset-inline-end: 12px;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      top: 50%;
+      inset-inline-end: 10px;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .search-box.has-value .search-clear {
+      display: grid;
+    }
+
+    .search-box.has-value .search-shortcut {
+      display: none;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding-inline: 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .filter-pill.active {
+      color: #0b1120;
+    }
+
+    .filter-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active .filter-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+
+    [data-theme="dark"] .filter-pill.active .filter-count {
+      background: rgba(11, 17, 32, 0.22);
+    }
+
+    /* =================================================================
+       Courses Grid & Cards
+       ================================================================= */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(318px, 1fr));
+      gap: 18px;
+    }
+
+    .course-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* Subtle top accent bar */
+    .course-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: var(--card-accent, var(--primary));
+      opacity: 0.22;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Ready / Clickable Card */
+    .course-card.is-ready {
+      cursor: pointer;
+      border-color: var(--border);
+    }
+
+    .course-card.is-ready::before {
+      opacity: 0.95;
+    }
+
+    .course-card.is-ready:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--primary));
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-card.is-ready:active {
+      transform: translateY(-1px);
+    }
+
+    /* Coming Soon / Disabled Card */
+    .course-card.is-soon {
+      background: var(--surface-muted);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .course-card.is-soon .card-icon,
+    .course-card.is-soon .card-body,
+    .course-card.is-soon .card-tags {
+      opacity: 0.78;
+    }
+
+    /* Card Top Row */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--card-accent-soft, var(--primary-soft));
+      color: var(--card-accent, var(--primary));
+      border: 1px solid var(--card-accent-border, var(--primary-border));
+      flex-shrink: 0;
+    }
+
+    .course-card.is-soon .card-icon {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .code-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    /* Status Badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.ready {
+      background: var(--ready-soft);
+      color: var(--ready);
+      border: 1px solid var(--ready-border);
+    }
+
+    .status-badge.soon {
+      background: var(--soon-soft);
+      color: var(--soon);
+      border: 1px solid var(--soon-border);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ready-dot);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+    }
+
+    /* Card Body */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-primary {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .card-title-secondary {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .card-desc-group {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .card-desc.secondary-line {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    /* Tags Row */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Optional Live Progress (shown only when saved course progress > 0) */
+    .card-progress {
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .card-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .card-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ready-dot);
+      transition: width 0.3s ease;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .folder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cta-arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .course-card.is-ready:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    html[dir="rtl"] .cta-arrow {
+      transform: scaleX(-1);
+    }
+
+    html[dir="rtl"] .course-card.is-ready:hover .cta-arrow {
+      transform: translateX(-3px) scaleX(-1);
+    }
+
+    .card-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* =================================================================
+       Footer
+       ================================================================= */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-block: 18px;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-meta {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .footer-credit strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .footer code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* PWA Install Button & Offline Pill */
+    .install-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding-inline: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .install-btn.visible {
+      display: inline-flex;
+    }
+
+    .install-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .offline-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--ready-soft);
+      border: 1px solid var(--ready-border);
+      color: var(--ready);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .offline-pill.visible {
+      display: inline-flex;
+    }
+
+    /* =================================================================
+       Responsive Tweaks
+       ================================================================= */
+    @media (max-width: 680px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .stats-row {
+        width: 100%;
+      }
+
+      .stat-pill {
+        flex: 1 1 95px;
+        min-width: 0;
+        padding: 9px 11px;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-shortcut {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title" id="brand-title">Study Hub</span>
+          <span class="brand-sub" id="brand-sub">University Courses Portal · بوابة المواد الدراسية</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="offline-pill" id="offline-pill" role="status" aria-live="polite"></span>
+        <button type="button" class="install-btn" id="install-btn" aria-label="Install app">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="install-label">Install App</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language mode">
+          <button type="button" class="lang-btn" data-lang="both">Both</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn ar-text" data-lang="ar">عربي</button>
+        </div>
+
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark and light mode" title="Toggle Dark / Light mode">
+          <span id="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    <div class="container">
+      <!-- Page Header + Live Counters -->
+      <section class="hero-strip" aria-labelledby="page-heading">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="page-heading">My Courses</h1>
+          <div class="hero-desc" id="page-subtitle"></div>
+        </div>
+
+        <div class="stats-row" aria-label="Subjects summary">
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-total">0</span>
+            <div class="stat-meta">
+              <span class="stat-label" id="stat-total-label">Total</span>
+              <span class="stat-sub" id="stat-total-sub">Subjects</span>
+            </div>
+          </div>
+          <div class="stat-pill stat-ready">
+            <span class="stat-num" id="stat-ready">0</span>
+            <div class="stat-meta">
+              <span class="stat-label" id="stat-ready-label">Ready</span>
+              <span class="stat-sub" id="stat-ready-sub">Available</span>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-soon">0</span>
+            <div class="stat-meta">
+              <span class="stat-label" id="stat-soon-label">Soon</span>
+              <span class="stat-sub" id="stat-soon-sub">Upcoming</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="toolbar" aria-label="Filter and search subjects">
+        <div class="search-box" id="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search subjects..."
+            aria-label="Search subjects"
+          />
+          <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="Filter by availability">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+            <span class="filter-text" data-key="filterAll">All</span>
+            <span class="filter-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="ready" role="tab" aria-selected="false">
+            <span class="filter-text" data-key="filterReady">Ready</span>
+            <span class="filter-count" id="count-ready">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="soon" role="tab" aria-selected="false">
+            <span class="filter-text" data-key="filterSoon">Coming Soon</span>
+            <span class="filter-count" id="count-soon">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Subjects Grid -->
+      <section class="courses-grid" id="courses-grid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span id="footer-note"></span>
+        <span id="footer-tip"></span>
+      </div>
+      <div class="footer-credit" dir="ltr">BY <strong>Kerolos Tadros</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       COURSES CONFIGURATION — Easy Future Integration
+       -------------------------------------------------------------------------
+       Whenever you finish building a subject website:
+         1. Change `ready: false`  -->  `ready: true`
+         2. Make sure `url` points to its HTML entry file (e.g. "CV/index.html")
+       Save this file and refresh — the card, link, badge & counters update!
+       ========================================================================= */
+    const courses = [
+      {
+        id: "robotics",
+        folder: "robotics",
+        code: "ACE 322",
+        titleEn: "Robotics",
+        titleAr: "روبوتات صناعية",
+        descEn: "Kinematics, homogeneous transforms, DH parameters, sensors, trajectory planning & Raspberry Pi labs.",
+        descAr: "الكينماتيكا، التحويلات المتجانسة، معاملات DH، الحساسات، تخطيط المسار ومعامل Raspberry Pi.",
+        url: "robotics/index.html",
+        ready: true,
+        accent: "#2563eb",
+        icon: "robotics",
+        tagsEn: ["8 Lectures", "9 Labs", "Past Exams & Q-Bank"],
+        tagsAr: ["8 محاضرات", "9 معامل وسكاشن", "امتحانات وبنك أسئلة"],
+        progressStorageKey: "robotics_study_hub_v1",
+        progressTotal: 17
+      },
+      {
+        id: "automata",
+        folder: "automata",
+        code: "AI 311",
+        titleEn: "Automata & Complexity",
+        titleAr: "الأوتوماتا ونظرية التعقيد",
+        descEn: "Finite automata, regular languages, grammars, Turing machines, and computational complexity.",
+        descAr: "الآلات المحدودة، اللغات المنتظمة، القواعد، آلات تورينج ونظرية التعقيد الحسابي.",
+        url: "automata/index.html",
+        ready: false,
+        accent: "#7c3aed",
+        icon: "automata",
+        tagsEn: ["Lectures 1–10", "3 Sheets", "Midterm"],
+        tagsAr: ["محاضرات 1–10", "3 شيتات", "ميدتيرم"]
+      },
+      {
+        id: "cv",
+        folder: "cv",
+        code: "CV",
+        titleEn: "Computer Vision",
+        titleAr: "الرؤية الحاسوبية",
+        descEn: "Image processing fundamentals, filtering, feature extraction, formulas, and exam practice.",
+        descAr: "أساسيات معالجة الصور، الفلاتر، استخراج الخصائص، القوانين والامتحانات السابقة.",
+        url: "cv/index.html",
+        ready: false,
+        accent: "#0d9488",
+        icon: "vision",
+        tagsEn: ["7 Lectures", "Theory & Formulas", "MCQs & Exams"],
+        tagsAr: ["7 محاضرات", "نظري وقوانين", "أسئلة وامتحانات"]
+      },
+      {
+        id: "deep-learning",
+        folder: "deep-learning",
+        code: "DL",
+        titleEn: "Deep Learning",
+        titleAr: "التعلم العميق",
+        descEn: "Artificial neural networks, CNNs, sequence models, optimization, and MCQ revision.",
+        descAr: "الشبكات العصبية الاصطناعية، CNN، النماذج التسلسلية، التحسين ومراجعات الأسئلة.",
+        url: "deep-learning/index.html",
+        ready: false,
+        accent: "#4f46e5",
+        icon: "neural",
+        tagsEn: ["Lectures 1–5", "ANN & CNN", "MCQs & Midterm"],
+        tagsAr: ["محاضرات 1–5", "ANN و CNN", "أسئلة وميدتيرم"]
+      },
+      {
+        id: "logic-programming",
+        folder: "logic-programming",
+        code: "PROLOG",
+        titleEn: "Logic Programming",
+        titleAr: "البرمجة المنطقية",
+        descEn: "Prolog facts, rules, recursion, backtracking, unification, and solved exercises.",
+        descAr: "لغة برولوج، الحقائق والقواعد، التكرار العودي، التوحيد والتمارين المحلولة.",
+        url: "logic-programming/index.html",
+        ready: false,
+        accent: "#d97706",
+        icon: "logic",
+        tagsEn: ["Lectures 1–6", "Exercises", "Prolog Revision"],
+        tagsAr: ["محاضرات 1–6", "تمارين محلولة", "مراجعة Prolog"]
+      },
+      {
+        id: "security-plus",
+        folder: "security-plus",
+        code: "SEC+",
+        titleEn: "Security+",
+        titleAr: "أمن المعلومات",
+        descEn: "Threat landscapes, network defense, cryptography, access control, and chapter MCQs.",
+        descAr: "التهديدات السيبرانية، أمن الشبكات، التشفير، التحكم بالوصول وأسئلة الشباتر.",
+        url: "security-plus/index.html",
+        ready: false,
+        accent: "#e11d48",
+        icon: "security",
+        tagsEn: ["Lectures 1–7", "Chapters 1–7", "MCQs & Written"],
+        tagsAr: ["محاضرات 1–7", "شباتر 1–7", "أسئلة ونظري"]
+      }
+    ];
+
+    /* =========================================================================
+       Portal Engine — Bilingual (Both / EN / AR), Theme Persistence & Filtering
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "study_hub_portal_v1";
+
+      const ICONS = {
+        robotics: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.4"/><circle cx="9" cy="13.5" r="1.1" fill="currentColor"/><circle cx="15" cy="13.5" r="1.1" fill="currentColor"/><path d="M9 17h6"/></svg>`,
+        automata: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8.7 10.8 15.2 8.2M8.7 13.2l6.5 2.6"/></svg>`,
+        vision: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        neural: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.7 7.3 10.3 10.4M6.7 16.7l3.6-3.1M13.7 10.4l3.6-3.1M13.7 13.6l3.6 3.1"/></svg>`,
+        logic: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6a5 5 0 0 1 0 10H4z"/><path d="M15 12h5"/><path d="M2 9.5h2M2 14.5h2"/></svg>`,
+        security: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.6 3 7.8 7 9 4-1.2 7-4.4 7-9V6l-7-3z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg>`,
+        book: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+        sun: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+        moon: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>`,
+        folder: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+        arrow: `<svg class="cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`,
+        clock: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`
+      };
+
+      const UI = {
+        en: {
+          pageTitle: "Study Hub · University Courses Portal",
+          brandTitle: "Study Hub",
+          brandSub: "University Courses Portal",
+          heading: "University Subjects",
+          subtitle: "All your course hubs in one place. Open ready subjects directly or track upcoming ones.",
+          statTotalLabel: "Total Subjects",
+          statTotalSub: "Detected folders",
+          statReadyLabel: "Ready",
+          statReadySub: "Open & study",
+          statSoonLabel: "Coming Soon",
+          statSoonSub: "Not built yet",
+          searchPlaceholder: "Search subjects by name, code, or topic...",
+          filterAll: "All",
+          filterReady: "Ready",
+          filterSoon: "Coming Soon",
+          badgeReady: "Ready",
+          badgeSoon: "Coming Soon",
+          ctaOpen: "Open Course",
+          ctaSoon: "Not available yet",
+          progressLabel: "Study Progress",
+          emptyTitle: "No matching subjects",
+          emptyDesc: "Try another keyword or clear your search filter.",
+          resetBtn: "Show all subjects",
+          footerNote: "Offline Study Hub · Pure HTML, CSS & JS",
+          footerTip: 'To activate a subject later, set <code>ready: true</code> in <code>courses</code>.',
+          installLabel: "Install App",
+          offlineBadge: "Offline Mode"
+        },
+        ar: {
+          pageTitle: "بوابة المواد الدراسية · Study Hub",
+          brandTitle: "بوابة المواد الدراسية",
+          brandSub: "منصة المذاكرة الجامعية",
+          heading: "المواد الدراسية",
+          subtitle: "جميع موادك الدراسية في مكان واحد. افتح المواد المتاحة مباشرةً وتابع المواد القادمة.",
+          statTotalLabel: "إجمالي المواد",
+          statTotalSub: "المجلدات المكتشفة",
+          statReadyLabel: "متاح الآن",
+          statReadySub: "جاهز للمذاكرة",
+          statSoonLabel: "قريباً",
+          statSoonSub: "قيد التجهيز",
+          searchPlaceholder: "ابحث عن مادة بالاسم أو الكود...",
+          filterAll: "الكل",
+          filterReady: "متاح",
+          filterSoon: "قريباً",
+          badgeReady: "متاح",
+          badgeSoon: "قريباً",
+          ctaOpen: "افتح المادة",
+          ctaSoon: "غير متاح بعد",
+          progressLabel: "نسبة الإنجاز",
+          emptyTitle: "لا توجد مواد مطابقة",
+          emptyDesc: "جرّب كلمة بحث أخرى أو أعد عرض جميع المواد.",
+          resetBtn: "عرض كل المواد",
+          footerNote: "بوابة مذاكرة تعمل بدون إنترنت · HTML / CSS / JS فقط",
+          footerTip: 'لتفعيل أي مادة لاحقاً، غيّر <code>ready: true</code> داخل مصفوفة <code>courses</code>.',
+          installLabel: "تثبيت التطبيق",
+          offlineBadge: "وضع بدون نت"
+        },
+        both: {
+          pageTitle: "Study Hub · بوابة المواد الدراسية",
+          brandTitle: "Study Hub",
+          brandSub: "University Courses · بوابة المواد الدراسية",
+          heading: "My Subjects · المواد الدراسية",
+          subtitleEn: "All your university courses in one place — open ready hubs directly.",
+          subtitleAr: "جميع موادك الجامعية في مكان واحد — افتح المواد المتاحة مباشرةً.",
+          statTotalLabel: "Total · الإجمالي",
+          statTotalSub: "Subjects · مادة",
+          statReadyLabel: "Ready · متاح",
+          statReadySub: "Active · جاهز",
+          statSoonLabel: "Soon · قريباً",
+          statSoonSub: "Upcoming · قادم",
+          searchPlaceholder: "Search subjects... · ابحث عن مادة بالاسم أو الكود...",
+          filterAll: "All · الكل",
+          filterReady: "Ready · متاح",
+          filterSoon: "Coming Soon · قريباً",
+          badgeReady: "Ready · متاح",
+          badgeSoon: "Coming Soon · قريباً",
+          ctaOpen: "Open · افتح",
+          ctaSoon: "Coming Soon · قريباً",
+          progressLabel: "Progress · الإنجاز",
+          emptyTitle: "No matching subjects · لا توجد نتائج",
+          emptyDesc: "Try another search keyword or reset filters · جرّب كلمة بحث أخرى.",
+          resetBtn: "Reset · عرض الكل",
+          footerNote: "Offline Study Hub · يعمل بدون إنترنت",
+          footerTip: 'Flip <code>ready: true</code> in <code>courses</code> to enable new subjects · غيّر <code>ready: true</code> لتفعيل مادة جديدة.',
+          installLabel: "Install · تثبيت",
+          offlineBadge: "Offline · بدون نت"
+        }
+      };
+
+      const state = {
+        theme: document.documentElement.getAttribute("data-theme") || "light",
+        lang: document.documentElement.getAttribute("data-lang") || "both",
+        query: "",
+        filter: "all"
+      };
+
+      const els = {
+        brandTitle: document.getElementById("brand-title"),
+        brandSub: document.getElementById("brand-sub"),
+        heading: document.getElementById("page-heading"),
+        subtitle: document.getElementById("page-subtitle"),
+        statTotal: document.getElementById("stat-total"),
+        statReady: document.getElementById("stat-ready"),
+        statSoon: document.getElementById("stat-soon"),
+        statTotalLabel: document.getElementById("stat-total-label"),
+        statTotalSub: document.getElementById("stat-total-sub"),
+        statReadyLabel: document.getElementById("stat-ready-label"),
+        statReadySub: document.getElementById("stat-ready-sub"),
+        statSoonLabel: document.getElementById("stat-soon-label"),
+        statSoonSub: document.getElementById("stat-soon-sub"),
+        searchBox: document.getElementById("search-box"),
+        searchInput: document.getElementById("search-input"),
+        searchClear: document.getElementById("search-clear"),
+        countAll: document.getElementById("count-all"),
+        countReady: document.getElementById("count-ready"),
+        countSoon: document.getElementById("count-soon"),
+        grid: document.getElementById("courses-grid"),
+        themeToggle: document.getElementById("theme-toggle"),
+        themeIcon: document.getElementById("theme-icon"),
+        footerNote: document.getElementById("footer-note"),
+        footerTip: document.getElementById("footer-tip"),
+        installBtn: document.getElementById("install-btn"),
+        installLabel: document.getElementById("install-label"),
+        offlinePill: document.getElementById("offline-pill")
+      };
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, lang: state.lang }));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function encodeCourseUrl(rawUrl) {
+        const str = String(rawUrl || "");
+        if (/^https?:\/\//i.test(str)) return str;
+        return str
+          .split("/")
+          .map(function (segment) {
+            return segment === "." || segment === ".." ? segment : encodeURIComponent(segment);
+          })
+          .join("/");
+      }
+
+      function hexToRgba(hex, alpha) {
+        if (!/^#[0-9a-fA-F]{6}$/.test(hex || "")) return "";
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function readCourseProgress(course) {
+        if (!course.ready || !course.progressStorageKey || !course.progressTotal) return null;
+        try {
+          const raw = localStorage.getItem(course.progressStorageKey);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          const completed = parsed && parsed.completed ? parsed.completed : null;
+          if (!completed) return null;
+          const done = Object.keys(completed).filter(function (k) { return !!completed[k]; }).length;
+          if (done <= 0) return null;
+          const pct = Math.min(100, Math.round((done / course.progressTotal) * 100));
+          return { done: done, total: course.progressTotal, pct: pct };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        els.themeIcon.innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
+        const label = state.theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+        els.themeToggle.setAttribute("aria-label", label);
+        els.themeToggle.setAttribute("title", label);
+      }
+
+      function applyLangChrome() {
+        const t = UI[state.lang];
+        document.documentElement.setAttribute("data-lang", state.lang);
+        document.documentElement.setAttribute("lang", state.lang === "ar" ? "ar" : "en");
+        document.documentElement.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
+        document.title = t.pageTitle;
+
+        els.brandTitle.textContent = t.brandTitle;
+        els.brandSub.textContent = t.brandSub;
+        els.heading.textContent = t.heading;
+
+        if (state.lang === "both") {
+          els.subtitle.innerHTML =
+            `<div class="hero-desc-pair">` +
+              `<span class="en-text" dir="ltr">${escapeHtml(t.subtitleEn)}</span>` +
+              `<span class="ar-text" dir="rtl">${escapeHtml(t.subtitleAr)}</span>` +
+            `</div>`;
+        } else {
+          els.subtitle.textContent = t.subtitle;
+        }
+
+        els.statTotalLabel.textContent = t.statTotalLabel;
+        els.statTotalSub.textContent = t.statTotalSub;
+        els.statReadyLabel.textContent = t.statReadyLabel;
+        els.statReadySub.textContent = t.statReadySub;
+        els.statSoonLabel.textContent = t.statSoonLabel;
+        els.statSoonSub.textContent = t.statSoonSub;
+
+        els.searchInput.placeholder = t.searchPlaceholder;
+        els.footerNote.textContent = t.footerNote;
+        els.footerTip.innerHTML = t.footerTip;
+        if (els.installLabel) els.installLabel.textContent = t.installLabel;
+        if (els.offlinePill) els.offlinePill.textContent = t.offlineBadge;
+
+        document.querySelectorAll(".filter-text").forEach(function (el) {
+          el.textContent = t[el.dataset.key];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          const active = btn.dataset.lang === state.lang;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      function updateCounters() {
+        const total = courses.length;
+        const ready = courses.filter(function (c) { return !!c.ready; }).length;
+        const soon = total - ready;
+
+        els.statTotal.textContent = total;
+        els.statReady.textContent = ready;
+        els.statSoon.textContent = soon;
+
+        els.countAll.textContent = total;
+        els.countReady.textContent = ready;
+        els.countSoon.textContent = soon;
+      }
+
+      function renderCard(course) {
+        const t = UI[state.lang];
+        const isReady = !!course.ready;
+        const iconSvg = ICONS[course.icon] || ICONS.book;
+        const accent = course.accent || "#2563eb";
+        const accentSoft = hexToRgba(accent, state.theme === "dark" ? 0.16 : 0.1);
+        const accentBorder = hexToRgba(accent, state.theme === "dark" ? 0.34 : 0.24);
+        const styleAttr = `style="--card-accent:${escapeHtml(accent)};--card-accent-soft:${escapeHtml(accentSoft)};--card-accent-border:${escapeHtml(accentBorder)};"`;
+
+        const titleEn = course.titleEn || course.folder || "Untitled";
+        const titleAr = course.titleAr || "";
+
+        let primaryTitle = titleEn;
+        let primaryClass = "en-text";
+        let primaryDir = "ltr";
+        let secondaryTitle = titleAr;
+        let secondaryClass = "ar-text";
+        let secondaryDir = "rtl";
+
+        if (state.lang === "ar" && titleAr) {
+          primaryTitle = titleAr;
+          primaryClass = "ar-text";
+          primaryDir = "rtl";
+          secondaryTitle = titleEn;
+          secondaryClass = "en-text";
+          secondaryDir = "ltr";
+        }
+
+        let descHtml = "";
+        if (state.lang === "en" && course.descEn) {
+          descHtml = `<p class="card-desc en-text" dir="ltr">${escapeHtml(course.descEn)}</p>`;
+        } else if (state.lang === "ar" && (course.descAr || course.descEn)) {
+          descHtml = `<p class="card-desc ar-text" dir="rtl">${escapeHtml(course.descAr || course.descEn)}</p>`;
+        } else if (state.lang === "both") {
+          descHtml =
+            (course.descEn ? `<p class="card-desc en-text" dir="ltr">${escapeHtml(course.descEn)}</p>` : "") +
+            (course.descAr ? `<p class="card-desc secondary-line ar-text" dir="rtl">${escapeHtml(course.descAr)}</p>` : "");
+        }
+
+        const tags = state.lang === "ar"
+          ? (course.tagsAr || course.tagsEn || [])
+          : (course.tagsEn || course.tagsAr || []);
+        const tagsHtml = tags.length
+          ? `<div class="card-tags">${tags.map(function (tag) { return `<span class="tag-chip">${escapeHtml(tag)}</span>`; }).join("")}</div>`
+          : "";
+
+        const progress = readCourseProgress(course);
+        const progressHtml = progress
+          ? `<div class="card-progress">
+              <div class="card-progress-head">
+                <span>${escapeHtml(t.progressLabel)}</span>
+                <span>${progress.done}/${progress.total} (${progress.pct}%)</span>
+              </div>
+              <div class="card-progress-track">
+                <div class="card-progress-fill" style="width:${progress.pct}%"></div>
+              </div>
+            </div>`
+          : "";
+
+        const statusBadge = isReady
+          ? `<span class="status-badge ready"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(t.badgeReady)}</span>`
+          : `<span class="status-badge soon">${ICONS.clock}${escapeHtml(t.badgeSoon)}</span>`;
+
+        const codeBadge = course.code
+          ? `<span class="code-badge">${escapeHtml(course.code)}</span>`
+          : "";
+
+        const folderLabel = course.folder ? `${course.folder}/` : "";
+        const footerRight = isReady
+          ? `<span class="card-cta">${escapeHtml(t.ctaOpen)}${ICONS.arrow}</span>`
+          : `<span class="card-locked">${ICONS.clock}${escapeHtml(t.ctaSoon)}</span>`;
+
+        const inner = `
+          <div class="card-top">
+            <div class="card-icon-wrap">
+              <div class="card-icon" aria-hidden="true">${iconSvg}</div>
+              ${codeBadge}
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title-primary ${primaryClass}" dir="${primaryDir}">${escapeHtml(primaryTitle)}</h2>
+            ${secondaryTitle ? `<p class="card-title-secondary ${secondaryClass}" dir="${secondaryDir}">${escapeHtml(secondaryTitle)}</p>` : ""}
+            ${descHtml ? `<div class="card-desc-group">${descHtml}</div>` : ""}
+          </div>
+
+          ${tagsHtml}
+          ${progressHtml}
+
+          <div class="card-footer">
+            <span class="folder-tag" title="${escapeHtml(folderLabel)}">${ICONS.folder}<span>${escapeHtml(folderLabel)}</span></span>
+            ${footerRight}
+          </div>
+        `;
+
+        if (isReady) {
+          const targetUrl = course.url || `${course.folder}/index.html`;
+          const href = encodeCourseUrl(targetUrl);
+          return `<a class="course-card is-ready" href="${escapeHtml(href)}" ${styleAttr}>${inner}</a>`;
+        }
+
+        return `<article class="course-card is-soon" aria-disabled="true" ${styleAttr}>${inner}</article>`;
+      }
+
+      function renderCourses() {
+        const t = UI[state.lang];
+        const q = state.query.trim().toLowerCase();
+
+        // Keep ready subjects first while preserving config order within each group
+        const ordered = courses.slice().sort(function (a, b) {
+          return Number(!!b.ready) - Number(!!a.ready);
+        });
+
+        const visible = ordered.filter(function (c) {
+          if (state.filter === "ready" && !c.ready) return false;
+          if (state.filter === "soon" && c.ready) return false;
+          if (!q) return true;
+          const haystack = [
+            c.titleEn,
+            c.titleAr,
+            c.folder,
+            c.code,
+            c.descEn,
+            c.descAr,
+            ...(c.tagsEn || []),
+            ...(c.tagsAr || [])
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (!visible.length) {
+          els.grid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </div>
+              <h3>${escapeHtml(t.emptyTitle)}</h3>
+              <p>${escapeHtml(t.emptyDesc)}</p>
+              <button type="button" class="reset-btn" id="reset-filters-btn">${escapeHtml(t.resetBtn)}</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("reset-filters-btn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", resetFilters);
+          }
+          return;
+        }
+
+        els.grid.innerHTML = visible.map(renderCard).join("");
+      }
+
+      function resetFilters() {
+        state.query = "";
+        state.filter = "all";
+        els.searchInput.value = "";
+        els.searchBox.classList.remove("has-value");
+        syncFilterButtons();
+        renderCourses();
+      }
+
+      function syncFilterButtons() {
+        document.querySelectorAll(".filter-pill").forEach(function (btn) {
+          const active = btn.dataset.filter === state.filter;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      // Event bindings
+      els.themeToggle.addEventListener("click", function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        savePrefs();
+        applyTheme();
+        renderCourses();
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.lang = btn.dataset.lang;
+          savePrefs();
+          applyLangChrome();
+          renderCourses();
+        });
+      });
+
+      document.querySelectorAll(".filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.filter = btn.dataset.filter;
+          syncFilterButtons();
+          renderCourses();
+        });
+      });
+
+      els.searchInput.addEventListener("input", function (e) {
+        state.query = e.target.value;
+        els.searchBox.classList.toggle("has-value", state.query.length > 0);
+        renderCourses();
+      });
+
+      els.searchClear.addEventListener("click", function () {
+        state.query = "";
+        els.searchInput.value = "";
+        els.searchBox.classList.remove("has-value");
+        els.searchInput.focus();
+        renderCourses();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+          e.preventDefault();
+          els.searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === els.searchInput) {
+          if (state.query) {
+            state.query = "";
+            els.searchInput.value = "";
+            els.searchBox.classList.remove("has-value");
+            renderCourses();
+          } else {
+            els.searchInput.blur();
+          }
+        }
+      });
+
+      // Initialize UI
+      updateCounters();
+      applyTheme();
+      applyLangChrome();
+      syncFilterButtons();
+      renderCourses();
+
+      // PWA: Offline status indicator, Install button & Service Worker (HTTP/HTTPS only)
+      function syncOnlineState() {
+        if (!els.offlinePill) return;
+        const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+        els.offlinePill.classList.toggle("visible", isOffline);
+      }
+      syncOnlineState();
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("online", syncOnlineState);
+        window.addEventListener("offline", syncOnlineState);
+
+        let deferredPrompt = null;
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (els.installBtn) els.installBtn.classList.add("visible");
+        });
+
+        if (els.installBtn) {
+          els.installBtn.addEventListener("click", async function () {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            try { await deferredPrompt.userChoice; } catch (err) {}
+            deferredPrompt = null;
+            els.installBtn.classList.remove("visible");
+          });
+        }
+
+        window.addEventListener("appinstalled", function () {
+          deferredPrompt = null;
+          if (els.installBtn) els.installBtn.classList.remove("visible");
+        });
+
+        const isWebProtocol =
+          window.location &&
+          (window.location.protocol === "https:" || window.location.protocol === "http:");
+        if (isWebProtocol && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js").catch(function () {});
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
