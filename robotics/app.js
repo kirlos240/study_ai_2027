@@ -51,9 +51,12 @@
       if (!raw) return structuredCloneFallback(defaultState);
       const parsed = JSON.parse(raw);
       const validHomeFilters = ["all", "lectures", "sections", "remaining", "completed"];
-      const validPresets = ["all", "part2", "past-exams", "dh", "recording", "sensors", "labs", "sheets"];
-      const validMcqCats = ["all", "part2", "recording", "sensors", "labs", "past-exam", "lesson"];
-      const validPackTabs = ["all", "part2", "exams", "dh", "book"];
+      const validPresets = ["all", "final", "past-exams", "dh", "recording", "sensors", "labs", "sheets"];
+      const validMcqCats = ["all", "final", "recording", "sensors", "labs", "past-exam", "lesson"];
+      const validPackTabs = ["all", "final", "exams", "dh", "book"];
+      const normPackTab = parsed.exampackTab === "part2" ? "final" : parsed.exampackTab;
+      const normPreset = parsed.qbank && parsed.qbank.preset === "part2" ? "final" : parsed.qbank && parsed.qbank.preset;
+      const normMcqCat = parsed.qbank && parsed.qbank.mcq && parsed.qbank.mcq.category === "part2" ? "final" : parsed.qbank && parsed.qbank.mcq && parsed.qbank.mcq.category;
       const validRoute =
         typeof parsed.route === "string" &&
         (parsed.route === "home" ||
@@ -75,20 +78,17 @@
         route: validRoute,
         exampack: {
           ...defaultState.exampack,
-          tab: validPackTabs.includes(parsed.exampackTab) ? parsed.exampackTab : "all"
+          tab: validPackTabs.includes(normPackTab) ? normPackTab : "all"
         },
         qbank: {
           ...structuredCloneFallback(defaultState.qbank),
           ...(parsed.qbank || {}),
-          preset: parsed.qbank && validPresets.includes(parsed.qbank.preset) ? parsed.qbank.preset : "all",
+          preset: validPresets.includes(normPreset) ? normPreset : "all",
           openIds: {},
           mcq: {
             ...defaultState.qbank.mcq,
             ...((parsed.qbank && parsed.qbank.mcq) || {}),
-            category:
-              parsed.qbank && parsed.qbank.mcq && validMcqCats.includes(parsed.qbank.mcq.category)
-                ? parsed.qbank.mcq.category
-                : "all",
+            category: validMcqCats.includes(normMcqCat) ? normMcqCat : "all",
             mockIds: null
           }
         }
@@ -444,7 +444,7 @@
               <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Exams + D-H + Book Pack · تجميعة الامتحانات وD-H والكتاب</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
-              <button class="btn btn-sm" style="background:rgba(13,148,136,0.85);color:#fff;" data-route-btn="tools" type="button">🧮 5 Calculators · حاسبات</button>
+              <button class="btn btn-sm" style="background:rgba(13,148,136,0.85);color:#fff;" data-route-btn="tools" type="button">🧮 4 Calculators · حاسبات</button>
               <button class="btn btn-sm" id="export-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Save a backup file of this device's progress">💾 Export</button>
               <button class="btn btn-sm" id="import-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Restore progress from a saved JSON file">📥 Import</button>
               <input type="file" id="import-progress-file" accept=".json,application/json" style="display:none;" />
@@ -485,17 +485,17 @@
           <button class="btn btn-primary btn-sm" data-route-btn="exampack" type="button">📚 Open Full Pack · افتح التجميعة الكاملة →</button>
         </div>
         <div class="exampack-home-pills">
-          <button class="exampack-pill-card" style="border:2px solid var(--primary);background:linear-gradient(135deg,rgba(37,99,235,0.09),rgba(13,148,136,0.09));" data-open-pack="part2" type="button">
-            <strong>🎯 Part 2 Exam Pack (${epSets.part2All.length} Qs + Links)</strong>
-            <span>🔥 الامتحان القادم: Inverse Kinematics · D-H · Trajectory</span>
+          <button class="exampack-pill-card" style="border:2px solid var(--primary);background:linear-gradient(135deg,rgba(37,99,235,0.09),rgba(13,148,136,0.09));" data-open-pack="final" type="button">
+            <strong>🎯 Final Exam Blueprint (5 Expected Essays + 4 D-H Vids)</strong>
+            <span>🔥 خريطة الفاينال المضمونة: مصفوفات · D-H · معكوس · ش1 · ش9 (بدون Trajectory!)</span>
           </button>
           <button class="exampack-pill-card" data-open-pack="exams" type="button">
             <strong>📝 Past Exams 2022–2026 (${epSets.pastExams.length} Qs)</strong>
-            <span>كل الامتحانات السابقة مجمّعة بالترتيب</span>
+            <span>كل امتحانات د. طارق المقررة عليك مجمّعة بالترتيب</span>
           </button>
           <button class="exampack-pill-card exampack-dh-card" data-open-pack="dh" type="button">
             <strong>📐 Complete D-H Pack (${epSets.dhAll.length} Qs)</strong>
-            <span>🔥 المحاضرات + الامتحانات + الكتاب (شامل 90°+θ₂ و 2d₂)</span>
+            <span>🔥 المحاضرات + الامتحانات + الكتاب (شامل 90°+θ₂ و 2d₂ + 4 فيديوهات)</span>
           </button>
           <button class="exampack-pill-card" data-open-pack="book" type="button">
             <strong>📖 Textbook / Sheet (43 Book Prs)</strong>
@@ -512,7 +512,14 @@
                   <div class="en-block" style="font-weight:800;font-size:0.95rem;">🎬 ${escapeHtml(D.unimatePlaylist.titleEn)}</div>
                   <div class="ar-block" style="font-weight:700;font-size:0.92rem;color:var(--teal);">${escapeHtml(D.unimatePlaylist.titleAr)}</div>
                 </div>
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(D.unimatePlaylist.url)}" target="_blank" rel="noopener noreferrer">▶ Full Playlist · القائمة كاملة</a>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a class="btn btn-primary btn-sm" href="${escapeHtml(D.unimatePlaylist.url)}" target="_blank" rel="noopener noreferrer">▶ Lectures Playlist · المحاضرات</a>
+                  ${
+                    D.unimatePlaylist.sectionsPlaylist
+                      ? `<a class="btn btn-sm" style="background:var(--teal);color:#fff;" href="${escapeHtml(D.unimatePlaylist.sectionsPlaylist.url)}" target="_blank" rel="noopener noreferrer">🔧 3 Sections Playlist · شرح 3 سكاشن</a>`
+                      : ""
+                  }
+                </div>
               </div>
               <div class="unimate-chips">
                 ${D.unimatePlaylist.items
@@ -1106,23 +1113,29 @@
     return !item.backup && /Lec 4:|Inverse Kinematics|Position & Orientation IK/i.test(item.lecture || "");
   }
 
-  function isTrajItem(item) {
-    return (
-      !item.backup &&
-      (/Trajectory/i.test(item.lecture || "") ||
-        /Trajectory|Cubic|LSPB|Via-Point|2-DOF Straight/i.test(item.shortLabel || ""))
-    );
+  function isTransformItem(item) {
+    return !item.backup && /Lec 3:|Transformations & Inverse/i.test(item.lecture || "");
   }
 
-  function isPart2Item(item) {
-    return !item.backup && (isIkItem(item) || isDhItem(item) || isTrajItem(item));
+  function isCh1Item(item) {
+    return !item.backup && /Lec 1–2:|Fundamentals & Workspace/i.test(item.lecture || "");
   }
 
-  function isPart2Mcq(item) {
+  function isCh9Item(item) {
+    return !item.backup && /Lec 5–6:|Sensors/i.test(item.lecture || "");
+  }
+
+  function isFinalFocusItem(item) {
+    return !item.backup && (isPastExamItem(item) || isDhItem(item) || isCh9Item(item) || isIkItem(item));
+  }
+
+  function isFinalFocusMcq(item) {
     return (
+      item.category === "past-exam" ||
       item.category === "part2" ||
-      /^lq-(lec4|lec7|lec8)-/.test(item.id || "") ||
-      /Lec 4|Lec 7|Lec 8|D-H|Trajectory|Position & Orientation IK/i.test(item.unit || "")
+      item.category === "sensors" ||
+      item.category === "recording" ||
+      /^lq-lec[1-8]-/.test(item.id || "")
     );
   }
 
@@ -1136,24 +1149,24 @@
     const pastExams = core.filter(isPastExamItem);
     const dhAll = core.filter(isDhItem);
     const bookAll = core.filter(isBookSheetItem);
-    const part2All = core.filter(isPart2Item);
+    const finalAll = core.filter(isFinalFocusItem);
     const seen = new Set();
     const allUnique = [];
-    [...pastExams, ...dhAll, ...part2All, ...bookAll].forEach((q) => {
+    [...pastExams, ...dhAll, ...finalAll, ...bookAll].forEach((q) => {
       if (!seen.has(q.id)) {
         seen.add(q.id);
         allUnique.push(q);
       }
     });
-    return { pastExams, dhAll, bookAll, part2All, allUnique };
+    return { pastExams, dhAll, bookAll, finalAll, allUnique };
   }
 
   // ==================== VIEW 2.5: UNIFIED EXAMS + D-H + TEXTBOOK MASTER PACK ====================
   function renderExamPack() {
     const D = window.STUDY_DATA;
     const ep = state.exampack;
-    const { pastExams, dhAll, bookAll, part2All, allUnique } = getExamPackSets();
-    document.getElementById("topbar-title").textContent = "📚 Exams + Part 2 + D-H + Book Pack";
+    const { pastExams, dhAll, bookAll, finalAll, allUnique } = getExamPackSets();
+    document.getElementById("topbar-title").textContent = "📚 Final Blueprint + Exams + D-H + Book";
 
     const sq = ep.search.trim().toLowerCase();
     const matchSearch = (q) => {
@@ -1228,23 +1241,23 @@
 
     // Build organized sections depending on active tab
     const examOrder = [
-      { key: "Recent Exam · Ch. 9 Sensors (Dr. Tarek)", ar: "🆕 امتحان د. طارق الفعلي (حساسات شابتر 9 — Strain Gauge & Absolute Encoder)", note: "🔥 السؤال الفعلي الذي عرضه د. طارق في المحاضرة (بالرسم والحل النموذجي)!" },
-      { key: "Final 1/1/2026 (MEC 403)", ar: "🆕 فاينل 1/1/2026 (MEC 403 / ECE 409 — أحدث امتحان!)", note: "🔥 يحتوي على التكعيبية بسرعة نهائية ω_f=4°/s + كروي (1,-2,3) + جدول مواتير 2-DOF + النقاط البينية!" },
+      { key: "Recent Exam · Ch. 9 Sensors (Dr. Tarek)", ar: "🆕 امتحان د. طارق الفعلي + الـ 10 نقط المطلوبة في شابتر 9 (بالرسومات!)", note: "🔥 يشمل سؤال الكويز الفعلي (Strain Gauge + Dummy Gauge + 6-Track Encoder + Gray Code) والـ 10 نقط المطلوبة في شابتر 9 ورسمة 3-Wire!" },
+      { key: "Final 1/1/2026 (MEC 403)", ar: "🆕 فاينل 1/1/2026 (كروي IK لنقطة (1, −2, 3))", note: "" },
       { key: "Final 2026 (AI312)", ar: "📝 فاينل 5/1/2026 (AI312)", note: "" },
-      { key: "Final 2/6/2025 (MEC 403)", ar: "📝 فاينل 2/6/2025 و 2024 (تجميعة التكعيبية بـ ω_f ≠ 0)", note: "" },
       { key: "Final 11/1/2025 (MEC 403)", ar: "📝 فاينل 11/1/2025 — سؤال D-H (فخ 90°+θ₂)", note: "" },
-      { key: "Final 2025 (MEC 403 Shebin)", ar: "📝 فاينل 2025 (كريدت شبين MEC 403)", note: "ℹ️ <strong>Note:</strong> Final 2025 Q2 (3-DOF RRR D-H) is identical to Final 2023 Q2 below (<code>fin23-q2</code>)." },
-      { key: "Midterm 20/11/2024 (MEC 403)", ar: "📝 ميدتيرم 20/11/2024 (MEC 403 — الأسطواني الربع الثاني)", note: "" },
+      { key: "Final 2025 (MEC 403 Shebin)", ar: "📝 فاينل 2025 (كريدت شبين MEC 403 — المقرر عليك فقط)", note: "ℹ️ <strong>Note:</strong> Final 2025 Q2 (3-DOF RRR D-H) is identical to Final 2023 Q2 below (<code>fin23-q2</code>). Skipped Ch. 5 Trajectory Q4 excluded!" },
+      { key: "Midterm 20/11/2024 (MEC 403)", ar: "📝 ميدتيرم 20/11/2024 (الأسطواني الربع الثاني)", note: "" },
       { key: "Midterm 2024 (ACE 351)", ar: "📝 ميدتيرم 2024 (ACE 351)", note: "" },
       { key: "Final 2023 (ACE 322)", ar: "📝 فاينل 2023 (ACE 322)", note: "ℹ️ <strong>Note:</strong> Final 2023 Q1 is identical to Final 2022 Q1 below (<code>fin22-q1</code>)." },
-      { key: "Final 2022 (ACE 322)", ar: "📝 فاينل 2022 (ACE 322)", note: "" },
-      { key: "Midterm 2022 (ACE 322)", ar: "📝 ميدتيرم 2022 (ACE 322)", note: "" },
-      { key: "Classic Finals 2016–2017 (Dr. Tarek)", ar: "📜 فاينل 2016 و 2017 (التكعيبية والـ Discrete PID)", note: "" }
+      { key: "Final 2022 (ACE 322)", ar: "📝 فاينل 2022 (ACE 322 — المقرر عليك فقط)", note: "" },
+      { key: "Midterm 2022 (ACE 322)", ar: "📝 ميدتيرم 2022 (ACE 322)", note: "" }
     ];
 
-    const part2Ik = part2All.filter(isIkItem);
-    const part2Dh = part2All.filter(isDhItem);
-    const part2Traj = part2All.filter(isTrajItem);
+    const finalTrans = finalAll.filter(isTransformItem);
+    const finalDh = finalAll.filter(isDhItem);
+    const finalIk = finalAll.filter(isIkItem);
+    const finalCh1 = finalAll.filter(isCh1Item);
+    const finalCh9 = finalAll.filter(isCh9Item);
 
     const dhWhiteboard = dhAll.filter((q) => q.id.startsWith("rec-lec"));
     const dhPastExams = dhAll.filter(isPastExamItem);
@@ -1256,15 +1269,38 @@
     const bookIK = bookAll.filter((q) => /^sh-2-(21|23|26|28)$/.test(q.id));
     const bookDH = bookAll.filter((q) => /^sh-2-(29|30|31|32|33|34|36|37)$/.test(q.id));
 
-    const p2Res = D.part2Resources;
-    const part2BannerHtml = p2Res
+    const fb = D.finalBlueprint;
+    const finalBannerHtml = fb
       ? `<div class="content-section" style="border:2px solid var(--primary);background:linear-gradient(135deg,rgba(37,99,235,0.05),rgba(13,148,136,0.05));margin-bottom:20px;">
           <div class="content-section-head">
-            <h2 class="en-block">${escapeHtml(p2Res.titleEn)}</h2>
-            <div class="ar-block">${escapeHtml(p2Res.titleAr)}</div>
+            <h2 class="en-block">${escapeHtml(fb.titleEn)}</h2>
+            <div class="ar-block">${escapeHtml(fb.titleAr)}</div>
           </div>
+          <div class="calc-kpi-row" style="margin-bottom:14px;">
+            ${fb.expectedEssays
+              .map(
+                (es) => `<button class="calc-kpi" style="text-align:left;cursor:pointer;" data-ep-jump-lesson="${escapeHtml(es.lessonId)}" type="button">
+                  <small>Expected Essay #${es.num}</small>
+                  <div style="font-size:0.86rem;font-weight:800;color:var(--primary);margin-top:3px;">${escapeHtml(es.titleEn)}</div>
+                  <div class="ar-block" style="font-size:0.78rem;color:var(--teal);margin-top:3px;">${escapeHtml(es.titleAr)}</div>
+                </button>`
+              )
+              .join("")}
+          </div>
+          <div style="font-weight:800;font-size:0.88rem;margin:10px 0 8px;">📐 4 Recommended D-H Videos (اختار اللي يعجبك واتدرب بإيدك!):</div>
+          <div class="unimate-chips" style="margin-bottom:12px;">
+            ${fb.dhVideos
+              .map(
+                (v) => `<a class="unimate-chip" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
+                  <span class="unimate-chip-title">${v.icon} ${escapeHtml(v.title)}</span>
+                  <span class="unimate-chip-meta">${escapeHtml(v.lang)} · ⏱ ${escapeHtml(v.duration)}</span>
+                </a>`
+              )
+              .join("")}
+          </div>
+          <div style="font-weight:800;font-size:0.88rem;margin:10px 0 8px;">🎬 Unimate Playlists (Lectures + 3 Sections) &amp; Course Drive:</div>
           <div class="unimate-chips" style="margin-bottom:14px;">
-            ${p2Res.links
+            ${fb.playlistsAndDrive
               .map(
                 (lk) => `<a class="unimate-chip" href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer">
                   <span class="unimate-chip-title">${lk.icon} ${escapeHtml(lk.labelEn)}</span>
@@ -1274,12 +1310,11 @@
               .join("")}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec4" type="button">📘 Study Lec 4: Inverse Kinematics</button>
-            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec7" type="button">📐 Study Lec 7: D-H Rules &amp; Tables</button>
-            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec8" type="button">📈 Study Lec 8: Full Trajectory Planning</button>
-            <button class="btn btn-outline btn-sm" data-ep-jump-part2-mcq="true" type="button">✅ Drill Part 2 MCQs (${getAllInteractiveMcqs().filter(isPart2Mcq).length})</button>
-            <button class="btn btn-outline btn-sm" data-ep-jump-route="tools" type="button">🧮 Live Calculators (Cubic · IK · Encoder)</button>
-            <button class="btn btn-outline btn-sm" data-ep-jump-route="cheatsheet" type="button">⚡ Cheatsheet Formulas</button>
+            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec6" type="button">📡 Ch. 9 Exact 10 Points + Drawings</button>
+            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec7" type="button">📐 Lec 7–8 D-H Rules &amp; SCARA</button>
+            <button class="btn btn-outline btn-sm" data-ep-jump-final-mcq="true" type="button">✅ Practice Final MCQs (${getAllInteractiveMcqs().filter(isFinalFocusMcq).length})</button>
+            <button class="btn btn-outline btn-sm" data-ep-jump-route="tools" type="button">🧮 4 Exam Calculators (T⁻¹ · IK · Encoder · Lab)</button>
+            <button class="btn btn-outline btn-sm" data-ep-jump-route="cheatsheet" type="button">⚡ Quick Cheatsheet</button>
           </div>
         </div>`
       : "";
@@ -1296,36 +1331,52 @@
         </div>
       </div>`;
 
-    if (ep.tab === "part2") {
-      visibleCards = part2All.filter(matchSearch);
+    if (ep.tab === "final") {
+      visibleCards = finalAll.filter(matchSearch);
       bodyHtml =
-        part2BannerHtml +
+        finalBannerHtml +
         `<div class="cheat-jump-bar no-print" style="margin-bottom:14px;">
-          <a class="pill-btn" style="text-decoration:none;" href="#ep-p2-ik">↓ 1. Inverse Kinematics (${part2Ik.length})</a>
-          <a class="pill-btn" style="text-decoration:none;" href="#ep-p2-dh">↓ 2. D-H Representation (${part2Dh.length})</a>
-          <a class="pill-btn" style="text-decoration:none;" href="#ep-p2-traj">↓ 3. Trajectory Planning (${part2Traj.length})</a>
+          <a class="pill-btn" style="text-decoration:none;" href="#ep-fn-tr">↓ 1. Transforms &amp; T⁻¹ (${finalTrans.length})</a>
+          <a class="pill-btn" style="text-decoration:none;" href="#ep-fn-dh">↓ 2. D-H Pack (${finalDh.length})</a>
+          <a class="pill-btn" style="text-decoration:none;" href="#ep-fn-ch9">↓ 3. Ch. 9 Sensors (${finalCh9.length})</a>
+          <a class="pill-btn" style="text-decoration:none;" href="#ep-fn-ik">↓ 4. Inverse Kinematics (${finalIk.length})</a>
+          <a class="pill-btn" style="text-decoration:none;" href="#ep-fn-ch1">↓ 5. Ch. 1 Theory &amp; Workspace (${finalCh1.length})</a>
         </div>` +
         renderGroupSection(
-          "ep-p2-ik",
-          "🔄 Topic 1: Inverse Kinematics (Cartesian · Cylindrical · Spherical · RPY · Euler)",
-          "🔄 الموضوع الأول: الكينماتيكا العكسية (الأسطواني والكروي وإعادة المحاور والامتحانات السابقة والشيت)",
+          "ep-fn-tr",
+          "🔢 Essay 1 & 3: Matrix Transformations (Trans/Rot → P_new & F_new), Inverse T⁻¹ & Camera Loop",
+          "🔢 السؤال المقالي 1 و 3: مصفوفات التحويل والموضع الجديد ومعكوس المصفوفة T⁻¹ ومعادلة الكاميرا",
           "",
-          part2Ik
+          finalTrans
         ) +
         dhBannerHtml +
         renderGroupSection(
-          "ep-p2-dh",
-          "📐 Topic 2: Denavit–Hartenberg (D-H) Representation (Lectures + Exams + Sheet)",
-          "📐 الموضوع الثاني: تمثيل دينافيت-هارتنبرج D-H (مسائل السبورة + سلايد 15 + الامتحانات + الشيت)",
+          "ep-fn-dh",
+          "📐 Essay 2: Denavit–Hartenberg (D-H) Representation — Drawing + Table",
+          "📐 السؤال المقالي 2: تمثيل دينافيت-هارتنبرج D-H (مسائل السبورة + سلايد 15 + الامتحانات + الشيت)",
           "",
-          part2Dh
+          finalDh
         ) +
         renderGroupSection(
-          "ep-p2-traj",
-          "📈 Topic 3: Trajectory Planning (Cubic ω_f=0 & ω_f≠0 · 2-DOF Table · Via-Points · Quintic & LSPB)",
-          "📈 الموضوع الثالث: تخطيط المسار (التكعيبية بـ ωf=0 و ωf≠0 + جدول مواتير 2-DOF + النقاط البينية + Quintic و LSPB)",
+          "ep-fn-ch9",
+          "📡 Essay 5: Chapter 9 Sensors — Exact 10 Required Points & Strain Gauge / 3-Wire Drawings!",
+          "📡 السؤال المقالي 5: حساسات شابتر 9 (الـ 10 نقط المطلوبة فقط + رسمتي Dummy Gauge و 3-Wire زي الكويز!)",
           "",
-          part2Traj
+          finalCh9
+        ) +
+        renderGroupSection(
+          "ep-fn-ik",
+          "🔄 Inverse Kinematics (Cartesian · Cylindrical · Spherical · RPY · Euler)",
+          "🔄 الكينماتيكا العكسية (الأسطواني والكروي وإعادة المحاور والامتحانات السابقة)",
+          "",
+          finalIk
+        ) +
+        renderGroupSection(
+          "ep-fn-ch1",
+          "📚 Essay 4: Chapter 1 Theory, 7 Components, Programming Modes & Workspace",
+          "📚 السؤال المقالي 4: نظري شابتر 1 والمكونات الـ 7 وأوضاع البرمجة وفضاء العمل",
+          "",
+          finalCh1
         );
     } else if (ep.tab === "exams") {
       visibleCards = pastExams.filter(matchSearch);
@@ -1374,15 +1425,15 @@
         renderGroupSection("ep-bk-ik", "📖 Ch. 2 (Part 3): Position & Orientation IK — Spherical, RPY & Euler (Pr. 2.21 – 2.28)", "📖 الفصل الثاني (جزء 3): الكينماتيكا العكسية (الكروي وRPY وEuler)", "", bookIK) +
         renderGroupSection("ep-bk-dh", "📐 Ch. 2 (Part 4): D-H Representation & Manipulators (Pr. 2.29 – 2.40)", "📐 الفصل الثاني (جزء 4): مسائل D-H في الكتاب والشيت (Pr. 2.29 – 2.40)", "", bookDH);
     } else {
-      // ALL COMBINED (Zero duplicates across Past Exams, D-H, Part 2 IK/Trajectory Extras, and Book Sheets!)
-      const extraPart2Only = part2All.filter(
+      // ALL COMBINED (Zero duplicates across Past Exams, D-H, Final Focus Ch. 9/IK, and Book Sheets!)
+      const extraFinalOnly = finalAll.filter(
         (q) => !isPastExamItem(q) && !isDhItem(q) && !isBookSheetItem(q)
       );
       visibleCards = allUnique.filter(matchSearch);
       bodyHtml =
         `<div class="pack-mega-divider" id="pack-sec-exams">
-          <h2>📝 Section 1: All Past Exams (2022–2026) — ${pastExams.length} Questions</h2>
-          <div class="ar-block">القسم الأول: تجميعة كل الامتحانات السابقة بالكامل (2022–2026 شاملة أحدث امتحانات 1/1/2026 و2025 و2024)</div>
+          <h2>📝 Section 1: All On-Syllabus Past Exams (2022–2026) — ${pastExams.length} Questions</h2>
+          <div class="ar-block">القسم الأول: كل الامتحانات السابقة المقررة عليك (2022–2026 + كويز الحساسات الفعلي — بدون Trajectory الملغي)</div>
         </div>` +
         examOrder
           .map((ex, idx) =>
@@ -1416,10 +1467,10 @@
         ) +
         renderGroupSection(
           "ep-p2-extra",
-          "🎯 Extra Part 2 Focus: Recording IK Traps & Niku Ch. 5 LSPB / Quintic Trajectory",
-          "🎯 إضافات امتحان الجزء الثاني: فخاخ الـ IK من الريكوردات ومسألة LSPB من شابتر 5",
+          "🎯 Extra Final Focus: Ch. 9 Required Sensors & Recording IK Traps",
+          "🎯 إضافات الفاينال: حساسات شابتر 9 المطلوبة وفخاخ الـ IK من الريكوردات",
           "",
-          extraPart2Only
+          extraFinalOnly
         ) +
         `<div class="pack-mega-divider" id="pack-sec-book">
           <h2>📖 Section 3: Remaining Textbook / Sheet Problems (Ch. 1 &amp; Ch. 2 Pr. 1.1 – 2.28) — ${bookCh1.length + bookVectors.length + bookTransforms.length + bookIK.length} Cards (+ 8 D-H Book Cards Above = All 43 Book Problems!)</h2>
@@ -1459,7 +1510,7 @@
         </div>
         <div class="filter-pills">
           ${[
-            ["part2", `🎯 Part 2 Exam: IK · D-H · Trajectory (${part2All.length})`],
+            ["final", `🎯 Final Exam Blueprint (${finalAll.length}) · خريطة الفاينال`],
             ["all", `🔥 All Combined (${allUnique.length}) · الكل مجمّع`],
             ["exams", `📝 Past Exams 2022–2026 (${pastExams.length}) · الامتحانات`],
             ["dh", `📐 Complete D-H Pack (${dhAll.length}) · كل مسائل D-H`],
@@ -1535,10 +1586,10 @@
     document.querySelectorAll("[data-ep-jump-route]").forEach((btn) => {
       btn.addEventListener("click", () => navigate(btn.dataset.epJumpRoute));
     });
-    document.querySelectorAll("[data-ep-jump-part2-mcq]").forEach((btn) => {
+    document.querySelectorAll("[data-ep-jump-final-mcq]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.qbank.tab = "mcq";
-        state.qbank.mcq.category = "part2";
+        state.qbank.mcq.category = "final";
         state.qbank.mcq.unit = "all";
         state.qbank.mcq.level = "all";
         state.qbank.mcq.mockIds = null;
@@ -1633,8 +1684,8 @@
           if (m.unit !== "all" && item.unit !== m.unit) return false;
           if (m.kind !== "all" && item.kind !== m.kind) return false;
           if (m.level && m.level !== "all" && (item.level || "medium") !== m.level) return false;
-          if (m.category === "part2") {
-            if (!isPart2Mcq(item)) return false;
+          if (m.category === "final") {
+            if (!isFinalFocusMcq(item)) return false;
           } else if (m.category !== "all" && item.category !== m.category) {
             return false;
           }
@@ -1702,7 +1753,7 @@
                 <div class="filter-pills" style="margin-bottom:12px;">
                   ${[
                     ["all", `All (${coreMcqs.length}) · الكل`],
-                    ["part2", `🎯 Part 2 Exam: IK · D-H · Trajectory (${coreMcqs.filter(isPart2Mcq).length})`],
+                    ["final", `🎯 Final Focus: Lectures + Ch.9 (${coreMcqs.filter(isFinalFocusMcq).length})`],
                     ["recording", `🎙️ Doctor Traps (${coreMcqs.filter((x) => x.category === "recording").length})`],
                     ["sensors", `📡 Sensors Ch. 9 (${coreMcqs.filter((x) => x.category === "sensors").length})`],
                     ["labs", `🔧 Labs 1–9 (${coreMcqs.filter((x) => x.category === "labs").length})`],
@@ -1949,7 +2000,7 @@
 
     const presetCounts = {
       all: coreQb.length,
-      part2: coreQb.filter(isPart2Item).length,
+      final: coreQb.filter(isFinalFocusItem).length,
       "past-exams": coreQb.filter(isPastExamItem).length,
       dh: coreQb.filter(isDhItem).length,
       recording: coreQb.filter((q) => /Recording/i.test(q.examGroup || "")).length,
@@ -1960,7 +2011,7 @@
 
     const sq = qb.search.trim().toLowerCase();
     const filtered = activeQbPool.filter((item) => {
-      if (qb.preset === "part2" && !isPart2Item(item)) return false;
+      if (qb.preset === "final" && !isFinalFocusItem(item)) return false;
       if (qb.preset === "past-exams" && !isPastExamItem(item)) return false;
       if (qb.preset === "dh" && !isDhItem(item)) return false;
       if (qb.preset === "recording" && !/Recording/i.test(item.examGroup || "")) return false;
@@ -2002,7 +2053,7 @@
         <div class="filter-pills" style="margin-bottom:12px;">
           ${[
             ["all", `All (${presetCounts.all}) · الكل`],
-            ["part2", `🎯 Part 2 Exam: IK · D-H · Trajectory (${presetCounts.part2})`],
+            ["final", `🎯 Final Blueprint (${presetCounts.final}) · خريطة الفاينال`],
             ["past-exams", `📚 Past Exams 2022–2026 (${presetCounts["past-exams"]})`],
             ["dh", `📐 All D-H Problems (${presetCounts.dh}) · مسائل D-H`],
             ["recording", `🎙️ Doctor's Recording Bank (${presetCounts.recording})`],
@@ -2245,47 +2296,59 @@
     document.getElementById("print-cheat-btn")?.addEventListener("click", () => window.print());
   }
 
-  // ==================== VIEW 5: 5 LIVE INTERACTIVE CALCULATORS ====================
+  // ==================== VIEW 5: 4 ON-SYLLABUS ACE 322 LIVE CALCULATORS ====================
   function renderTools() {
-    document.getElementById("topbar-title").textContent = "🧮 Interactive Calculators · أدوات وحاسبات تفاعلية";
+    document.getElementById("topbar-title").textContent = "🧮 4 ACE 322 Exam Calculators · حاسبات المنهج";
     const main = document.getElementById("main-content");
 
     main.innerHTML = `
       <header class="lesson-header" style="border-top:4px solid var(--teal);">
-        <span class="badge badge-teal">🧮 100% Offline Exam-Checking Tools · تعمل بدون إنترنت</span>
-        <h1 class="en-block">5 Interactive Robotics &amp; Lab Calculators</h1>
-        <div class="lesson-ar-title ar-block">5 حاسبات تفاعلية لحل ومراجعة مسائل الامتحان فوراً (التكعيبية بالرسم · الكينماتيكا العكسية · الإنكودر · Strain Gage · العملي)</div>
+        <span class="badge badge-teal">🧮 100% On-Syllabus ACE 322 Offline Tools · تعمل بدون إنترنت</span>
+        <h1 class="en-block">4 Interactive ACE 322 Exam Calculators</h1>
+        <div class="lesson-ar-title ar-block">4 حاسبات تفاعلية لمنهجك الفعلي بالظبط (المصفوفة 4×4 والمعكوس T⁻¹ · الكينماتيكا العكسية · الإنكودر و Gray Code · العملي)</div>
       </header>
 
       <div class="cheat-jump-bar no-print">
-        <a class="pill-btn" style="text-decoration:none;" href="#tool-cubic">📈 1. Cubic Trajectory + Plotter</a>
+        <a class="pill-btn" style="text-decoration:none;" href="#tool-mat">🧮 1. 4×4 Matrix &amp; Inverse T⁻¹</a>
         <a class="pill-btn" style="text-decoration:none;" href="#tool-ik">🔄 2. Cylindrical &amp; Spherical IK</a>
         <a class="pill-btn" style="text-decoration:none;" href="#tool-enc">⚙️ 3. Encoder &amp; Gray↔Binary XOR</a>
-        <a class="pill-btn" style="text-decoration:none;" href="#tool-strain">📏 4. Strain Gage &amp; Bridge</a>
-        <a class="pill-btn" style="text-decoration:none;" href="#tool-lab">🔧 5. RPi Lab (ADC · Servo · Stepper)</a>
+        <a class="pill-btn" style="text-decoration:none;" href="#tool-lab">🔧 4. RPi Lab (ADC · Servo · Stepper)</a>
       </div>
 
-      <!-- TOOL 1: CUBIC TRAJECTORY SOLVER & LIVE PLOTTER -->
-      <section class="content-section" id="tool-cubic">
+      <!-- TOOL 1: 4x4 MATRIX & INVERSE T^-1 VERIFIER -->
+      <section class="content-section" id="tool-mat">
         <div class="content-section-head">
-          <h2 class="en-block">📈 Tool 1: Cubic Polynomial Trajectory Solver &amp; Live SVG Plotter</h2>
-          <div class="ar-block">📈 أداة 1: حل معادلة المسار التكعيبية (لأي سرعة ابتدائية ونهائية) + جدول القيم + رسم المنحنيات تلقائياً</div>
+          <h2 class="en-block">🧮 Tool 1: 4×4 Elementary Matrix &amp; Inverse Matrix T⁻¹ Verifier (Guaranteed Essay!)</h2>
+          <div class="ar-block">🧮 أداة 1: بناء مصفوفات الدوران والإزاحة 4×4 + حساب المعكوس T⁻¹ بالخطوات (سؤال مضمون في الفاينال!)</div>
         </div>
         <div class="calc-presets">
-          <button class="pill-btn" type="button" data-cubic-preset="30,70,0,4,4">Jan 2026 Q3 (30→70, ωf=4)</button>
-          <button class="pill-btn" type="button" data-cubic-preset="20,50,0,6,4">Jun 2025 Q4 (20→50, ωf=6)</button>
-          <button class="pill-btn" type="button" data-cubic-preset="20,60,0,5,4">Jan 2024 Q4 (20→60, ωf=5)</button>
-          <button class="pill-btn" type="button" data-cubic-preset="30,75,0,0,5">Niku Ex. 5.1 (30→75, 5s)</button>
-          <button class="pill-btn" type="button" data-cubic-preset="10,50,5,10,4">Both ωi=5, ωf=10</button>
+          <button class="pill-btn" type="button" data-mat-preset="0.7071,0,-0.7071,0,1,0,0.7071,0,0.7071,5,6,2">Final 2025/2024 Q3-b (Rot Y 45°)</button>
+          <button class="pill-btn" type="button" data-mat-preset="1,0,0,0,0.7071,-0.7071,0,0.7071,0.7071,6,5,2">Final Jun 2025 Q3-b (Rot X −45°)</button>
+          <button class="pill-btn" type="button" data-mat-preset="0.9,0,-0.3,0,1,0,0.3,0,0.9,5,6,2">Final 2022 Q3-c (0.9 / 0.3)</button>
+          <button class="pill-btn" type="button" data-mat-preset="0,1,0,-1,0,0,0,0,1,3,2,1">Rot(Z, 90°) + p=(3,2,1)</button>
         </div>
         <div class="calc-grid">
-          <div class="calc-field"><label for="tc-ti">Initial θ_i (°)</label><input id="tc-ti" class="calc-input" type="number" step="any" value="30" /></div>
-          <div class="calc-field"><label for="tc-tf">Final θ_f (°)</label><input id="tc-tf" class="calc-input" type="number" step="any" value="70" /></div>
-          <div class="calc-field"><label for="tc-wi">Initial ω_i (°/s)</label><input id="tc-wi" class="calc-input" type="number" step="any" value="0" /></div>
-          <div class="calc-field"><label for="tc-wf">Final ω_f (°/s)</label><input id="tc-wf" class="calc-input" type="number" step="any" value="4" /></div>
-          <div class="calc-field"><label for="tc-t">Duration t_f (s)</label><input id="tc-t" class="calc-input" type="number" step="any" min="0.1" value="4" /></div>
+          <div class="calc-field"><label for="tm-axis">Quick Rot Axis</label>
+            <select id="tm-axis" class="calc-input">
+              <option value="X">Rot(X / n)</option>
+              <option value="Y" selected>Rot(Y / o) — ⚠️ Flipped ±sin!</option>
+              <option value="Z">Rot(Z / a)</option>
+            </select>
+          </div>
+          <div class="calc-field"><label for="tm-ang">Angle θ (°)</label><input id="tm-ang" class="calc-input" type="number" step="any" value="90" /></div>
+          <div class="calc-field"><label for="tm-px">p_x</label><input id="tm-px" class="calc-input" type="number" step="any" value="5" /></div>
+          <div class="calc-field"><label for="tm-py">p_y</label><input id="tm-py" class="calc-input" type="number" step="any" value="6" /></div>
+          <div class="calc-field"><label for="tm-pz">p_z</label><input id="tm-pz" class="calc-input" type="number" step="any" value="2" /></div>
         </div>
-        <div id="tc-out" class="calc-result"></div>
+        <div style="margin-bottom:10px;">
+          <button id="tm-load-rot" class="btn btn-outline btn-sm" type="button">⬇ Build 4×4 Matrix from Axis, θ &amp; p into T⁻¹ Below</button>
+        </div>
+        <div class="calc-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="calc-field"><label>n = [n_x, n_y, n_z]</label><input id="tm-n" class="calc-input" type="text" value="0.7071, 0, -0.7071" /></div>
+          <div class="calc-field"><label>o = [o_x, o_y, o_z]</label><input id="tm-o" class="calc-input" type="text" value="0, 1, 0" /></div>
+          <div class="calc-field"><label>a = [a_x, a_y, a_z]</label><input id="tm-a" class="calc-input" type="text" value="0.7071, 0, 0.7071" /></div>
+        </div>
+        <div id="tm-out" class="calc-result"></div>
       </section>
 
       <!-- TOOL 2: INVERSE KINEMATICS SOLVER -->
@@ -2296,8 +2359,8 @@
         </div>
         <div class="calc-presets">
           <button class="pill-btn" type="button" data-ik-preset="1,-2,3">Jan 2026: (1, −2, 3)</button>
-          <button class="pill-btn" type="button" data-ik-preset="1,2,-3">Jun 2025 / 2026: (1, 2, −3)</button>
-          <button class="pill-btn" type="button" data-ik-preset="1,-1,2">Jan 2025: (1, −1, 2)</button>
+          <button class="pill-btn" type="button" data-ik-preset="1,2,-3">Final 2026 AI312: (1, 2, −3)</button>
+          <button class="pill-btn" type="button" data-ik-preset="1,-1,2">Final 2025: (1, −1, 2)</button>
           <button class="pill-btn" type="button" data-ik-preset="-1,2,3">Mid Nov 2024: (−1, 2, 3)</button>
           <button class="pill-btn" type="button" data-ik-preset="3,4,7">Book Ex. 2.15–16: (3, 4, 7)</button>
         </div>
@@ -2312,8 +2375,8 @@
       <!-- TOOL 3: ENCODER & GRAY-TO-BINARY XOR -->
       <section class="content-section" id="tool-enc">
         <div class="content-section-head">
-          <h2 class="en-block">⚙️ Tool 3: Optical Encoder Resolution &amp; Gray ↔ Binary XOR Solver</h2>
-          <div class="ar-block">⚙️ أداة 3: حاسبة دقة الـ Absolute و Quadrature Encoder وتحويل Gray Code بالـ XOR خطوة بخطوة</div>
+          <h2 class="en-block">⚙️ Tool 3: Optical Encoder Resolution &amp; Gray ↔ Binary XOR Solver (Ch. 9 Required!)</h2>
+          <div class="ar-block">⚙️ أداة 3: حاسبة دقة الـ Absolute و Incremental Encoder وتحويل Gray Code بالـ XOR خطوة بخطوة</div>
         </div>
         <div class="calc-grid">
           <div class="calc-field"><label for="te-gray">Gray Code (bits)</label><input id="te-gray" class="calc-input" type="text" value="1011" placeholder="e.g. 1011" /></div>
@@ -2323,27 +2386,11 @@
         <div id="te-out" class="calc-result"></div>
       </section>
 
-      <!-- TOOL 4: STRAIN GAGE & WHEATSTONE BRIDGE -->
-      <section class="content-section" id="tool-strain">
-        <div class="content-section-head">
-          <h2 class="en-block">📏 Tool 4: Strain Gage &amp; Wheatstone Bridge Calculator</h2>
-          <div class="ar-block">📏 أداة 4: حاسبة الـ Strain Gage وقنطرة ويتستون (ΔR و ΔV_out والإجهاد σ)</div>
-        </div>
-        <div class="calc-grid">
-          <div class="calc-field"><label for="ts-r">Gage R (Ω)</label><input id="ts-r" class="calc-input" type="number" step="any" value="120" /></div>
-          <div class="calc-field"><label for="ts-f">Gage Factor F</label><input id="ts-f" class="calc-input" type="number" step="any" value="2.0" /></div>
-          <div class="calc-field"><label for="ts-eps">Strain ε (με)</label><input id="ts-eps" class="calc-input" type="number" step="any" value="500" /></div>
-          <div class="calc-field"><label for="ts-vin">Excitation V_in (V)</label><input id="ts-vin" class="calc-input" type="number" step="any" value="10" /></div>
-          <div class="calc-field"><label for="ts-e">Modulus E (GPa)</label><input id="ts-e" class="calc-input" type="number" step="any" value="200" /></div>
-        </div>
-        <div id="ts-out" class="calc-result"></div>
-      </section>
-
-      <!-- TOOL 5: PRACTICAL LAB CALCULATOR -->
+      <!-- TOOL 4: PRACTICAL LAB CALCULATOR -->
       <section class="content-section" id="tool-lab">
         <div class="content-section-head">
-          <h2 class="en-block">🔧 Tool 5: Practical RPi Lab Calculator (MCP3208 Bipolar ADC · Servo · Stepper)</h2>
-          <div class="ar-block">🔧 أداة 5: حاسبة المعامل (MCP3208 SPI والمدى الثنائي القطب + زاوية السيرفو + خطوات وزمن الـ Stepper)</div>
+          <h2 class="en-block">🔧 Tool 4: Practical RPi Lab Calculator (MCP3208 Bipolar ADC · Servo · Stepper)</h2>
+          <div class="ar-block">🔧 أداة 4: حاسبة المعامل (MCP3208 SPI والمدى الثنائي القطب + زاوية السيرفو + خطوات وزمن الـ Stepper)</div>
         </div>
         <div class="calc-grid">
           <div class="calc-field"><label for="tl-ch">MCP3208 CH (0–7)</label><input id="tl-ch" class="calc-input" type="number" min="0" max="7" value="5" /></div>
@@ -2366,86 +2413,57 @@
       const r = Number(n.toFixed(d));
       return Object.is(r, -0) ? "0" : String(r);
     };
-    const signed = (n, d = 4) => {
-      const r = Number(n.toFixed(d));
-      return (r >= 0 ? "+ " : "− ") + Math.abs(r);
+
+    // ---- 1. 4x4 Matrix & Inverse T^-1 Verifier ----
+    const parseVec = (str, def) => {
+      const parts = String(str || "").split(/[\s,;]+/).map(Number).filter((x) => Number.isFinite(x));
+      return parts.length >= 3 ? parts.slice(0, 3) : def;
     };
+    function calcMat() {
+      const n = parseVec(document.getElementById("tm-n").value, [1, 0, 0]);
+      const o = parseVec(document.getElementById("tm-o").value, [0, 1, 0]);
+      const a = parseVec(document.getElementById("tm-a").value, [0, 0, 1]);
+      const p = [
+        parseFloat(document.getElementById("tm-px").value) || 0,
+        parseFloat(document.getElementById("tm-py").value) || 0,
+        parseFloat(document.getElementById("tm-pz").value) || 0
+      ];
+      const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+      const pn = -dot(p, n);
+      const po = -dot(p, o);
+      const pa = -dot(p, a);
 
-    // ---- 1. Cubic Solver & SVG Plotter ----
-    function buildCurveSvg(title, unit, color, tf, fn) {
-      const N = 40;
-      const pts = [];
-      let minY = Infinity, maxY = -Infinity;
-      for (let i = 0; i <= N; i++) {
-        const t = (tf * i) / N;
-        const y = fn(t);
-        pts.push([t, y]);
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
-      if (minY === maxY) { minY -= 1; maxY += 1; }
-      const pad = (maxY - minY) * 0.12;
-      const lo = Math.min(minY - pad, 0);
-      const hi = Math.max(maxY + pad, 0);
-      const mapX = (t) => 38 + (t / tf) * 182;
-      const mapY = (y) => 136 - ((y - lo) / (hi - lo)) * 108;
-      const dPath = pts.map(([t, y], i) => `${i === 0 ? "M" : "L"} ${mapX(t).toFixed(1)} ${mapY(y).toFixed(1)}`).join(" ");
-      const y0 = mapY(0).toFixed(1);
-      return `<svg viewBox="0 0 236 162" style="width:100%;max-width:250px;height:auto;" xmlns="http://www.w3.org/2000/svg">
-        <text x="128" y="15" text-anchor="middle" style="font:700 11px Inter,sans-serif;fill:currentColor">${title}</text>
-        <line x1="38" y1="24" x2="38" y2="140" stroke="#64748b" stroke-width="1.4"/>
-        <line x1="38" y1="${y0}" x2="222" y2="${y0}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
-        <path d="${dPath}" fill="none" stroke="${color}" stroke-width="2.6"/>
-        <text x="34" y="30" text-anchor="end" style="font:600 9.5px Inter,sans-serif;fill:#64748b">${fmt(maxY, 1)}</text>
-        <text x="34" y="138" text-anchor="end" style="font:600 9.5px Inter,sans-serif;fill:#64748b">${fmt(minY, 1)}</text>
-        <text x="38" y="154" text-anchor="middle" style="font:600 9.5px Inter,sans-serif;fill:#64748b">0s</text>
-        <text x="129" y="154" text-anchor="middle" style="font:600 9.5px Inter,sans-serif;fill:#64748b">${fmt(tf / 2, 1)}s</text>
-        <text x="220" y="154" text-anchor="middle" style="font:600 9.5px Inter,sans-serif;fill:#64748b">${fmt(tf, 1)}s (${unit})</text>
-      </svg>`;
-    }
-
-    function calcCubic() {
-      const ti = parseFloat(document.getElementById("tc-ti").value) || 0;
-      const tfAng = parseFloat(document.getElementById("tc-tf").value) || 0;
-      const wi = parseFloat(document.getElementById("tc-wi").value) || 0;
-      const wf = parseFloat(document.getElementById("tc-wf").value) || 0;
-      const T = Math.max(0.05, parseFloat(document.getElementById("tc-t").value) || 1);
-      const d = tfAng - ti;
-      const c0 = ti;
-      const c1 = wi;
-      const c2 = (3 * d) / (T * T) - (2 * wi + wf) / T;
-      const c3 = (-2 * d) / (T * T * T) + (wi + wf) / (T * T);
-      const pos = (t) => c0 + c1 * t + c2 * t * t + c3 * t * t * t;
-      const vel = (t) => c1 + 2 * c2 * t + 3 * c3 * t * t;
-      const acc = (t) => 2 * c2 + 6 * c3 * t;
-      const tPeak = c3 !== 0 ? -c2 / (3 * c3) : T / 2;
-      const inRangePeak = tPeak >= 0 && tPeak <= T ? `at t = ${fmt(tPeak, 2)} s (${fmt(vel(tPeak), 2)}°/s)` : `at boundary`;
-      const steps = [0, T * 0.25, T * 0.5, T * 0.75, T];
-      const rows = steps
-        .map((t) => `<tr><td>${fmt(t, 2)} s</td><td>${fmt(pos(t), 3)}°</td><td>${fmt(vel(t), 3)}°/s</td><td>${fmt(acc(t), 3)}°/s²</td></tr>`)
-        .join("");
-
-      document.getElementById("tc-out").innerHTML = `
+      document.getElementById("tm-out").innerHTML = `
         <div class="calc-kpi-row">
-          <div class="calc-kpi"><small>c₀</small><span>${fmt(c0)}</span></div>
-          <div class="calc-kpi"><small>c₁</small><span>${fmt(c1)}</span></div>
-          <div class="calc-kpi"><small>c₂</small><span>${fmt(c2)}</span></div>
-          <div class="calc-kpi"><small>c₃</small><span>${fmt(c3)}</span></div>
+          <div class="calc-kpi"><small>−p · n</small><span>${fmt(pn, 4)}</span></div>
+          <div class="calc-kpi"><small>−p · o</small><span>${fmt(po, 4)}</span></div>
+          <div class="calc-kpi"><small>−p · a</small><span>${fmt(pa, 4)}</span></div>
         </div>
-        <div>
-          • <strong>θ(t)</strong> = <code>${fmt(c0)} ${signed(c1)}t ${signed(c2)}t² ${signed(c3)}t³</code><br>
-          • <strong>θ̇(t)</strong> = <code>${fmt(c1)} ${signed(2 * c2)}t ${signed(3 * c3)}t²</code> &nbsp;|&nbsp; Peak ω: <strong>${inRangePeak}</strong><br>
-          • <strong>θ̈(t)</strong> = <code>${fmt(2 * c2)} ${signed(6 * c3)}t</code> &nbsp;|&nbsp; Start: <code>${fmt(acc(0), 2)}</code>, End: <code>${fmt(acc(T), 2)}°/s²</code>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+          <div>
+            <strong>Input Matrix T:</strong>
+            <table class="mat" style="margin-top:6px;"><tbody>
+              <tr><td>${fmt(n[0])}</td><td>${fmt(o[0])}</td><td>${fmt(a[0])}</td><td>${fmt(p[0])}</td></tr>
+              <tr><td>${fmt(n[1])}</td><td>${fmt(o[1])}</td><td>${fmt(a[1])}</td><td>${fmt(p[1])}</td></tr>
+              <tr><td>${fmt(n[2])}</td><td>${fmt(o[2])}</td><td>${fmt(a[2])}</td><td>${fmt(p[2])}</td></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            </tbody></table>
+          </div>
+          <div>
+            <strong>Exact Inverse Matrix T⁻¹ = [Rᵀ | −Rᵀp]:</strong>
+            <table class="mat" style="margin-top:6px;"><tbody>
+              <tr><td>${fmt(n[0])}</td><td>${fmt(n[1])}</td><td>${fmt(n[2])}</td><td><strong>${fmt(pn)}</strong></td></tr>
+              <tr><td>${fmt(o[0])}</td><td>${fmt(o[1])}</td><td>${fmt(o[2])}</td><td><strong>${fmt(po)}</strong></td></tr>
+              <tr><td>${fmt(a[0])}</td><td>${fmt(a[1])}</td><td>${fmt(a[2])}</td><td><strong>${fmt(pa)}</strong></td></tr>
+              <tr><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            </tbody></table>
+          </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0;">
-          ${buildCurveSvg("Position θ(t)", "°", "#2563eb", T, pos)}
-          ${buildCurveSvg("Velocity θ̇(t)", "°/s", "#0d9488", T, vel)}
-          ${buildCurveSvg("Accel θ̈(t)", "°/s²", "#d97706", T, acc)}
-        </div>
-        <div class="table-wrap"><table class="study-table">
-          <thead><tr><th>t</th><th>θ(t)</th><th>θ̇(t)</th><th>θ̈(t)</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table></div>`;
+        <div style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);">
+          • <code>−p·n = −[(${fmt(p[0])})(${fmt(n[0])}) + (${fmt(p[1])})(${fmt(n[1])}) + (${fmt(p[2])})(${fmt(n[2])})] = <strong>${fmt(pn)}</strong></code><br>
+          • <code>−p·o = −[(${fmt(p[0])})(${fmt(o[0])}) + (${fmt(p[1])})(${fmt(o[1])}) + (${fmt(p[2])})(${fmt(o[2])})] = <strong>${fmt(po)}</strong></code><br>
+          • <code>−p·a = −[(${fmt(p[0])})(${fmt(a[0])}) + (${fmt(p[1])})(${fmt(a[1])}) + (${fmt(p[2])})(${fmt(a[2])})] = <strong>${fmt(pa)}</strong></code>
+        </div>`;
     }
 
     // ---- 2. Inverse Kinematics Solver ----
@@ -2510,30 +2528,7 @@
         </div>`;
     }
 
-    // ---- 4. Strain Gage & Bridge ----
-    function calcStrain() {
-      const R = parseFloat(document.getElementById("ts-r").value) || 120;
-      const F = parseFloat(document.getElementById("ts-f").value) || 2;
-      const epsMicro = parseFloat(document.getElementById("ts-eps").value) || 0;
-      const Vin = parseFloat(document.getElementById("ts-vin").value) || 10;
-      const E_gpa = parseFloat(document.getElementById("ts-e").value) || 200;
-      const eps = epsMicro * 1e-6;
-      const dR = R * F * eps;
-      const vQuarter = (Vin / 4) * F * eps * 1000; // mV
-      const stressMpa = E_gpa * 1e3 * eps; // GPa * 1e3 = MPa
-      document.getElementById("ts-out").innerHTML = `
-        <div class="calc-kpi-row">
-          <div class="calc-kpi"><small>ΔR = R·F·ε</small><span>${fmt(dR, 5)} Ω</span></div>
-          <div class="calc-kpi"><small>Quarter-Bridge ΔV_out</small><span>${fmt(vQuarter, 3)} mV</span></div>
-          <div class="calc-kpi"><small>Half / Full Bridge</small><span>${fmt(vQuarter * 2, 2)} / ${fmt(vQuarter * 4, 2)} mV</span></div>
-          <div class="calc-kpi"><small>Uniaxial Stress σ = E·ε</small><span>${fmt(stressMpa, 2)} MPa</span></div>
-        </div>
-        <div>
-          Formula check: <code>ΔV<sub>quarter</sub> ≈ (V<sub>in</sub> / 4) · F · ε = (${Vin}/4) × ${F} × ${epsMicro}×10⁻⁶ = <strong>${fmt(vQuarter, 3)} mV</strong></code>.
-        </div>`;
-    }
-
-    // ---- 5. Practical Lab Calculator ----
+    // ---- 4. Practical Lab Calculator ----
     function calcLab() {
       const ch = Math.max(0, Math.min(7, parseInt(document.getElementById("tl-ch").value, 10) || 0));
       const val = Math.max(0, Math.min(4095, parseInt(document.getElementById("tl-val").value, 10) || 0));
@@ -2569,16 +2564,37 @@
     }
 
     // Bind events
-    ["tc-ti", "tc-tf", "tc-wi", "tc-wf", "tc-t"].forEach((id) => document.getElementById(id)?.addEventListener("input", calcCubic));
-    document.querySelectorAll("[data-cubic-preset]").forEach((btn) => {
+    ["tm-n", "tm-o", "tm-a", "tm-px", "tm-py", "tm-pz"].forEach((id) => document.getElementById(id)?.addEventListener("input", calcMat));
+    document.getElementById("tm-load-rot")?.addEventListener("click", () => {
+      const axis = document.getElementById("tm-axis").value;
+      const rad = ((parseFloat(document.getElementById("tm-ang").value) || 0) * Math.PI) / 180;
+      const c = Number(Math.cos(rad).toFixed(4));
+      const s = Number(Math.sin(rad).toFixed(4));
+      if (axis === "X") {
+        document.getElementById("tm-n").value = `1, 0, 0`;
+        document.getElementById("tm-o").value = `0, ${c}, ${s}`;
+        document.getElementById("tm-a").value = `0, ${-s}, ${c}`;
+      } else if (axis === "Y") {
+        document.getElementById("tm-n").value = `${c}, 0, ${-s}`;
+        document.getElementById("tm-o").value = `0, 1, 0`;
+        document.getElementById("tm-a").value = `${s}, 0, ${c}`;
+      } else {
+        document.getElementById("tm-n").value = `${c}, ${s}, 0`;
+        document.getElementById("tm-o").value = `${-s}, ${c}, 0`;
+        document.getElementById("tm-a").value = `0, 0, 1`;
+      }
+      calcMat();
+    });
+    document.querySelectorAll("[data-mat-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const [ti, tfAng, wi, wf, T] = btn.dataset.cubicPreset.split(",");
-        document.getElementById("tc-ti").value = ti;
-        document.getElementById("tc-tf").value = tfAng;
-        document.getElementById("tc-wi").value = wi;
-        document.getElementById("tc-wf").value = wf;
-        document.getElementById("tc-t").value = T;
-        calcCubic();
+        const v = btn.dataset.matPreset.split(",");
+        document.getElementById("tm-n").value = `${v[0]}, ${v[1]}, ${v[2]}`;
+        document.getElementById("tm-o").value = `${v[3]}, ${v[4]}, ${v[5]}`;
+        document.getElementById("tm-a").value = `${v[6]}, ${v[7]}, ${v[8]}`;
+        document.getElementById("tm-px").value = v[9];
+        document.getElementById("tm-py").value = v[10];
+        document.getElementById("tm-pz").value = v[11];
+        calcMat();
       });
     });
 
@@ -2594,15 +2610,13 @@
     });
 
     ["te-gray", "te-tracks", "te-ppr"].forEach((id) => document.getElementById(id)?.addEventListener("input", calcEnc));
-    ["ts-r", "ts-f", "ts-eps", "ts-vin", "ts-e"].forEach((id) => document.getElementById(id)?.addEventListener("input", calcStrain));
     ["tl-ch", "tl-val", "tl-vmin", "tl-vmax", "tl-ang", "tl-sa", "tl-st", "tl-del"].forEach((id) =>
       document.getElementById(id)?.addEventListener("input", calcLab)
     );
 
-    calcCubic();
+    calcMat();
     calcIk();
     calcEnc();
-    calcStrain();
     calcLab();
   }
 

@@ -1,5 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
-// Includes 8 Lectures (+ Recordings & Ch. 5 Trajectory), 9 Labs (+ 15 Slide Bug Fixes), 315 Leveled Questions (94 Solved + 221 Interactive MCQs), Part 2 Exam Pack & 5 Live Interactive Calculators.
+// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + 4 D-H Videos + Unimate Lectures & 3-Sections Playlists + 292 Leveled Questions: 84 Solved + 208 Interactive MCQs).
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -1268,14 +1268,6 @@ window.STUDY_DATA = {
         {
           "lang": "AR",
           "featured": true,
-          "duration": "Playlist · Last 3 Vids",
-          "title": "🎯 بلاي ليست المادة الرسمية (آخر 3 فيديوهات: IK · D-H · Trajectory Planning)",
-          "url": "https://youtube.com/playlist?list=PLt22eZVb-Dhg0EPhxlIob6n9vPqIuGGn2&si=ZALiyUXY2ZKUMOtJ",
-          "note": "القائمة الموصى بها لامتحان الجزء الثاني — افتح آخر 3 فيديوهات فيها لشرح Inverse Kinematics و D-H Representation و Trajectory Planning."
-        },
-        {
-          "lang": "AR",
-          "featured": true,
           "duration": "44:41",
           "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
           "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
@@ -1783,12 +1775,12 @@ window.STUDY_DATA = {
       "id": "lec6",
       "kind": "lecture",
       "badge": "Lecture 6 · Ch. 9 Part 2",
-      "shortTitle": "Lec 6: Sensors II (Strain & Bridge)",
-      "shortTitleAr": "م6: الحساسات 2 (الإنفعال وقنطرة ويتستون)",
-      "title": "Lecture 6: Robot Sensors II — Strain Gages, Gage Factor, Wheatstone Bridge & Stress States (Rosettes)",
-      "titleAr": "المحاضرة السادسة: حساسات الإجهاد والإنفعال (Strain Gages)، قنطرة ويتستون، تعويض الحرارة، والـ Rosettes",
-      "summary": "Bonded metal foil strain gage construction & derivation (Poisson's ratio + piezoresistive effect), Gage Factor F, Wheatstone bridge (static balanced vs dynamic unbalanced), 3-wire lead & dummy-gage temperature compensation, uniaxial/biaxial pressure vessels, and 45° rectangular rosettes.",
-      "summaryAr": "مقياس الإنفعال المعدني واشتقاق معادلة تغير المقاومة ومعامل القياس F، قنطرة ويتستون (المتزنة وغير المتزنة)، تعويض الأسلاك (3-Wire) وتعويض الحرارة بالـ Dummy Gage، وحساب الإجهادات أحادية وثنائية المحور ووردة الإنفعال 45°.",
+      "shortTitle": "Lec 6: Sensors II — Strain Gages & Bridge",
+      "shortTitleAr": "م6: الحساسات 2 (Strain Gage والقنطرة)",
+      "title": "Lecture 6: Robot Sensors II — Strain Gages, Resistance Factors (R = ρL/A) & Wheatstone Bridge Compensation",
+      "titleAr": "المحاضرة السادسة: الحساسات (الجزء الثاني) — Strain Gage وعوامل مقاومتها وقنطرة ويتستون (Dummy Gauge و 3-Wire)",
+      "summary": "ONLY the required Ch. 9 Part 2 topics: What is a Strain Gage & its uses, Resistance factors (R = ρL/A), False reading causes (Temperature & Leadwires) & Drawings to fix them (Adjacent Dummy Gauge + 3-Wire). Middle derivations/rosettes/pressure-vessel formulas SKIPPED!",
+      "summaryAr": "المطلوب فقط من شابتر 9 الجزء التاني: يعني إيه Strain Gage واستخدامها، العوامل اللي بتغير مقاومتها (R=ρL/A)، أسباب القراءات الغلط وعلاجها بالرسم (Dummy Gauge في الذراع المجاور + 3-Wire) — بدون القوانين والإثباتات الملغية!",
       "sources": [
         "Lecture 6/PDF/Chapter 9 - Part 2.pdf (Alciatore & Histand pp. 391–402)",
         "Lecture 6/Record_/Lecture 6 Robotics.aac (38:35)"
@@ -1799,17 +1791,95 @@ window.STUDY_DATA = {
         "polyimide",
         "Poisson",
         "piezoresistive",
-        "gage factor",
         "Wheatstone bridge",
         "dummy gage",
         "3-wire",
-        "pressure vessel",
-        "rosette"
+        "pressure vessel"
       ],
       "blocks": [
         {
-          "title": "1. Electrical Resistance Strain Gage & Gage Factor (F)",
-          "titleAr": "1. مقياس الإنفعال الكهربي (Strain Gage) ومعامل القياس F",
+          "title": "🎯 Exact Ch. 9 Required Exam Checklist (ONLY These 10 Points — Middle Formulas Skipped!)",
+          "titleAr": "🎯 المطلوب بالضبط في شابتر 9 للفاينال (الـ 10 نقط دول بس — والقوانين اللي في النص اتعملها Skip!)",
+          "en": "Confirmed scope for Chapter 9 (both MCQs and possible Essay/Drawing questions like the quiz):",
+          "ar": "الخلاصة المؤكدة للـ 10 نقط المطلوبين فقط في شابتر 9 (والقوانين والإثباتات اللي في النص الدكتور كان بيعمل لها Skip):",
+          "table": {
+            "headers": [
+              "#",
+              "Required Ch. 9 Topic",
+              "Model Exam Answer (EN)",
+              "الإجابة المختصرة بالعربي"
+            ],
+            "rows": [
+              [
+                "1",
+                "<strong>What is a Sensor?</strong>",
+                "Device that measures a physical quantity (position, force, temp) and converts it into a readable electrical signal.",
+                "جهاز يقيس كمية فيزيائية (موضع، قوة، حرارة) ويحولها لإشارة كهربية يفهمها المعالج."
+              ],
+              [
+                "2",
+                "<strong>Proximity Sensors vs. Switches</strong>",
+                "<strong>Proximity:</strong> NON-contact detection (inductive/capacitive/optical/magnetic) — no wear. <strong>Switch:</strong> mechanical contact opens/closes circuit.",
+                "الـ Proximity بيحس عن بُعد <strong>بدون تلامس</strong> (مفيش تآكل)، أما الـ Switch فـ <strong>تلامس ميكانيكي</strong> يفتح/يقفل الدائرة."
+              ],
+              [
+                "3",
+                "<strong>Types of Switches</strong>",
+                "Limit switches (end-of-travel), Microswitches, Reed switches (magnetic), Optical/Photoelectric switches; configurations: NO, NC, SPDT.",
+                "Limit switches، Microswitches، Reed (مغناطيسي)، Optical؛ وأوضاعها NO (مفتوح طبيعياً) و NC (مغلق طبيعياً)."
+              ],
+              [
+                "4",
+                "<strong>Potentiometer &amp; Uses</strong>",
+                "Analog variable resistor (voltage divider) with sliding wiper; measures <strong>linear or rotary joint position/angle</strong> (cheap, simple, suffers wear).",
+                "مقاومة متغيرة (مجزئ جهد) بمؤشر منزلق؛ تُستخدم لقياس <strong>موضع أو زاوية المفصل</strong> (رخيصة لكنها تتآكل بالاحتكاك)."
+              ],
+              [
+                "5",
+                "<strong>LVDT &amp; 3 Core States</strong>",
+                "1 AC primary + 2 series-opposing secondaries + movable iron core. <strong>Center (Null):</strong> V_out = 0. <strong>Right (+x):</strong> V_out ∝ +x (0° phase). <strong>Left (−x):</strong> V_out ∝ |x| with <strong>180° phase shift</strong> (demodulator detects sign).",
+                "ملف ابتدائي AC + ملفين ثانويين متعاكسين + قلب حديدي: <strong>المنتصف:</strong> الخرج = 0؛ <strong>يمين:</strong> خرج يتناسب مع الإزاحة (طور 0°)؛ <strong>شمال:</strong> نفس المقدار لكن <strong>فرق طور 180°</strong> (يكشفه الـ Demodulator)."
+              ],
+              [
+                "6",
+                "<strong>Absolute Optical Encoder</strong>",
+                "Disk with <code>N</code> concentric coded tracks; outputs unique digital word per angle; remembers position after power-off. Problem: multi-bit binary transition glitch → solved by <strong>Gray Code</strong>.",
+                "قرص به N مسار يعطي كود رقمي فريد لكل زاوية ويحتفظ بمكانه عند فصل الكهرباء؛ مشكلته تغير أكتر من بت معاً وحلها <strong>Gray Code</strong>."
+              ],
+              [
+                "7",
+                "<strong>Incremental Encoder</strong>",
+                "Outputs pulse train as shaft rotates (channels A &amp; B offset by 90° for direction + Z index); loses absolute position on power-off (needs homing).",
+                "يخرج نبضات مع الدوران (قناتين A و B بفرق 90° لتحديد الاتجاه + Z)؛ يفقد مكانه عند فصل الكهرباء ويحتاج Homing."
+              ],
+              [
+                "8",
+                "<strong>Resolution (Both!)</strong>",
+                "<strong>Absolute (N tracks):</strong> <code>2^N</code> positions ⇒ <code>360° / 2^N</code> (e.g., 6 tracks = 64 pos = <code>5.625°</code>). <strong>Incremental (M PPR):</strong> <code>360°/M</code> (1X) or <code>360°/(4M)</code> (4X quadrature).",
+                "<strong>المطلق (N مسار):</strong> <code>360°/2^N</code> (6 مسارات = 64 موضع = 5.625°). <strong>التزايدي:</strong> <code>360°/M</code> (1X) أو <code>360°/(4M)</code> في وضع 4X."
+              ],
+              [
+                "9",
+                "<strong>Strain Gage &amp; Resistance Factors</strong>",
+                "Bonded foil/wire whose resistance changes under mechanical strain (used to measure force, torque, load). Formula <strong><code>R = ρL/A</code></strong>: depends on Length <code>L</code>, Area <code>A</code>, and Resistivity <code>ρ</code>.",
+                "شريحة/سلك تتغير مقاومتها مع الشد والضغط لقياس القوة والعزم والإجهاد؛ تتأثر مقاومتها بـ <code>R = ρL/A</code> (الطول والمساحة والمقاومة النوعية)."
+              ],
+              [
+                "10",
+                "<strong>False Readings &amp; Fixes (Drawings!)</strong>",
+                "1) <strong>Temperature</strong> (thermal resistance + expansion) → Fix: <strong>Dummy Gauge (R₂)</strong> unloaded, same material/temp in an <strong>ADJACENT Wheatstone arm</strong>!<br>2) <strong>Long Leadwires</strong> → Fix: <strong>3-Wire Connection</strong> (balances lead resistance in adjacent arms!).",
+                "1) <strong>الحرارة:</strong> نلغيها بـ <strong>Dummy Gauge</strong> على قطعة غير محمّلة من نفس المادة في <strong>الذراع المجاور</strong> بالقنطرة!<br>2) <strong>مقاومة الأسلاك الطويلة:</strong> نلغيها بتوصيلة <strong>3-Wire</strong>!"
+              ]
+            ]
+          },
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 650 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"3-Wire Strain Gage Leadwire Temperature Compensation Diagram\">\n  <style>\n    .w{stroke:#2563eb;stroke-width:2.2;fill:none}\n    .lw{stroke:#dc2626;stroke-width:2.2;stroke-dasharray:5 3;fill:none}\n    .b{stroke:#0d9488;stroke-width:2.2;fill:var(--surface,#fff)}\n    .r{stroke:#64748b;stroke-width:2;fill:var(--surface,#fff)}\n    .t{font:700 11.5px Inter,sans-serif;fill:currentColor}\n    .s{font:600 10px Inter,sans-serif;fill:#64748b}\n    .red{font:700 10.5px Inter,sans-serif;fill:#dc2626}\n  </style>\n  <text x=\"325\" y=\"18\" text-anchor=\"middle\" class=\"t\">3-Wire Strain Gage Hookup (Leadwire Temperature Compensation)</text>\n  <!-- Remote Active Gage on left -->\n  <rect x=\"26\" y=\"76\" width=\"110\" height=\"68\" rx=\"8\" class=\"b\"/>\n  <text x=\"81\" y=\"105\" text-anchor=\"middle\" class=\"t\" style=\"fill:#0d9488\">Active Gage R₁</text>\n  <text x=\"81\" y=\"122\" text-anchor=\"middle\" class=\"s\">(Remote Specimen)</text>\n  <!-- 3 Long Leadwires -->\n  <line x1=\"136\" y1=\"88\" x2=\"295\" y2=\"52\" class=\"lw\"/>\n  <text x=\"208\" y=\"59\" text-anchor=\"middle\" class=\"red\">Wire 1 (R_L1) → Arm 1</text>\n  <line x1=\"136\" y1=\"110\" x2=\"295\" y2=\"110\" class=\"w\"/>\n  <text x=\"214\" y=\"103\" text-anchor=\"middle\" class=\"s\">Wire 2 (Meter Lead — I ≈ 0)</text>\n  <line x1=\"136\" y1=\"132\" x2=\"295\" y2=\"168\" class=\"lw\"/>\n  <text x=\"208\" y=\"170\" text-anchor=\"middle\" class=\"red\">Wire 3 (R_L3) → Arm 2</text>\n  <!-- Bridge on right -->\n  <line x1=\"295\" y1=\"52\" x2=\"420\" y2=\"38\" class=\"w\"/>\n  <line x1=\"420\" y1=\"38\" x2=\"545\" y2=\"110\" class=\"w\"/>\n  <line x1=\"545\" y1=\"110\" x2=\"420\" y2=\"182\" class=\"w\"/>\n  <line x1=\"295\" y1=\"168\" x2=\"420\" y2=\"182\" class=\"w\"/>\n  <rect x=\"330\" y=\"158\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"363\" y=\"174\" text-anchor=\"middle\" class=\"t\">R₂</text>\n  <rect x=\"462\" y=\"56\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"495\" y=\"72\" text-anchor=\"middle\" class=\"t\">R₃</text>\n  <rect x=\"462\" y=\"138\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"495\" y=\"154\" text-anchor=\"middle\" class=\"t\">R₄</text>\n  <!-- Vout -->\n  <line x1=\"295\" y1=\"110\" x2=\"395\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"445\" y1=\"110\" x2=\"545\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"420\" cy=\"110\" r=\"20\" fill=\"var(--surface,#fff)\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"420\" y=\"114\" text-anchor=\"middle\" class=\"t\" style=\"fill:#d97706\">V_out</text>\n  <text x=\"420\" y=\"30\" text-anchor=\"middle\" class=\"t\">+V_in</text>\n  <text x=\"420\" y=\"200\" text-anchor=\"middle\" class=\"t\">GND</text>\n  <text x=\"580\" y=\"106\" text-anchor=\"middle\" class=\"s\">R_L1 &amp; R_L3 in</text>\n  <text x=\"580\" y=\"120\" text-anchor=\"middle\" class=\"s\">adjacent arms</text>\n  <text x=\"580\" y=\"134\" text-anchor=\"middle\" class=\"red\">⇒ Cancel out!</text>\n</svg>",
+            "caption": "Drawing #2 for Essay Exam: 3-Wire Leadwire Compensation (pair with Drawing #1: Adjacent-Arm Dummy Gauge in Q-Bank!)"
+          }
+        },
+        {
+          "title": "1. Electrical Resistance Strain Gage: Definition, Uses & Resistance Factors (R = ρL/A)",
+          "titleAr": "1. مقياس الإجهاد (Strain Gage): التعريف، الاستخدامات، والعوامل المؤثرة في قيمته (R = ρL/A)",
           "en": "A <strong>bonded metal foil strain gage</strong> consists of a thin metallic foil grid (usually <strong>constantan</strong>) deposited on a thin insulating <strong>polyimide</strong> backing (typical length 5–15 mm), adhesively bonded with epoxy/cyanoacrylate. Strain gages measure stress directly and <strong>force (load cells), pressure (diaphragms), and temperature</strong> indirectly.",
           "ar": "مقياس الإنفعال عبارة عن شريحة معدنية رقيقة جداً (غالباً من سبيكة Constantan) على قاعدة بلاستيكية عازلة (Polyimide) بتتلزق على الجسم المراد قياسه. لما الجسم يتشد أو ينضغط، طول السلك ومساحة مقطعه ومقاومته النوعية بتتغير، فبتتغير مقاومته الكهربية <code>ΔR</code>.",
           "formulas": [
@@ -1841,24 +1911,6 @@ window.STUDY_DATA = {
               "head": "3-Wire Lead Compensation (Quarter Bridge) & Dummy Gage (Half Bridge)",
               "en": "• <strong>3-Wire Quarter Bridge:</strong> Moves one leadwire resistance <code>R'</code> into leg <code>R<sub>1</sub></code> and an identical <code>R'</code> into adjacent leg <code>R<sub>4</sub></code> so thermal leadwire changes cancel out (3rd wire goes to high-Z voltmeter).<br>• <strong>Dummy Gage Temperature Compensation (Half Bridge):</strong> Mount an identical unloaded <strong>dummy gage</strong> on an unstressed piece of the same material at the same temperature and wire it in the <strong>adjacent leg (R<sub>4</sub>)</strong> → thermal drift cancels out completely!",
               "ar": "• <strong>توصيل الـ 3 أسلاك (3-Wire):</strong> بيحط سلك في فرع <code>R<sub>1</sub></code> وسلك مماثل في الفرع المجاور <code>R<sub>4</sub></code> فيلغوا تأثير تغير حرارة الأسلاك.<br>• <strong>الـ Dummy Gage (Half-Bridge):</strong> بنلزق حساس تاني مطابق على قطعة غير محمّلة من نفس المادة وفي نفس الحرارة ونوصله في الفرع المجاور <code>R<sub>4</sub></code>، فأي تغير حراري يحصل في الاتنين زي بعض ويلغي نفسه ويفضل الإنفعال الميكانيكي فقط!"
-            }
-          ]
-        },
-        {
-          "title": "3. Measuring Stress States: Uniaxial, Biaxial (Pressure Vessel) & 45° Rosette",
-          "titleAr": "3. قياس حالات الإجهاد المختلفة: أحادي، ثنائي (أوعية الضغط)، ووردة الإنفعال 45°",
-          "en": "Depending on whether the stress direction is known or unknown, we use 1, 2, or 3 strain gages:",
-          "ar": "عدد المقاييس المطلوبة بيعتمد على معرفتك باتجاهات الإجهاد الرئيسية (Principal Axes):",
-          "formulas": [
-            {
-              "label": "1) Uniaxial (1 Gage) & 2) Biaxial / Thin-Walled Pressure Vessel (2 Gages, t/r < 1/10)",
-              "html": "<b>Uniaxial:</b> σ<sub>x</sub> = E ε<sub>x</sub> ,&nbsp; Force P = A E ε<sub>x</sub><br><b>Biaxial (2 orthogonal gages):</b> σ<sub>x</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">1 − ν²</span></span>(ε<sub>x</sub> + ν ε<sub>y</sub>) ,&nbsp; σ<sub>y</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">1 − ν²</span></span>(ε<sub>y</sub> + ν ε<sub>x</sub>)<br><b>Cylindrical Pressure Vessel:</b> σ<sub>hoop</sub> = <span class=\"frac\"><span class=\"num\">p r</span><span class=\"den\">t</span></span> ,&nbsp; σ<sub>axial</sub> = <span class=\"frac\"><span class=\"num\">p r</span><span class=\"den\">2 t</span></span> &nbsp;⇒&nbsp; p = <span class=\"frac\"><span class=\"num\">t E</span><span class=\"den\">r(1 − ν²)</span></span>(ε<sub>x</sub> + ν ε<sub>y</sub>)",
-              "ar": "في أوعية الضغط الأسطوانية رقيقة الجدران (<code>t/r &lt; 1/10</code>)، الإجهاد المحيطي (Hoop) ضعف الإجهاد الطولي (Axial)، وبقياس <code>ε<sub>x</sub></code> و <code>ε<sub>y</sub></code> نقدر نحسب الضغط الداخلي <code>p</code> بدقة."
-            },
-            {
-              "label": "3) Rectangular 45° Strain Gage Rosette (3 Gages, Unknown Principal Axes — Eqs. 9.34–9.36)",
-              "html": "σ<sub>max,min</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2</span></span> [ <span class=\"frac\"><span class=\"num\">ε<sub>a</sub> + ε<sub>c</sub></span><span class=\"den\">1 − ν</span></span> ± <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1 + ν</span></span> √(2(ε<sub>a</sub> − ε<sub>b</sub>)² + 2(ε<sub>b</sub> − ε<sub>c</sub>)²) ]<br>τ<sub>max</sub> = <span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2(1 + ν)</span></span> √(2(ε<sub>a</sub> − ε<sub>b</sub>)² + 2(ε<sub>b</sub> − ε<sub>c</sub>)²) &nbsp;&nbsp;|&nbsp;&nbsp; tan(2θ<sub>p</sub>) = <span class=\"frac\"><span class=\"num\">2ε<sub>b</sub> − ε<sub>a</sub> − ε<sub>c</sub></span><span class=\"den\">ε<sub>a</sub> − ε<sub>c</sub></span></span>",
-              "ar": "لو اتجاهات الإجهاد الرئيسية غير معروفة، لازم نستخدم <strong>3 مقاييس</strong> مع بعض على شكل وردة بزاوية 45° (Rectangular Rosette) عشان نحسب أقصى وأقل إجهاد رئيسي وأقصى إجهاد قص والزاوية <code>θ<sub>p</sub></code>."
             }
           ]
         },
@@ -1945,32 +1997,18 @@ window.STUDY_DATA = {
       ],
       "quiz": [
         {
-          "q": "How many strain gages (and at what angles) are in a standard rectangular strain gage rosette used when principal stress axes are UNKNOWN?",
-          "qAr": "كم عدد مقاييس الإنفعال في الـ Rectangular Rosette المستخدمة عند عدم معرفة اتجاهات الإجهاد الرئيسية؟",
+          "level": "easy",
+          "q": "What is the main advantage of a **Proximity Sensor** over a **Mechanical Limit Switch** in industrial robots?",
+          "qAr": "ما الميزة الرئيسية للـ **Proximity Sensor** مقارنةً بالـ **Mechanical Limit Switch** في الروبوتات الصناعية؟",
           "options": [
-            "2 gages at 90°",
-            "3 gages spaced 45° apart (0°, 45°, 90°)",
-            "4 gages at 30°",
-            "1 gage at 0°"
+            "Proximity sensors detect objects WITHOUT physical contact (eliminating mechanical wear and contact bounce)",
+            "Proximity sensors require heavy physical impact to trigger",
+            "Mechanical switches never wear out",
+            "Proximity sensors only measure shaft torque"
           ],
-          "correct": 1,
-          "expEn": "A general planar stress state with unknown principal axes requires 3 strain measurements (ε_a, ε_b, ε_c), typically in a 45° rectangular rosette.",
-          "expAr": "تتطلب 3 مقاييس بزاوية 45° بين كل مقياس وآخر (0° و 45° و 90°) لتحديد الإجهادات الرئيسية وزاويتها.",
-          "level": "easy"
-        },
-        {
-          "q": "A bonded metal foil strain gage has R = 120 Ω and Gage Factor F = 2.0. What is ΔR when subjected to a strain of 100 με (10⁻⁴)?",
-          "qAr": "مقياس إنفعال مقاومته 120 أوم ومعامل القياس F = 2.0، كم يكون التغير ΔR عند إنفعال 100 ميكروسترين؟",
-          "options": [
-            "2.4 Ω",
-            "0.0024 Ω",
-            "0.024 Ω",
-            "0.24 Ω"
-          ],
-          "correct": 2,
-          "expEn": "ΔR = R · F · ε = 120 × 2.0 × (100 × 10⁻⁶) = 0.024 Ω (Textbook Example 9.1).",
-          "expAr": "بالتعويض المباشر: ΔR = 120 × 2.0 × 0.0001 = 0.024 أوم (مثال 9.1 في الكتاب).",
-          "level": "medium"
+          "correct": 0,
+          "expEn": "Proximity sensors (inductive, capacitive, optical, magnetic) detect targets without physical contact, preventing mechanical wear and contact bounce!",
+          "expAr": "حساسات التقارب (Proximity) تكتشف الأجسام عن بُعد بدون تلامس ميكانيكي، فتمنع التآكل والارتداد."
         },
         {
           "q": "Why should the excitation voltage V_ex of a strain-gage Wheatstone bridge NOT be made arbitrarily high?",
@@ -1985,48 +2023,6 @@ window.STUDY_DATA = {
           "expEn": "Excessive V_ex increases current through the small foil gage, causing I²R self-heating error (Class Discussion Item 9.9).",
           "expAr": "رفع الجهد زيادة يسبب تسخين ذاتي (I²R) للشريحة الدقيقة مما يؤدي لانحراف القراءة أو تلف الحساس.",
           "level": "medium"
-        },
-        {
-          "q": "In a thin-walled cylindrical pressure vessel (t/r < 1/10), how does hoop stress σ_x compare to axial stress σ_y?",
-          "qAr": "في وعاء ضغط أسطواني رقيق الجدار، ما العلاقة بين الإجهاد المحيطي (Hoop) والإجهاد الطولي (Axial)؟",
-          "options": [
-            "σ_x = σ_y",
-            "σ_x = 4 σ_y",
-            "σ_x = 0.5 σ_y",
-            "σ_x = 2 σ_y (pr/t vs pr/2t)"
-          ],
-          "correct": 3,
-          "expEn": "Hoop stress σ_x = pr/t is exactly twice the axial stress σ_y = pr/(2t) (Eq. 9.31).",
-          "expAr": "الإجهاد المحيطي (pr/t) يساوي ضعف الإجهاد الطولي (pr/2t).",
-          "level": "medium"
-        },
-        {
-          "q": "In the Gage Factor equation F = 1 + 2ν + (dρ/ρ)/ε, for a typical metal (F = 2.0, ν = 0.3), what fraction comes from geometry vs. the piezoresistive effect?",
-          "qAr": "لمعدن عادي (F = 2.0, ν = 0.3)، ما هي نسبة تأثير تغير الأبعاد الهندسية مقابل التأثير البيزومقاومي؟",
-          "options": [
-            "100% geometry, 0% piezoresistive",
-            "20% geometry, 80% piezoresistive",
-            "80% geometry (1.6), 20% piezoresistive (0.4)",
-            "50% geometry, 50% piezoresistive"
-          ],
-          "correct": 2,
-          "expEn": "1 + 2(0.3) = 1.6 out of 2.0 = 80% geometric change; remaining 0.4 out of 2.0 = 20% piezoresistive effect (Class Discussion Item 9.8).",
-          "expAr": "الجزء الهندسي 1 + 2(0.3) = 1.6 يمثل 80% من F، والجزء البيزومقاومي المتبقي 0.4 يمثل 20%.",
-          "level": "hard"
-        },
-        {
-          "level": "hard",
-          "q": "A 120 Ω strain gage (F = 2.0) is in a balanced Quarter Wheatstone Bridge excited with V_ex = 10 V. Using V_out ≈ (V_ex / 4) · F · ε, what is V_out at strain ε = 1000 µε (10⁻³)?",
-          "qAr": "مقياس انفعال 120 Ω (F=2.0) في قنطرة ربعية متزنة بجهد تغذية V_ex = 10 V. احسب جهد الخرج V_out عند انفعال ε = 1000 µε.",
-          "options": [
-            "50 mV",
-            "0.5 mV",
-            "20 mV",
-            "5 mV"
-          ],
-          "correct": 3,
-          "expEn": "V_out ≈ (10 / 4) × 2.0 × 10⁻³ = 2.5 × 0.002 = 0.005 V = 5 mV (note how tiny — explaining why instrumentation amplifiers are needed!).",
-          "expAr": "V_out ≈ (10/4) × 2 × 10⁻³ = 0.005 V = 5 mV (قيمة صغيرة جداً تحتاج مكبر إشارة)."
         },
         {
           "q": "How is a dummy strain gage wired in a Wheatstone bridge to cancel temperature errors?",
@@ -2055,6 +2051,48 @@ window.STUDY_DATA = {
           "correct": 0,
           "expEn": "Dr. Tarek Lec 6 [12:53–20:19]: Putting one long lead wire in R_active's arm and an identical lead wire in the adjacent arm cancels ΔR_wire equally across the bridge ratio.",
           "expAr": "في توصيلة السلكين تقع مقاومة السلكين في ذراع واحد فتخل بالاتزان، بينما في توصيلة الـ 3 أسلاك يتوزع سلك في كل من فرعين متجاورين فتُلغى مقاومة الحرارة!"
+        },
+        {
+          "level": "easy",
+          "q": "According to `R = ρL / A`, what happens to a Strain Gage's resistance when it is stretched in **tension**?",
+          "qAr": "وفقاً لقانون `R = ρL / A`، ماذا يحدث لمقاومة الـ Strain Gage عند تعرّضها لـ **شد (Tension)**؟",
+          "options": [
+            "Resistance decreases because L gets shorter",
+            "Resistance INCREASES because length L increases and cross-sectional area A decreases",
+            "Resistance stays strictly constant",
+            "Resistance drops to zero"
+          ],
+          "correct": 1,
+          "expEn": "Stretching increases L and thins the wire (decreases A), so R = ρL/A increases cleanly!",
+          "expAr": "الشد يزود الطول L ويقلل مساحة المقطع A، فتزداد المقاومة R = ρL/A."
+        },
+        {
+          "level": "medium",
+          "q": "In an **LVDT**, how does the output voltage behave when the ferromagnetic core moves **left** vs. **right** of the center null position?",
+          "qAr": "في حساس الـ **LVDT**، كيف يتغير جهد الخرج عند تحرك القلب الحديدي **يميناً** مقابل **يساراً** عن المنتصف (Null)؟",
+          "options": [
+            "Center = 0 V; moving left or right produces an AC amplitude proportional to displacement, with a **180° phase shift** distinguishing left from right",
+            "Center = maximum voltage; moving left or right drops output to zero",
+            "Output is a digital Gray Code word",
+            "Output stays 0 V for all core positions"
+          ],
+          "correct": 0,
+          "expEn": "Because the two secondary coils are wired series-opposing: at Center V_s1 = V_s2 ⇒ V_out = 0; left vs right produce proportional amplitude with opposite (180°) phase!",
+          "expAr": "عند المنتصف الخرج صفر؛ وعلى الجانبين يتناسب الجهد مع الإزاحة لكن بفرق طور 180° لتحديد الاتجاه (يمين أم شمال)."
+        },
+        {
+          "level": "trap",
+          "q": "Which TWO conditions MUST hold for a **Dummy Strain Gauge** to cancel temperature errors in a Wheatstone Bridge?",
+          "qAr": "ما الشرطان الأساسيان لكي يُلغي الـ **Dummy Strain Gauge** خطأ درجة الحرارة في قنطرة ويتستون؟",
+          "options": [
+            "Placed in the OPPOSITE bridge arm and loaded with double the force",
+            "Connected with only 1 wire on a plastic block",
+            "Mounted on an UNLOADED piece of the SAME material at the SAME temperature, AND wired in an **ADJACENT** bridge arm",
+            "Heated separately to 100°C"
+          ],
+          "correct": 2,
+          "expEn": "Same material + same temp + NO load ensures ΔR₂ = ΔR_T; placing it in an ADJACENT arm subtracts (ΔR₁ − ΔR₂) = ΔR_strain, canceling ΔR_T completely!",
+          "expAr": "لازم يكون على قطعة غير محمّلة من نفس المادة وفي نفس الحرارة، ومتوصل في الذراع المجاور (Adjacent) عشان يطرح تأثير الحرارة!"
         }
       ]
     },
@@ -2317,18 +2355,34 @@ window.STUDY_DATA = {
         {
           "lang": "AR",
           "featured": true,
-          "duration": "Playlist · Last 3 Vids",
-          "title": "🎯 بلاي ليست المادة الرسمية (آخر 3 فيديوهات: IK · D-H · Trajectory Planning)",
-          "url": "https://youtube.com/playlist?list=PLt22eZVb-Dhg0EPhxlIob6n9vPqIuGGn2&si=ZALiyUXY2ZKUMOtJ",
-          "note": "القائمة الموصى بها لامتحان الجزء الثاني — افتح آخر 3 فيديوهات فيها لشرح Inverse Kinematics و D-H Representation و Trajectory Planning."
+          "duration": "44:09",
+          "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة (44:09) — Steven Ayman",
+          "url": "https://youtu.be/5cHSlHXxW_8",
+          "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X وملء جدول (θ, d, a, α)."
         },
         {
           "lang": "AR",
           "featured": true,
-          "duration": "44:09",
-          "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg في Robotics خطوة بخطوة (44:09) — Steven Ayman",
-          "url": "https://www.youtube.com/watch?v=5cHSlHXxW_8",
-          "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X للمفاصل (Revolute & Prismatic)، ملء جدول المعاملات (θ, d, a, α)، واستنتاج مصفوفات التحويل."
+          "duration": "21:13",
+          "title": "⭐ Robotics: Lecture 05 (Examples on Forward Kinematics / D-H) (21:13) — Dr. Mahmoud Abdelrahim",
+          "url": "https://youtu.be/5TZVdtnRU8g",
+          "note": "أمثلة محلولة بالعربي على تطبيق D-H خطوة بخطوة."
+        },
+        {
+          "lang": "EN",
+          "featured": true,
+          "duration": "10:40",
+          "title": "⚡ Robotics DH Parameters (Standard vs Modified — ركز على Standard!) (10:40) — Kevin Wood",
+          "url": "https://youtu.be/zmaUbNrbjzY",
+          "note": "ملخص سريع جداً في 10 دقائق لقواعد D-H ومصفوفة التحويل (د. طارق يستخدم Standard D-H)."
+        },
+        {
+          "lang": "EN",
+          "featured": true,
+          "duration": "25:53",
+          "title": "📐 Representing Spatial Mechanisms: DH Parameters (25:53) — Van de Ven",
+          "url": "https://youtu.be/FTXUjy6x0_g",
+          "note": "شرح هندسي عميق لتعيين محاور D-H للآليات ثلاثية الأبعاد."
         },
         {
           "lang": "AR",
@@ -2496,39 +2550,29 @@ window.STUDY_DATA = {
       "id": "lec8",
       "kind": "lecture",
       "badge": "Lecture 8 · D-H & Trajectory",
-      "shortTitle": "Lec 8: D-H Practice & Trajectory",
-      "shortTitleAr": "م8: تطبيقات D-H وتخطيط المسار والتحكم",
-      "title": "Lecture 8: Live D-H Exam Modeling, Complete Trajectory Planning (Ch. 5) & Closed-Loop Control",
-      "titleAr": "المحاضرة الثامنة: مسائل D-H على السبورة + تخطيط المسار الكامل (شابتر 5) ودائرة التحكم",
-      "summary": "Dr. Tarek's whiteboard D-H solutions (Pr. 2.18, Pr. 2.19 SCARA, Pr. 2.20), plus COMPLETE Trajectory Planning for Part 2 Exam: Path vs Trajectory, Joint vs Cartesian space, 2-DOF motor velocity tables, Cubic (zero & non-zero ω_f), Quintic (5th-order), LSPB Parabolic Blends, 4-3-4 & Via-Points.",
-      "summaryAr": "حلول السبورة لـ D-H (Pr. 2.18 و Pr. 2.19 SCARA و Pr. 2.20) + شرح تخطيط المسار بالكامل لامتحان الجزء الثاني: المسار مقابل التخطيط، فراغ المفاصل مقابل الكارتيزي، جدول سرعة مواتير 2-DOF، التكعيبية (ωf = 0 و ωf ≠ 0)، الخامسة (Quintic)، الـ LSPB، والنقاط البينية.",
+      "shortTitle": "Lec 8: Live D-H Exam Modeling (Pr. 2.18–2.20)",
+      "shortTitleAr": "م8: مسائل D-H على السبورة ومراجعة الفاينال",
+      "title": "Lecture 8: Live D-H Exam Modeling (Pr. 2.18, Pr. 2.19 SCARA, Pr. 2.20) & Final Exam Q&A",
+      "titleAr": "المحاضرة الثامنة: مسائل D-H على السبورة (Pr. 2.18 و Pr. 2.19 SCARA و Pr. 2.20) ونهاية المنهج",
+      "summary": "Dr. Tarek's exact Lecture 8 whiteboard D-H solutions (Pr. 2.18 Wall-Painting RPP, Pr. 2.19 4-DOF RRPR SCARA with 2d₂ stacked-link trap, Pr. 2.20), Video 1 clevis sketch, and Final Exam confirmation at 43:50 ('الرسمة والجدول' — Trajectory Planning is NOT in your ACE 322 syllabus!).",
+      "summaryAr": "حلول السبورة الفعلية في المحاضرة 8 لـ D-H (Pr. 2.18 و Pr. 2.19 SCARA وفخ 2d₂ و Pr. 2.20) + تأكيد د. طارق عند الدقيقة 43:50 بانتهاء المنهج وأن المطلوب في الفاينال «الرسمة والجدول» (بدون Trajectory Planning الملغي).",
       "sources": [
         "Lecture 8/Record_/Lecture 8 Robotics.aac (44:16)",
         "Lecture 8/Record_/20191125_033611.mp4 (01:38 — Stacked vs. Forked Links sketch)",
         "Lecture 8/Record_/20191125_033800.mp4 (20:14 — Pr. 2.19 4-DOF SCARA full whiteboard solution)",
         "Chapter 2.pdf (pp. 80–81: Pr. 2.18, Pr. 2.19, Pr. 2.20)",
-        "Past-Exam Archive Bonus: Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1",
-        "Trajectory_planning_Introduction_to_R... (Niku Ch. 5 — Full Chapter)",
-        "الزتونه 🫒 (1).pdf (pp. 33–40 — Trajectory Planning & Control)",
-        "Previous exams..pdf (Finals 3/1/2024, 4/6/2024, 11/1/2025, 2/6/2025, 1/1/2026)"
+        "Past-Exam Archive Bonus: Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
       ],
       "tags": [
         "D-H practice",
         "SCARA",
         "3R articulated",
         "RRP",
-        "trajectory planning",
-        "cubic polynomial",
         "via points",
         "velocity",
         "acceleration",
         "feedback loop",
-        "controller",
-        "Path vs Trajectory",
-        "LSPB",
-        "Quintic",
-        "2-DOF velocity table",
-        "non-zero final velocity"
+        "controller"
       ],
       "blocks": [
         {
@@ -2659,98 +2703,8 @@ window.STUDY_DATA = {
           "callout": {
             "type": "exam",
             "title": "🎓 FINAL EXAM DIRECT Q&A & END OF CURRICULUM [43:50–44:08]",
-            "en": "• At <code>43:50</code> Dr. Tarek announced: <strong>«بكده انتهى المنهج بتاعنا»</strong> (Course curriculum officially concludes after D-H!).<br>• When asked directly at <code>43:58</code>: <em>“In the Final Exam, will a D-H question ask for the A matrices, or the drawing and table?”</em> — Dr. Tarek answered immediately: <strong>«الرسمة والجدول» (The Frame Drawing &amp; D-H Table!)</strong>.<br>• <em>Note on Sections 3–5 below:</em> Trajectory Planning &amp; Closed-Loop Feedback were <strong>NOT</strong> taught in Lecture 8's recordings — they are preserved below as <strong>Past-Exam Archive Bonus Topics</strong> from older exams (Final 2022 / MEC 403 Final 2025) for extra safety.",
-            "ar": "• في الدقيقة <code>43:50</code> أعلن د. طارق: <strong>«بكده انتهى المنهج بتاعنا!»</strong><br>• وسأله طالب مباشرة في <code>43:58</code>: «في الامتحان لو جه D-H هيطلب الماتريسيز ولا الرسمة والجدول؟» — أجاب الدكتور فوراً: <strong>«الرسمة والجدول!»</strong><br>• <em>ملاحظة على الأقسام 3–5 بالأسفل:</em> تخطيط المسار (Trajectory) ودائرة التحكم المغلقة <strong>لم يُشرحا في ريكورد المحاضرة 8</strong>، لكننا أبقينا عليهما بالأسفل كـ<strong>موضوعات إضافية من أرشيف امتحانات سابقة (فاينال 2022 / 2025)</strong> للاحتياط."
-          }
-        },
-        {
-          "title": "3. 🎯 Trajectory Planning Foundations: Path vs. Trajectory, Joint vs. Cartesian & 2-DOF Velocity Check (Ch. 5 §5.1–5.4)",
-          "titleAr": "3. 🎯 أساسيات تخطيط المسار: الفرق بين Path و Trajectory وفراغ المفاصل والكارتيزي وجدول سرعة مواتير 2-DOF",
-          "en": "From <strong>Niku Chapter 5 (§5.1–5.4)</strong> and <strong>الزتونه (pp. 33–35)</strong> — now a core <strong>Part 2 Exam</strong> topic alongside Inverse Kinematics and D-H:",
-          "ar": "من شابتر 5 بالكتاب (<code>Trajectory_planning</code>) والزيتونة (ص 33–35) — جزء أساسي جداً في امتحان الجزء الثاني:",
-          "points": [
-            {
-              "head": "Path vs. Trajectory (Classic Theory Question!)",
-              "en": "• <strong>Path (المسار):</strong> Pure geometric sequence of points/configurations from start <code>A</code> to goal <code>B</code> with <em>no timing</em>.<br>• <strong>Trajectory (تخطيط المسار الزمني):</strong> Path <strong>+ Time schedule</strong> — specifies position <code>θ(t)</code>, velocity <code>θ̇(t)</code>, and acceleration <code>θ̈(t)</code> at every instant <code>t</code>.",
-              "ar": "• <strong>Path:</strong> مجرد نقط هندسية في الفراغ من A إلى B بدون زمن.<br>• <strong>Trajectory:</strong> المسار <strong>مع الزمن</strong> — يعني نحدد الزاوية <code>θ(t)</code> والسرعة <code>θ̇(t)</code> والتسارع <code>θ̈(t)</code> عند كل لحظة زمنية."
-            },
-            {
-              "head": "Joint-Space vs. Cartesian-Space Planning (Fig. 5.1–5.6)",
-              "en": "• <strong>Joint-Space (Design 1 — Non-normalized):</strong> Each joint moves at its own max speed ⇒ faster joint finishes early and waits (unpredictable curved hand path).<br>• <strong>Joint-Space (Design 2 — Normalized):</strong> Scale speeds so <strong>all joints start and stop simultaneously</strong> (still slightly curved hand path, but fast, cheap, and no IK at intermediate points).<br>• <strong>Cartesian-Space (Straight-Line Path):</strong> Sample intermediate points along a straight line <code>A → B</code> and run <strong>Inverse Kinematics at every point</strong>. Needed when obstacles/welding require exact straight lines — <em>pitfalls (Fig. 5.3):</em> path may exit the work envelope, cause self-collision, or hit a <strong>singularity</strong> demanding infinite joint speed!",
-              "ar": "• <strong>فراغ المفاصل (Joint-Space):</strong> إما كل مفصل يمشي بأقصى سرعته فواحد يخلص قبل التاني (غير متزامن)، أو ننسّق السرعات بحيث كل المفاصل تبدأ وتنتهي معاً (Normalized) — سريع ومفيش حسابات IK في النص.<br>• <strong>الفراغ الكارتيزي (Cartesian-Space):</strong> نحرك اليد في خط مستقيم بالضبط، فبنقسم الخط لنقط ونحسب IK عند كل نقطة؛ عيوبه: حسابات تقيلة وممكن الخط يخرج بره الـ Workspace أو يخبط في الروبوت أو يعدي بنقطة شاذة (Singularity) تحتاج سرعة لا نهائية!"
-            },
-            {
-              "head": "🔥 Exam Pattern (Final 2/6/2025 Q5-b & Final 1/1/2026 Q4-b): 2-DOF Straight-Line Motor Velocity Table!",
-              "en": "When given a discrete time table of joint angles <code>(t, α, β)</code> for a 2-DOF straight-line path (e.g., <code>t = 0, 1, 2, 3, 4, 5 s</code>), do <strong>NOT</strong> fit a 6th-order polynomial! Simply compute the required average speed in every 1-second interval: <code>|Δα / Δt|</code> and <code>|Δβ / Δt|</code>. Compare the <strong>maximum interval speed</strong> against the motor's max velocity rating!",
-              "ar": "🔥 <strong>فخ امتحان متكرر (2025 و2026!):</strong> لو جابلك جدول زوايا <code>(α, β)</code> لروبوت 2-DOF عند كل ثانية وسألك هل موتور سرعته القصوى <code>10°/s</code> ينفع ولا لأ؟ <strong>إوعى تجيب معادلة درجة سادسة!</strong> احسب بس فرق الزاوية في كل ثانية <code>|Δα/Δt|</code> وشوف أكبر سرعة مطلوبة: لو لقيتها <code>11°/s &gt; 10°/s</code> يبقى <strong>لا يصلح!</strong> وللموتور التاني اقترح سرعة قصوى أكبر من أو تساوي أعلى <code>|Δβ/Δt|</code> في الجدول (مثلاً <code>25°/s</code> أو <code>30°/s</code>)."
-            }
-          ]
-        },
-        {
-          "title": "4. 🎯 Cubic (3rd-Order) Polynomial Trajectory: Rest-to-Rest AND Non-Zero Final Velocity ω_f ≠ 0 (Ch. 5 §5.5.1)",
-          "titleAr": "4. 🎯 معادلة المسار التكعيبية (الدرجة الثالثة): من السكون للسكون + حالة وجود سرعة نهائية ω_f ≠ 0 (الأكثر تكراراً!)",
-          "en": "A <strong>3rd-order (Cubic) polynomial</strong> has <strong>4 unknowns</strong> (<code>c₀, c₁, c₂, c₃</code>) matching <strong>4 boundary conditions</strong>: <code>θ(0)=θ<sub>i</sub></code>, <code>θ̇(0)=ω<sub>i</sub></code>, <code>θ(t<sub>f</sub>)=θ<sub>f</sub></code>, <code>θ̇(t<sub>f</sub>)=ω<sub>f</sub></code>. In <strong>Finals 3/1/2024, 4/6/2024, 2/6/2025, and 1/1/2026</strong>, Dr. Tarek gave a <strong>NON-ZERO final velocity <code>ω<sub>f</sub> ≠ 0</code></strong>!",
-          "ar": "كثيرة الحدود من الدرجة الثالثة فيها <strong>4 ثوابت</strong> بتحددهم بـ 4 شروط (زاوية وسرعة البداية + زاوية وسرعة النهاية). خد بالك جداً: في امتحانات <strong>2024 و2025 و2026</strong> د. طارق جاب <strong>سرعة نهائية لا تساوي صفر (<code>ω<sub>f</sub> = 4, 5, 6°/s</code>)</strong> — فلازم تحل المعادلتين صح مش تحفظ قانون السكون بس!",
-          "formulas": [
-            {
-              "label": "General Cubic Polynomial & Derivatives",
-              "html": "θ(t) = c₀ + c₁t + c₂t² + c₃t³ &nbsp;|&nbsp; θ̇(t) = c₁ + 2c₂t + 3c₃t² &nbsp;|&nbsp; θ̈(t) = 2c₂ + 6c₃t",
-              "ar": "الزاوية درجة ثالثة (منحنى S ناعم)، السرعة درجة ثانية (قطع مكافئ)، التسارع درجة أولى (خط مستقيم)."
-            },
-            {
-              "label": "Case A — Starting from Rest (ω_i = 0) with ANY Final Velocity ω_f (Covers BOTH ω_f = 0 and ω_f ≠ 0!)",
-              "html": "c₀ = θ<sub>i</sub> &nbsp;·&nbsp; c₁ = 0 &nbsp;·&nbsp; c₂ = <strong>3(θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub>² − ω<sub>f</sub>/t<sub>f</sub></strong> &nbsp;·&nbsp; c₃ = <strong>−2(θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub>³ + ω<sub>f</sub>/t<sub>f</sub>²</strong>",
-              "ar": "قانون ذهبي يشتغل لكل الامتحانات! لو وقف في الآخر (<code>ω_f = 0</code>) الحد التاني بيختفي؛ ولو فيه سرعة نهائية (مثلاً <code>ω_f = 4°/s</code> في فاينل 1/1/2026) عوّض بيها مباشرة واتأكد بالتعويض عند <code>t = t_f</code>!"
-            },
-            {
-              "label": "Rest-to-Rest Key Checks (Niku Example 5.1: 30° → 75° in 5s)",
-              "html": "θ(t) = 30 + 5.4t² − 0.72t³ &nbsp;|&nbsp; |θ̈|<sub>max</sub> = <strong>|6(θ<sub>f</sub> − θ<sub>i</sub>) / t<sub>f</sub>²|</strong> = 10.8°/s² &nbsp;|&nbsp; Peak ω at <strong>θ̈(t) = 0</strong>",
-              "ar": "نقطة أقصى سرعة دايماً هي اللحظة اللي التسارع <code>θ̈(t)</code> بيقطع فيها الصفر! وفي حالة السكون للسكون بتكون بالضبط في منتصف الزمن <code>t = t_f/2</code>."
-            }
-          ],
-          "callout": {
-            "type": "warn",
-            "title": "⚠️ Always Build a 5-Point Table Before Sketching Curves (t = 0, 1, 2, 3, 4 s)!",
-            "en": "Always evaluate <code>θ(t)</code>, <code>θ̇(t)</code>, and <code>θ̈(t)</code> at <code>t = 0, 1, 2, 3, 4 s</code> and check that <code>θ(t<sub>f</sub>) = θ<sub>f</sub></code> and <code>θ̇(t<sub>f</sub>) = ω<sub>f</sub></code>! When <code>ω<sub>f</sub> &gt; 0</code>, the velocity peak shifts slightly past <code>t<sub>f</sub>/2</code> (where <code>θ̈(t) = 0</code>) and the curve ends at <code>ω<sub>f</sub></code> instead of <code>0</code>.",
-            "ar": "دايماً اعمل جدول قيم عند <code>t = 0, 1, 2, 3, 4</code> وتأكد إن <code>θ(t_f)</code> و <code>θ̇(t_f)</code> بيطلعوا نفس المعطيات! ولما يكون فيه سرعة نهائية موجبة، قمة السرعة بتتزحزح شوية بعد نص الوقت ومنحنى السرعة بينتهي عند <code>ω_f</code> مش عند الصفر."
-          }
-        },
-        {
-          "title": "5. 🎯 Quintic (5th-Order), LSPB (Parabolic Blends), 4-3-4 & Multi-Segment Via-Points (Ch. 5 §5.5.2–5.5.5)",
-          "titleAr": "5. 🎯 الدرجة الخامسة (Quintic)، الـ LSPB (خط مستقيم مع منحنيات تسارع)، 4-3-4، والنقاط البينية (Via-Points)",
-          "en": "When a cubic polynomial isn't enough (because cubic has sudden jumps in acceleration <code>θ̈</code> at start/end, and constantly changing velocity is harder on controllers — <code>الزتونه</code> pp. 39–40), Ch. 5 introduces three more methods plus the via-point velocity rule:",
-          "ar": "عيوب التكعيبية إن التسارع بيقفز فجأة عند البداية والنهاية (صدمة/Jerk) وكمان السرعة بتتغير طول الوقت (أصعب على المتحكم)، عشان كده شابتر 5 والزيتونة (ص 36–40) قدموا الطرق التكميلية دي:",
-          "points": [
-            {
-              "head": "1) Fifth-Order (Quintic) Polynomial (§5.5.2 — 6 Boundary Conditions)",
-              "en": "<code>θ(t) = c₀ + c₁t + c₂t² + c₃t³ + c₄t⁴ + c₅t⁵</code> has <strong>6 coefficients</strong> to specify position, velocity, <strong>AND acceleration</strong> at both start and end (<code>θ<sub>i</sub>, θ<sub>f</sub>, ω<sub>i</sub>, ω<sub>f</sub>, α<sub>i</sub>, α<sub>f</sub></code>), giving smooth acceleration and eliminating jerk jumps.",
-              "ar": "معادلة الدرجة الخامسة فيها <strong>6 ثوابت</strong> لتحديد 6 شروط: الزاوية والسرعة <strong>والتسارع</strong> في البداية والنهاية — فبتمنع القفز المفاجئ في التسارع."
-            },
-            {
-              "head": "2) Linear Segments with Parabolic Blends — LSPB (§5.5.3 · Al-Zatona p. 39–40)",
-              "en": "Divides motion into <strong>3 segments</strong>: (a) parabolic acceleration blend <code>[0, t<sub>b</sub>]</code> with constant <code>+α</code>, (b) <strong>constant-velocity linear cruise</strong> <code>[t<sub>b</sub>, t<sub>f</sub> − t<sub>b</sub>]</code> at speed <code>ω</code> (easiest for the controller!), and (c) parabolic deceleration blend <code>[t<sub>f</sub> − t<sub>b</sub>, t<sub>f</sub>]</code> with <code>−α</code>.<br>• <strong>Blend time:</strong> <code>t<sub>b</sub> = (θ<sub>i</sub> − θ<sub>f</sub> + ω·t<sub>f</sub>) / ω</code> (valid only when <code>(θ<sub>f</sub>−θ<sub>i</sub>)/t<sub>f</sub> &lt; ω ≤ 2(θ<sub>f</sub>−θ<sub>i</sub>)/t<sub>f</sub></code>; at <code>ω<sub>max</sub> = 2Δθ/t<sub>f</sub></code>, <code>t<sub>b</sub> = t<sub>f</sub>/2</code> — pure bang-bang!).<br>• <strong>Example 5.4:</strong> <code>30° → 70°</code> in <code>5 s</code> with <code>ω = 10°/s</code> ⇒ <code>t<sub>b</sub> = (30 − 70 + 50)/10 = <strong>1 s</strong></code>, <code>α = ω/t<sub>b</sub> = <strong>10°/s²</strong></code>, linear segment runs from <code>t = 1 s (35°)</code> to <code>t = 4 s (65°)</code>!",
-              "ar": "الـ <strong>LSPB</strong> بيقسم الحركة لـ 3 أجزاء: تسارع ثابت (قطع مكافئ) لحد زمن <code>t_b</code> ← ثم <strong>سرعة ثابتة ω</strong> (أسهل حاجة على الكنترولر!) ← ثم تباطؤ ثابت في آخر <code>t_b</code>.<br>• قانون زمن الدمج: <code>t_b = (θ_i − θ_f + ω·t_f) / ω</code> والتسارع <code>α = ω/t_b</code>، وأقصى سرعة ممكنة <code>ω_max = 2Δθ/t_f</code> (عندها <code>t_b = t_f/2</code>)."
-            },
-            {
-              "head": "3) Higher-Order 4-3-4 & 3-5-3 Trajectories (§5.5.5)",
-              "en": "For pick-and-place with lift-off and set-down via points (3 segments), combining a <strong>4th-order</strong>, <strong>3rd-order</strong>, and <strong>4th-order</strong> polynomial (<strong>4-3-4</strong>, or <strong>3-5-3</strong>) gives <strong>14 unknowns</strong> solved by 14 boundary &amp; continuity conditions (continuous position, velocity, and acceleration at both via points).",
-              "ar": "في مسار من 3 مراحل (رفع – انتقال – إنزال) بنستخدم <strong>4-3-4</strong> أو <strong>3-5-3</strong> (14 مجهول و14 معادلة) لضمان استمرارية الزاوية والسرعة والتسارع عند نقطتي الانتقال."
-            },
-            {
-              "head": "4) 🔥 Via-Points Velocity Rule (Final 2022, 2024 & 1/1/2026!)",
-              "en": "Given a via-point table <code>(t<sub>k</sub>, θ<sub>k</sub>)</code>, compute the slope before <code>m<sub>1</sub> = (θ<sub>k</sub> − θ<sub>k−1</sub>)/(t<sub>k</sub> − t<sub>k−1</sub>)</code> and after <code>m<sub>2</sub> = (θ<sub>k+1</sub> − θ<sub>k</sub>)/(t<sub>k+1</sub> − t<sub>k</sub>)</code>:<br>• <strong>Opposite signs (direction reverses — peak or valley):</strong> set <strong><code>θ̇(t<sub>k</sub>) = 0</code></strong> (joint must momentarily stop to reverse).<br>• <strong>Same sign (continues in same direction):</strong> set <strong><code>θ̇(t<sub>k</sub>) = (m<sub>1</sub> + m<sub>2</sub>) / 2</code></strong> (AVERAGE of the two slopes — do NOT forget <strong><code>÷ 2</code></strong>!).",
-              "ar": "🔥 <strong>قاعدة النقاط البينية المضمونة في الامتحان:</strong><br>• لو الاتجاه <strong>اتعكس</strong> (طالع وبعدين نازل أو العكس) ← السرعة عند النقطة = <strong>صفر</strong>.<br>• لو مكمل في <strong>نفس الاتجاه</strong> ← السرعة = <strong>متوسط الميلين <code>(m₁ + m₂) / 2</code></strong> (إوعى تنسى القسمة على 2 زي الغلطة اللي في ملف حل كريدت 2024!)."
-            }
-          ]
-        },
-        {
-          "title": "6. Closed-Loop Robot Controller Feedback Block Diagram & 3-Step Big Picture (Final 2022 Q3-b & Al-Zatona p. 40)",
-          "titleAr": "6. دائرة التحكم المغلقة (Closed-Loop Controller) والصورة الكاملة للمنهج (الزيتونة ص 40 وفاينل 2022)",
-          "en": "Every joint of a servo-controlled robot uses a negative-feedback closed loop to compare desired position <code>θ<sub>d</sub></code> against actual measured position <code>θ</code>:",
-          "ar": "السؤال ده جه في <strong>فاينل 2022 (Q3-b)</strong>: ارسم مخطط الـ Feedback Loop لمتحكم الروبوت. احفظ ترتيب البلوكات الـ 5 الأساسية (Comparator → Controller → Amplifier → Actuator → Robot Joint + Feedback Sensor راجع بإشارة سالب):",
-          "diagram": {
-            "svg": "<svg viewBox=\"0 0 780 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Controller Closed-Loop Feedback Block Diagram\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <style>\n    .box{fill:var(--surface,#fff);stroke:#2563eb;stroke-width:2;rx:8}\n    .sbox{fill:var(--surface,#fff);stroke:#0d9488;stroke-width:2;rx:8}\n    .lbl{font:700 12px Inter,sans-serif;fill:currentColor}\n    .sub{font:500 10.5px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#arr)}\n  </style>\n  <!-- Input -->\n  <text x=\"14\" y=\"54\" class=\"lbl\">Desired θd</text>\n  <text x=\"14\" y=\"69\" class=\"sub\">(Reference)</text>\n  <line x1=\"88\" y1=\"62\" x2=\"124\" y2=\"62\" class=\"ln\"/>\n  <!-- Comparator -->\n  <circle cx=\"142\" cy=\"62\" r=\"16\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"67\" text-anchor=\"middle\" class=\"lbl\">Σ</text>\n  <text x=\"116\" y=\"52\" class=\"lbl\">+</text>\n  <text x=\"150\" y=\"92\" class=\"lbl\">−</text>\n  <!-- Error arrow -->\n  <line x1=\"158\" y1=\"62\" x2=\"218\" y2=\"62\" class=\"ln\"/>\n  <text x=\"188\" y=\"52\" text-anchor=\"middle\" class=\"sub\">Error e</text>\n  <!-- Controller -->\n  <rect x=\"220\" y=\"38\" width=\"115\" height=\"48\" class=\"box\"/>\n  <text x=\"277\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Controller</text>\n  <text x=\"277\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Processor / PID)</text>\n  <line x1=\"335\" y1=\"62\" x2=\"373\" y2=\"62\" class=\"ln\"/>\n  <!-- Amplifier -->\n  <rect x=\"375\" y=\"38\" width=\"98\" height=\"48\" class=\"box\"/>\n  <text x=\"424\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Amplifier</text>\n  <text x=\"424\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Power Drive)</text>\n  <line x1=\"473\" y1=\"62\" x2=\"510\" y2=\"62\" class=\"ln\"/>\n  <!-- Actuator -->\n  <rect x=\"512\" y=\"38\" width=\"96\" height=\"48\" class=\"box\"/>\n  <text x=\"560\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Actuator</text>\n  <text x=\"560\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Motor)</text>\n  <line x1=\"608\" y1=\"62\" x2=\"642\" y2=\"62\" class=\"ln\"/>\n  <!-- Plant -->\n  <rect x=\"644\" y=\"38\" width=\"112\" height=\"48\" class=\"box\"/>\n  <text x=\"700\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Robot Joint</text>\n  <text x=\"700\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Link + Load)</text>\n  <!-- Output & Feedback Branch -->\n  <line x1=\"756\" y1=\"62\" x2=\"775\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"712\" y=\"25\" class=\"lbl\">Actual Output θ</text>\n  <path d=\"M 766 62 L 766 164 L 495 164\" class=\"ln\"/>\n  <!-- Sensor -->\n  <rect x=\"330\" y=\"140\" width=\"162\" height=\"48\" class=\"sbox\"/>\n  <text x=\"411\" y=\"161\" text-anchor=\"middle\" class=\"lbl\">Feedback Sensor</text>\n  <text x=\"411\" y=\"176\" text-anchor=\"middle\" class=\"sub\">Encoder / Tachometer / Pot</text>\n  <!-- Return to comparator -->\n  <path d=\"M 330 164 L 142 164 L 142 80\" class=\"ln\"/>\n  <text x=\"235\" y=\"154\" text-anchor=\"middle\" class=\"sub\">Measured θ (Negative Feedback)</text>\n</svg>",
-            "caption": "Closed-Loop Feedback Controller Block Diagram (Final 2022 Q3-b): Error e = θ_d − θ_measured drives the controller, power amplifier, actuator, and robot joint, with an encoder/tachometer closing the negative feedback loop."
+            "en": "• At <code>43:50</code> Dr. Tarek announced: <strong>«بكده انتهى المنهج بتاعنا»</strong> (ACE 322 curriculum officially ends right after D-H — <strong>Chapter 5 Trajectory Planning is NOT included!</strong>).<br>• When asked at <code>43:58</code>: <em>“In the Final Exam, will D-H ask for the A matrices, or the drawing and table?”</em> — Dr. Tarek answered immediately: <strong>«الرسمة والجدول» (The Frame Drawing &amp; D-H Table!)</strong>.",
+            "ar": "• في الدقيقة <code>43:50</code> أعلن د. طارق: <strong>«بكده انتهى المنهج بتاعنا!»</strong> (المنهج ينتهي بعد D-H — <strong>شابتر 5 Trajectory Planning غير مقرر عليك!</strong>).<br>• وسأله طالب في <code>43:58</code>: «لو جه D-H هيطلب الماتريسيز ولا الرسمة والجدول؟» — أجاب الدكتور فوراً: <strong>«الرسمة والجدول!»</strong>"
           }
         }
       ],
@@ -2758,18 +2712,34 @@ window.STUDY_DATA = {
         {
           "lang": "AR",
           "featured": true,
-          "duration": "Playlist · Last 3 Vids",
-          "title": "🎯 بلاي ليست المادة الرسمية (آخر 3 فيديوهات: IK · D-H · Trajectory Planning)",
-          "url": "https://youtube.com/playlist?list=PLt22eZVb-Dhg0EPhxlIob6n9vPqIuGGn2&si=ZALiyUXY2ZKUMOtJ",
-          "note": "القائمة الموصى بها لامتحان الجزء الثاني — افتح آخر 3 فيديوهات فيها لشرح Inverse Kinematics و D-H Representation و Trajectory Planning."
+          "duration": "44:09",
+          "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة (44:09) — Steven Ayman",
+          "url": "https://youtu.be/5cHSlHXxW_8",
+          "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X وملء جدول (θ, d, a, α)."
         },
         {
           "lang": "AR",
           "featured": true,
-          "duration": "44:09",
-          "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg في Robotics خطوة بخطوة (44:09) — Steven Ayman",
-          "url": "https://www.youtube.com/watch?v=5cHSlHXxW_8",
-          "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X للمفاصل (Revolute & Prismatic)، ملء جدول المعاملات (θ, d, a, α)، واستنتاج مصفوفات التحويل."
+          "duration": "21:13",
+          "title": "⭐ Robotics: Lecture 05 (Examples on Forward Kinematics / D-H) (21:13) — Dr. Mahmoud Abdelrahim",
+          "url": "https://youtu.be/5TZVdtnRU8g",
+          "note": "أمثلة محلولة بالعربي على تطبيق D-H خطوة بخطوة."
+        },
+        {
+          "lang": "EN",
+          "featured": true,
+          "duration": "10:40",
+          "title": "⚡ Robotics DH Parameters (Standard vs Modified — ركز على Standard!) (10:40) — Kevin Wood",
+          "url": "https://youtu.be/zmaUbNrbjzY",
+          "note": "ملخص سريع جداً في 10 دقائق لقواعد D-H ومصفوفة التحويل (د. طارق يستخدم Standard D-H)."
+        },
+        {
+          "lang": "EN",
+          "featured": true,
+          "duration": "25:53",
+          "title": "📐 Representing Spatial Mechanisms: DH Parameters (25:53) — Van de Ven",
+          "url": "https://youtu.be/FTXUjy6x0_g",
+          "note": "شرح هندسي عميق لتعيين محاور D-H للآليات ثلاثية الأبعاد."
         },
         {
           "lang": "AR",
@@ -2796,99 +2766,9 @@ window.STUDY_DATA = {
           "title": "6-Axis Articulated Robot D-H Parameters Tutorial — Chris Annin",
           "url": "https://www.youtube.com/watch?v=FNuiNmoqaZM",
           "note": "Clear 3D walkthrough of multi-DOF articulated arm D-H frames."
-        },
-        {
-          "lang": "EN",
-          "title": "[Past-Exam Bonus] Trajectory Planning: Cubic Polynomials — ThatsEngineering",
-          "url": "https://www.youtube.com/watch?v=TXHM9xsRUkA",
-          "note": "Covers cubic polynomial rest-to-rest trajectories (Final 2022 Q4 & Final 2025 Q4)."
         }
       ],
       "quiz": [
-        {
-          "q": "Why is a Cubic Polynomial (degree 3) chosen for a joint motion with given initial/final positions and initial/final velocities?",
-          "qAr": "لماذا نختار معادلة تكعيبية (من الدرجة الثالثة) لحركة مفصل بمعلومية موقع وسرعة البداية والنهاية؟",
-          "options": [
-            "Because it has 2 coefficients",
-            "Because acceleration becomes infinite",
-            "Because it only works for prismatic joints",
-            "Because 4 boundary conditions uniquely determine the 4 coefficients (c0, c1, c2, c3)"
-          ],
-          "correct": 3,
-          "expEn": "Four boundary conditions (θ_i, θ̇_i, θ_f, θ̇_f) require 4 unknowns → a cubic polynomial θ(t) = c0 + c1·t + c2·t² + c3·t³.",
-          "expAr": "لأن عندنا 4 شروط حدية (موقعين وسرعتين)، فنحتاج معادلة فيها 4 ثوابت مجهولة وهي المعادلة التكعيبية.",
-          "level": "easy"
-        },
-        {
-          "q": "In a via-point trajectory, if the segment before a via-point has slope +10°/s and the segment after has slope +5°/s, what velocity should be assigned at that via-point?",
-          "qAr": "في مسار ذي نقاط بينية، إذا كان ميل الفترة قبل النقطة +10°/s وبعدها +5°/s، ما السرعة المناسبة عند هذه النقطة؟",
-          "options": [
-            "−2.5°/s",
-            "+7.5°/s (average of both slopes)",
-            "+15°/s",
-            "0°/s"
-          ],
-          "correct": 1,
-          "expEn": "Both adjacent slopes have the SAME sign (+), so we average them: (10 + 5)/2 = +7.5°/s to maintain smooth continuous motion.",
-          "expAr": "بما إن الميلين بنفس الإشارة (موجب)، نأخذ المتوسط (10+5)/2 = +7.5 درجة/ثانية للحفاظ على نعومة الحركة.",
-          "level": "medium"
-        },
-        {
-          "q": "In a via-point trajectory, if the slope changes from +5°/s to −2.5°/s at t = 2 s, what velocity should be assigned at t = 2 s?",
-          "qAr": "إذا تغير الميل من +5°/s إلى −2.5°/s عند t = 2 s، ما السرعة المقترحة عند تلك اللحظة؟",
-          "options": [
-            "0°/s",
-            "+2.5°/s",
-            "−5°/s",
-            "+1.25°/s"
-          ],
-          "correct": 0,
-          "expEn": "Because the slope changes sign (direction reversal / local peak), setting v = 0°/s lets the joint come smoothly to rest before reversing.",
-          "expAr": "لأن الميل غيّر إشارته (الذراع هيعكس اتجاهه)، بنخلي السرعة عند النقطة دي صفر عشان يقف بنعومة قبل ما يرجع.",
-          "level": "medium"
-        },
-        {
-          "q": "In a robot closed-loop controller block diagram, what does the summing junction (comparator Σ) compute?",
-          "qAr": "في مخطط دائرة التحكم المغلقة للروبوت، ماذا تحسب دائرة المقارنة (Comparator Σ)؟",
-          "options": [
-            "Sum of motor voltage and payload",
-            "Ratio of gear teeth",
-            "Error signal e = θ_desired − θ_measured",
-            "Acceleration from position"
-          ],
-          "correct": 2,
-          "expEn": "The comparator subtracts the negative-feedback sensor reading θ_measured from desired reference θ_d to generate the error signal e fed into the controller.",
-          "expAr": "تحسب إشارة الخطأ (Error) وهي الفرق بين الموضع المطلوب والموضع الفعلي المقاس من الحساس: e = θ_d − θ_measured.",
-          "level": "medium"
-        },
-        {
-          "q": "For a rest-to-rest cubic trajectory from 30° to 50° in 4 seconds, what is the MAXIMUM velocity θ̇_max and when does it occur?",
-          "qAr": "لحركة تكعيبية من السكون للسكون من 30° إلى 50° في 4 ثوانٍ، ما هي أقصى سرعة ومتى تحدث؟",
-          "options": [
-            "15°/s at t = 1 s",
-            "7.5°/s at t = 2 s",
-            "5.0°/s at t = 4 s",
-            "5.875°/s at t = 2 s"
-          ],
-          "correct": 1,
-          "expEn": "θ̇_max = 3(θ_f − θ_i)/(2 t_f) = 3(20)/(8) = 7.5°/s at midpoint t = t_f/2 = 2 s! (Remember: the handwritten 2025 solution mistakenly wrote 5.875.)",
-          "expAr": "أقصى سرعة تحدث في منتصف الزمن (t = 2 s) وتساوي 3(20)/(2×4) = 7.5 درجة/ثانية.",
-          "level": "hard"
-        },
-        {
-          "level": "hard",
-          "q": "A robot joint moves rest-to-rest from θ₀ = 0° to θ_f = 40° in t_f = 2 s using a cubic polynomial θ(t) = c₀ + c₁t + c₂t² + c₃t³. What are (c₂, c₃) and the maximum velocity θ̇_max?",
-          "qAr": "مفصل يتحرك من السكون من 0° إلى 40° خلال ثانيتين (t_f = 2s) بكثيرة حدود تكعيبية. ما قيم (c₂, c₃) وأقصى سرعة θ̇_max؟",
-          "options": [
-            "c₂ = 20, c₃ = −5; θ̇_max = 20°/s",
-            "c₂ = 60, c₃ = −20; θ̇_max = 40°/s",
-            "c₂ = 10, c₃ = −10; θ̇_max = 15°/s",
-            "c₂ = 30, c₃ = −10; θ̇_max = 30°/s (at t = 1 s)"
-          ],
-          "correct": 3,
-          "expEn": "c₂ = 3(40−0)/2² = 120/4 = 30; c₃ = −2(40−0)/2³ = −80/8 = −10. Velocity θ̇(t) = 60t − 30t² peaks at midpoint t = t_f/2 = 1 s ⇒ θ̇_max = 60(1) − 30(1) = 30°/s (= 1.5·Δθ/t_f)!",
-          "expAr": "c₂ = 3(40)/4 = 30، و c₃ = −2(40)/8 = −10، وأقصى سرعة عند منتصف الزمن (t=1s) = 1.5 × (40/2) = 30°/s."
-        },
         {
           "q": "In the D-H table for a 3-DOF SCARA (RRP) robot with z0, z1 pointing UP and z2 pointing DOWN along the vertical quill d5, what is α_2 (row 1→2)?",
           "qAr": "في جدول D-H لروبوت SCARA حيث z0 و z1 لأعلى و z2 لأسفل، ما قيمة زاوية الالتواء α_2؟",
@@ -2916,6 +2796,62 @@ window.STUDY_DATA = {
           "correct": 2,
           "expEn": "Dr. Tarek Lec 8 Video 2: Always check the arrow direction of z_{i−1}! Measuring from origin O₃ to O₄ along +z₃ moves +d₅ and back by −d₆ ⇒ d = d₅ − d₆.",
           "expAr": "نحسب d دائماً على طول اتجاه محور z السابق؛ ولأن المسافة إلى طرف الأداة تعود عكس الاتجاه نكتب d₅ − d₆."
+        },
+        {
+          "level": "trap",
+          "q": "In Dr. Tarek's Lecture 8 Video 1 sketch, why does a **clevis (forked) joint** have `d = 0` whereas **stacked overlapping links (SCARA)** have `d = 2d₂`?",
+          "qAr": "في رسمة د. طارق بالفيديو الأول (م8)، لماذا يكون `d = 0` في المفصل المشقوق (Clevis/Forked) بينما يكون `d = 2d₂` في اللينكات المتراكبة فوق بعضها (SCARA)؟",
+          "options": [
+            "Because in a clevis joint both link centerlines lie in the SAME plane (zero vertical offset), whereas stacked links sit on top of each other separating their centerlines by 2d₂!",
+            "Because a clevis joint is prismatic",
+            "Because stacked links have α = 90°",
+            "Both always have d = 0"
+          ],
+          "correct": 0,
+          "expEn": "Each link has half-thickness d₂: when Link 2 sits on top of Link 1, the vertical distance between their midplanes along Z is d₂ + d₂ = 2d₂!",
+          "expAr": "في الـ Clevis محورا اللينكين في نفس المستوى (d=0)، أما في اللينكات المتراكبة فوق بعضها فالمسافة الرأسية بين منتصف اللينك الأول والثاني = d₂ + d₂ = 2d₂!"
+        },
+        {
+          "level": "trap",
+          "q": "In Lecture 8 `Pr. 2.19` (4-DOF RRPR SCARA), why do `x₂` and `x₃` stay **parallel forever** (`θ = 0°` in row `2→3`), even though Joint 1 and Joint 2 rotate?",
+          "qAr": "في مسألة `Pr. 2.19` (م8)، لماذا يظل المحوران `x₂` و `x₃` **متوازيين دائماً** (`θ = 0°` في صف `2→3`) رغم دوران المفاصل؟",
+          "options": [
+            "Because a joint rotates everything BEFORE it",
+            "Because Joint 2 is a Prismatic (linear) sliding joint — it only translates along Z₂ without rotating Link 3 relative to Link 2!",
+            "Because α = 180° locks x₂ and x₃",
+            "Because X-axes can never rotate in D-H"
+          ],
+          "correct": 1,
+          "expEn": "Dr. Tarek's golden rule: 'A joint only moves what comes AFTER it.' Joint 2 slides linearly along Z₂, so x₃ never rotates relative to x₂ (θ = 0°)!",
+          "expAr": "المفصل 2 انزلاقي (Prismatic) يتحرك خطياً فقط على Z₂ ولا يُدير اللينك 3 بالنسبة للينك 2، فيظل x₂ ∥ x₃ دائماً!"
+        },
+        {
+          "level": "medium",
+          "q": "In Dr. Tarek's D-H completeness self-check, why are base-to-world offsets `(l₁, l₂, l₃)` NOT written inside the `0→H` D-H table?",
+          "qAr": "في فحص اكتمال جدول D-H، لماذا لا نكتب مسافات القاعدة `(l₁, l₂, l₃)` بالنسبة للمحور الكوني داخل جدول `0→H`؟",
+          "options": [
+            "Because they belong to the End-Effector",
+            "Because D-H tables never include lengths",
+            "Because the D-H table only transforms from Joint 0 to the Hand H — external base offsets belong to the separate `^U T_0` matrix!",
+            "Because l₁ + l₂ + l₃ = 0"
+          ],
+          "correct": 2,
+          "expEn": "The D-H table covers internal joints 0 → H (so every internal link length & DOF variable must appear); Universe-to-Base offsets live in ^U T_0!",
+          "expAr": "جدول D-H يحوّل من المفصل 0 إلى اليد H فقط (فيجب ظهور كل الأبعاد الداخلية)، أما إزاحات القاعدة عن الكون فتدخل في مصفوفة منفصلة ^U T_0."
+        },
+        {
+          "level": "easy",
+          "q": "What did Dr. Tarek explicitly confirm at `43:58` of Lecture 8 as the required answer format for a D-H Final Exam question?",
+          "qAr": "ما الذي أكّده د. طارق صراحةً عند الدقيقة `43:58` في المحاضرة 8 كمطلوب في سؤال D-H بالفاينال؟",
+          "options": [
+            "Multiply all A₁·A₂·A₃·A₄ matrices symbolically by hand",
+            "Write only the D-H table without drawing frames",
+            "Derive the inverse kinematics Jacobian",
+            "Draw the D-H coordinate frames cleanly on the robot AND fill out the D-H parameters table («الرسمة والجدول»)"
+          ],
+          "correct": 3,
+          "expEn": "Dr. Tarek answered immediately: «الرسمة والجدول» (Frame Assignment Drawing + D-H Table — and table without drawing gets ZERO!).",
+          "expAr": "أجاب د. طارق فوراً: «الرسمة والجدول» (والجدول بدون رسمة المحاور يأخذ صفراً!)."
         }
       ]
     }
@@ -3023,6 +2959,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
         {
           "lang": "AR",
           "title": "دليل المبتدئين لتركيب وتشغيل الراسبيري باي خطوة بخطوة — Electronics 4 All",
@@ -3219,6 +3163,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
+        {
+          "lang": "AR",
           "title": "التحكم في دبابيس الراسبيري باي GPIO من البداية للاحتراف — Arabic Developer",
           "url": "https://www.youtube.com/watch?v=QE7UJF9Ulk4",
           "note": "شرح عربي لـ GPIO.BCM و GPIO.BOARD وتشغيل الليدات والأزرار ببايثون."
@@ -3379,6 +3331,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
         {
           "lang": "AR",
           "title": "Raspberry Pi Robotics | Python GPIO #2 — شرح بالعربي (Prof Noureddine Bahi)",
@@ -3543,6 +3503,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
         {
           "lang": "AR",
           "title": "شرح حساس المسافة Ultrasonic HC-SR04 وحساب المسافة — Tech FURY",
@@ -3778,6 +3746,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
+        {
+          "lang": "AR",
           "title": "شرح بروتوكول SPI بالكامل (MOSI, MISO, SCLK, CS) — م. خالد مجدي",
           "url": "https://www.youtube.com/watch?v=tzfU06Mxqbg",
           "note": "أقوى شرح عربي مركز لبروتوكول SPI وخطوط التوصيل الـ 4 وتوقيت الإرسال."
@@ -3970,6 +3946,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
+        {
+          "lang": "AR",
           "title": "شرح PWM و Duty Cycle والتردد ببساطة — م. سمير عباس",
           "url": "https://www.youtube.com/watch?v=N3X2CS-CO6Y",
           "note": "شرح عربي واضح لعرض النبضة، Duty Cycle، وحساب الجهد المتوسط."
@@ -4137,6 +4121,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
         {
           "lang": "AR",
           "title": "شرح H-Bridge ودرايفر L298N للتحكم في موتور DC — Morsi Hamed",
@@ -4349,6 +4341,14 @@ window.STUDY_DATA = {
         }
       ],
       "videos": [
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
         {
           "lang": "AR",
           "title": "محرك السيرفو SG90: تركيبه الداخلي والتحكم بزواياه — Jawher Sebai",
@@ -4573,6 +4573,14 @@ window.STUDY_DATA = {
       "videos": [
         {
           "lang": "AR",
+          "featured": true,
+          "duration": "Playlist · 3 Sections",
+          "title": "⭐ شرح 3 سكاشن روبوتكس — Unimate Community · جامعة المنوفية",
+          "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM",
+          "note": "قائمة شرح عربي من Unimate Community (جامعة المنوفية) تغطي 3 سكاشن من منهج المعامل."
+        },
+        {
+          "lang": "AR",
           "title": "شرح المحرك الخطوي Stepper Motor وأنواعه واستخداماته — ميكروبيديا",
           "url": "https://www.youtube.com/watch?v=X_RPlX88BCg",
           "note": "شرح عربي مبسط لـ Unipolar vs. Bipolar وزاوية الخطوة ومبدأ التشغيل."
@@ -4699,6 +4707,21 @@ window.STUDY_DATA = {
       }
     },
     {
+      "id": "ch9-10-points-master",
+      "source": "ACE 322 Final Scope · Exact 10 Required Ch. 9 Points",
+      "examGroup": "Recent Exam · Ch. 9 Sensors (Dr. Tarek)",
+      "lecture": "Lec 5–6: Sensors (Ch. 9)",
+      "type": "Theory & Diagrams",
+      "level": "medium",
+      "marks": "Complete Ch. 9 Scope",
+      "freq": "100% On-Syllabus!",
+      "shortLabel": "All 10 Required Ch. 9 Points (Switches, Pot, LVDT 3 Core States, Encoders & 3-Wire Drawing)",
+      "question": "Summarize ALL 10 required concepts of <strong>Chapter 9 (Sensors)</strong> for the Final Exam (excluding skipped middle derivations):<br>1) Sensor definition &nbsp; 2) Proximity vs. Switches &nbsp; 3) Switch types &nbsp; 4) Potentiometer &amp; uses &nbsp; 5) LVDT &amp; output for all 3 core states &nbsp; 6) Absolute vs. Incremental Optical Encoders &amp; resolutions &nbsp; 7) Strain Gage uses, resistance factors (<code>R = ρL/A</code>), and <strong>3-Wire Leadwire Compensation Drawing</strong>.",
+      "questionAr": "ملخص الـ 10 نقط المطلوبة بالضبط في شابتر 9 للفاينال (الحساسات، الفرق بين Proximity و Switches، أنواع الـ Switches، الـ Potentiometer، الـ LVDT وحالات الـ Core الثلاثة، الـ Absolute و Incremental Encoders والـ Resolution، الـ Strain Gage وعوامل تغيرها، ورسمة الـ 3-Wire).",
+      "answer": "• <strong>1. Sensor:</strong> Transducer that measures a physical variable and outputs a corresponding electrical signal.<br>• <strong>2. Proximity vs. Switches:</strong> Proximity senses nearby objects <strong>without physical contact</strong> (inductive/capacitive/optical/magnetic → no mechanical wear); Switches require physical mechanical contact.<br>• <strong>3. Switch Types:</strong> Limit switches (end-of-travel), Microswitches, Reed switches (magnetic), Optical/Photoelectric switches (NO / NC / SPDT).<br>• <strong>4. Potentiometer:</strong> Analog variable resistor (voltage divider) used to measure <strong>linear or rotary joint position</strong>.<br>• <strong>5. LVDT &amp; 3 Core States:</strong> 1 AC primary + 2 series-opposing secondaries + movable iron core ⇒ <strong>Center (Null):</strong> <code>V<sub>out</sub> = 0</code> · <strong>Right (+x):</strong> <code>V<sub>out</sub> ∝ +x</code> (0° phase) · <strong>Left (−x):</strong> <code>V<sub>out</sub> ∝ |x|</code> with <strong>180° phase shift</strong> (demodulator detects direction).<br>• <strong>6–8. Encoders &amp; Resolution:</strong> Absolute (<code>N</code> tracks, remembers position, uses <strong>Gray Code</strong>): <code>360° / 2<sup>N</sup></code>. Incremental (<code>M</code> PPR, channels A &amp; B 90° apart for direction, loses position on power-off): <code>360° / M</code> (1X) or <code>360° / (4M)</code> (4X quadrature).<br>• <strong>9–10. Strain Gage &amp; Fixes:</strong> Bonded foil measuring strain/force/torque; <code>R = ρL/A</code> changes with length <code>L</code>, area <code>A</code>, resistivity <code>ρ</code>. Fix <strong>Temperature</strong> with an unloaded <strong>Dummy Gauge in an ADJACENT Wheatstone arm</strong> (see <code>dr-tarek-sensors-q1</code>); fix <strong>Long Leadwires</strong> with a <strong>3-Wire Connection</strong>:<div class=\"diagram-box\"><svg viewBox=\"0 0 650 220\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"3-Wire Strain Gage Leadwire Temperature Compensation Diagram\">\n  <style>\n    .w{stroke:#2563eb;stroke-width:2.2;fill:none}\n    .lw{stroke:#dc2626;stroke-width:2.2;stroke-dasharray:5 3;fill:none}\n    .b{stroke:#0d9488;stroke-width:2.2;fill:var(--surface,#fff)}\n    .r{stroke:#64748b;stroke-width:2;fill:var(--surface,#fff)}\n    .t{font:700 11.5px Inter,sans-serif;fill:currentColor}\n    .s{font:600 10px Inter,sans-serif;fill:#64748b}\n    .red{font:700 10.5px Inter,sans-serif;fill:#dc2626}\n  </style>\n  <text x=\"325\" y=\"18\" text-anchor=\"middle\" class=\"t\">3-Wire Strain Gage Hookup (Leadwire Temperature Compensation)</text>\n  <!-- Remote Active Gage on left -->\n  <rect x=\"26\" y=\"76\" width=\"110\" height=\"68\" rx=\"8\" class=\"b\"/>\n  <text x=\"81\" y=\"105\" text-anchor=\"middle\" class=\"t\" style=\"fill:#0d9488\">Active Gage R₁</text>\n  <text x=\"81\" y=\"122\" text-anchor=\"middle\" class=\"s\">(Remote Specimen)</text>\n  <!-- 3 Long Leadwires -->\n  <line x1=\"136\" y1=\"88\" x2=\"295\" y2=\"52\" class=\"lw\"/>\n  <text x=\"208\" y=\"59\" text-anchor=\"middle\" class=\"red\">Wire 1 (R_L1) → Arm 1</text>\n  <line x1=\"136\" y1=\"110\" x2=\"295\" y2=\"110\" class=\"w\"/>\n  <text x=\"214\" y=\"103\" text-anchor=\"middle\" class=\"s\">Wire 2 (Meter Lead — I ≈ 0)</text>\n  <line x1=\"136\" y1=\"132\" x2=\"295\" y2=\"168\" class=\"lw\"/>\n  <text x=\"208\" y=\"170\" text-anchor=\"middle\" class=\"red\">Wire 3 (R_L3) → Arm 2</text>\n  <!-- Bridge on right -->\n  <line x1=\"295\" y1=\"52\" x2=\"420\" y2=\"38\" class=\"w\"/>\n  <line x1=\"420\" y1=\"38\" x2=\"545\" y2=\"110\" class=\"w\"/>\n  <line x1=\"545\" y1=\"110\" x2=\"420\" y2=\"182\" class=\"w\"/>\n  <line x1=\"295\" y1=\"168\" x2=\"420\" y2=\"182\" class=\"w\"/>\n  <rect x=\"330\" y=\"158\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"363\" y=\"174\" text-anchor=\"middle\" class=\"t\">R₂</text>\n  <rect x=\"462\" y=\"56\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"495\" y=\"72\" text-anchor=\"middle\" class=\"t\">R₃</text>\n  <rect x=\"462\" y=\"138\" width=\"66\" height=\"24\" rx=\"5\" class=\"r\"/>\n  <text x=\"495\" y=\"154\" text-anchor=\"middle\" class=\"t\">R₄</text>\n  <!-- Vout -->\n  <line x1=\"295\" y1=\"110\" x2=\"395\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"445\" y1=\"110\" x2=\"545\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"420\" cy=\"110\" r=\"20\" fill=\"var(--surface,#fff)\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"420\" y=\"114\" text-anchor=\"middle\" class=\"t\" style=\"fill:#d97706\">V_out</text>\n  <text x=\"420\" y=\"30\" text-anchor=\"middle\" class=\"t\">+V_in</text>\n  <text x=\"420\" y=\"200\" text-anchor=\"middle\" class=\"t\">GND</text>\n  <text x=\"580\" y=\"106\" text-anchor=\"middle\" class=\"s\">R_L1 &amp; R_L3 in</text>\n  <text x=\"580\" y=\"120\" text-anchor=\"middle\" class=\"s\">adjacent arms</text>\n  <text x=\"580\" y=\"134\" text-anchor=\"middle\" class=\"red\">⇒ Cancel out!</text>\n</svg></div>",
+      "answerAr": "كل الـ 10 نقط المطلوبة بالترتيب في شابتر 9 (بدون القوانين والإثباتات اللي الدكتور عمل لها Skip) مع رسمة توصيل <strong>الـ 3 أسلاك (3-Wire)</strong> لإلغاء تأثير حرارة مقاومة الأسلاك الطويلة، بجانب رسمة الـ <strong>Dummy Gauge</strong> في السؤال الأول فوق."
+    },
+    {
       "id": "mid22-q1",
       "source": "Midterm 2022 · Q1",
       "examGroup": "Midterm 2022 (ACE 322)",
@@ -4791,20 +4814,6 @@ window.STUDY_DATA = {
         "ar": "الأرقام 0.9 و 0.3 في ورقة الامتحان مقربة، والمطلوب في الامتحان تطبيق قانون معكوس مصفوفات الروبوتات القياسي كما هو موضح أعلاه."
       },
       "level": "medium"
-    },
-    {
-      "id": "fin22-q4",
-      "source": "Final 2022 · Q4",
-      "examGroup": "Final 2022 (ACE 322)",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "marks": "14 Marks",
-      "shortLabel": "Via-Point Trajectory (0→8s) & 1st Segment Cubic Curves",
-      "question": "A rotary joint starts at rest at 10° and moves smoothly to rest at 45° after 8 s via three points: (t=2s → 20°), (t=4s → 15°), (t=6s → 35°).<br>4.a) Suggest suitable velocities at 2 s, 4 s, and 6 s and explain why.<br>4.b) Choose a suitable equation for the 1st segment (0 → 2 s), solve it, and draw position, velocity, and acceleration.",
-      "questionAr": "مفصل دوراني يبدأ من السكون عند 10° ويصل للسكون عند 45° بعد 8 ثوانٍ مروراً بـ 3 نقاط بينية (20°, 15°, 35°). اقترح السرعات عند اللحظات 2 و4 و6 ثوانٍ، ثم أوجد معادلات ومنحنيات الفترة الأولى (0 إلى 2 ثانية).",
-      "answer": "<strong>(4.a) Segment Slopes &amp; Via-Point Velocities:</strong><br>m₁(0→2) = (20−10)/2 = +5°/s · m₂(2→4) = (15−20)/2 = −2.5°/s · m₃(4→6) = (35−15)/2 = +10°/s · m₄(6→8) = (45−35)/2 = +5°/s.<br>• <strong>At t = 2 s:</strong> v = <strong>0°/s</strong> (slopes change sign +5 → −2.5, direction reversal/peak).<br>• <strong>At t = 4 s:</strong> v = <strong>0°/s</strong> (slopes change sign −2.5 → +10, direction reversal/valley).<br>• <strong>At t = 6 s:</strong> v = (10 + 5)/2 = <strong>+7.5°/s</strong> (same sign → average for smooth continuity).<br><br><strong>(4.b) 1st Segment (0 ≤ t ≤ 2 s) — Cubic Polynomial:</strong><br>θ(0)=10°, θ̇(0)=0, θ(2)=20°, θ̇(2)=0 ⇒ c₀=10, c₁=0, c₂=3(10)/4 = 7.5, c₃=−2(10)/8 = −2.5.<br>• <strong>Position:</strong> <code>θ(t) = 10 + 7.5t² − 2.5t³</code> (S-curve: 10° → 15° at 1s → 20° at 2s)<br>• <strong>Velocity:</strong> <code>θ̇(t) = 15t − 7.5t²</code> (parabola: 0 → peak <strong>7.5°/s</strong> at 1s → 0)<br>• <strong>Acceleration:</strong> <code>θ̈(t) = 15 − 15t</code> (straight line: +15 → 0 at 1s → −15°/s²)",
-      "answerAr": "عند t=2 و t=4 إشارة الميل اتعكست فخلّينا السرعة 0 عشان يقف بنعومة قبل ما يعكس اتجاهه؛ أما عند t=6 فالميلين موجبين فخدنا متوسطهم = 7.5°/s. ثم حلّينا معادلة تكعيبية للفترة الأولى من 10° لـ 20° في ثانيتين.",
-      "level": "hard"
     },
     {
       "id": "fin22-q5",
@@ -4911,24 +4920,6 @@ window.STUDY_DATA = {
       "level": "medium"
     },
     {
-      "id": "fin25-q4",
-      "source": "Final 2025 · Q4 (a, b, c)",
-      "examGroup": "Final 2025 (MEC 403 Shebin)",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "marks": "10 Marks (6+2+2)",
-      "shortLabel": "Cubic Trajectory (30° → 50° in 4s) & Curves [Errata Fixed!]",
-      "question": "Move a robot joint from 30° to 50° in 4 seconds, starting from rest and stopping at rest.<br>4-a) Choose a suitable equation &amp; calculate its coefficients (6m).<br>4-b) Write velocity &amp; acceleration equations (2m).<br>4-c) Draw curves for angle, velocity, and acceleration (2m).",
-      "questionAr": "تحريك مفصل من 30° إلى 50° خلال 4 ثوانٍ (من السكون للسكون): أوجد معادلة الزاوية وثوابتها، ومعادلات السرعة والتسارع، وارسم المنحنيات.",
-      "answer": "<strong>(4-a) Cubic Polynomial:</strong> θ(0)=30°, θ̇(0)=0, θ(4)=50°, θ̇(4)=0 ⇒ c₀=30, c₁=0, c₂=3(20)/16=<strong>3.75</strong>, c₃=−2(20)/64=<strong>−0.625</strong>.<br><code>θ(t) = 30 + 3.75t² − 0.625t³</code> (deg).<br><strong>(4-b) Velocity &amp; Acceleration:</strong><br><code>θ̇(t) = 7.5t − 1.875t²</code> (deg/s) &nbsp;|&nbsp; <code>θ̈(t) = 7.5 − 3.75t</code> (deg/s²).<br><strong>(4-c) Verified Curves (t = 0, 1, 2, 3, 4 s):</strong><div class=\"diagram-box\"><svg viewBox=\"0 0 760 195\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cubic Polynomial Position, Velocity and Acceleration Curves\">\n  <style>\n    .ax{stroke:#64748b;stroke-width:1.6}\n    .g{stroke:#cbd5e1;stroke-width:1;stroke-dasharray:3 3}\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 10px Inter,sans-serif;fill:#64748b}\n  </style>\n  <!-- Position -->\n  <g transform=\"translate(24,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Position θ(t) — S-Curve</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"115\" y1=\"15\" x2=\"115\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 125 C 85 125, 135 28, 195 28\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"125\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"110\" cy=\"76.5\" r=\"3.5\" fill=\"#2563eb\"/>\n    <circle cx=\"195\" cy=\"28\" r=\"3.5\" fill=\"#2563eb\"/>\n    <text x=\"18\" y=\"128\" text-anchor=\"end\" class=\"s\">30°</text>\n    <text x=\"18\" y=\"32\" text-anchor=\"end\" class=\"s\">50°</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s (40°)</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Velocity -->\n  <g transform=\"translate(274,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Velocity θ̇(t) — Parabola</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"145\" x2=\"205\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"145\" class=\"g\"/>\n    <path d=\"M 25 145 Q 110 -80 195 145\" fill=\"#0d9488\" fill-opacity=\".14\" stroke=\"#0d9488\" stroke-width=\"3\"/>\n    <circle cx=\"110\" cy=\"32.5\" r=\"4\" fill=\"#0d9488\"/>\n    <text x=\"110\" y=\"22\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488;font-weight:700\">Peak = 7.5°/s</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n  <!-- Acceleration -->\n  <g transform=\"translate(524,20)\">\n    <text x=\"105\" y=\"0\" text-anchor=\"middle\" class=\"t\">Acceleration θ̈(t) — Linear</text>\n    <line x1=\"25\" y1=\"15\" x2=\"25\" y2=\"145\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"80\" x2=\"205\" y2=\"80\" class=\"ax\"/>\n    <line x1=\"25\" y1=\"25\" x2=\"195\" y2=\"135\" stroke=\"#d97706\" stroke-width=\"3\"/>\n    <circle cx=\"25\" cy=\"25\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"110\" cy=\"80\" r=\"3.5\" fill=\"#d97706\"/>\n    <circle cx=\"195\" cy=\"135\" r=\"3.5\" fill=\"#d97706\"/>\n    <text x=\"20\" y=\"29\" text-anchor=\"end\" class=\"s\">+7.5</text>\n    <text x=\"20\" y=\"84\" text-anchor=\"end\" class=\"s\">0</text>\n    <text x=\"20\" y=\"139\" text-anchor=\"end\" class=\"s\">−7.5</text>\n    <text x=\"25\" y=\"160\" text-anchor=\"middle\" class=\"s\">0s</text>\n    <text x=\"110\" y=\"160\" text-anchor=\"middle\" class=\"s\">2s</text>\n    <text x=\"195\" y=\"160\" text-anchor=\"middle\" class=\"s\">4s</text>\n  </g>\n</svg></div>",
-      "answerAr": "قيمة الزاوية عند <code>t = 0,1,2,3,4</code> هي <code>30, 33.125, 40, 46.875, 50</code> (منحنى S ناعم)، والسرعة <code>0, 5.625, 7.5, 5.625, 0</code>، والتسارع خط مستقيم من <code>+7.5</code> إلى <code>−7.5</code>.",
-      "note": {
-        "en": "The uploaded handwritten PDF (`حل امتحان كريدت شبين 2025.pdf` p. 6) had TWO errors on Q4-c: (1) drew wiggles in θ(t) instead of a smooth S-curve, and (2) labeled peak velocity as 5.875 instead of the true peak 7.5°/s!",
-        "ar": "تصحيح مهم للحل اليدوي في ملف 2025: الطالب غلط في الرسمة وكتب قمة السرعة 5.875 ورسم الزاوية متعرجة! القيمة الصحيحة لأقصى سرعة هي 7.5°/s ومنحنى الزاوية ناعم بدون تعرجات."
-      },
-      "level": "trap"
-    },
-    {
       "id": "fin25-q5",
       "source": "Final 2025 · Q5 (a, b, c)",
       "examGroup": "Final 2025 (MEC 403 Shebin)",
@@ -5007,11 +4998,11 @@ window.STUDY_DATA = {
       "examGroup": "Sensors & Labs Bank",
       "lecture": "Lec 5–6: Sensors (Ch. 9)",
       "type": "Problem / Calculation",
-      "shortLabel": "Strain Gage ΔR + Wheatstone Bridge Temperature & 3-Wire Compensation",
-      "question": "(a) A strain gage (R = 120 Ω, F = 2.0) experiences 100 με axial strain and 1% transverse sensitivity with 200 με transverse strain. Calculate ΔR for pure axial strain and the indicated strain with transverse error.<br>(b) Explain how 3-wire quarter bridge and half-bridge dummy gage cancel leadwire and temperature errors.",
-      "questionAr": "(أ) احسب ΔR لمقياس إنفعال (R=120Ω, F=2) عند 100 με، واحسب الخطأ العرضي. (ب) كيف يعالج توصيل الـ 3 أسلاك والـ Dummy Gage أخطاء الأسلاك والحرارة؟",
-      "answer": "<strong>(a)</strong> Pure axial: <code>ΔR = R·F·ε = 120 × 2.0 × 10⁻⁴ = <strong>0.024 Ω</strong></code>. With 1% transverse sensitivity: indicated strain = <code>100 + 0.01(200) = <strong>102 με</strong></code>.<br><strong>(b)</strong> <em>3-wire:</em> puts identical lead resistances R' in adjacent legs R₁ and R₄ so thermal changes cancel (3rd wire goes to high-Z voltmeter). <em>Dummy gage:</em> mounts an identical unloaded gage on the same material at the same temperature in adjacent leg R₄ so thermal ΔR cancels completely.",
-      "answerAr": "التغير <code>ΔR = 0.024 Ω</code>، ومع الحساسية العرضية 1% تزيد القراءة بـ 2 ميكروسترين لتصبح <code>102 με</code>. وفي قنطرة ويتستون وضع سلك مماثل أو Dummy Gage غير محمل في الفرع المجاور R₄ يلغي أخطاء الحرارة تماماً.",
+      "shortLabel": "Strain Gage Uses, R = ρL/A Factors & Temperature / 3-Wire Compensation",
+      "question": "(a) What is an electrical resistance <strong>Strain Gage</strong>, what is it used for in robots, and what 3 physical factors change its resistance (<code>R = ρL/A</code>)?<br>(b) What factors cause <strong>false strain readings</strong>, and how do a <strong>Dummy Gage (Adjacent Arm)</strong> and a <strong>3-Wire Connection</strong> overcome them?",
+      "questionAr": "(أ) ما هي الـ Strain Gage وفيمَ تُستخدم في الروبوتات؟ وما العوامل الـ 3 التي تغير في مقاومتها (R = ρL/A)؟<br>(ب) ما أسباب القراءات الخاطئة وكيف نعالجها بالـ Dummy Gauge وتوصيلة 3-Wire؟",
+      "answer": "<strong>(a) Definition, Uses &amp; Factors (<code>R = ρL/A</code>):</strong><br>• A <strong>Strain Gage</strong> is a thin metallic foil/wire bonded to a mechanical member whose electrical resistance changes when the member stretches or compresses — used to measure <strong>strain, force, torque, and gripper load</strong>.<br>• From <code><strong>R = ρ · L / A</strong></code>: stretching in tension increases length <code>L</code>, shrinks cross-sectional area <code>A</code>, and slightly alters resistivity <code>ρ</code> (piezoresistive effect), increasing <code>R</code>.<br><br><strong>(b) False Reading Causes &amp; Fixes:</strong><br>1) <strong>Temperature Change:</strong> alters resistance directly (<code>ΔR<sub>T</sub></code>) and causes differential thermal expansion (apparent strain). <strong>Fix:</strong> mount an identical unloaded <strong>Dummy Gage (R₂)</strong> on the <strong>same material at the same temperature</strong> and wire it in an <strong>ADJACENT arm</strong> of the Wheatstone Bridge so <code>ΔR₁ − ΔR₂</code> cancels <code>ΔR<sub>T</sub></code>!<br>2) <strong>Long Leadwires:</strong> temperature changes along 2 long connecting wires add false resistance. <strong>Fix:</strong> use a <strong>3-Wire Connection</strong> placing equal leadwires in adjacent arms (<code>R₁</code> and <code>R₂</code>) so their thermal drifts cancel out, while the 3rd wire connects to the high-impedance meter (<code>I ≈ 0</code>).",
+      "answerAr": "<strong>(أ)</strong> الـ Strain Gage شريحة معدنية تُلصق على الجسم وتتغير مقاومتها مع الشد/الضغط لقياس القوة والعزم وحمل المقبض، وتتأثر بـ <strong><code>R = ρL/A</code></strong> (الطول L، المساحة A، المقاومة النوعية ρ).<br><strong>(ب)</strong> أسباب القراءات الكاذبة: (1) <strong>الحرارة</strong> ← علاجها <strong>Dummy Gauge</strong> غير محمّل من نفس المادة وفي نفس الحرارة في <strong>الذراع المجاور</strong> بالقنطرة؛ (2) <strong>مقاومة الأسلاك الطويلة</strong> ← علاجها توصيلة <strong>3-Wire</strong> تضع سلكاً في ذراع <code>R₁</code> وآخر مماثلاً في ذراع <code>R₂</code> ليلغي كل منهما الآخر.",
       "level": "hard"
     },
     {
@@ -5647,21 +5638,6 @@ window.STUDY_DATA = {
       "level": "trap"
     },
     {
-      "id": "sens-q7-rosette-scope",
-      "isComprehensiveBank": true,
-      "source": "📡 Sensors Bank · Lec 6 Live Quiz & Scope",
-      "examGroup": "📡 Sensors Comprehensive Bank (Ch. 9)",
-      "lecture": "Lec 5–6: Sensors (Ch. 9)",
-      "type": "Theory / Short Answer",
-      "marks": "High-Yield",
-      "shortLabel": "Multi-Axis Rosette Active Directions & Ch. 9 Exam Scope Rule",
-      "question": "A) Why do engineers use a <strong>Strain Gage Rosette</strong>, and how do you visually identify the active direction of each gage on a 3-gage rosette diagram (tested live in Lecture 6)?<br>B) What did the doctor explicitly clarify in Lecture 6 regarding Ch. 9 Part 2 mathematical derivations and where the Sensors module ends?",
-      "questionAr": "(أ) لماذا نستخدم Strain Gage Rosette، وكيف تحدد الاتجاه الفعال لكل مقياس فيها بصرياً؟ (ب) ماذا حدد الدكتور صراحةً بشأن معادلات واستنتاجات الفصل 9 الجزء الثاني ونهاية جزء الحساسات؟",
-      "answer": "<strong>(A)</strong> A single gage only senses strain along 1 axis; a <strong>Rosette</strong> bundles 2–3 grids at fixed angles (e.g. 0°/45°/90°) on one backing to measure multi-axis strain. Visually, each gage's <strong>active direction is parallel to its own zigzag grid lines</strong> (vertical grid → Y-axis; tilted grids → along their respective diagonals).<br><strong>(B)</strong> Doctor stated directly: complex derivations/equations (Eqs. 9.3–9.36: Gage Factor derivation, dynamic unbalanced bridge, Hooke/rosette stress equations) are <strong>read-only / NOT for derivation («للعلم مش أكتر»)</strong> — master concepts + <code>R = ρL/A</code> + <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></code>. And <strong>Sensors officially END at Strain Gages</strong>!",
-      "answerAr": "<strong>(أ)</strong> الـ Rosette تجمع 2–3 مقاييس بزاويا مختلفة لقياس الانفعال في عدة اتجاهات، وبصرياً يكون الاتجاه الفعال لكل مقياس <strong>موازياً لخطوط الـ Zigzag الخاصة به</strong>.<br><strong>(ب)</strong> الاستنتاجات والمعادلات المعقدة في الفصل 9 الجزء الثاني <strong>للعلم فقط وليست للاستنتاج</strong>، وجزء الـ Sensors ينتهي عند الـ Strain Gages!",
-      "level": "medium"
-    },
-    {
       "id": "rec-lec7-rules",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 7–8 Recordings · D-H Exam Policy",
@@ -5861,25 +5837,6 @@ window.STUDY_DATA = {
       "level": "trap"
     },
     {
-      "id": "fin26-jan-q3",
-      "source": "Final 1/1/2026 (MEC 403/ECE 409) · Q3",
-      "examGroup": "Final 1/1/2026 (MEC 403)",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "hard",
-      "marks": "10 Marks (6+2+2)",
-      "freq": "Non-Zero ω_f Pattern!",
-      "shortLabel": "Cubic Trajectory 30° → 70° in 4s with Non-Zero ω_f = 4°/s",
-      "question": "It is desired to move a joint of a robot from an initial angle of <strong>30°</strong> to a final angle of <strong>70°</strong> in <strong>4 seconds</strong>. The joint starts from rest (<code>ω<sub>i</sub> = 0</code>) and ends with a final velocity of <strong>4 deg/sec</strong>.<br>3-a) Choose a suitable equation for the angle, and calculate its coefficients (6m).<br>3-b) Write the equations for velocity and acceleration (2m).<br>3-c) Draw the curves for angle, velocity, and acceleration (2m).",
-      "questionAr": "تحريك مفصل روبوت من 30° إلى 70° خلال 4 ثوانٍ، يبدأ من السكون وينتهي بسرعة نهائية 4°/ث: أوجد معادلة الزاوية وثوابتها، ومعادلات السرعة والتسارع، وارسم المنحنيات.",
-      "answer": "<strong>(3-a) 4 Boundary Conditions ⇒ Cubic (3rd-Order) Polynomial:</strong><br><code>θ(t) = c₀ + c₁t + c₂t² + c₃t³</code> &nbsp;|&nbsp; <code>θ̇(t) = c₁ + 2c₂t + 3c₃t²</code><br>• At <code>t = 0</code>: <code>θ(0) = 30 ⇒ <strong>c₀ = 30</strong></code>; <code>θ̇(0) = 0 ⇒ <strong>c₁ = 0</strong></code>.<br>• At <code>t = 4 s</code>: <code>16c₂ + 64c₃ = 70 − 30 = 40</code> &nbsp;(1) and <code>8c₂ + 48c₃ = 4</code> &nbsp;(2).<br>• Solving (or via shortcut <code>c₂ = 3(40)/16 − 4/4</code>, <code>c₃ = −2(40)/64 + 4/16</code>):<br>&nbsp;&nbsp;<code><strong>c₂ = 7.5 − 1 = 6.5</strong></code> &nbsp;and&nbsp; <code><strong>c₃ = −1.25 + 0.25 = −1</strong></code>.<br>• Angle Equation: <code><strong>θ(t) = 30 + 6.5t² − t³</strong></code> (deg). <em>Check:</em> <code>θ(4) = 30 + 104 − 64 = 70° ✓</code>.<br><strong>(3-b) Velocity &amp; Acceleration Equations:</strong><br>• <code><strong>θ̇(t) = 13t − 3t²</strong></code> (deg/s) — <em>Check:</em> <code>θ̇(4) = 52 − 48 = 4°/s ✓</code>.<br>• <code><strong>θ̈(t) = 13 − 6t</strong></code> (deg/s²) — crosses zero at <code>t = 13/6 ≈ 2.17 s</code> (peak speed <code>θ̇<sub>max</sub> = 14.08°/s</code>).<br><strong>(3-c) Verified Table for Sketching Curves:</strong><br>• <code>t = 0 s</code>: θ = 30°, ω = 0°/s, α = +13°/s²<br>• <code>t = 1 s</code>: θ = 35.5°, ω = 10°/s, α = +7°/s²<br>• <code>t = 2 s</code>: θ = 48°, ω = 14°/s, α = +1°/s² (peak 14.08°/s at 2.17s)<br>• <code>t = 3 s</code>: θ = 61.5°, ω = 12°/s, α = −5°/s²<br>• <code>t = 4 s</code>: θ = 70°, <strong>ω = 4°/s</strong> (ends above axis!), α = −11°/s².",
-      "answerAr": "بما إن عندنا 4 شروط نختار معادلة تكعيبية:<br><code>c₀ = 30</code>، <code>c₁ = 0</code>، <code>c₂ = 3(40)/16 − 4/4 = 6.5</code>، <code>c₃ = −2(40)/64 + 4/16 = −1</code>.<br>• الزاوية: <code>θ(t) = 30 + 6.5t² − t³</code><br>• السرعة: <code>θ̇(t) = 13t − 3t²</code> (تنتهي عند 4°/ث مش صفر!)<br>• التسارع: <code>θ̈(t) = 13 − 6t</code> (خط مستقيم من +13 لـ −11، وأقصى سرعة 14.08°/ث عند <code>t = 2.17 s</code>).",
-      "note": {
-        "en": "Do NOT use the rest-to-rest shortcut c₂ = 3Δθ/t_f² blindly when ω_f ≠ 0! Always subtract ω_f/t_f from c₂ and add ω_f/t_f² to c₃ (or solve the 2×2 linear system directly).",
-        "ar": "إوعى تستخدم قانون السكون للسكون لما تكون السرعة النهائية لا تساوي صفر! دايماً اطرح ω_f/t_f من c₂ واجمع ω_f/t_f² على c₃، وتأكد بالتعويض عند t = 4."
-      }
-    },
-    {
       "id": "fin26-jan-q4a",
       "source": "Final 1/1/2026 (MEC 403/ECE 409) · Q4-a",
       "examGroup": "Final 1/1/2026 (MEC 403)",
@@ -5893,52 +5850,6 @@ window.STUDY_DATA = {
       "questionAr": "أوجد متغيرات المفصل (r, β, γ) لروبوت كروي لتحريك يده إلى النقطة (1, −2, 3).",
       "answer": "<strong>Step 1 — Equate Position Column:</strong><br><code>r Sβ Cγ = 1</code> &nbsp;(1) &nbsp;|&nbsp; <code>r Sβ Sγ = −2</code> &nbsp;(2) &nbsp;|&nbsp; <code>r Cβ = 3</code> &nbsp;(3).<br><strong>Step 2 — Radius r (Always Positive):</strong><br><code>r = √(1² + (−2)² + 3²) = √14 ≈ <strong>3.742</strong></code>.<br><strong>Step 3 — Two Solutions for γ (180° apart):</strong><br>Dividing (2)/(1): <code>tan γ = −2 / 1 = −2</code> ⇒ <code><strong>γ₁ = −63.43°</strong></code> (or <code>296.57°</code>, Q4) &nbsp;OR&nbsp; <code><strong>γ₂ = 116.57°</strong></code> (Q2).<br><strong>Step 4 — Corresponding β for Each Branch (since rCβ = +3 &gt; 0, β is in Q1 or Q4):</strong><br>• <strong>Branch 1 (γ₁ = −63.43°):</strong> <code>Cγ₁ = +1/√5 = +0.4472</code> ⇒ <code>rSβ = 1/0.4472 = +√5 ≈ +2.236</code>. With <code>rCβ = +3</code>: <code>tan β = √5/3</code> ⇒ <code><strong>β₁ = +36.70°</strong></code>.<br>• <strong>Branch 2 (γ₂ = 116.57°):</strong> <code>Cγ₂ = −0.4472</code> ⇒ <code>rSβ = −√5 ≈ −2.236</code>. With <code>rCβ = +3</code> ⇒ <code><strong>β₂ = −36.70°</strong></code>.<br><strong>Final Two Valid Position Solutions:</strong><br>1) <code>(r, β, γ) = (3.742, +36.70°, −63.43°)</code> &nbsp;|&nbsp; 2) <code>(r, β, γ) = (3.742, −36.70°, 116.57°)</code>.<br><em>Verification:</em> <code>3.742·sin(36.70°)·cos(−63.43°) = 1.00</code>, <code>y = −2.00</code>, <code>z = 3.00 ✓</code>.",
       "answerAr": "• <code>r = √(1 + 4 + 9) = √14 ≈ 3.742</code>.<br>• <code>tan γ = −2/1 = −2</code> ← بتدينا زاويتين: <code>γ₁ = −63.43°</code> (ربع رابع) أو <code>γ₂ = 116.57°</code> (ربع تاني).<br>• بما إن <code>rCβ = +3</code> موجب، إذن <code>β</code> في الربع الأول أو الرابع:<br>1) مع <code>γ₁ = −63.43°</code>: <code>rSβ = +2.236</code> ← <strong><code>β₁ = +36.70°</code></strong>.<br>2) مع <code>γ₂ = 116.57°</code>: <code>rSβ = −2.236</code> ← <strong><code>β₂ = −36.70°</code></strong>.<br>كلا الحلين صحيحين للوصول للنقطة (1, −2, 3) وواحد فقط بيحقق التوجيه المطلوب."
-    },
-    {
-      "id": "fin26-jan-q4b",
-      "source": "Final 1/1/2026 Q4-b & Final 2/6/2025 Q5-b",
-      "examGroup": "Final 1/1/2026 (MEC 403)",
-      "examGroups": [
-        "Final 1/1/2026 (MEC 403)",
-        "Final 2/6/2025 (MEC 403)"
-      ],
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "trap",
-      "marks": "4–6 Marks",
-      "freq": "Repeated 2025 & 2026!",
-      "shortLabel": "2-DOF Straight-Line Trajectory Motor Max Velocity Table Check (Niku Fig. 5.6)",
-      "question": "For a 2-DOF robot moving its hand on a straight line from point A to point B, the joint angles at each second are:<br><code>t=0: (α=20°, β=30°)</code> · <code>t=1: (14°, 55°)</code> · <code>t=2: (16°, 69°)</code> · <code>t=3: (21°, 77°)</code> · <code>t=4: (29°, 81°)</code> · <code>t=5: (40°, 80°)</code>.<br>1) Could the maximum velocity of the motor driving the 1st joint (α) be <strong>10°/sec</strong>? Explain your reason.<br>2) Suggest a suitable maximum velocity for the motor driving the 2nd joint (β) and explain your reason.",
-      "questionAr": "روبوت 2-DOF بيتحرك في خط مستقيم من A إلى B حسب جدول الزوايا (α, β) لكل ثانية من t=0 إلى t=5:<br>1) هل يمكن أن تكون السرعة القصوى لموتور المفصل الأول (α) تساوي 10°/ث؟ ولماذا؟<br>2) اقترح سرعة قصوى مناسبة لموتور المفصل الثاني (β) مع الشرح.",
-      "answer": "<strong>Compute Required Speed |Δθ / Δt| in Every 1-Second Interval (Niku §5.4 Fig. 5.6):</strong><br><strong>1) Joint 1 (α):</strong><br>• <code>0→1 s</code>: <code>|14 − 20|/1 = 6°/s</code><br>• <code>1→2 s</code>: <code>|16 − 14|/1 = 2°/s</code><br>• <code>2→3 s</code>: <code>|21 − 16|/1 = 5°/s</code><br>• <code>3→4 s</code>: <code>|29 − 21|/1 = 8°/s</code><br>• <code>4→5 s</code>: <code>|40 − 29|/1 = <strong>11°/s</strong></code><br>⇒ <strong>NO!</strong> A motor with max velocity <code>10°/s</code> is <strong>NOT sufficient</strong> because during the last second (<code>t = 4 → 5 s</code>) joint 1 must move at <strong>11°/s &gt; 10°/s</strong> (it needs at least <code>11°/s</code>, e.g. <code>12–15°/s</code> with margin).<br><br><strong>2) Joint 2 (β):</strong><br>• <code>0→1 s</code>: <code>|55 − 30|/1 = <strong>25°/s</strong></code> (Peak!)<br>• <code>1→2 s</code>: <code>|69 − 55|/1 = 14°/s</code><br>• <code>2→3 s</code>: <code>|77 − 69|/1 = 8°/s</code><br>• <code>3→4 s</code>: <code>|81 − 77|/1 = 4°/s</code><br>• <code>4→5 s</code>: <code>|80 − 81|/1 = 1°/s</code><br>⇒ Suitable maximum velocity for Motor 2: <strong>at least 25°/s</strong> (e.g., <strong>25°/s minimum</strong>, or <strong>30°/s</strong> for a safe design margin), because the highest required speed is <code>25°/s</code> during the first second (<code>t = 0 → 1 s</code>).",
-      "answerAr": "<strong>نحسب السرعة المطلوبة في كل ثانية (|الفرق ÷ 1 ثانية|):</strong><br>1) <strong>المفصل الأول (α):</strong> السرعات في الـ 5 ثواني هي <code>6, 2, 5, 8, <strong>11°/ث</strong></code>. إذن <strong>لا يصلح</strong> موتور سرعته القصوى <code>10°/ث</code> لأن في الثانية الأخيرة (من 4 لـ 5) محتاج <strong>11°/ث</strong> وهي أكبر من قدرة الموتور!<br>2) <strong>المفصل الثاني (β):</strong> السرعات في الـ 5 ثواني هي <code><strong>25</strong>, 14, 8, 4, 1°/ث</code>. أعلى سرعة مطلوبة هي <strong>25°/ث</strong> في أول ثانية، لذلك نقترح موتور سرعته القصوى <strong>لا تقل عن 25°/ث</strong> (يفضل 25°/ث أو 30°/ث كهامش أمان).",
-      "note": {
-        "en": "Huge Exam Trap seen on student exam paper (2/6/2025): DO NOT try fitting a 6th-order polynomial c₀ + c₁t + ... + c₆t⁶! This question comes straight from Niku Ch. 5 §5.4 (Fig. 5.6) testing whether you know how to check motor speed limits from discrete Cartesian straight-line steps.",
-        "ar": "فخ كبير وقع فيه طلاب في امتحان 2/6/2025: إوعى تحاول تكتب معادلة من الدرجة السادسة! ده سؤال مباشر من شابتر 5 (Fig. 5.6) وحله بسيط جداً بحساب فرق الزاوية في كل ثانية ومقارنة أكبر سرعة بحد الموتور."
-      }
-    },
-    {
-      "id": "fin26-jan-q5c",
-      "source": "Final 1/1/2026 Q5-c & Final 4/6/2024 Q5-c",
-      "examGroup": "Final 1/1/2026 (MEC 403)",
-      "examGroups": [
-        "Final 1/1/2026 (MEC 403)",
-        "Final 4/6/2024 (MEC 403)"
-      ],
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "medium",
-      "marks": "5 Marks",
-      "freq": "Every Single Year!",
-      "shortLabel": "Via-Points Velocities at 2s, 4s, 6s (2026 & 2024 Exams + ÷2 Alert)",
-      "question": "<strong>Part A (Final 1/1/2026 Q5-c):</strong> A rotary joint starts at rest at 10° and moves smoothly to rest at 50° after 8s via: <code>(0s: 10°), (2s: 25°), (4s: 15°), (6s: 30°), (8s: 50°)</code>. Suggest suitable velocities at 2s, 4s, and 6s.<br><strong>Part B (Final 4/6/2024 Q5-c):</strong> Starts at rest at 20°, ends at rest at 15° after 8s via: <code>(2s: 10°), (4s: 25°), (6s: 35°)</code>. Suggest velocities at 2s, 4s, and 6s.",
-      "questionAr": "أوجد السرعات المناسبة عند اللحظات 2 و 4 و 6 ثوانٍ مع الشرح في مسألتي النقاط البينية من فاينل 1/1/2026 وفاينل 4/6/2024.",
-      "answer": "<strong>Part A — Final 1/1/2026 Q5-c (10° → 25° → 15° → 30° → 50°):</strong><br>Slopes: <code>m₁ = (25−10)/2 = +7.5</code> · <code>m₂ = (15−25)/2 = −5</code> · <code>m₃ = (30−15)/2 = +7.5</code> · <code>m₄ = (50−30)/2 = +10°/s</code>.<br>• At <code>t = 2 s</code>: slope changes <code>+ → −</code> (reverses direction) ⇒ <code><strong>ω(2) = 0°/s</strong></code>.<br>• At <code>t = 4 s</code>: slope changes <code>− → +</code> (reverses direction) ⇒ <code><strong>ω(4) = 0°/s</strong></code>.<br>• At <code>t = 6 s</code>: continues positive (<code>+7.5</code> then <code>+10</code>) ⇒ average: <code><strong>ω(6) = (7.5 + 10)/2 = 8.75°/s</strong></code>.<br><br><strong>Part B — Final 4/6/2024 Q5-c (20° → 10° → 25° → 35° → 15°):</strong><br>Slopes: <code>m₁ = (10−20)/2 = −5</code> · <code>m₂ = (25−10)/2 = +7.5</code> · <code>m₃ = (35−25)/2 = +5</code> · <code>m₄ = (15−35)/2 = −10°/s</code>.<br>• At <code>t = 2 s</code>: <code>− → +</code> (reverses) ⇒ <code><strong>ω(2) = 0°/s</strong></code>.<br>• At <code>t = 4 s</code>: continues positive (<code>+7.5</code> then <code>+5</code>) ⇒ <code><strong>ω(4) = (7.5 + 5)/2 = 6.25°/s</strong></code>.<br>• At <code>t = 6 s</code>: <code>+ → −</code> (reverses) ⇒ <code><strong>ω(6) = 0°/s</strong></code>.",
-      "answerAr": "<strong>في فاينل 1/1/2026:</strong> عند 2ث الاتجاه اتعكس (10→25→15) ← <strong>0</strong>؛ عند 4ث اتعكس (25→15→30) ← <strong>0</strong>؛ عند 6ث مكمل لفوق ← متوسط الميلين <code>(7.5 + 10)/2 = <strong>8.75°/ث</strong></code>.<br><strong>في فاينل 4/6/2024:</strong> عند 2ث عكس اتجاه ← <strong>0</strong>؛ عند 4ث مكمل لفوق ← <code>(7.5 + 5)/2 = <strong>6.25°/ث</strong></code>؛ عند 6ث عكس اتجاه ← <strong>0</strong>.",
-      "note": {
-        "en": "Errata Alert on circulated 'حل فاينال كريدت 2024.pdf' (Q5-c: 10→20→15→35→45): the handwritten solution summed m₃ + m₄ = 10 + 5 = 15°/s and FORGOT TO DIVIDE BY 2! The correct mean velocity at t = 6s is (10 + 5)/2 = 7.5°/s (confirmed by Previous exams..pdf p. 16).",
-        "ar": "تصحيح مهم لملف «حل فاينال كريدت 2024.pdf»: الحل اليدوي جمع الميلين (10 + 5 = 15) ونسي يقسم على 2! المتوسط الصحيح هو 7.5°/ث (زي ما هو محلول صح في Previous exams صفحة 16)."
-      }
     },
     {
       "id": "fin25-jan-q2",
@@ -5974,54 +5885,6 @@ window.STUDY_DATA = {
       "answerAr": "<code>ℓ = 3</code>، و<code>r = √(1 + 4) = √5 ≈ 2.236</code>.<br>بما إن <code>r &gt; 0</code> إذن <code>cos α</code> سالبة و<code>sin α</code> موجبة ← <strong>الربع الثاني!</strong><br>الآلة بتدي <code>tan⁻¹(−2) = −63.43°</code> (مرفوضة لأنها ربع رابع)، نجمع 180° ← <strong><code>α = 116.57°</code></strong>."
     },
     {
-      "id": "fin24-cred-q4",
-      "source": "Final 3/1/2024 · Final 4/6/2024 · Final 2/6/2025 (Q4)",
-      "examGroup": "Final 2/6/2025 (MEC 403)",
-      "examGroups": [
-        "Final 2/6/2025 (MEC 403)",
-        "Final 4/6/2024 (MEC 403)",
-        "Final 3/1/2024 (MEC 403)"
-      ],
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "hard",
-      "marks": "10 Marks each",
-      "freq": "3 Consecutive Exams!",
-      "shortLabel": "3 Non-Zero ω_f Cubic Exams Solved Together (2024 & 2025)",
-      "question": "Solve all three consecutive <strong>Non-Zero Final Velocity</strong> Cubic Trajectory exam problems (all start from rest, <code>t<sub>f</sub> = 4 s</code>):<br><strong>(A) Final 3/1/2024 Q4:</strong> <code>θ<sub>i</sub> = 20° → θ<sub>f</sub> = 60°</code>, <code>ω<sub>f</sub> = 5°/s</code>.<br><strong>(B) Final 2/6/2025 Q4:</strong> <code>θ<sub>i</sub> = 20° → θ<sub>f</sub> = 50°</code>, <code>ω<sub>f</sub> = 6°/s</code>.<br><strong>(C) Final 4/6/2024 Q4:</strong> <code>θ<sub>i</sub> = 30° → θ<sub>f</sub> = 60°</code>, <code>ω<sub>f</sub> = 6°/s</code>.",
-      "questionAr": "حل المسائل الثلاث المتكررة للمعادلة التكعيبية بسرعة نهائية لا تساوي صفر (امتحانات 3/1/2024 و 4/6/2024 و 2/6/2025).",
-      "answer": "Using the verified master formulas for <code>ω<sub>i</sub> = 0</code>: <code>c₀ = θ<sub>i</sub></code>, <code>c₁ = 0</code>, <code>c₂ = 3Δθ/t<sub>f</sub>² − ω<sub>f</sub>/t<sub>f</sub></code>, <code>c₃ = −2Δθ/t<sub>f</sub>³ + ω<sub>f</sub>/t<sub>f</sub>²</code>:<br><br><strong>(A) Final 3/1/2024 (20° → 60°, Δθ = 40°, ω<sub>f</sub> = 5°/s):</strong><br>• <code>c₂ = 120/16 − 5/4 = 7.5 − 1.25 = <strong>6.25</strong></code> · <code>c₃ = −80/64 + 5/16 = −1.25 + 0.3125 = <strong>−0.9375</strong></code>.<br>• <code>θ(t) = 20 + 6.25t² − 0.9375t³</code> · <code>θ̇(t) = 12.5t − 2.8125t²</code> · <code>θ̈(t) = 12.5 − 5.625t</code>. <em>Check t=4:</em> θ=60°, ω=5°/s ✓.<br><br><strong>(B) Final 2/6/2025 (20° → 50°, Δθ = 30°, ω<sub>f</sub> = 6°/s):</strong><br>• <code>c₂ = 90/16 − 6/4 = 5.625 − 1.5 = <strong>4.125</strong></code> · <code>c₃ = −60/64 + 6/16 = −0.9375 + 0.375 = <strong>−0.5625</strong></code>.<br>• <code>θ(t) = 20 + 4.125t² − 0.5625t³</code> · <code>θ̇(t) = 8.25t − 1.6875t²</code> · <code>θ̈(t) = 8.25 − 3.375t</code>. <em>Check t=4:</em> θ=50°, ω=6°/s ✓.<br><br><strong>(C) Final 4/6/2024 (30° → 60°, Δθ = 30°, ω<sub>f</sub> = 6°/s):</strong><br>• Same <code>Δθ = 30°</code> and <code>ω<sub>f</sub> = 6°/s</code> ⇒ same <code>c₂ = 4.125, c₃ = −0.5625</code>, just <code>c₀ = 30</code>!<br>• <code>θ(t) = 30 + 4.125t² − 0.5625t³</code> · <code>θ̇(t) = 8.25t − 1.6875t²</code> · <code>θ̈(t) = 8.25 − 3.375t</code>. ✓",
-      "answerAr": "بنفس القانون الذهبي <code>c₂ = 3Δθ/t<sub>f</sub>² − ω<sub>f</sub>/t<sub>f</sub></code> و <code>c₃ = −2Δθ/t<sub>f</sub>³ + ω<sub>f</sub>/t<sub>f</sub>²</code>:<br>• <strong>(3/1/2024):</strong> <code>θ(t) = 20 + 6.25t² − 0.9375t³</code>.<br>• <strong>(2/6/2025):</strong> <code>θ(t) = 20 + 4.125t² − 0.5625t³</code>.<br>• <strong>(4/6/2024):</strong> نفس <code>c₂</code> و<code>c₃</code> بتوع 2025 بس <code>c₀ = 30</code> لأن <code>Δθ = 30°</code> في الحالتين!"
-    },
-    {
-      "id": "traj-ch5-lspb",
-      "source": "Niku Ch. 5 §5.5.2–5.5.3 · Example 5.4 & Al-Zatona pp. 39–40",
-      "examGroup": "Niku Ch. 5 Trajectory Pack",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "hard",
-      "marks": "Book Ex. 5.4",
-      "shortLabel": "LSPB (Linear Segments with Parabolic Blends) Worked Example 5.4 & Quintic Comparison",
-      "question": "A robot joint must move from <strong>θ<sub>i</sub> = 30°</strong> to <strong>θ<sub>f</sub> = 70°</strong> in <strong>t<sub>f</sub> = 5 seconds</strong> using a <strong>Linear Segment with Parabolic Blends (LSPB)</strong> trajectory at a constant cruise velocity of <strong>ω = 10°/sec</strong>.<br>a) Check if <code>ω = 10°/s</code> is within the valid velocity range.<br>b) Calculate the blend time <code>t<sub>b</sub></code> and acceleration <code>α</code>.<br>c) Write the position equations for all 3 segments and verify continuity at <code>t = t<sub>b</sub></code> and <code>t = t<sub>f</sub> − t<sub>b</sub></code>.",
-      "questionAr": "تحريك مفصل من 30° إلى 70° خلال 5 ثوانٍ بطريقة LSPB (خط مستقيم مع منحنيات تسارع) بسرعة ثابتة في المنتصف ω = 10°/ث: تأكد من صلاحية السرعة، احسب زمن الدمج t_b والتسارع α، واكتب معادلات الأجزاء الثلاثة.",
-      "answer": "<strong>(a) Velocity Range Check:</strong><br>• Minimum cruise speed: <code>ω<sub>min</sub> &gt; (θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub> = (70 − 30)/5 = <strong>8°/s</strong></code>.<br>• Maximum cruise speed: <code>ω<sub>max</sub> = 2(θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub> = <strong>16°/s</strong></code>.<br>• Since <code>8 &lt; 10 ≤ 16°/s</code>, <strong>ω = 10°/s is VALID ✓</strong>.<br><br><strong>(b) Blend Time t<sub>b</sub> &amp; Acceleration α:</strong><br>• <code>t<sub>b</sub> = (θ<sub>i</sub> − θ<sub>f</sub> + ω·t<sub>f</sub>) / ω = (30 − 70 + 10×5) / 10 = 10 / 10 = <strong>1 sec</strong></code>.<br>• <code>α = ω / t<sub>b</sub> = 10 / 1 = <strong>10°/s²</strong></code>.<br><br><strong>(c) Equations for All 3 Segments:</strong><br>1) <strong>Acceleration Blend (0 ≤ t ≤ 1 s):</strong> <code>θ(t) = θ<sub>i</sub> + ½αt² = <strong>30 + 5t²</strong></code> ⇒ at <code>t = 1 s</code>: <code>θ(1) = 35°</code>, <code>ω(1) = 10°/s</code>.<br>2) <strong>Linear Cruise (1 ≤ t ≤ 4 s):</strong> <code>θ(t) = θ(1) + ω(t − 1) = 35 + 10(t − 1) = <strong>25 + 10t</strong></code> ⇒ at <code>t = 4 s</code>: <code>θ(4) = 65°</code>, <code>ω(4) = 10°/s</code>.<br>3) <strong>Deceleration Blend (4 ≤ t ≤ 5 s):</strong> <code>θ(t) = θ<sub>f</sub> − ½α(t<sub>f</sub> − t)² = <strong>70 − 5(5 − t)²</strong></code> ⇒ at <code>t = 4 s</code>: <code>70 − 5 = 65° ✓</code>; at <code>t = 5 s</code>: <code>70°</code>, <code>ω(5) = 0°/s ✓</code>.",
-      "answerAr": "• مدى السرعة المسموح: أكبر من <code>40/5 = 8°/ث</code> وأقل من أو يساوي <code>2×40/5 = 16°/ث</code> ← إذن <code>10°/ث</code> صالحة.<br>• زمن الدمج <code>t_b = (30 − 70 + 50)/10 = <strong>1 ثانية</strong></code>، والتسارع <code>α = 10/1 = <strong>10°/ث²</strong></code>.<br>1) من 0 لـ 1ث (تسارع): <code>30 + 5t²</code> (يوصل 35°).<br>2) من 1 لـ 4ث (سرعة ثابتة 10°/ث): <code>25 + 10t</code> (يوصل 65°).<br>3) من 4 لـ 5ث (تباطؤ): <code>70 − 5(5 − t)²</code> (يوصل 70° بسرعة صفر)."
-    },
-    {
-      "id": "fin16-17-traj",
-      "source": "Final 6/6/2016 Q3 & Final 4/6/2017 Q5-A (Classics!)",
-      "examGroup": "Classic Finals 2016–2017 (Dr. Tarek)",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "medium",
-      "marks": "Classic Past Exams",
-      "shortLabel": "Classic 2017 Cubic Differentiation + 2016 Cubic (30°→105°) & Discrete PID Law",
-      "question": "<strong>(A) Final 4/6/2017 Q5-A:</strong> Given <code>θ(t) = 10 + 5t + 70t² − 45t³</code>, find position <code>θ</code>, velocity <code>θ̇</code>, and acceleration <code>θ̈</code> at <code>t = 0</code> and <code>t = 5 s</code>.<br><strong>(B) Final 6/6/2016 Q3:</strong> Move a DC motor joint from <code>30°</code> to <code>105°</code> in <code>5 s</code> (rest-to-rest), then write the discrete PID control law for <code>T<sub>s</sub> = 0.1 s, K<sub>p</sub> = 12, K<sub>i</sub> = −21.6, K<sub>d</sub> = 10</code>.",
-      "questionAr": "<strong>(A) فاينل 2017:</strong> بمعادلة <code>θ(t) = 10 + 5t + 70t² − 45t³</code> احسب الزاوية والسرعة والتسارع عند <code>t = 0</code> و <code>t = 5 s</code>.<br><strong>(B) فاينل 2016:</strong> حرك مفصل من 30° إلى 105° في 5 ثوانٍ (من السكون للسكون) واكتب قانون التحكم الرقمي Discrete PID.",
-      "answer": "<strong>(A) Final 2017 Q5-A:</strong><br>• Derivatives: <code>θ̇(t) = 5 + 140t − 135t²</code> &nbsp;|&nbsp; <code>θ̈(t) = 140 − 270t</code>.<br>• At <code>t = 0 s</code>: <code><strong>θ = 10°</strong></code>, <code><strong>θ̇ = 5°/s</strong></code>, <code><strong>θ̈ = 140°/s²</strong></code>.<br>• At <code>t = 5 s</code>: <code>θ = 10 + 25 + 1750 − 5625 = <strong>−3840°</strong></code>, <code>θ̇ = 5 + 700 − 3375 = <strong>−2670°/s</strong></code>, <code>θ̈ = 140 − 1350 = <strong>−1210°/s²</strong></code>.<br><br><strong>(B) Final 2016 Q3:</strong><br>• Rest-to-rest Cubic (<code>Δθ = 105 − 30 = 75°</code>, <code>t<sub>f</sub> = 5 s</code>): <code>c₀ = 30</code>, <code>c₁ = 0</code>, <code>c₂ = 3(75)/25 = <strong>9</strong></code>, <code>c₃ = −2(75)/125 = <strong>−1.2</strong></code> ⇒ <code><strong>θ(t) = 30 + 9t² − 1.2t³</strong></code>.<br>• Discrete PID Law: <code>u[k] = K<sub>p</sub>·e[k] + K<sub>i</sub>·T<sub>s</sub>·Σ<sub>j=0..k</sub> e[j] + (K<sub>d</sub> / T<sub>s</sub>)·(e[k] − e[k−1])</code>, where <code>e[k] = θ<sub>d</sub>(kT<sub>s</sub>) − θ<sub>act</sub>(kT<sub>s</sub>)</code>.",
-      "answerAr": "<strong>2017:</strong> نشتق المعادلة مرتين ونعوض عند 0 وعند 5: عند <code>t=0</code> ← <code>(10°, 5°/ث, 140°/ث²)</code>، وعند <code>t=5</code> ← <code>(−3840°, −2670°/ث, −1210°/ث²)</code>.<br><strong>2016:</strong> <code>c₂ = 3(75)/25 = 9</code> و <code>c₃ = −2(75)/125 = −1.2</code> ← <code>θ(t) = 30 + 9t² − 1.2t³</code> مع قانون الـ Discrete PID."
-    },
-    {
       "id": "extra-enc-gray-quad",
       "source": "Ch. 9 Practice Pack · Encoders, Gray Code & 4X Quadrature",
       "examGroup": "Ch. 9 & Ch. 5 Practice Pack",
@@ -6034,34 +5897,6 @@ window.STUDY_DATA = {
       "questionAr": "<strong>(a)</strong> كم عدد المسارات اللازمة لـ Absolute Encoder لدقة <code>≤ 0.4°</code>؟ <strong>(b)</strong> حوّل كود Gray <code>1011</code> إلى Binary وحدد مدى زاويته. <strong>(c)</strong> احسب دقة Incremental Encoder بقيمة 500 PPR في وضع 4X وحدد الاتجاه عند <code>B↓</code> بينما <code>A = 1</code>.",
       "answer": "<strong>(a) Track Sizing:</strong> <code>360° / 2<sup>N</sup> ≤ 0.4° ⇒ 2<sup>N</sup> ≥ 900</code>. Since <code>2<sup>9</sup> = 512 &lt; 900</code> and <code>2<sup>10</sup> = 1024 ≥ 900</code> ⇒ <strong><code>N = 10 tracks (bits)</code></strong> (actual resolution = <code>360°/1024 = 0.3516°</code>).<br><strong>(b) Gray 1011 → Natural Binary (XOR Chain):</strong> <code>B₃ = 1</code>, <code>B₂ = 1⊕0 = 1</code>, <code>B₁ = 1⊕1 = 0</code>, <code>B₀ = 0⊕1 = 1</code> ⇒ <code><strong>1101₂ = 13₁₀</strong></code>. Sector size = <code>360°/16 = 22.5°</code> ⇒ Angle range = <code>13×22.5°</code> to <code>14×22.5° = <strong>292.5° – 315°</strong></code>.<br><strong>(c) 4X Quadrature:</strong> Total counts/rev = <code>4 × 500 = 2000</code> ⇒ Resolution = <code>360° / 2000 = <strong>0.18°/count</strong></code>. Falling edge <code>B↓</code> while <code>A = 1</code> ⇒ <strong>CCW (Counterclockwise)</strong>!",
       "answerAr": "<strong>(a)</strong> نحتاج <code>2^N ≥ 900</code> ← إذن <strong>10 مسارات</strong> (دقة 0.3516°).<br><strong>(b)</strong> بالـ XOR المتسلسل: <code>1011 Gray = 1101 Binary = 13</code> ← الزاوية من <code>292.5°</code> إلى <code>315°</code>.<br><strong>(c)</strong> في وضع 4X: <code>4 × 500 = 2000</code> نبضة/لفة ← الدقة <code>0.18°</code>، وعند هبوط B بينما A=1 فالاتجاه <strong>عكس عقارب الساعة (CCW)</strong>."
-    },
-    {
-      "id": "extra-strain-bridge-pv",
-      "source": "Ch. 9 Practice Pack · Strain Gage, Bridge & Pressure Vessel",
-      "examGroup": "Ch. 9 & Ch. 5 Practice Pack",
-      "lecture": "Lec 5–6: Sensors (Ch. 9)",
-      "type": "Problem / Calculation",
-      "level": "hard",
-      "marks": "High-Yield Ch. 9",
-      "shortLabel": "Transverse Sensitivity, Quarter-Bridge ΔV_out→Stress & Thin-Walled Pressure Vessel",
-      "question": "<strong>(a) Transverse Sensitivity:</strong> A <code>350 Ω</code> gage (<code>F = 2.1</code>, transverse sensitivity <code>1.5%</code>) sees <code>400 με</code> axial and <code>200 με</code> transverse strain. Find apparent strain and <code>ΔR</code>.<br><strong>(b) Quarter-Bridge:</strong> A balanced <code>120 Ω</code> quarter-bridge (<code>F = 2.0, V<sub>ex</sub> = 10 V</code>) reads <code>ΔV<sub>out</sub> = 2.5 mV</code>. Find strain <code>ε</code> and uniaxial stress on steel (<code>E = 200 GPa</code>).<br><strong>(c) Thin-Walled Vessel:</strong> Steel tank (<code>E = 200 GPa, ν = 0.3, r = 0.5 m, t = 5 mm</code>) reads <code>ε<sub>x</sub> = 340 με</code> (hoop) and <code>ε<sub>y</sub> = 80 με</code> (axial). Find internal pressure <code>p</code>.",
-      "questionAr": "ثلاث مسائل شاملة لـ Strain Gage: (a) الحساسية العرضية و ΔR، (b) حساب الإجهاد والانفعال من خرج قنطرة ويتستون Quarter-Bridge، (c) حساب الضغط الداخلي في خزان أسطواني رقيق الجدار.",
-      "answer": "<strong>(a)</strong> Apparent strain <code>ε<sub>app</sub> = 400 + 0.015(200) = <strong>403 με</strong></code> ⇒ <code>ΔR = R·F·ε<sub>app</sub> = 350 × 2.1 × 403×10<sup>−6</sup> = <strong>0.2962 Ω</strong></code>.<br><strong>(b)</strong> <code>ΔV<sub>out</sub> ≈ (V<sub>ex</sub>/4)·F·ε ⇒ 0.0025 = (10/4)(2.0)ε = 5ε ⇒ <strong>ε = 500 με</strong></code>. Uniaxial stress: <code>σ<sub>x</sub> = E·ε = (200×10<sup>9</sup>)(500×10<sup>−6</sup>) = <strong>100 MPa</strong></code>.<br><strong>(c)</strong> Thin-wall check: <code>t/r = 0.005/0.5 = 0.01 &lt; 0.05 ✓</code>. Pressure: <code>p = [tE / (r(1 − ν²))] · (ε<sub>x</sub> + ν·ε<sub>y</sub>) = [0.005×200×10<sup>9</sup> / (0.5×0.91)] × (340 + 24)×10<sup>−6</sup> = <strong>0.80 MPa</strong></code>.",
-      "answerAr": "<strong>(a)</strong> الانفعال الظاهري <code>403 με</code> ومنها <code>ΔR = 0.2962 Ω</code>.<br><strong>(b)</strong> من قانون Quarter-Bridge: <code>ε = 500 με</code> والإجهاد <code>σ = Eε = 100 MPa</code>.<br><strong>(c)</strong> الشرط <code>t/r = 0.01 &lt; 0.05</code> متحقق ← الضغط الداخلي <code>p = 0.80 MPa</code>."
-    },
-    {
-      "id": "extra-traj-both-vel",
-      "source": "Ch. 5 Practice Pack · Cubic with BOTH ω_i ≠ 0 & ω_f ≠ 0",
-      "examGroup": "Niku Ch. 5 Trajectory Pack",
-      "lecture": "Lec 8: Trajectory & Control",
-      "type": "Problem / Calculation",
-      "level": "hard",
-      "marks": "General Cubic Case",
-      "shortLabel": "General Cubic Polynomial with Non-Zero Initial (5°/s) AND Final (10°/s) Velocities",
-      "question": "A robot joint moves from <strong>θ<sub>i</sub> = 10°</strong> to <strong>θ<sub>f</sub> = 50°</strong> in <strong>t<sub>f</sub> = 4 s</strong> with <strong>non-zero initial velocity ω<sub>i</sub> = 5°/s</strong> AND <strong>non-zero final velocity ω<sub>f</sub> = 10°/s</strong>. Find <code>c₀, c₁, c₂, c₃</code> and verify at <code>t = 4 s</code>.",
-      "questionAr": "تحريك مفصل من 10° إلى 50° في 4 ثوانٍ بسرعة ابتدائية 5°/ث وسرعة نهائية 10°/ث (كلاهما لا يساوي صفر!): أوجد الثوابت الأربعة وتأكد بالتعويض.",
-      "answer": "<strong>General Cubic Master Formulas (Works for ANY ω<sub>i</sub> and ANY ω<sub>f</sub>!):</strong><br>• <code>c₀ = θ<sub>i</sub> = <strong>10</strong></code> &nbsp;|&nbsp; <code>c₁ = ω<sub>i</sub> = <strong>5</strong></code>.<br>• <code>c₂ = 3(θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub>² − (2ω<sub>i</sub> + ω<sub>f</sub>)/t<sub>f</sub> = 3(40)/16 − (10 + 10)/4 = 7.5 − 5 = <strong>2.5</strong></code>.<br>• <code>c₃ = −2(θ<sub>f</sub> − θ<sub>i</sub>)/t<sub>f</sub>³ + (ω<sub>i</sub> + ω<sub>f</sub>)/t<sub>f</sub>² = −2(40)/64 + (5 + 10)/16 = −1.25 + 0.9375 = <strong>−0.3125</strong></code>.<br>• <strong>Equations:</strong> <code>θ(t) = 10 + 5t + 2.5t² − 0.3125t³</code> · <code>θ̇(t) = 5 + 5t − 0.9375t²</code> · <code>θ̈(t) = 5 − 1.875t</code>.<br>• <strong>Verification at t = 4 s:</strong> <code>θ(4) = 10 + 20 + 40 − 20 = 50° ✓</code> and <code>θ̇(4) = 5 + 20 − 15 = 10°/s ✓</code>!",
-      "answerAr": "القانون الأشمل لأي سرعة ابتدائية ونهائية: <code>c₀ = θ_i = 10</code>، <code>c₁ = ω_i = 5</code>، <code>c₂ = 3Δθ/t_f² − (2ω_i+ω_f)/t_f = 2.5</code>، <code>c₃ = −2Δθ/t_f³ + (ω_i+ω_f)/t_f² = −0.3125</code>. وبالتعويض عند 4ث تطلع الزاوية 50° والسرعة 10°/ث بالضبط!"
     },
     {
       "id": "lab-bug-hunt-master",
@@ -6093,7 +5928,7 @@ window.STUDY_DATA = {
       "short": "🔥 Exam Pattern & Traps",
       "title": "1. Past Exams Pattern & Top Exam-Day Traps (2022–2026)",
       "titleAr": "1. خريطة الامتحانات المتكررة وأهم الكمائن ليلة الامتحان",
-      "en": "Every exam by Dr. Tarek Khedr follows a very consistent pattern:<br>• <strong>Guaranteed Question 1:</strong> Mixed Fixed (x,y,z) + Moving (n,o,a) transformations → matrices, <code>p<sub>new</sub></code> equation, and <code>F<sub>new</sub></code> equation (appeared in <strong>ALL 6 exams!</strong>).<br>• <strong>Guaranteed D-H Question:</strong> Draw frames + D-H table (3R Articulated in Final 2023 &amp; 2025; SCARA in Final 2022; Planar RRP in Mid 2022).<br>• <strong>High-Frequency Theory:</strong> 7 Robot Components, 4 Programming Modes, Configurations &amp; Workspaces, Closed-Loop Feedback Block Diagram.<br>• <strong>High-Frequency Math:</strong> Matrix Inverse <code>T⁻¹</code>, Camera Equation <code><sup>E</sup>T<sub>obj</sub></code>, Cylindrical/Spherical IK (check quadrant!), Cubic &amp; Via-Point Trajectory Planning.",
+      "en": "Every exam by Dr. Tarek Khedr follows a very consistent pattern:<br>• <strong>Guaranteed Question 1:</strong> Mixed Fixed (x,y,z) + Moving (n,o,a) transformations → matrices, <code>p<sub>new</sub></code> equation, and <code>F<sub>new</sub></code> equation (appeared in <strong>ALL 6 exams!</strong>).<br>• <strong>Guaranteed D-H Question:</strong> Draw frames + D-H table (3R Articulated in Final 2023 &amp; 2025; SCARA in Final 2022; Planar RRP in Mid 2022).<br>• <strong>High-Frequency Theory:</strong> 7 Robot Components, 4 Programming Modes, Configurations &amp; Workspaces, Closed-Loop Feedback Block Diagram.<br>• <strong>High-Frequency Math:</strong> Matrix Inverse <code>T⁻¹</code>, Camera Equation <code><sup>E</sup>T<sub>obj</sub></code>, Cylindrical/Spherical IK (check quadrant!), Ch. 9 Required Sensors (Encoders &amp; Strain Gauge Drawings — Trajectory Planning is EXCLUDED!).",
       "ar": "<strong>أهم 4 كمائن اوعى تقع فيها في الامتحان:</strong><br>1. في التحويلات المختلطة: الثابت (x,y,z) <strong>شمال</strong>، والمتحرك (n,o,a) <strong>يمين</strong>.<br>2. في <code>T⁻¹</code>: ما تنساش <strong>إشارة السالب</strong> قبل نواتج الضرب القياسي <code>−(p·n), −(p·o), −(p·a)</code>.<br>3. في الأسطواني والكروي: اعمل <strong>فحص الربع (Quadrant Check)</strong>! مثلاً <code>(1, −1, 2)</code> في الربع الرابع <code>α = −45°</code> مش <code>135°</code>!<br>4. في المسار التكعيبي (30°→50° في 4s): أقصى سرعة عند <code>t=2s</code> هي <strong><code>7.5°/s</code></strong> (مش 5.875 زي الورقة اليدوية الغلط!)."
     },
     {
@@ -6133,21 +5968,20 @@ window.STUDY_DATA = {
       "extraHtml": "<div class=\"formula-box\"><div class=\"math-line\">A<sub>n+1</sub> = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ Cα</td><td>Sθ Sα</td><td>a Cθ</td></tr><tr><td>Sθ</td><td>Cθ Cα</td><td>−Cθ Sα</td><td>a Sθ</td></tr><tr><td>0</td><td>Sα</td><td>Cα</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></div>"
     },
     {
-      "id": "trajectory-control",
-      "short": "Trajectory & Control",
-      "title": "6. Trajectory Planning (Cubic, Non-Zero ω_f, Quintic, LSPB, 2-DOF Table & Via-Points) + Control Loop",
-      "titleAr": "6. تخطيط المسار الشامل (تكعيبية بـ ωf=0 و ωf≠0، خامسة، LSPB، جدول 2-DOF، نقاط بينية) ودائرة التحكم",
-      "en": "• <strong>Cubic Polynomial (ω<sub>i</sub> = 0, ANY ω<sub>f</sub>):</strong> <code>θ(t) = c₀ + c₁t + c₂t² + c₃t³</code> ⇒ <code>c₀ = θ<sub>i</sub></code>, <code>c₁ = 0</code>, <code>c₂ = 3Δθ/t<sub>f</sub>² − ω<sub>f</sub>/t<sub>f</sub></code>, <code>c₃ = −2Δθ/t<sub>f</sub>³ + ω<sub>f</sub>/t<sub>f</sub>²</code>. (If <code>ω<sub>f</sub> = 0</code>: peak speed <code>3Δθ/(2t<sub>f</sub>)</code> at <code>t<sub>f</sub>/2</code>; <code>|θ̈|<sub>max</sub> = |6Δθ/t<sub>f</sub>²|</code>).<br>• <strong>Quintic (5th-Order):</strong> 6 coeffs (<code>c₀..c₅</code>) for 6 BCs (<code>θ, ω, α</code> at start &amp; end) — smooth acceleration, no jerk jump.<br>• <strong>LSPB (Parabolic Blends):</strong> <code>t<sub>b</sub> = (θ<sub>i</sub> − θ<sub>f</sub> + ωt<sub>f</sub>)/ω</code>, <code>α = ω/t<sub>b</sub></code>, valid for <code>Δθ/t<sub>f</sub> &lt; ω ≤ 2Δθ/t<sub>f</sub></code>.<br>• <strong>2-DOF Straight-Line Motor Table:</strong> Compute <code>|Δα/Δt|</code> and <code>|Δβ/Δt|</code> for each interval; motor max speed must be <strong>≥ max interval speed</strong>!<br>• <strong>Via-Point Velocity Rule:</strong> Slopes change sign ⇒ <strong>v = 0</strong>; same sign ⇒ <strong>v = (m₁ + m₂) / 2</strong> (never forget <code>÷ 2</code>!).",
-      "ar": "• <strong>التكعيبية (البداية من السكون ولأي سرعة نهائية ω<sub>f</sub>):</strong> <code>c₂ = 3Δθ/t<sub>f</sub>² − ω<sub>f</sub>/t<sub>f</sub></code> و <code>c₃ = −2Δθ/t<sub>f</sub>³ + ω<sub>f</sub>/t<sub>f</sub>²</code> (قانون واحد يحل كل امتحانات 2024 و2025 و2026!).<br>• <strong>الدرجة الخامسة:</strong> 6 شروط (زاوية + سرعة + تسارع بداية ونهاية). <strong>LSPB:</strong> زمن الدمج <code>t<sub>b</sub> = (θ<sub>i</sub> − θ<sub>f</sub> + ωt<sub>f</sub>)/ω</code>.<br>• <strong>جدول مواتير 2-DOF:</strong> احسب <code>|Δθ/Δt|</code> لكل ثانية وقارن أكبر قيمة بسرعة الموتور (ما تعملش معادلة درجة سادسة!).<br>• <strong>النقاط البينية:</strong> عكس اتجاه ← صفر؛ نفس الاتجاه ← متوسط الميلين <code>(m₁+m₂)/2</code>.",
-      "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 780 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Robot Controller Closed-Loop Feedback Block Diagram\">\n  <defs>\n    <marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n  <style>\n    .box{fill:var(--surface,#fff);stroke:#2563eb;stroke-width:2;rx:8}\n    .sbox{fill:var(--surface,#fff);stroke:#0d9488;stroke-width:2;rx:8}\n    .lbl{font:700 12px Inter,sans-serif;fill:currentColor}\n    .sub{font:500 10.5px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#arr)}\n  </style>\n  <!-- Input -->\n  <text x=\"14\" y=\"54\" class=\"lbl\">Desired θd</text>\n  <text x=\"14\" y=\"69\" class=\"sub\">(Reference)</text>\n  <line x1=\"88\" y1=\"62\" x2=\"124\" y2=\"62\" class=\"ln\"/>\n  <!-- Comparator -->\n  <circle cx=\"142\" cy=\"62\" r=\"16\" fill=\"var(--surface,#fff)\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"67\" text-anchor=\"middle\" class=\"lbl\">Σ</text>\n  <text x=\"116\" y=\"52\" class=\"lbl\">+</text>\n  <text x=\"150\" y=\"92\" class=\"lbl\">−</text>\n  <!-- Error arrow -->\n  <line x1=\"158\" y1=\"62\" x2=\"218\" y2=\"62\" class=\"ln\"/>\n  <text x=\"188\" y=\"52\" text-anchor=\"middle\" class=\"sub\">Error e</text>\n  <!-- Controller -->\n  <rect x=\"220\" y=\"38\" width=\"115\" height=\"48\" class=\"box\"/>\n  <text x=\"277\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Controller</text>\n  <text x=\"277\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Processor / PID)</text>\n  <line x1=\"335\" y1=\"62\" x2=\"373\" y2=\"62\" class=\"ln\"/>\n  <!-- Amplifier -->\n  <rect x=\"375\" y=\"38\" width=\"98\" height=\"48\" class=\"box\"/>\n  <text x=\"424\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Amplifier</text>\n  <text x=\"424\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Power Drive)</text>\n  <line x1=\"473\" y1=\"62\" x2=\"510\" y2=\"62\" class=\"ln\"/>\n  <!-- Actuator -->\n  <rect x=\"512\" y=\"38\" width=\"96\" height=\"48\" class=\"box\"/>\n  <text x=\"560\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Actuator</text>\n  <text x=\"560\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Motor)</text>\n  <line x1=\"608\" y1=\"62\" x2=\"642\" y2=\"62\" class=\"ln\"/>\n  <!-- Plant -->\n  <rect x=\"644\" y=\"38\" width=\"112\" height=\"48\" class=\"box\"/>\n  <text x=\"700\" y=\"59\" text-anchor=\"middle\" class=\"lbl\">Robot Joint</text>\n  <text x=\"700\" y=\"74\" text-anchor=\"middle\" class=\"sub\">(Link + Load)</text>\n  <!-- Output & Feedback Branch -->\n  <line x1=\"756\" y1=\"62\" x2=\"775\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"712\" y=\"25\" class=\"lbl\">Actual Output θ</text>\n  <path d=\"M 766 62 L 766 164 L 495 164\" class=\"ln\"/>\n  <!-- Sensor -->\n  <rect x=\"330\" y=\"140\" width=\"162\" height=\"48\" class=\"sbox\"/>\n  <text x=\"411\" y=\"161\" text-anchor=\"middle\" class=\"lbl\">Feedback Sensor</text>\n  <text x=\"411\" y=\"176\" text-anchor=\"middle\" class=\"sub\">Encoder / Tachometer / Pot</text>\n  <!-- Return to comparator -->\n  <path d=\"M 330 164 L 142 164 L 142 80\" class=\"ln\"/>\n  <text x=\"235\" y=\"154\" text-anchor=\"middle\" class=\"sub\">Measured θ (Negative Feedback)</text>\n</svg></div>"
+      "id": "final-blueprint",
+      "short": "Final Blueprint",
+      "title": "6. 🎯 ACE 322 Final Exam Blueprint (5 Expected Essays + Ch. 9 Exact Scope)",
+      "titleAr": "6. 🎯 خريطة ليلة الفاينال (الـ 5 أسئلة المقالية المتوقعة + حدود شابتر 9 بدون Skip)",
+      "en": "• <strong>1. Matrix Transforms:</strong> Write 4×4 <code>Trans/Rot</code> matrices + final equation for <code>P<sub>new</sub></code> &amp; <code>F<sub>new</sub></code> (Fixed <code>(x,y,z)</code> = Pre-multiply; Moving <code>(n,o,a)</code> = Post-multiply; ONLY <code>Rot(y)/Rot(o)</code> flips <code>±sin</code>!).<br>• <strong>2. D-H Representation:</strong> <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong> — Table without drawing = ZERO! Practice <code>Pr. 2.18</code>, <code>Pr. 2.19 SCARA (2d₂)</code>, <code>Pr. 2.20</code>, <code>L05 Slide 15 (90°+θ₂)</code> &amp; Past Exams.<br>• <strong>3. Inverse Matrix T⁻¹ &amp; Camera Loop:</strong> <code>T⁻¹ = [R<sup>T</sup> | −R<sup>T</sup>p]</code> (4th col = <code>[−p·n, −p·o, −p·a, 1]<sup>T</sup></code>) + equate two loop paths to isolate <code>^E T<sub>obj</sub></code>.<br>• <strong>4. Ch. 1 Theory &amp; Workspace (+ IK):</strong> JIRA/RIA/AFR, 7 Components, 4 Programming Modes, Workspace Shape (Joint Types) vs. Dimensions (Link Lengths), Cylindrical/Spherical IK.<br>• <strong>5. Ch. 9 Sensors (ONLY 10 Points — Middle Formulas Skipped!):</strong> Sensor, Proximity vs. Switches, Switch types, Potentiometer, LVDT 3 core states, Absolute (<code>360°/2^N</code> + Gray Code) vs. Incremental (<code>360°/M</code>, <code>4X</code>), Strain Gage (<code>R=ρL/A</code>), &amp; <strong>Drawings: Adjacent Dummy Gauge + 3-Wire!</strong><br>• <strong>Note:</strong> Chapter 5 Trajectory Planning is <strong>NOT</strong> in your ACE 322 syllabus (Dr. Tarek ended curriculum at Lec 8 `43:50`!).",
+      "ar": "• <strong>الأسئلة الـ 5 المتوقعة في المقالي:</strong> (1) مصفوفات التحويل والموضع الجديد للنقطة والـ Frame، (2) مسألة <strong>D-H (الرسمة والجدول)</strong>، (3) معكوس المصفوفة <strong>T⁻¹</strong> ومعادلة الكاميرا، (4) نظري شابتر 1 + الـ Workspace / IK، (5) شابتر 9 (الـ 10 نقط المطلوبة + <strong>رسمتي الـ Dummy Gauge و الـ 3-Wire</strong> زي الكويز).<br>• <strong>ملحوظة مريحة:</strong> شابتر 5 (Trajectory Planning) والقوانين الطويلة اللي في نص شابتر 9 (إثبات Gage Factor والـ Rosettes و Pressure Vessel) <strong>غير مقررة عليك</strong> — ركز 100% على الخريطة دي وامتحانات د. طارق السابقة!"
     },
     {
       "id": "ch9-sensors",
       "short": "Ch.9: Sensors Formulas",
-      "title": "7. Chapter 9 Sensors: LVDT, Encoders, Strain Gages, Bridge & Rosettes",
-      "titleAr": "7. الفصل التاسع: قوانين الحساسات (LVDT والإنكودر ومقياس الإنفعال وقنطرة ويتستون)",
-      "en": "• <strong>LVDT:</strong> 1 primary + 2 series-opposing secondaries; 180° phase flip across null; diode demodulator + RC LPF; <code>f<sub>ex</sub> ≥ 10 f<sub>core,max</sub></code>.<br>• <strong>Absolute Encoder:</strong> Resolution = <code>360° / 2<sup>N</sup></code>; Gray code limits transition error to 1 count; Gray→Binary: <code>B<sub>N−1</sub>=G<sub>N−1</sub></code>, <code>B<sub>i</sub>=B<sub>i+1</sub> ⊕ G<sub>i</sub></code>.<br>• <strong>Incremental Encoder:</strong> Channels A &amp; B 90° apart (+ Index Z); 1X/2X/4X decoding; zero net jitter error; needs homing after power loss.<br>• <strong>Strain Gage:</strong> <code>F = (ΔR/R)/ε = 1 + 2ν + (dρ/ρ)/ε ≈ 2.0</code>, <code>R ≈ 120 Ω</code>, <code>ΔR = R·F·ε</code>.<br>• <strong>Wheatstone Bridge:</strong> Balance <code>R<sub>1</sub>/R<sub>4</sub> = R<sub>2</sub>/R<sub>3</sub></code>; Unbalanced <code>V<sub>out</sub> = V<sub>ex</sub>[R<sub>1</sub>/(R<sub>1</sub>+R<sub>4</sub>) − R<sub>2</sub>/(R<sub>2</sub>+R<sub>3</sub>)]</code>; 3-wire cancels leadwire drift; adjacent dummy gage cancels temperature.<br>• <strong>Stress States:</strong> Uniaxial <code>P = AEε<sub>x</sub></code> · Biaxial <code>σ<sub>x</sub> = E/(1−ν²)·(ε<sub>x</sub>+νε<sub>y</sub>)</code> · Pressure vessel <code>σ<sub>hoop</sub>=pr/t</code>, <code>σ<sub>axial</sub>=pr/(2t)</code> · 45° Rosette uses 3 gages (<code>ε<sub>a</sub>, ε<sub>b</sub>, ε<sub>c</sub></code>).",
-      "ar": "ملخص سريع: كود جراي بيغيّر بت واحد بس لكل خطوة؛ الـ Dummy Gage بيتوصل في الفرع المجاور R4 على قطعة غير محمّلة لإلغاء الحرارة؛ والإجهاد المحيطي في الأسطوانة ضعف الإجهاد الطولي.",
+      "title": "7. Chapter 9 Sensors — Exact 10 Required Exam Points (No Skipped Derivations!)",
+      "titleAr": "7. حساسات شابتر 9 — الـ 10 نقط المطلوبة بالضبط (بدون القوانين والإثباتات الملغية!)",
+      "en": "• <strong>Sensor vs. Proximity vs. Switches:</strong> Sensor converts physical quantity → electrical signal. <strong>Proximity:</strong> non-contact (inductive/capacitive/optical/magnetic, no wear). <strong>Switches:</strong> mechanical contact (Limit, Microswitch, Reed, Optical; NO/NC/SPDT).<br>• <strong>Potentiometer:</strong> Analog variable resistor (voltage divider) for linear/rotary joint position.<br>• <strong>LVDT (3 Core States):</strong> 1 AC primary + 2 series-opposing secondaries + movable iron core ⇒ <strong>Center (Null):</strong> <code>V<sub>out</sub> = 0</code> · <strong>Right (+x):</strong> <code>V<sub>out</sub> ∝ +x</code> (0° phase) · <strong>Left (−x):</strong> <strong>180° phase shift</strong> (detected by demodulator).<br>• <strong>Absolute Encoder:</strong> <code>N</code> tracks, remembers position after power-off, Resolution = <code><strong>360° / 2<sup>N</sup></strong></code> (6 tracks = 64 pos = <code>5.625°</code>). Multi-bit transition glitch fixed by <strong>Gray Code</strong> (<code>B<sub>msb</sub>=G<sub>msb</sub>, B<sub>i</sub>=B<sub>i+1</sub>⊕G<sub>i</sub></code>).<br>• <strong>Incremental Encoder:</strong> Channels A &amp; B 90° apart (+ Z index), loses position on power-off; Resolution = <code><strong>360° / M</strong></code> (1X) or <code><strong>360° / (4M)</strong></code> (4X quadrature).<br>• <strong>Strain Gage &amp; Bridge Compensation:</strong> Measures strain/force/torque; resistance factors <code><strong>R = ρL / A</strong></code> (Length <code>L</code>, Area <code>A</code>, Resistivity <code>ρ</code>). Balance: <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></code>. Fix Temperature → unloaded <strong>Dummy Gage in ADJACENT arm</strong>; fix Leadwires → <strong>3-Wire hookup</strong>!",
+      "ar": "• <strong>الـ 10 نقط المطلوبة فقط (بدون إثباتات أو Rosettes أو Pressure Vessel):</strong> تعريف الحساس ← الفرق بين Proximity (بدون تلامس) والـ Switches (تلامس) وأنواعها ← الـ Potentiometer للموضع ← الـ LVDT (المنتصف = 0، اليمين والشمال بفرق طور 180°) ← دقة الـ Absolute (<code>360°/2^N</code> وحل مشكلته بـ Gray Code) والـ Incremental (<code>360°/M</code> و <code>4X</code>) ← الـ Strain Gage وعوامل <code>R=ρL/A</code> وعلاج الحرارة (Dummy Gauge مجاور) والأسلاك (3-Wire)!",
       "extraHtml": "<div class=\"diagram-box\"><svg viewBox=\"0 0 700 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Wheatstone Bridge and Gray-to-Binary XOR\">\n  <style>\n    .t{font:700 12px Inter,sans-serif;fill:currentColor}\n    .s{font:600 11px Inter,sans-serif;fill:#64748b}\n    .ln{stroke:currentColor;stroke-width:2;fill:none}\n    .acc{stroke:#2563eb;stroke-width:2;fill:rgba(37,99,235,.12)}\n    .teal{stroke:#0d9488;stroke-width:2;fill:rgba(13,148,136,.12)}\n  </style>\n  <!-- Wheatstone Bridge -->\n  <g transform=\"translate(20,10)\">\n    <text x=\"145\" y=\"14\" text-anchor=\"middle\" class=\"t\">Wheatstone Bridge (Quarter / Half Bridge)</text>\n    <polygon points=\"145,32 230,95 145,158 60,95\" class=\"ln\"/>\n    <circle cx=\"145\" cy=\"32\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"36\" class=\"s\">+Vex</text>\n    <circle cx=\"145\" cy=\"158\" r=\"4\" fill=\"#2563eb\"/><text x=\"155\" y=\"164\" class=\"s\">GND</text>\n    <circle cx=\"60\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"42\" y=\"99\" class=\"t\">A</text>\n    <circle cx=\"230\" cy=\"95\" r=\"4\" fill=\"#0d9488\"/><text x=\"242\" y=\"99\" class=\"t\">B</text>\n    <line x1=\"64\" y1=\"95\" x2=\"226\" y2=\"95\" stroke=\"#0d9488\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n    <rect x=\"116\" y=\"82\" width=\"58\" height=\"26\" rx=\"6\" class=\"teal\"/>\n    <text x=\"145\" y=\"99\" text-anchor=\"middle\" class=\"t\">V_out</text>\n    <text x=\"86\" y=\"57\" class=\"t\" style=\"fill:#2563eb\">R1 (Active)</text>\n    <text x=\"195\" y=\"57\" class=\"t\">R2</text>\n    <text x=\"72\" y=\"142\" class=\"t\" style=\"fill:#0d9488\">R4 (Dummy/Pot)</text>\n    <text x=\"198\" y=\"142\" class=\"t\">R3</text>\n  </g>\n  <!-- Servo PWM Waveform -->\n  <g transform=\"translate(355,10)\">\n    <text x=\"165\" y=\"14\" text-anchor=\"middle\" class=\"t\">50 Hz Servo PWM Signal (T = 20 ms)</text>\n    <line x1=\"20\" y1=\"65\" x2=\"315\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,65 L40,65 L40,32 L72,32 L72,65 L260,65 L260,32 L292,32 L292,65 L315,65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n    <text x=\"56\" y=\"27\" text-anchor=\"middle\" class=\"s\" style=\"fill:#2563eb\">1.0 ms → 0° (5%)</text>\n    <line x1=\"20\" y1=\"115\" x2=\"315\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,115 L40,115 L40,82 L88,82 L88,115 L260,115 L260,82 L308,82 L308,115 L315,115\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2.4\"/>\n    <text x=\"70\" y=\"77\" text-anchor=\"middle\" class=\"s\" style=\"fill:#0d9488\">1.5 ms → 90° (7.5%)</text>\n    <line x1=\"20\" y1=\"165\" x2=\"315\" y2=\"165\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n    <path d=\"M20,165 L40,165 L40,132 L104,132 L104,165 L260,165 L260,132 L315,132\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.4\"/>\n    <text x=\"76\" y=\"127\" text-anchor=\"middle\" class=\"s\" style=\"fill:#d97706\">2.0 ms → 180° (10%)</text>\n    <text x=\"168\" y=\"180\" text-anchor=\"middle\" class=\"s\">Period T = 20 ms (Frequency f = 50 Hz)</text>\n  </g>\n</svg></div>"
     },
     {
@@ -7426,25 +7260,6 @@ window.STUDY_DATA = {
       "expAr": "B₃=1، B₂=1⊕0=1، B₁=1⊕1=0، B₀=0⊕0=0 ⇐ B = 1100₂ = 12."
     },
     {
-      "id": "xm-69",
-      "level": "trap",
-      "unit": "Lec 5–6: Sensors (Ch. 9)",
-      "category": "sensors",
-      "kind": "mcq",
-      "tag": "🔥 Exam Trap · Strain Rosette",
-      "q": "When looking at a 3-gage 45° rectangular strain rosette mounted on a structure (Lec 6 live quiz), which gage responds to horizontal elongation along the x-axis?",
-      "qAr": "عند النظر لصورة وردة انفعال ثلاثية (45° Rosette — اختبار د. طارق المباشر في م6)، أي مقياس يستجيب للاستطالة الأفقية على محور x؟",
-      "options": [
-        "The gage whose zigzag grid lines run HORIZONTALLY (parallel to x — its Active Direction!)",
-        "Only the dummy gage",
-        "All three respond equally",
-        "The gage whose zigzag grid lines run VERTICALLY (perpendicular to x)"
-      ],
-      "correct": 0,
-      "expEn": "Active direction is ALWAYS PARALLEL to the zigzag foil lines! A gage whose grid lines are perpendicular to the stretch feels virtually zero strain.",
-      "expAr": "الاتجاه الفعال (Active) دائماً موازٍ لخطوط الـ Zigzag! المقياس العمودي على الاستطالة يعطي صفراً تقريباً."
-    },
-    {
       "id": "xm-70",
       "level": "hard",
       "unit": "Lec 7–8: D-H & Final",
@@ -7481,25 +7296,6 @@ window.STUDY_DATA = {
       "correct": 0,
       "expEn": "Parallel Z-axes pointing the same way have twist α = 0° (or 180° if antiparallel) and common normal distance a = L₁!",
       "expAr": "محورا Z المتوازيان في نفس الاتجاه زاوية التوائهما α = 0° دائماً، والمسافة بينهما هي a = L₁."
-    },
-    {
-      "id": "xm-72",
-      "level": "hard",
-      "unit": "Lec 7–8: D-H & Final",
-      "category": "past-exam",
-      "kind": "mcq",
-      "tag": "🔴 Hard · Cubic Acceleration",
-      "q": "In a rest-to-rest cubic polynomial trajectory θ(t) = c₀ + c₂t² + c₃t³ from θ₀ to θ_f in duration t_f, at what time t is acceleration θ̈(t) equal to ZERO (inflection point)?",
-      "qAr": "في مسار كثيرة الحدود التكعيبية من السكون خلال زمن t_f، عند أي لحظة زمنية t يكون التسارع θ̈(t) مساوياً للصفر؟",
-      "options": [
-        "Acceleration is never zero",
-        "t = t_f / 2 (midpoint — exactly where velocity reaches its maximum!)",
-        "t = 0",
-        "t = t_f"
-      ],
-      "correct": 1,
-      "expEn": "θ̈(t) = 2c₂ + 6c₃t is linear: starts at +6Δθ/t_f², crosses 0 at midpoint t = t_f/2 (peak velocity!), and ends at −6Δθ/t_f².",
-      "expAr": "التسارع خطي يبدأ موجباً وينعدم تماماً عند منتصف الزمن t = t_f / 2 (حيث تصل السرعة لذروتها) ثم يصبح سالباً للتباطؤ."
     },
     {
       "id": "xm-73",
@@ -7654,139 +7450,6 @@ window.STUDY_DATA = {
       "expAr": "لأن Z₁ و Z₂ متقاطعان عند المفصل 1 ← a = 0، ومحور X₂ عمودي على اللينك التاني فتكون الزاوية 90° + θ₂ والالتواء α = 90°."
     },
     {
-      "id": "xm-81",
-      "level": "easy",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🟢 Easy · Path vs. Trajectory (Ch. 5)",
-      "q": "What is the fundamental difference between a robot **Path** and a robot **Trajectory** (Niku Ch. 5 §5.2)?",
-      "qAr": "ما الفرق الأساسي بين المسار (Path) وتخطيط المسار الزمني (Trajectory) في شابتر 5؟",
-      "options": [
-        "A Path is only in Joint-Space, while a Trajectory is only in Cartesian-Space",
-        "A Path is a pure geometric sequence of points with no timing, whereas a Trajectory adds time, velocity, and acceleration profiles",
-        "A Path uses cubic polynomials, while a Trajectory uses D-H tables",
-        "There is no difference; both mean the exact same thing"
-      ],
-      "correct": 1,
-      "expEn": "Path = geometry only (sequence of poses A → B); Trajectory = Path + time law specifying θ(t), θ̇(t), and θ̈(t) at every instant!",
-      "expAr": "الـ Path هو النقط الهندسية فقط بدون زمن، أما الـ Trajectory فيضيف الزمن والسرعة والتسارع عند كل لحظة."
-    },
-    {
-      "id": "xm-82",
-      "level": "medium",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🟡 Medium · Cartesian-Space Pitfalls (Fig. 5.3)",
-      "q": "Which of the following is a known hazard of planning a **straight-line Cartesian-space** trajectory between two valid points `A` and `B`?",
-      "qAr": "أي مما يلي يُعد من مخاطر تخطيط خط مستقيم في الفراغ الكارتيزي (Cartesian-Space) بين نقطتين داخل مجال العمل؟",
-      "options": [
-        "The robot always moves too slowly to finish",
-        "Joint-space normalization becomes impossible",
-        "Intermediate points may exit the work envelope, cause self-collision, or pass near a singularity requiring infinite joint velocity",
-        "Inverse kinematics only needs to be solved once at point A"
-      ],
-      "correct": 2,
-      "expEn": "Even if endpoints A and B are reachable, the straight line connecting them can leave the workspace, hit the robot body, or cross a singularity (Niku Fig. 5.3) — and requires solving IK at every sample point!",
-      "expAr": "حتى لو البداية والنهاية جوه الـ Workspace، الخط المستقيم بينهم ممكن يخرج بره مجال العمل أو يمر بنقطة Singularity تتطلب سرعة لا نهائية."
-    },
-    {
-      "id": "xm-83",
-      "level": "trap",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🔥 Exam Trap · 2-DOF Motor Max Velocity (2025/2026)",
-      "q": "In the 2-DOF straight-line table (`t = 0..5 s`: `α = 20, 14, 16, 21, 29, 40°`; `β = 30, 55, 69, 77, 81, 80°` — Final 2025 & 2026), why can Joint 1's motor NOT have a max velocity of `10°/s`, and what minimum max speed does Joint 2 need?",
-      "qAr": "في جدول روبوت 2-DOF (فاينل 2025 و2026)، لماذا لا يصلح موتور سرعته القصوى `10°/s` للمفصل الأول، وما أقل سرعة قصوى يحتاجها المفصل الثاني؟",
-      "options": [
-        "Because α reaches 40° > 10°; Joint 2 needs 81°/s",
-        "Because the 6th-order polynomial diverges; Joint 2 needs 14°/s",
-        "Because α decreases at t=1 s; Joint 2 needs 10°/s",
-        "Because during t = 4→5 s, |Δα/Δt| = 11°/s > 10°/s; and Joint 2 needs at least 25°/s (peak |Δβ/Δt| = |55−30| during t = 0→1 s)"
-      ],
-      "correct": 3,
-      "expEn": "Interval speeds for α are [6, 2, 5, 8, 11]°/s ⇒ 11 > 10 fails! Interval speeds for β are [25, 14, 8, 4, 1]°/s ⇒ motor 2 must support ≥ 25°/s!",
-      "expAr": "سرعات α في كل ثانية هي [6, 2, 5, 8, 11] إذن 11 > 10 فالموتور لا يصلح؛ وسرعات β هي [25, 14, 8, 4, 1] إذن موتور 2 يحتاج على الأقل 25°/ث."
-    },
-    {
-      "id": "xm-84",
-      "level": "hard",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🔴 Hard · Cubic Polynomial with Non-Zero ω_f (Final 1/1/2026)",
-      "q": "A joint moves from `30°` to `70°` in `4 s`, starting from rest (`ω_i = 0`) and ending at `ω_f = 4°/s` (Final 1/1/2026 Q3). What are `c₂` and `c₃` in `θ(t) = 30 + c₂t² + c₃t³`?",
-      "qAr": "يتحرك مفصل من `30°` إلى `70°` في 4 ثوانٍ، يبدأ من السكون وينتهي بسرعة `4°/s` (فاينل 1/1/2026). ما قيمتا `c₂` و `c₃`؟",
-      "options": [
-        "c₂ = 6.5, c₃ = −1",
-        "c₂ = 7.5, c₃ = −1.25",
-        "c₂ = 8.5, c₃ = −1.5",
-        "c₂ = 4.0, c₃ = −0.5"
-      ],
-      "correct": 0,
-      "expEn": "c₂ = 3(40)/16 − 4/4 = 7.5 − 1 = 6.5; c₃ = −2(40)/64 + 4/16 = −1.25 + 0.25 = −1. (Choice B is the trap from forgetting ω_f = 4!)",
-      "expAr": "c₂ = 3(40)/16 − 4/4 = 6.5 و c₃ = −2(40)/64 + 4/16 = −1 (الاختيار B هو الفخ لو نسيت السرعة النهائية ω_f = 4!)."
-    },
-    {
-      "id": "xm-85",
-      "level": "medium",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🟡 Medium · Cubic Max Acceleration & Peak Speed",
-      "q": "In a rest-to-rest Cubic trajectory moving `Δθ = 45°` in `t_f = 5 s` (Niku Example 5.1: `30° → 75°`), what is the maximum magnitude of acceleration `|θ̈|_max`, and when does peak velocity occur?",
-      "qAr": "في مسار تكعيبي من السكون للسكون بفرق زاوية `45°` في `5` ثوانٍ (مثال 5.1)، ما أقصى تسارع `|θ̈|_max` ومتى تحدث أقصى سرعة؟",
-      "options": [
-        "|θ̈|_max = 5.4°/s² at t = 2.5 s",
-        "|θ̈|_max = |6Δθ / t_f²| = 10.8°/s² (at t = 0 & t = 5 s); peak velocity occurs where θ̈(t) = 0 (at t = 2.5 s)",
-        "|θ̈|_max = 27°/s² at t = 2.5 s",
-        "Acceleration is constant at 1.8°/s² throughout the entire 5 s"
-      ],
-      "correct": 1,
-      "expEn": "For rest-to-rest cubic: θ̈(t) = 2c₂ + 6c₃t is linear from +6Δθ/t_f² = +10.8°/s² at t=0 to −10.8°/s² at t=5s, crossing zero (maximum velocity!) at t = t_f/2 = 2.5 s.",
-      "expAr": "أقصى تسارع عند البداية والنهاية بقيمة 6×45 / 25 = 10.8°/ث²، وأقصى سرعة عند نقطة تقاطع التسارع مع الصفر (t = 2.5 ث)."
-    },
-    {
-      "id": "xm-86",
-      "level": "medium",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🟡 Medium · Quintic (5th-Order) Polynomial",
-      "q": "Why would you choose a **5th-order (Quintic)** polynomial instead of a 3rd-order (Cubic) polynomial for a joint trajectory?",
-      "qAr": "لماذا نستخدم كثيرة حدود من الدرجة الخامسة (Quintic) بدلاً من الدرجة الثالثة (Cubic)؟",
-      "options": [
-        "Because it requires only 2 boundary conditions",
-        "Because it always produces a constant velocity cruise segment",
-        "Because its 6 coefficients let you specify initial and final ACCELERATIONS (in addition to positions and velocities), eliminating sudden jerk/acceleration jumps",
-        "Because cubic polynomials cannot handle non-zero final velocity"
-      ],
-      "correct": 2,
-      "expEn": "A 5th-order polynomial has 6 coefficients (c₀..c₅) matching 6 boundary conditions (θ_i, θ_f, ω_i, ω_f, α_i, α_f), ensuring smooth acceleration with no discontinuities!",
-      "expAr": "الدرجة الخامسة فيها 6 ثوابت تسمح بتحديد التسارع الابتدائي والنهائي بجانب الزاوية والسرعة، فتمنع القفز المفاجئ في التسارع."
-    },
-    {
-      "id": "xm-87",
-      "level": "hard",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🔴 Hard · LSPB Blend Time Formula (Example 5.4)",
-      "q": "An LSPB trajectory moves a joint from `θ_i = 30°` to `θ_f = 70°` in `t_f = 5 s` with constant cruise velocity `ω = 10°/s` (Niku Example 5.4). What are the blend time `t_b` and acceleration `α`?",
-      "qAr": "في مسار LSPB من `30°` إلى `70°` خلال `5` ثوانٍ بسرعة ثابتة `ω = 10°/s` (مثال 5.4)، ما زمن الدمج `t_b` والتسارع `α`؟",
-      "options": [
-        "t_b = 2.5 s, α = 4°/s²",
-        "t_b = 0.5 s, α = 20°/s²",
-        "t_b = 2.0 s, α = 5°/s²",
-        "t_b = (θ_i − θ_f + ω·t_f)/ω = 1.0 s, and α = ω/t_b = 10°/s²"
-      ],
-      "correct": 3,
-      "expEn": "t_b = (30 − 70 + 10×5) / 10 = 10 / 10 = 1.0 s, and acceleration during the parabolic blend is α = ω / t_b = 10 / 1 = 10°/s²!",
-      "expAr": "t_b = (30 − 70 + 50) / 10 = 1 ثانية، والتسارع α = ω / t_b = 10 / 1 = 10°/ث²."
-    },
-    {
       "id": "xm-88",
       "level": "easy",
       "unit": "Lec 5–6: Sensors (Ch. 9)",
@@ -7937,25 +7600,6 @@ window.STUDY_DATA = {
       "correct": 2,
       "expEn": "B₃ = 1; B₂ = 1⊕0 = 1; B₁ = 1⊕1 = 0; B₀ = 0⊕1 = 1 ⇒ 1101₂ = 13₁₀!",
       "expAr": "B₃=1 ← B₂=1⊕0=1 ← B₁=1⊕1=0 ← B₀=0⊕1=1 ← الناتج 1101 (تساوي 13 عشري)."
-    },
-    {
-      "id": "xm-96",
-      "level": "hard",
-      "unit": "Lec 8: Trajectory & Control",
-      "category": "part2",
-      "kind": "mcq",
-      "tag": "🔴 Hard · General Cubic (Both ω_i ≠ 0 & ω_f ≠ 0)",
-      "q": "A joint moves from `10°` to `50°` in `4 s` with initial velocity `ω_i = 5°/s` and final velocity `ω_f = 10°/s`. What are `c₁` and `c₂` in `θ(t) = c₀ + c₁t + c₂t² + c₃t³`?",
-      "qAr": "يتحرك مفصل من `10°` إلى `50°` في 4 ثوانٍ بسرعة ابتدائية `5°/s` ونهائية `10°/s`. ما قيمتا `c₁` و `c₂`؟",
-      "options": [
-        "c₁ = 0, c₂ = 7.5",
-        "c₁ = 5, c₂ = 5.0",
-        "c₁ = 10, c₂ = 2.5",
-        "c₁ = 5, c₂ = 3(40)/16 − (2×5 + 10)/4 = 2.5"
-      ],
-      "correct": 3,
-      "expEn": "c₁ = ω_i = 5; c₂ = 3Δθ/t_f² − (2ω_i + ω_f)/t_f = 7.5 − 20/4 = 2.5 (and c₃ = −2(40)/64 + 15/16 = −0.3125)!",
-      "expAr": "c₁ = ω_i = 5، و c₂ = 3(40)/16 − (2×5 + 10)/4 = 7.5 − 5 = 2.5!"
     }
   ],
   "unimatePlaylist": {
@@ -7987,64 +7631,102 @@ window.STUDY_DATA = {
         "lec": "Lec 6",
         "url": "https://www.youtube.com/watch?v=EEkgMYkzD4U&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP"
       }
-    ]
+    ],
+    "sectionsPlaylist": {
+      "titleEn": "Unimate Community — 3 Robotics Sections Explained (Menoufia Univ.)",
+      "titleAr": "🔧 قائمة شرح 3 سكاشن روبوتكس — Unimate Community (جامعة المنوفية)",
+      "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM"
+    }
   },
-  "part2Resources": {
-    "titleEn": "🎯 Part 2 Exam Focus: Inverse Kinematics · D-H Representation · Trajectory Planning",
-    "titleAr": "🎯 امتحان الجزء الثاني: الكينماتيكا العكسية (IK) · تمثيل D-H · تخطيط المسار (Trajectory Planning)",
-    "topics": [
+  "finalBlueprint": {
+    "titleEn": "🎯 ACE 322 Final Exam Night Blueprint (100% On-Syllabus — Trajectory & Ch. 9 Derivations Excluded!)",
+    "titleAr": "🎯 خريطة ليلة الفاينال المضمونة (منهج ACE 322 الفعلي فقط — بدون Trajectory الملغي وبدون إثباتات شابتر 9!)",
+    "expectedEssays": [
       {
-        "id": "ik",
-        "lessonId": "lec4",
-        "titleEn": "1. Inverse Kinematics (IK)",
-        "titleAr": "1. الكينماتيكا العكسية (Cartesian, Cylindrical, Spherical, RPY & Euler)",
-        "tipAr": "ركز على شرط r > 0 وتحديد الربع، وحلّي الكروي (β موجب وسالب)، وإعادة توجيه المحاور (Post-multiply)."
+        "num": "1",
+        "titleEn": "Matrix Transformations (Trans / Rot → P_new & F_new)",
+        "titleAr": "سؤال المصفوفات (Trans / Rot وحساب الموضع الجديد للنقطة والـ Frame — Pre vs Post!)",
+        "lessonId": "lec3"
       },
       {
-        "id": "dh",
-        "lessonId": "lec7",
-        "titleEn": "2. D-H Representation",
-        "titleAr": "2. تمثيل دينافيت-هارتنبرج (D-H)",
-        "tipAr": "الرسمة + الجدول معاً (جدول بدون رسمة = صفر!)، حالات العمودي المشترك الـ 4، وفخ 90°+θ2 و 2d2."
+        "num": "2",
+        "titleEn": "D-H Representation (Frame Drawing + Table)",
+        "titleAr": "سؤال D-H Representation (الرسمة + الجدول معاً — الجدول بدون رسمة = صفر!)",
+        "lessonId": "lec7"
       },
       {
-        "id": "traj",
-        "lessonId": "lec8",
-        "titleEn": "3. Trajectory Planning",
-        "titleAr": "3. تخطيط المسار (Cubic, Non-Zero ωf, Via-Points, 2-DOF Table, Quintic & LSPB)",
-        "tipAr": "ركز على المعادلة التكعيبية لما ωf ≠ 0 (تكررت في 2024 و2025 و2026!)، وجدول سرعة مواتير 2-DOF، ومتوسط الميلين ÷ 2 عند النقاط البينية."
+        "num": "3",
+        "titleEn": "Inverse Transformation Matrix (T⁻¹) & Camera Loop",
+        "titleAr": "سؤال معكوس المصفوفة (T⁻¹ بالرموز أو بالأرقام) + معادلة الكاميرا",
+        "lessonId": "lec3"
+      },
+      {
+        "num": "4",
+        "titleEn": "Ch. 1 Theory & Workspace (+ Inverse Kinematics)",
+        "titleAr": "سؤال نظري شابتر 1 (التصنيفات، الـ 7 مكونات، البرمجة، الـ Workspace) + IK",
+        "lessonId": "lec1"
+      },
+      {
+        "num": "5",
+        "titleEn": "Ch. 9 Sensors (Exact 10 Points + Strain Gauge Drawings!)",
+        "titleAr": "شابتر 9 الحساسات (الـ 10 نقط المطلوبة فقط + رسمتي Dummy Gauge و 3-Wire زي الكويز!)",
+        "lessonId": "lec6"
       }
     ],
-    "links": [
+    "dhVideos": [
+      {
+        "icon": "⭐",
+        "lang": "AR",
+        "duration": "44:09",
+        "title": "DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة — Steven Ayman",
+        "url": "https://youtu.be/5cHSlHXxW_8"
+      },
+      {
+        "icon": "🇪🇬",
+        "lang": "AR",
+        "duration": "21:13",
+        "title": "Robotics: Lecture 05 (Examples on Forward Kinematics / D-H) — Dr. Mahmoud Abdelrahim",
+        "url": "https://youtu.be/5TZVdtnRU8g"
+      },
+      {
+        "icon": "⚡",
+        "lang": "EN",
+        "duration": "10:40",
+        "title": "Robotics DH Parameters (Standard vs Modified — Focus on Standard D-H!) — Kevin Wood",
+        "url": "https://youtu.be/zmaUbNrbjzY"
+      },
+      {
+        "icon": "📐",
+        "lang": "EN",
+        "duration": "25:53",
+        "title": "ME 5243 - 24.2 - Representing Spatial Mechanisms: DH Parameters — Van de Ven",
+        "url": "https://youtu.be/FTXUjy6x0_g"
+      }
+    ],
+    "playlistsAndDrive": [
+      {
+        "icon": "🎓",
+        "labelEn": "Unimate Community — Lectures Playlist (Menoufia)",
+        "labelAr": "شرح محاضرات الروبوتكس (شباتر المنهج) — Unimate Community",
+        "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP&si=QtzSjzSmvHy7ZKoQ"
+      },
+      {
+        "icon": "🔧",
+        "labelEn": "Unimate Community — 3 Sections Playlist (NEW!)",
+        "labelAr": "شرح 3 سكاشن روبوتكس عندكم — Unimate Community",
+        "url": "https://youtube.com/playlist?list=PLBhdbUQAEBe6nsomtNSnmo0S-5os31-4f&si=NU6MqadS4fz-MCDM"
+      },
       {
         "icon": "📁",
-        "labelEn": "Robotics 1 — Full Course Drive",
-        "labelAr": "لينك مجمع المادة (سلايدات · ملخصات · امتحانات · شيتات · الكتاب)",
+        "labelEn": "Robotics 1 — Drive (Slides, Summaries, Past Exams, Book)",
+        "labelAr": "مجمع المادة (سلايدات · ملخصات ch.2 والزيتونة · امتحانات سابقة)",
         "url": "https://drive.google.com/drive/folders/1-cwNE_9LCbV_xsWuF6eq9lDsR06pypoG"
       },
       {
         "icon": "📘",
-        "labelEn": "ch.2 (روبوتات صناعية 1).pdf — From Page 6",
-        "labelAr": "ملخص ch.2 (من صفحة 6: شرح مبسط لـ IK و D-H — عدا Trajectory)",
+        "labelEn": "ch.2 (روبوتات صناعية 1).pdf — From Page 6 (IK & D-H)",
+        "labelAr": "ملخص ch.2 (من صفحة 6: شرح مبسط للـ IK و D-H)",
         "url": "https://drive.google.com/file/d/1Io67tZrNbfuvdlq3vKTS4GyUNxVHe9tS/view?usp=drivesdk"
-      },
-      {
-        "icon": "🫒",
-        "labelEn": "الزتونه 🫒 (1).pdf — From Page 22",
-        "labelAr": "ملخص الزيتونة (من صفحة 22: المحاضرات والأمثلة كاملة شاملة IK و D-H و Trajectory)",
-        "url": "https://drive.google.com/file/d/11xdLvqi8Xr9BpL6E1HJBli1O_oKtpXae/view?usp=drivesdk"
-      },
-      {
-        "icon": "🎬",
-        "labelEn": "Official YouTube Playlist — Last 3 Videos",
-        "labelAr": "بلاي ليست المادة الرسمية — ركز على آخر 3 فيديوهات للامتحان",
-        "url": "https://youtube.com/playlist?list=PLt22eZVb-Dhg0EPhxlIob6n9vPqIuGGn2&si=ZALiyUXY2ZKUMOtJ"
-      },
-      {
-        "icon": "📐",
-        "labelEn": "DH Table Explained Simply (44:09) — Steven Ayman",
-        "labelAr": "شرح Denavit–Hartenberg خطوة بخطوة بالعربي (تعيين المحاور + جدول D-H)",
-        "url": "https://www.youtube.com/watch?v=5cHSlHXxW_8"
       }
     ]
   }
