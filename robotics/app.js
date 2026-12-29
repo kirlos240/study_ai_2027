@@ -14,9 +14,15 @@
     completed: {}, // { lessonId: true }
     quizAnswers: {}, // { lessonId: { qIdx: chosenIdx } }
     mcqBankAnswers: {}, // { mcqId: chosenIdx }
+    solvedProblems: {}, // { qid: true } — saved per device!
     route: "home",
     homeFilter: "all",
     homeSearch: "",
+    exampack: {
+      tab: "all", // 'all' | 'exams' | 'dh' | 'book'
+      search: "",
+      openIds: {}
+    },
     qbank: {
       tab: "written", // 'written' | 'mcq'
       preset: "all", // 'all' | 'past-exams' | 'recording' | 'sensors' | 'labs' | 'sheets'
@@ -29,6 +35,7 @@
         search: "",
         unit: "all",
         kind: "all",
+        level: "all",
         category: "all",
         status: "all",
         mockIds: null
@@ -43,17 +50,45 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredCloneFallback(defaultState);
       const parsed = JSON.parse(raw);
+      const validHomeFilters = ["all", "lectures", "sections", "remaining", "completed"];
+      const validPresets = ["all", "past-exams", "dh", "recording", "sensors", "labs", "sheets"];
+      const validMcqCats = ["all", "recording", "sensors", "labs", "past-exam", "lesson"];
+      const validRoute =
+        typeof parsed.route === "string" &&
+        (parsed.route === "home" ||
+          parsed.route === "exampack" ||
+          parsed.route === "exams" ||
+          parsed.route === "cheatsheet" ||
+          /^lesson:(lec[1-8]|sec[1-9])$/.test(parsed.route))
+          ? parsed.route
+          : "home";
       return {
         ...structuredCloneFallback(defaultState),
         ...parsed,
+        homeFilter: validHomeFilters.includes(parsed.homeFilter) ? parsed.homeFilter : "all",
         completed: parsed.completed || {},
         quizAnswers: parsed.quizAnswers || {},
         mcqBankAnswers: parsed.mcqBankAnswers || {},
+        solvedProblems: parsed.solvedProblems || {},
+        route: validRoute,
+        exampack: {
+          ...defaultState.exampack,
+          tab: parsed.exampackTab || "all"
+        },
         qbank: {
           ...structuredCloneFallback(defaultState.qbank),
           ...(parsed.qbank || {}),
+          preset: parsed.qbank && validPresets.includes(parsed.qbank.preset) ? parsed.qbank.preset : "all",
           openIds: {},
-          mcq: { ...defaultState.qbank.mcq, ...((parsed.qbank && parsed.qbank.mcq) || {}), mockIds: null }
+          mcq: {
+            ...defaultState.qbank.mcq,
+            ...((parsed.qbank && parsed.qbank.mcq) || {}),
+            category:
+              parsed.qbank && parsed.qbank.mcq && validMcqCats.includes(parsed.qbank.mcq.category)
+                ? parsed.qbank.mcq.category
+                : "all",
+            mockIds: null
+          }
         }
       };
     } catch (e) {
@@ -72,7 +107,11 @@
         lang: state.lang,
         completed: state.completed,
         quizAnswers: state.quizAnswers,
-        mcqBankAnswers: state.mcqBankAnswers
+        mcqBankAnswers: state.mcqBankAnswers,
+        solvedProblems: state.solvedProblems || {},
+        route: state.route || "home",
+        exampackTab: (state.exampack && state.exampack.tab) || "all",
+        updatedAt: Date.now()
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (e) {
@@ -99,6 +138,17 @@
   }
 
   // Supports clean inline markup: [[mat: r1c1,r1c2; r2c1,r2c2]] or prebuilt HTML strings
+  function renderLevelBadge(level) {
+    const map = {
+      easy: { cls: "level-easy", text: "🟢 Easy · سهل" },
+      medium: { cls: "level-medium", text: "🟡 Medium · متوسط" },
+      hard: { cls: "level-hard", text: "🔴 Hard · صعب" },
+      trap: { cls: "level-trap", text: "🔥 Exam Trap · فخ امتحان" }
+    };
+    const info = map[level] || map.medium;
+    return `<span class="level-badge ${info.cls}">${info.text}</span>`;
+  }
+
   function formatRich(html) {
     return html || "";
   }
@@ -110,27 +160,19 @@
 
   function getAllLessons() {
     const D = window.STUDY_DATA;
-    return [...D.lectures, ...D.sections, ...(D.extras || [])];
+    return [...D.lectures, ...D.sections];
   }
 
   function getAllInteractiveMcqs() {
     const D = window.STUDY_DATA;
     const extras = (D.extraMcqs || []).map((m) => ({
       ...m,
-      backup: !!m.backup,
       sourceLabel: m.tag || "Exam Bank"
     }));
     const fromLessons = [];
     getAllLessons().forEach((lesson) => {
-      const isBackup = !!lesson.backup || lesson.kind === "extra";
-      const unitLabel = isBackup
-        ? lesson.shortTitle
-        : lesson.kind === "lecture"
-        ? lesson.shortTitle
-        : "Sections 1–9: Labs";
-      const cat = isBackup
-        ? "itr-backup"
-        : lesson.kind === "section"
+      const unitLabel = lesson.kind === "lecture" ? lesson.shortTitle : "Sections 1–9: Labs";
+      const cat = lesson.kind === "section"
         ? "labs"
         : lesson.id === "lec5" || lesson.id === "lec6"
         ? "sensors"
@@ -140,7 +182,7 @@
           id: `lq-${lesson.id}-${idx}`,
           unit: unitLabel,
           category: cat,
-          backup: isBackup,
+          level: q.level || "medium",
           kind: (q.options || []).length === 2 ? "tf" : "mcq",
           tag: lesson.badge,
           sourceLabel: lesson.shortTitle,
@@ -157,7 +199,7 @@
   }
 
   function getCoreInteractiveMcqs() {
-    return getAllInteractiveMcqs().filter((m) => !m.backup);
+    return getAllInteractiveMcqs();
   }
 
   function getLessonById(id) {
@@ -211,11 +253,14 @@
 
     document.getElementById("sidebar-progress-pct").textContent = stats.pct + "%";
     document.getElementById("sidebar-progress-bar").style.width = stats.pct + "%";
-    document.getElementById("sidebar-progress-count").textContent =
-      `${stats.done} / ${stats.total} completed · تم إنجاز ${stats.done} من ${stats.total}`;
+    document.getElementById("sidebar-progress-count").innerHTML =
+      `${stats.done} / ${stats.total} completed · تم إنجاز ${stats.done} من ${stats.total}` +
+      `<div style="font-size:0.7rem;color:var(--success);margin-top:3px;font-weight:600;">💾 Saved on this device · محفوظ على جهازك</div>`;
     const coreQbCount = D.questionBank.filter((q) => !q.backup).length;
     document.getElementById("nav-qbank-count").textContent =
       coreQbCount + getCoreInteractiveMcqs().length;
+    const packBadge = document.getElementById("nav-exampack-count");
+    if (packBadge) packBadge.textContent = getExamPackSets().allUnique.length;
 
     const lecContainer = document.getElementById("nav-lectures");
     lecContainer.innerHTML = D.lectures
@@ -249,26 +294,9 @@
       })
       .join("");
 
-    const extraContainer = document.getElementById("nav-extras");
-    if (extraContainer) {
-      extraContainer.innerHTML = (D.extras || [])
-        .map((x) => {
-          const active = state.route === "lesson:" + x.id;
-          return `
-            <button class="nav-item ${active ? "active" : ""}" data-route="lesson:${x.id}" type="button">
-              <span class="nav-emoji" style="font-size:0.82rem;opacity:0.8;">📦</span>
-              <span class="nav-label">
-                <span class="en-inline">${escapeHtml(x.shortTitle)}</span>
-                <span class="ar-inline" dir="rtl">${escapeHtml(x.shortTitleAr)}</span>
-              </span>
-            </button>`;
-        })
-        .join("");
-    }
-
     document.querySelectorAll(".sidebar-nav .nav-item[data-route]").forEach((btn) => {
       const r = btn.dataset.route;
-      if (r === "home" || r === "exams" || r === "cheatsheet") {
+      if (r === "home" || r === "exampack" || r === "exams" || r === "cheatsheet") {
         btn.classList.toggle("active", state.route === r);
       }
     });
@@ -281,6 +309,7 @@
 
   function navigate(route, scrollTop = true) {
     state.route = route;
+    saveState();
     closeMobileSidebar();
     renderSidebar();
     renderMain();
@@ -292,9 +321,8 @@
     const D = window.STUDY_DATA;
     const stats = getProgressStats();
     const totalQuizCount = getCoreLessons().reduce((acc, l) => acc + (l.quiz ? l.quiz.length : 0), 0);
-    const coreQbCount = D.questionBank.filter((q) => !q.backup).length;
+    const coreQbCount = D.questionBank.length;
     const coreMcqCount = getCoreInteractiveMcqs().length;
-    const extrasList = D.extras || [];
 
     document.getElementById("topbar-title").textContent = "Home · Robotics ACE 322";
 
@@ -302,16 +330,10 @@
     const filter = state.homeFilter;
 
     function matchLesson(item) {
-      const isExtra = item.kind === "extra" || !!item.backup;
-      if (filter === "backup") {
-        if (!isExtra) return false;
-      } else {
-        if (isExtra && !q) return false;
-        if (filter === "lectures" && item.kind !== "lecture") return false;
-        if (filter === "sections" && item.kind !== "section") return false;
-        if (filter === "completed" && !state.completed[item.id]) return false;
-        if (filter === "remaining" && (isExtra || state.completed[item.id])) return false;
-      }
+      if (filter === "lectures" && item.kind !== "lecture") return false;
+      if (filter === "sections" && item.kind !== "section") return false;
+      if (filter === "completed" && !state.completed[item.id]) return false;
+      if (filter === "remaining" && state.completed[item.id]) return false;
       if (!q) return true;
       const hay = [
         item.title,
@@ -329,7 +351,6 @@
 
     const filteredLectures = D.lectures.filter(matchLesson);
     const filteredSections = D.sections.filter(matchLesson);
-    const filteredExtras = extrasList.filter(matchLesson);
 
     // Search hits in Question Bank & Cheatsheet when query is active
     let extraHitsHtml = "";
@@ -372,20 +393,17 @@
     }
 
     function renderCard(item) {
-      const isExtra = item.kind === "extra" || !!item.backup;
-      const done = !isExtra && !!state.completed[item.id];
+      const done = !!state.completed[item.id];
       const ansMap = state.quizAnswers[item.id] || {};
       const qTotal = (item.quiz || []).length;
       const qDone = Object.keys(ansMap).length;
-      const badgeCls = isExtra ? "badge-warn" : item.kind === "lecture" ? "badge-blue" : "badge-teal";
+      const badgeCls = item.kind === "lecture" ? "badge-blue" : "badge-teal";
       return `
-        <article class="lesson-card ${done ? "completed" : ""}" data-open-lesson="${item.id}" tabindex="0" role="button" ${isExtra ? 'style="border-style:dashed;opacity:0.95;"' : ""}>
+        <article class="lesson-card ${done ? "completed" : ""}" data-open-lesson="${item.id}" tabindex="0" role="button">
           <div class="card-top">
             <span class="badge ${badgeCls}">${escapeHtml(item.badge)}</span>
             ${
-              isExtra
-                ? `<span class="badge badge-purple">📦 <span class="en-inline">Optional Backup</span><span class="ar-inline">احتياطي فقط</span></span>`
-                : done
+              done
                 ? `<span class="badge badge-green">✓ <span class="en-inline">Completed</span><span class="ar-inline">مكتمل</span></span>`
                 : `<span class="badge badge-warn"><span class="en-inline">To Study</span><span class="ar-inline">لم يُدرس بعد</span></span>`
             }
@@ -410,18 +428,22 @@
         <div class="hero-eyebrow">🤖 Menoufia University · FEE · ACE 322 / ACE 351 / MEC 403</div>
         <h1 class="en-block">Industrial Robotics &amp; Embedded Labs — Interactive Study Hub</h1>
         <div class="ar-block" style="font-size:1.35rem;font-weight:800;">منصة مذاكرة مادة الروبوتات الصناعية والمعامل — شرح مبسط بالعربي والإنجليزي</div>
-        <p class="hero-sub en-block">Complete bilingual explanations for Dr. Tarek Y. Khedr's ACE 322 lectures (1–8 + all 8 recordings), Raspberry Pi Labs 1–9 (enriched with <code>sec 1–6</code>, <code>PWM_Task</code> &amp; <code>Motor_Connections</code>), all 6 Past Exams (2022–2026), Official Quiz 1 (Ch. 1) &amp; 43 Sheet Solutions — with extra ITR modules cleanly separated under Optional Backup.</p>
-        <p class="ar-block" style="opacity:0.93;font-size:0.93rem;">شرح شامل ومبسط لمنهج د. طارق خضر الأساسي (8 محاضرات + الريكوردات) ومعامل الراسبيري باي الـ 9 (بإضافات مجلد New العملية) مع جميع الامتحانات السابقة وكويز 1 وشيتات الكتاب — مع فصل موضوعات منهج ITR غير المشروحة في قسم احتياطي مستقل حتى لا تشتتك.</p>
+        <p class="hero-sub en-block">Complete bilingual explanations for Dr. Tarek Y. Khedr's ACE 322 lectures (1–8 + all 8 recordings), Eng. Heba &amp; Eng. Ahmed's Raspberry Pi Labs 1–9, all 6 Past Exams (2022–2026), Complete D-H Exam Pack &amp; all 43 Textbook Sheet Solutions.</p>
+        <p class="ar-block" style="opacity:0.93;font-size:0.93rem;">شرح شامل ومبسط لمنهج د. طارق خضر (8 محاضرات + جميع الريكوردات) ومعامل م. هبة وم. أحمد على الراسبيري باي (9 معامل)، مع تجميعة كل الامتحانات السابقة (2022–2026) ومسائل الـ D-H ومسائل الكتاب الـ 43 محلولة بالكامل.</p>
 
         <div class="hero-progress-wrap">
           <div class="hero-progress-row">
             <span>
-              <strong class="en-inline">Core Study Progress: ${stats.done} / ${stats.total} units (${stats.pct}%)</strong>
-              <strong class="ar-inline" dir="rtl">التقدم في منهجك الأساسي: ${stats.done} من ${stats.total} (${stats.pct}%)</strong>
+              <strong class="en-inline">Overall Study Progress: ${stats.done} / ${stats.total} units (${stats.pct}%)</strong>
+              <strong class="ar-inline" dir="rtl">التقدم الكلي في المذاكرة: ${stats.done} من ${stats.total} (${stats.pct}%)</strong>
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount} Core)</button>
+              <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Exams + D-H + Book Pack · تجميعة الامتحانات وD-H والكتاب</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
+              <button class="btn btn-sm" id="export-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Save a backup file of this device's progress">💾 Export</button>
+              <button class="btn btn-sm" id="import-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Restore progress from a saved JSON file">📥 Import</button>
+              <input type="file" id="import-progress-file" accept=".json,application/json" style="display:none;" />
               <button class="btn btn-sm" id="reset-progress-btn" style="background:rgba(15,23,42,0.35);color:#fff;" type="button">↺ Reset</button>
             </div>
           </div>
@@ -447,6 +469,30 @@
         <div class="stat-card">
           <div class="stat-value" style="color:var(--success);">${stats.quizCorrect} / ${totalQuizCount}</div>
           <div class="stat-label"><span class="en-block">Core Quiz Correct</span><span class="ar-block">إجابات مراجعة المنهج</span></div>
+        </div>
+      </section>
+
+      <section class="exampack-home-strip">
+        <div class="exampack-home-head">
+          <div>
+            <div class="en-block" style="font-weight:800;font-size:1rem;">📚 All Past Exams (2022–2026) + Complete D-H Pack + Textbook Sheet Solutions</div>
+            <div class="ar-block" style="font-weight:800;font-size:0.95rem;color:var(--purple);">🔥 تجميعة المراجعة النهائية الشاملة في صفحة واحدة — كل الامتحانات السابقة + كل مسائل الـ D-H (مضمونة!) + كل مسائل الكتاب</div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-route-btn="exampack" type="button">📚 Open Full Pack · افتح التجميعة الكاملة →</button>
+        </div>
+        <div class="exampack-home-pills">
+          <button class="exampack-pill-card" data-open-pack="exams" type="button">
+            <strong>📝 6 Past Exams (19 Qs)</strong>
+            <span>امتحانات 2022–2026 مجمّعة بالترتيب</span>
+          </button>
+          <button class="exampack-pill-card exampack-dh-card" data-open-pack="dh" type="button">
+            <strong>📐 Complete D-H Pack (16 Qs)</strong>
+            <span>🔥 أول مرة هيجيب D-H — المحاضرات + الامتحانات + الكتاب</span>
+          </button>
+          <button class="exampack-pill-card" data-open-pack="book" type="button">
+            <strong>📖 Textbook / Sheet (43 Book Prs)</strong>
+            <span>كل مسائل شابتر 1 وشابتر 2 محلولة بالكامل</span>
+          </button>
         </div>
       </section>
 
@@ -485,12 +531,11 @@
         </div>
         <div class="filter-pills">
           ${[
-            ["all", `All Core (${stats.total}) · منهجك الأساسي`],
+            ["all", `All (${stats.total}) · الكل`],
             ["lectures", `📚 Lectures (${stats.totalLec}) · المحاضرات`],
             ["sections", `🔧 Sections & Labs (${stats.totalSec}) · السكاشن`],
             ["remaining", "⏳ Remaining · المتبقي"],
-            ["completed", "✓ Completed · المكتمل"],
-            ["backup", `📦 Backup / ITR (${extrasList.length}) · احتياطي`]
+            ["completed", "✓ Completed · المكتمل"]
           ]
             .map(
               ([val, lbl]) =>
@@ -504,7 +549,7 @@
       ${
         filteredLectures.length
           ? `<div class="section-heading">
-              <h2><span class="en-inline">📚 Core Lectures (1–${stats.totalLec})</span> <span class="ar-inline" dir="rtl">محاضراتك الأساسية (د. طارق)</span></h2>
+              <h2><span class="en-inline">📚 Lectures (1–${stats.totalLec})</span> <span class="ar-inline" dir="rtl">المحاضرات</span></h2>
               <span style="font-size:0.84rem;color:var(--text-soft);">Dr. Tarek Y. Khedr · ACE 322 Kinematics, D-H, Ch. 9 Sensors &amp; Recordings</span>
             </div>
             <div class="cards-grid">${filteredLectures.map(renderCard).join("")}</div>`
@@ -522,30 +567,7 @@
       }
 
       ${
-        filteredExtras.length
-          ? `<div class="callout callout-warn" style="margin-top:24px;">
-              <div class="callout-title">📦 Optional Backup Modules (ITR — Dr. Emad) · قسم احتياطي غير مشروح عند د. طارق</div>
-              <div class="bilingual-pair">
-                <div class="en-block">These 4 modules from the <code>new</code> folder (Grübler DoF, Extended Sensors, Hydraulic/Pneumatic Actuators, Gears &amp; Sheet 5) are <strong>NOT part of Dr. Tarek's ACE 322 lectures</strong> and are <strong>excluded from your Core Study Progress (17) &amp; Mock Exam</strong>. Keep them purely as optional backup reference!</div>
-                <div class="ar-block">هذه الوحدات الـ 4 من مجلد <code>new</code> (جروبلر، الحساسات المتقدمة، الهيدروليك/الهوائي، التروس وشيت 5) <strong>غير مشروحة في محاضرات د. طارق</strong> ومفصولة عن نسبة إنجازك (17) وعن الامتحان التجريبي — محفوظة هنا كمرجع احتياطي فقط لو احتجتها.</div>
-              </div>
-            </div>
-            <div class="cards-grid">${filteredExtras.map(renderCard).join("")}</div>`
-          : filter === "all" && !q && extrasList.length
-          ? `<section class="content-section" style="margin-top:28px;border-style:dashed;opacity:0.92;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-                <div>
-                  <div class="en-block" style="font-weight:700;font-size:0.95rem;">📦 Optional Backup Reference (${extrasList.length} ITR Modules + 72 Backup Qs)</div>
-                  <div class="ar-block" style="font-size:0.88rem;color:var(--text-muted);">محتوى احتياطي من مجلد <code>new</code> (منهج د. عماد ITR — غير مشروح عند د. طارق، غير محسوب في نسبة الإنجاز أو الامتحان التجريبي).</div>
-                </div>
-                <button class="btn btn-outline btn-sm" data-home-filter="backup" type="button">📦 View Backup Modules · عرض الاحتياطي</button>
-              </div>
-            </section>`
-          : ""
-      }
-
-      ${
-        !filteredLectures.length && !filteredSections.length && !filteredExtras.length
+        !filteredLectures.length && !filteredSections.length
           ? `<div class="empty-state">
               <div class="en-block">No matching lessons found for "${escapeHtml(state.homeSearch)}".</div>
               <div class="ar-block">لا توجد محاضرات أو سكاشن مطابقة لبحثك.</div>
@@ -594,12 +616,18 @@
     document.querySelectorAll("[data-route-btn]").forEach((btn) => {
       btn.addEventListener("click", () => navigate(btn.dataset.routeBtn));
     });
+    document.querySelectorAll("[data-open-pack]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.exampack.tab = btn.dataset.openPack;
+        state.exampack.search = "";
+        navigate("exampack");
+      });
+    });
     document.querySelectorAll("[data-jump-q]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qid = btn.dataset.jumpQ;
-        const hitObj = D.questionBank.find((x) => x.id === qid);
         state.qbank.tab = "written";
-        state.qbank.preset = hitObj && hitObj.backup ? "itr-backup" : "all";
+        state.qbank.preset = "all";
         state.qbank.search = state.homeSearch;
         state.qbank.lecture = "all";
         state.qbank.exam = "all";
@@ -622,13 +650,77 @@
         }, 60);
       });
     });
+    const exportBtn = document.getElementById("export-progress-btn");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        try {
+          const payload = JSON.stringify(
+            {
+              app: "robotics_study_hub_v1",
+              exportedAt: new Date().toISOString(),
+              theme: state.theme,
+              lang: state.lang,
+              completed: state.completed,
+              quizAnswers: state.quizAnswers,
+              mcqBankAnswers: state.mcqBankAnswers,
+              solvedProblems: state.solvedProblems || {}
+            },
+            null,
+            2
+          );
+          const blob = new Blob([payload], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "robotics-progress-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          alert("Could not export backup on this browser.");
+        }
+      });
+    }
+    const importBtn = document.getElementById("import-progress-btn");
+    const importInput = document.getElementById("import-progress-file");
+    if (importBtn && importInput) {
+      importBtn.addEventListener("click", () => importInput.click());
+      importInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (data.completed && typeof data.completed === "object") state.completed = data.completed;
+            if (data.quizAnswers && typeof data.quizAnswers === "object") state.quizAnswers = data.quizAnswers;
+            if (data.mcqBankAnswers && typeof data.mcqBankAnswers === "object") state.mcqBankAnswers = data.mcqBankAnswers;
+            if (data.solvedProblems && typeof data.solvedProblems === "object") state.solvedProblems = data.solvedProblems;
+            if (data.theme === "dark" || data.theme === "light") state.theme = data.theme;
+            if (["both", "en", "ar"].includes(data.lang)) state.lang = data.lang;
+            saveState();
+            applyTheme();
+            applyLang();
+            renderSidebar();
+            renderHome();
+            alert("Progress restored successfully on this device! · تم استرجاع تقدمك بنجاح على هذا الجهاز!");
+          } catch (err) {
+            alert("Invalid backup JSON file. · ملف النسخة الاحتياطية غير صالح.");
+          }
+        };
+        reader.readAsText(file);
+        importInput.value = "";
+      });
+    }
     const resetBtn = document.getElementById("reset-progress-btn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        if (confirm("Reset all completed lessons and quiz answers?\nهل تريد إعادة تعيين جميع المحاضرات المكتملة وإجابات الكويزات؟")) {
+        if (confirm("Reset all completed lessons, solved problems, and quiz answers on this device?\nهل تريد إعادة تعيين جميع المحاضرات والمسائل والكويزات على هذا الجهاز؟")) {
           state.completed = {};
           state.quizAnswers = {};
           state.mcqBankAnswers = {};
+          state.solvedProblems = {};
           saveState();
           renderSidebar();
           renderHome();
@@ -646,10 +738,9 @@
       return;
     }
 
-    const isExtra = lesson.kind === "extra" || !!lesson.backup;
-    const list = isExtra ? D.extras || [] : getCoreLessons();
+    const list = getCoreLessons();
     const idx = list.findIndex((l) => l.id === lessonId);
-    const done = !isExtra && !!state.completed[lesson.id];
+    const done = !!state.completed[lesson.id];
     const prevLesson = idx > 0 ? list[idx - 1] : null;
     const nextLesson = idx < list.length - 1 ? list[idx + 1] : null;
 
@@ -801,7 +892,10 @@
               const isRight = chosen === q.correct;
               return `
                 <div class="quiz-card" data-qidx="${qIdx}">
-                  <div class="quiz-q-num">Question ${qIdx + 1} of ${quizList.length}</div>
+                  <div class="quiz-q-top">
+                    <span class="quiz-q-num">Question ${qIdx + 1} of ${quizList.length}</span>
+                    ${renderLevelBadge(q.level)}
+                  </div>
                   <div class="bilingual-pair">
                     <div class="en-block"><strong>${formatRich(q.q)}</strong></div>
                     ${q.qAr ? `<div class="ar-block">${formatRich(q.qAr)}</div>` : ""}
@@ -845,21 +939,10 @@
 
     const main = document.getElementById("main-content");
     main.innerHTML = `
-      ${
-        isExtra
-          ? `<div class="callout callout-warn" style="margin-bottom:16px;">
-              <div class="callout-title">📦 Optional Backup Module (ITR — Dr. Emad) · وحدة احتياطية غير مشروحة عند د. طارق</div>
-              <div class="bilingual-pair">
-                <div class="en-block">This topic comes from the <code>new</code> folder (ITR syllabus) and was <strong>NOT covered in Dr. Tarek's ACE 322 lectures</strong>. It is kept here purely as optional backup reference and does NOT affect your 0/17 core progress.</div>
-                <div class="ar-block">هذا الموضوع من مجلد <code>new</code> (منهج ITR) و<strong>لم يُشرح في محاضرات د. طارق</strong> — محفوظ هنا للاطلاع الاحتياطي فقط ولا يؤثر على نسبة إنجازك في المنهج الأساسي (17 وحدة).</div>
-              </div>
-            </div>`
-          : ""
-      }
       <header class="lesson-header">
         <div class="lesson-header-top">
           <div style="flex:1;min-width:240px;">
-            <span class="badge ${isExtra ? "badge-warn" : lesson.kind === "lecture" ? "badge-blue" : "badge-teal"}">${escapeHtml(lesson.badge)}</span>
+            <span class="badge ${lesson.kind === "lecture" ? "badge-blue" : "badge-teal"}">${escapeHtml(lesson.badge)}</span>
             <h1 class="en-block">${escapeHtml(lesson.title)}</h1>
             <div class="lesson-ar-title ar-block">${escapeHtml(lesson.titleAr)}</div>
             <div class="bilingual-pair" style="margin-top:8px;">
@@ -868,13 +951,9 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-            ${
-              isExtra
-                ? `<span class="badge badge-purple">📦 Backup Only · غير محسوب في الإنجاز</span>`
-                : `<button id="toggle-complete-btn" class="btn btn-complete ${done ? "done" : ""}" type="button">
-                    ${done ? "✓ Completed · تم المذاكرة" : "○ Mark as Completed · تحديد كمكتمل"}
-                  </button>`
-            }
+            <button id="toggle-complete-btn" class="btn btn-complete ${done ? "done" : ""}" type="button">
+              ${done ? "✓ Completed · تم المذاكرة" : "○ Mark as Completed · تحديد كمكتمل"}
+            </button>
             <button class="btn btn-outline btn-sm" id="jump-to-quiz-btn" type="button">❓ Jump to Review Quiz</button>
           </div>
         </div>
@@ -900,13 +979,9 @@
               : `<button class="btn btn-outline" data-goto-home="1" type="button">← Home</button>`
           }
         </div>
-        ${
-          isExtra
-            ? `<button class="btn btn-outline" data-goto-home="1" type="button">🏠 Back to Core Hub</button>`
-            : `<button id="toggle-complete-bottom" class="btn btn-complete ${done ? "done" : ""}" type="button">
-                ${done ? "✓ Completed · تم المذاكرة" : "○ Mark as Completed · تحديد كمكتمل"}
-              </button>`
-        }
+        <button id="toggle-complete-bottom" class="btn btn-complete ${done ? "done" : ""}" type="button">
+          ${done ? "✓ Completed · تم المذاكرة" : "○ Mark as Completed · تحديد كمكتمل"}
+        </button>
         <div>
           ${
             nextLesson
@@ -1011,39 +1086,398 @@
     return groups.some((g) => /Midterm|Final/i.test(g));
   }
 
+  function isDhItem(item) {
+    return (
+      !item.backup &&
+      (/D-H/i.test(item.lecture || "") ||
+        /^rec-lec[78]-|^mid22-q1$|^fin22-q2$|^fin23-q2$|^sh-2-(29|30|31|32|33|34|36|37)$/.test(item.id))
+    );
+  }
+
+  function isBookSheetItem(item) {
+    return !item.backup && /^sh-/.test(item.id);
+  }
+
+  function getExamPackSets() {
+    const D = window.STUDY_DATA;
+    const core = D.questionBank.filter((q) => !q.backup);
+    const pastExams = core.filter(isPastExamItem);
+    const dhAll = core.filter(isDhItem);
+    const bookAll = core.filter(isBookSheetItem);
+    const seen = new Set();
+    const allUnique = [];
+    [...pastExams, ...dhAll, ...bookAll].forEach((q) => {
+      if (!seen.has(q.id)) {
+        seen.add(q.id);
+        allUnique.push(q);
+      }
+    });
+    return { pastExams, dhAll, bookAll, allUnique };
+  }
+
+  // ==================== VIEW 2.5: UNIFIED EXAMS + D-H + TEXTBOOK MASTER PACK ====================
+  function renderExamPack() {
+    const D = window.STUDY_DATA;
+    const ep = state.exampack;
+    const { pastExams, dhAll, bookAll, allUnique } = getExamPackSets();
+    document.getElementById("topbar-title").textContent = "📚 Exams + D-H + Textbook Master Pack";
+
+    const sq = ep.search.trim().toLowerCase();
+    const matchSearch = (q) => {
+      if (!sq) return true;
+      return [q.source, q.examGroup, q.lecture, q.type, q.topic, q.shortLabel, q.question, q.questionAr, q.answer, q.answerAr]
+        .join(" ")
+        .toLowerCase()
+        .includes(sq);
+    };
+
+    const renderPackCard = (q, numBadge) => {
+      const isOpen = !!ep.openIds[q.id];
+      const isSolved = !!(state.solvedProblems && state.solvedProblems[q.id]);
+      const dhHighlight = isDhItem(q);
+      return `
+        <article class="q-card ${dhHighlight ? "pack-dh-card" : ""}" id="ep-${escapeHtml(q.id)}" ${isSolved ? 'style="border-color:var(--success);"' : ""}>
+          <div class="q-card-badges">
+            ${numBadge ? `<span class="badge ${dhHighlight ? "badge-warn" : "badge-purple"}">${escapeHtml(numBadge)}</span>` : ""}
+            ${renderLevelBadge(q.level)}
+            ${isSolved ? `<span class="badge badge-green">✓ Solved · تم الحل</span>` : ""}
+            <span class="badge badge-purple">${escapeHtml(q.source)}</span>
+            <span class="badge badge-blue">${escapeHtml(q.lecture)}</span>
+            <span class="badge badge-teal">${escapeHtml(q.type)}</span>
+            ${q.marks ? `<span class="badge badge-warn">${escapeHtml(q.marks)}</span>` : ""}
+            ${q.freq ? `<span class="badge badge-red">🔥 ${escapeHtml(q.freq)}</span>` : ""}
+          </div>
+          <div class="q-card-prompt bilingual-pair">
+            <div class="en-block">${formatRich(q.question)}</div>
+            ${q.questionAr ? `<div class="ar-block">${formatRich(q.questionAr)}</div>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+            <button class="btn btn-sm ${isOpen ? "btn-primary" : "btn-outline"} ep-toggle-ans" data-ep-qid="${escapeHtml(q.id)}" type="button">
+              ${isOpen ? "▲ Hide Solution · إخفاء الحل" : "▼ Show Model Solution · إظهار الحل النموذجي"}
+            </button>
+            <button class="btn btn-sm btn-complete ${isSolved ? "done" : ""} ep-toggle-solved" data-solved-id="${escapeHtml(q.id)}" type="button">
+              ${isSolved ? "✓ Solved · تم الحل" : "○ Mark Solved · تحديد كمحلول"}
+            </button>
+          </div>
+          <div class="q-answer-panel ${isOpen ? "open" : ""}" id="ep-ans-${escapeHtml(q.id)}">
+            <div class="bilingual-pair">
+              <div class="en-block">${formatRich(q.answer)}</div>
+              <div class="ar-block">${formatRich(q.answerAr)}</div>
+            </div>
+            ${
+              q.note
+                ? `<div class="callout callout-warn" style="margin-top:12px;margin-bottom:0;">
+                    <div class="callout-title">⚠️ Exam / Errata Alert · تنبيه هام للامتحان</div>
+                    <div class="bilingual-pair">
+                      <div class="en-block">${formatRich(q.note.en)}</div>
+                      <div class="ar-block">${formatRich(q.note.ar)}</div>
+                    </div>
+                  </div>`
+                : ""
+            }
+          </div>
+        </article>`;
+    };
+
+    const renderGroupSection = (id, titleEn, titleAr, noteHtml, items) => {
+      const visible = items.filter(matchSearch);
+      if (!visible.length) return "";
+      return `
+        <div class="pack-group-head" id="${escapeHtml(id)}">
+          <div>
+            <h3 class="en-block">${titleEn} <span class="badge badge-blue">${visible.length}</span></h3>
+            <div class="ar-block">${titleAr}</div>
+            ${noteHtml ? `<div class="pack-group-note">${noteHtml}</div>` : ""}
+          </div>
+        </div>
+        ${visible.map((q, i) => renderPackCard(q, `#${i + 1}`)).join("")}`;
+    };
+
+    // Build organized sections depending on active tab
+    const examOrder = [
+      { key: "Midterm 2022 (ACE 322)", ar: "1️⃣ ميدتيرم 2022 (ACE 322)", note: "" },
+      { key: "Final 2022 (ACE 322)", ar: "2️⃣ فاينل 2022 (ACE 322)", note: "" },
+      { key: "Final 2023 (ACE 322)", ar: "3️⃣ فاينل 2023 (ACE 322)", note: "ℹ️ <strong>Note:</strong> Final 2023 Q1 is identical to Final 2022 Q1 above (<code>fin22-q1</code>)." },
+      { key: "Midterm 2024 (ACE 351)", ar: "4️⃣ ميدتيرم 2024 (ACE 351)", note: "" },
+      { key: "Final 2025 (MEC 403 Shebin)", ar: "5️⃣ فاينل 2025 (كريدت شبين MEC 403)", note: "ℹ️ <strong>Note:</strong> Final 2025 Q2 (3-DOF RRR D-H) is identical to Final 2023 Q2 above (<code>fin23-q2</code>)." },
+      { key: "Final 2026 (AI312)", ar: "6️⃣ فاينل 2026 (AI312 · 5/1/2026)", note: "" }
+    ];
+
+    const dhWhiteboard = dhAll.filter((q) => q.id.startsWith("rec-lec"));
+    const dhPastExams = dhAll.filter(isPastExamItem);
+    const dhTextbook = dhAll.filter(isBookSheetItem);
+
+    const bookCh1 = bookAll.filter((q) => q.id.startsWith("sh-1-"));
+    const bookVectors = bookAll.filter((q) => /^sh-2-([12367]|8|10)$/.test(q.id));
+    const bookTransforms = bookAll.filter((q) => /^sh-2-(4|5|11|14|16|19)$/.test(q.id));
+    const bookIK = bookAll.filter((q) => /^sh-2-(21|23|26|28)$/.test(q.id));
+    const bookDH = bookAll.filter((q) => /^sh-2-(29|30|31|32|33|34|36|37)$/.test(q.id));
+
+    let visibleCards = [];
+    let bodyHtml = "";
+
+    const dhBannerHtml = `
+      <div class="callout callout-exam" style="border-width:2px;margin-bottom:18px;">
+        <div class="callout-title">📐 🔥 D-H Exam Strategy (First Time on Your Exam! · لأول مرة في الامتحان — احفظ القواعد الذهبية دي)</div>
+        <div class="bilingual-pair">
+          <div class="en-block">1) <strong>Drawing + Table = Full Marks; Table WITHOUT Drawing = ZERO!</strong> (Dr. Tarek Lec 7 [59:56]).<br>2) <strong>Follow-Through Grading:</strong> If your axes have 1 small slip but your D-H table matches YOUR drawing, you still get the table marks.<br>3) <strong>Final Format (Lec 8 [43:58]):</strong> Focus on <strong>Frame Assignment Drawing &amp; D-H Table</strong> (<code>Pr. 2.18</code>, <code>Pr. 2.19</code> SCARA <code>2d₂</code> trap, <code>Pr. 2.20</code>, and the 3 Past-Exam D-H problems below!).</div>
+          <div class="ar-block">1) <strong>الرسمة (ترقيم المفاصل + محاور Z وX) والجدول معاً = الدرجة النهائية</strong> — الجدول بدون رسمة = <strong>صفر!</strong><br>2) <strong>التصحيح التتابعي:</strong> لو جدولك مطابق لرسمتك بتاخد درجة الجدول.<br>3) ركّز جداً على <strong>مسائل السبورة (<code>Pr. 2.18</code> و<code>Pr. 2.19</code> SCARA وفخ <code>2d₂</code> و<code>Pr. 2.20</code>)</strong> + مسائل D-H في الامتحانات (2022، 2023، 2025) + مسائل الشيت (<code>2.29–2.40</code>)!</div>
+        </div>
+      </div>`;
+
+    if (ep.tab === "exams") {
+      visibleCards = pastExams.filter(matchSearch);
+      bodyHtml = examOrder
+        .map((ex, idx) =>
+          renderGroupSection(
+            `ep-ex-${idx}`,
+            `📝 ${ex.key}`,
+            ex.ar,
+            ex.note,
+            pastExams.filter((q) => q.examGroup === ex.key)
+          )
+        )
+        .join("");
+    } else if (ep.tab === "dh") {
+      visibleCards = dhAll.filter(matchSearch);
+      bodyHtml =
+        dhBannerHtml +
+        renderGroupSection(
+          "ep-dh-lec",
+          "🔥 Part A: Dr. Tarek Lectures 7–8 Whiteboard D-H Problems & Rules",
+          "🔥 أولاً: مسائل السبورة وقواعد د. طارق في المحاضرة 7 و8 (الأعلى توقعاً!)",
+          "",
+          dhWhiteboard
+        ) +
+        renderGroupSection(
+          "ep-dh-exams",
+          "📝 Part B: Past-Exam D-H Problems (Midterm 2022, Final 2022, Final 2023/2025)",
+          "📝 ثانياً: مسائل الـ D-H التي جاءت في الامتحانات السابقة",
+          "",
+          dhPastExams
+        ) +
+        renderGroupSection(
+          "ep-dh-book",
+          "📖 Part C: All Textbook / Sheet D-H Problems (Ch. 2 Pr. 2.29 – 2.40)",
+          "📖 ثالثاً: جميع مسائل الـ D-H في الكتاب والشيت (من Pr. 2.29 حتى Pr. 2.40 شاملة PUMA 562 وSCARA)",
+          "",
+          dhTextbook
+        );
+    } else if (ep.tab === "book") {
+      visibleCards = bookAll.filter(matchSearch);
+      bodyHtml =
+        renderGroupSection("ep-bk-ch1", "📖 Ch. 1: Robot Workspaces (Pr. 1.1 – 1.3)", "📖 الفصل الأول: مسائل فضاء العمل (Pr. 1.1 – 1.3)", "", bookCh1) +
+        renderGroupSection("ep-bk-vec", "📖 Ch. 2 (Part 1): Vectors, Frames & Pure Rotations (Pr. 2.1 – 2.10)", "📖 الفصل الثاني (جزء 1): المتجهات والأطر والدوران (Pr. 2.1 – 2.10)", "", bookVectors) +
+        renderGroupSection("ep-bk-tr", "📖 Ch. 2 (Part 2): Transformations & Matrix Inverses (Pr. 2.4–2.5, 2.11–2.20)", "📖 الفصل الثاني (جزء 2): التحويلات المتجانسة ومعكوس المصفوفة", "", bookTransforms) +
+        renderGroupSection("ep-bk-ik", "📖 Ch. 2 (Part 3): Position & Orientation IK — Spherical, RPY & Euler (Pr. 2.21 – 2.28)", "📖 الفصل الثاني (جزء 3): الكينماتيكا العكسية (الكروي وRPY وEuler)", "", bookIK) +
+        renderGroupSection("ep-bk-dh", "📐 Ch. 2 (Part 4): D-H Representation & Manipulators (Pr. 2.29 – 2.40)", "📐 الفصل الثاني (جزء 4): مسائل D-H في الكتاب والشيت (Pr. 2.29 – 2.40)", "", bookDH);
+    } else {
+      // ALL COMBINED (Zero duplicates: 19 Past Exams + 13 Extra D-H [5 Lec 7-8 + 8 Book D-H] + 20 Remaining Book Prs = 52 Unique Cards!)
+      visibleCards = allUnique.filter(matchSearch);
+      bodyHtml =
+        `<div class="pack-mega-divider" id="pack-sec-exams">
+          <h2>📝 Section 1: All 6 Past Exams (2022–2026) — ${pastExams.length} Questions</h2>
+          <div class="ar-block">القسم الأول: تجميعة كل الامتحانات السابقة بالكامل (2022–2026)</div>
+        </div>` +
+        examOrder
+          .map((ex, idx) =>
+            renderGroupSection(
+              `ep-ex-${idx}`,
+              `📝 ${ex.key}`,
+              ex.ar,
+              ex.note,
+              pastExams.filter((q) => q.examGroup === ex.key)
+            )
+          )
+          .join("") +
+        `<div class="pack-mega-divider pack-mega-dh" id="pack-sec-dh">
+          <h2>📐 Section 2: Complete D-H Exam Pack (Lectures 7–8 + Textbook D-H) — ${dhWhiteboard.length + dhTextbook.length} Cards (+ 3 Exam D-H Above = ${dhAll.length} Total!)</h2>
+          <div class="ar-block">القسم الثاني: تجميعة مسائل الـ D-H بالكامل (مسائل السبورة م7–م8 + مسائل الشيت 2.29–2.40 — بجانب 3 مسائل D-H في الامتحانات أعلاه)</div>
+        </div>` +
+        dhBannerHtml +
+        renderGroupSection(
+          "ep-dh-lec",
+          "🔥 Dr. Tarek Lectures 7–8 Whiteboard D-H Problems & Rules",
+          "🔥 مسائل السبورة وقواعد د. طارق في المحاضرة 7 و8 (الأعلى توقعاً!)",
+          "",
+          dhWhiteboard
+        ) +
+        renderGroupSection(
+          "ep-dh-book",
+          "📖 Textbook / Sheet D-H Problems (Ch. 2 Pr. 2.29 – 2.40)",
+          "📖 مسائل الـ D-H في الكتاب والشيت (Pr. 2.29 – 2.40)",
+          "",
+          dhTextbook
+        ) +
+        `<div class="pack-mega-divider" id="pack-sec-book">
+          <h2>📖 Section 3: Remaining Textbook / Sheet Problems (Ch. 1 &amp; Ch. 2 Pr. 1.1 – 2.28) — ${bookCh1.length + bookVectors.length + bookTransforms.length + bookIK.length} Cards (+ 8 D-H Book Cards Above = All 43 Book Problems!)</h2>
+          <div class="ar-block">القسم الثالث: باقي مسائل الكتاب والشيت بالكامل (الفصل 1 والفصل 2 من Pr. 1.1 إلى Pr. 2.28)</div>
+        </div>` +
+        renderGroupSection("ep-bk-ch1", "📖 Ch. 1: Workspaces (Pr. 1.1 – 1.3)", "📖 الفصل الأول: فضاء العمل", "", bookCh1) +
+        renderGroupSection("ep-bk-vec", "📖 Ch. 2: Vectors, Frames & Rotations (Pr. 2.1 – 2.10)", "📖 الفصل الثاني: المتجهات والأطر والدوران", "", bookVectors) +
+        renderGroupSection("ep-bk-tr", "📖 Ch. 2: Transformations & Inverses (Pr. 2.4–2.5, 2.11–2.20)", "📖 الفصل الثاني: التحويلات ومعكوس المصفوفة", "", bookTransforms) +
+        renderGroupSection("ep-bk-ik", "📖 Ch. 2: Spherical, RPY & Euler IK (Pr. 2.21 – 2.28)", "📖 الفصل الثاني: الكروي وRPY وEuler", "", bookIK);
+    }
+
+    const main = document.getElementById("main-content");
+    main.innerHTML = `
+      <header class="lesson-header" style="border-top:4px solid var(--purple);">
+        <div class="lesson-header-top">
+          <div style="flex:1;min-width:240px;">
+            <span class="badge badge-purple">📚 Unified Revision Pack · تجميعة ليلة الامتحان</span>
+            <h1 class="en-block">Complete Exam Pack: Past Exams + D-H Pack + Textbook Problems (${allUnique.length} Cards)</h1>
+            <div class="lesson-ar-title ar-block">تجميعة الامتحانات السابقة + كل مسائل الـ D-H (لأول مرة في الامتحان!) + كل مسائل الكتاب والشيت في مكان واحد</div>
+            <div class="bilingual-pair">
+              <div class="en-block" style="color:var(--text-muted);">All <strong>6 Past Exams (2022–2026)</strong>, all <strong>16 D-H Problems &amp; Grading Rules</strong> (Lectures 7–8 + Exams + Book), and all <strong>43 Solved Textbook Problems</strong> organized cleanly in one printable page.</div>
+              <div class="ar-block">كل <strong>الامتحانات السابقة (6 امتحانات 2022–2026)</strong> + كل <strong>مسائل الـ D-H الـ 16</strong> (السبورة + الامتحانات + الكتاب) + كل <strong>مسائل الكتاب الـ 43</strong> مترتبة في صفحة واحدة قابلة للطباعة أو المراجعة السريعة.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-primary btn-sm" id="ep-print-btn" type="button">🖨 Print / Save PDF</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="search-panel no-print">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="ep-search-input" class="search-input" type="search"
+            value="${escapeHtml(ep.search)}"
+            placeholder="Filter this pack (SCARA, Pr. 2.18, Pr. 2.19, PUMA, RPY, Euler, Camera, 2025, 2026...) | ابحث داخل التجميعة..." />
+        </div>
+        <div class="filter-pills">
+          ${[
+            ["all", `🔥 All Combined (${allUnique.length}) · الكل مجمّع`],
+            ["exams", `📝 Past Exams 2022–2026 (${pastExams.length}) · الامتحانات`],
+            ["dh", `📐 Complete D-H Pack (${dhAll.length}) · كل مسائل D-H`],
+            ["book", `📖 Textbook / Sheet (${bookAll.length} cards · 43 Prs) · الكتاب`]
+          ]
+            .map(
+              ([val, lbl]) =>
+                `<button class="pill-btn ${ep.tab === val ? "active" : ""}" data-ep-tab="${val}" type="button">${lbl}</button>`
+            )
+            .join("")}
+        </div>
+        ${
+          ep.tab === "all" && !sq
+            ? `<div class="cheat-jump-bar" style="margin-top:12px;margin-bottom:0;">
+                <a class="pill-btn" style="text-decoration:none;" href="#pack-sec-exams">↓ 1. Past Exams (${pastExams.length})</a>
+                <a class="pill-btn" style="text-decoration:none;border-color:var(--warn-border);color:var(--warn);" href="#pack-sec-dh">↓ 2. 🔥 D-H Pack (${dhAll.length})</a>
+                <a class="pill-btn" style="text-decoration:none;" href="#pack-sec-book">↓ 3. Textbook / Sheet (43 Prs)</a>
+              </div>`
+            : ""
+        }
+      </section>
+
+      <div class="qbank-toolbar no-print">
+        <div style="font-size:0.88rem;font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>Showing <strong style="color:var(--primary);">${visibleCards.length}</strong> solved problem cards</span>
+          <span class="badge badge-green">✓ Solved on this device: ${visibleCards.filter((q) => state.solvedProblems && state.solvedProblems[q.id]).length} / ${visibleCards.length}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="ep-expand-all" class="btn btn-outline btn-sm" type="button">👁 Show All Solutions · إظهار كل الحلول</button>
+          <button id="ep-collapse-all" class="btn btn-outline btn-sm" type="button">🙈 Hide All (Self-Test) · إخفاء الكل</button>
+          ${ep.search ? `<button id="ep-clear-search" class="btn btn-outline btn-sm" type="button">↺ Clear Search</button>` : ""}
+        </div>
+      </div>
+
+      ${
+        visibleCards.length
+          ? bodyHtml
+          : `<div class="empty-state">
+              <div class="en-block">No matching problems found in this pack for "${escapeHtml(ep.search)}".</div>
+              <div class="ar-block">لا توجد مسائل مطابقة للبحث داخل التجميعة.</div>
+            </div>`
+      }
+    `;
+
+    document.getElementById("ep-print-btn")?.addEventListener("click", () => window.print());
+    const epSearch = document.getElementById("ep-search-input");
+    if (epSearch) {
+      epSearch.addEventListener("input", (e) => {
+        state.exampack.search = e.target.value;
+        const pos = e.target.selectionStart;
+        renderExamPack();
+        const fresh = document.getElementById("ep-search-input");
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(pos, pos);
+        }
+      });
+    }
+    document.getElementById("ep-clear-search")?.addEventListener("click", () => {
+      state.exampack.search = "";
+      renderExamPack();
+    });
+    document.querySelectorAll("[data-ep-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.exampack.tab = btn.dataset.epTab;
+        saveState();
+        renderExamPack();
+      });
+    });
+    document.querySelectorAll(".ep-toggle-solved").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.solvedId;
+        if (!state.solvedProblems) state.solvedProblems = {};
+        if (state.solvedProblems[qid]) delete state.solvedProblems[qid];
+        else state.solvedProblems[qid] = true;
+        saveState();
+        renderExamPack();
+      });
+    });
+    document.getElementById("ep-expand-all")?.addEventListener("click", () => {
+      visibleCards.forEach((q) => (state.exampack.openIds[q.id] = true));
+      renderExamPack();
+    });
+    document.getElementById("ep-collapse-all")?.addEventListener("click", () => {
+      state.exampack.openIds = {};
+      renderExamPack();
+    });
+    document.querySelectorAll(".ep-toggle-ans").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.epQid;
+        const panel = document.getElementById("ep-ans-" + qid);
+        const nowOpen = !state.exampack.openIds[qid];
+        if (nowOpen) state.exampack.openIds[qid] = true;
+        else delete state.exampack.openIds[qid];
+        if (panel) panel.classList.toggle("open", nowOpen);
+        btn.classList.toggle("btn-primary", nowOpen);
+        btn.classList.toggle("btn-outline", !nowOpen);
+        btn.textContent = nowOpen ? "▲ Hide Solution · إخفاء الحل" : "▼ Show Model Solution · إظهار الحل النموذجي";
+      });
+    });
+  }
+
   function renderExams() {
     const D = window.STUDY_DATA;
     const qb = state.qbank;
-    const allMcqs = getAllInteractiveMcqs();
-    const coreMcqs = allMcqs.filter((m) => !m.backup);
-    const backupMcqs = allMcqs.filter((m) => m.backup);
-    const coreQb = D.questionBank.filter((q) => !q.backup);
-    const backupQb = D.questionBank.filter((q) => q.backup);
+    const coreMcqs = getAllInteractiveMcqs();
+    const coreQb = D.questionBank;
     const totalCore = coreQb.length + coreMcqs.length;
-    const totalBackup = backupQb.length + backupMcqs.length;
     document.getElementById("topbar-title").textContent = "Past Exams & Question Bank";
 
     const main = document.getElementById("main-content");
 
     const modeTabsHtml = `
       <header class="lesson-header">
-        <span class="badge badge-purple">📝 ACE 322 Core Question Bank + Past Exams (${totalCore} Core · +${totalBackup} Backup)</span>
-        <h1 class="en-block">Past Exams &amp; Question Bank (${totalCore} Core Questions)</h1>
-        <div class="lesson-ar-title ar-block">بنك الأسئلة لمنهجك الأساسي (${totalCore} سؤال) + ${totalBackup} سؤال احتياطي مفصول</div>
+        <span class="badge badge-purple">📝 Complete Question Bank + Past Exams Archive</span>
+        <h1 class="en-block">Past Exams &amp; Comprehensive Question Bank (${totalCore} Questions)</h1>
+        <div class="lesson-ar-title ar-block">بنك الأسئلة الشامل (${totalCore} سؤال) + أرشيف امتحانات السنين السابقة (2022–2026)</div>
         <div class="bilingual-pair">
-          <div class="en-block" style="color:var(--text-muted);">Focused 100% on <strong>Dr. Tarek's 8 Lectures + Recordings + Ch. 9 Sensors + Labs 1–9 + Past Exams (2022–2026) + Quiz 1 (Ch. 1)</strong>. Extra ITR questions (Grübler, Gears, LiDAR, IMU, Sheet 5) are cleanly separated under the <strong>📦 Backup / ITR</strong> filter and <strong>excluded from Random Mock Exams</strong>!</div>
-          <div class="ar-block">مركّز 100% على <strong>محاضرات د. طارق الـ 8 + الريكوردات + حساسات شابتر 9 + السكاشن الـ 9 + امتحانات 2022–2026 + كويز 1 (شابتر 1)</strong>. والأسئلة الاحتياطية من منهج ITR مفصولة في زر <strong>📦 Backup / ITR</strong> ولا تدخل في الامتحان التجريبي!</div>
+          <div class="en-block" style="color:var(--text-muted);">Covers ALL 8 Lectures, Doctor's Recording Traps, Sensors (Ch. 9), Sections &amp; Labs (1–9), all 6 Past Exams (2022–2026), and all 43 Textbook Sheet Problems — with both <strong>Solved Written/Exam Problems (${coreQb.length})</strong> and an <strong>Interactive MCQ &amp; T/F Bank (${coreMcqs.length})</strong>.</div>
+          <div class="ar-block">يغطي المنهج بالكامل: المحاضرات الـ 8 + فخاخ وتنبيهات الريكوردات + الحساسات (شابتر 9) + السكاشن والمعامل (1–9) + كل الامتحانات السابقة (2022–2026) + مسائل الكتاب الـ 43 — مقسم بين <strong>مسائل محلولة (${coreQb.length})</strong> و<strong>بنك اختياري وصح/غلط تفاعلي (${coreMcqs.length})</strong>.</div>
         </div>
       </header>
 
       <div class="qbank-mode-tabs" role="tablist" aria-label="Question Bank Mode">
         <button class="qbank-tab-btn ${qb.tab === "written" ? "active" : ""}" data-qb-tab="written" type="button" role="tab" aria-selected="${qb.tab === "written"}">
-          <span class="en-inline">📝 Past Exams &amp; Solved (${coreQb.length} Core · +${backupQb.length} Backup)</span>
-          <span class="ar-inline" dir="rtl">الامتحانات والمسائل المحلولة (${coreQb.length} أساسي)</span>
+          <span class="en-inline">📝 Past Exams &amp; Solved Problems (${coreQb.length})</span>
+          <span class="ar-inline" dir="rtl">الامتحانات والمسائل المحلولة (${coreQb.length})</span>
         </button>
         <button class="qbank-tab-btn ${qb.tab === "mcq" ? "active" : ""}" data-qb-tab="mcq" type="button" role="tab" aria-selected="${qb.tab === "mcq"}">
-          <span class="en-inline">✅ Interactive MCQ &amp; T/F (${coreMcqs.length} Core · +${backupMcqs.length} Backup)</span>
-          <span class="ar-inline" dir="rtl">بنك الاختياري والصح والغلط (${coreMcqs.length} أساسي)</span>
+          <span class="en-inline">✅ Interactive MCQ &amp; T/F Bank (${coreMcqs.length})</span>
+          <span class="ar-inline" dir="rtl">بنك الاختياري والصح والغلط التفاعلي (${coreMcqs.length})</span>
         </button>
       </div>
     `;
@@ -1052,8 +1486,7 @@
     if (qb.tab === "mcq") {
       const m = qb.mcq;
       const ans = state.mcqBankAnswers || {};
-      const viewingBackup = m.category === "itr-backup";
-      const activePool = viewingBackup ? backupMcqs : coreMcqs;
+      const activePool = coreMcqs;
       const uniqueUnits = [...new Set(activePool.map((q) => q.unit))];
       const totalAnswered = coreMcqs.filter((q) => ans[q.id] !== undefined).length;
       const totalCorrect = coreMcqs.filter((q) => ans[q.id] === q.correct).length;
@@ -1070,7 +1503,8 @@
         filteredMcqs = activePool.filter((item) => {
           if (m.unit !== "all" && item.unit !== m.unit) return false;
           if (m.kind !== "all" && item.kind !== m.kind) return false;
-          if (!viewingBackup && m.category !== "all" && item.category !== m.category) return false;
+          if (m.level && m.level !== "all" && (item.level || "medium") !== m.level) return false;
+          if (m.category !== "all" && item.category !== m.category) return false;
           if (m.status === "unanswered" && ans[item.id] !== undefined) return false;
           if (m.status === "wrong" && !(ans[item.id] !== undefined && ans[item.id] !== item.correct)) return false;
           if (!sq) return true;
@@ -1085,7 +1519,7 @@
       const mockBannerHtml = Array.isArray(m.mockIds)
         ? `<div class="mock-banner">
             <div>
-              <strong>🎲 Core ACE 322 Mock Exam (20 Random Questions — 100% Your Exam Syllabus) · امتحان تجريبي لمنهجك فقط</strong>
+              <strong>🎲 Mock Exam Mode Active (20 Random Questions) · وضع الامتحان التجريبي العشوائي</strong>
               <div style="font-size:0.83rem;color:var(--text-muted);">
                 Mock Score: <strong>${filteredMcqs.filter((q) => ans[q.id] === q.correct).length} / ${filteredMcqs.length}</strong>
                 (${filteredMcqs.filter((q) => ans[q.id] !== undefined).length} answered)
@@ -1104,7 +1538,7 @@
         <div class="mcq-scoreboard">
           <div class="mcq-score-stat">
             <strong id="mcq-stat-correct" style="color:var(--success);">${totalCorrect}</strong>
-            <span><span class="en-inline">Core Correct</span> <span class="ar-inline">صحيح</span></span>
+            <span><span class="en-inline">Correct</span> <span class="ar-inline">صحيح</span></span>
           </div>
           <div class="mcq-score-stat">
             <strong id="mcq-stat-wrong" style="color:var(--danger);">${totalWrong}</strong>
@@ -1112,10 +1546,11 @@
           </div>
           <div class="mcq-score-stat">
             <strong id="mcq-stat-answered" style="color:var(--primary);">${totalAnswered} / ${coreMcqs.length}</strong>
-            <span id="mcq-stat-pct"><span class="en-inline">Core (${accPct}%)</span> <span class="ar-inline">من منهجك</span></span>
+            <span id="mcq-stat-pct"><span class="en-inline">Answered (${accPct}%)</span> <span class="ar-inline">تم حله</span></span>
           </div>
           <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="mcq-start-mock" class="btn btn-primary btn-sm" type="button">🎲 Mock Exam (20 Core) · امتحان تجريبي لمنهجك</button>
+            <button id="mcq-start-mock" class="btn btn-primary btn-sm" type="button">🎲 Mock Exam (20 Random) · امتحان تجريبي</button>
+            <button id="mcq-start-hard-mock" class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;" type="button">🔥 Hard &amp; Traps Challenge (20)</button>
             <button id="mcq-reset-all" class="btn btn-outline btn-sm" type="button">↺ Reset Bank · إعادة التعيين</button>
           </div>
         </div>
@@ -1133,13 +1568,12 @@
                 </div>
                 <div class="filter-pills" style="margin-bottom:12px;">
                   ${[
-                    ["all", `All Core (${coreMcqs.length}) · منهجك`],
+                    ["all", `All (${coreMcqs.length}) · الكل`],
                     ["recording", `🎙️ Doctor Traps (${coreMcqs.filter((x) => x.category === "recording").length})`],
                     ["sensors", `📡 Sensors Ch. 9 (${coreMcqs.filter((x) => x.category === "sensors").length})`],
                     ["labs", `🔧 Labs 1–9 (${coreMcqs.filter((x) => x.category === "labs").length})`],
-                    ["past-exam", `📝 Past Exams & Quiz 1 (${coreMcqs.filter((x) => x.category === "past-exam").length})`],
-                    ["lesson", `📚 Lesson Quizzes (${coreMcqs.filter((x) => x.category === "lesson").length})`],
-                    ["itr-backup", `📦 Backup / ITR (${backupMcqs.length}) · احتياطي`]
+                    ["past-exam", `📝 Past Exams (${coreMcqs.filter((x) => x.category === "past-exam").length})`],
+                    ["lesson", `📚 Lesson Quizzes (${coreMcqs.filter((x) => x.category === "lesson").length})`]
                   ]
                     .map(
                       ([val, lbl]) =>
@@ -1147,17 +1581,6 @@
                     )
                     .join("")}
                 </div>
-                ${
-                  viewingBackup
-                    ? `<div class="callout callout-warn" style="margin-bottom:12px;">
-                        <div class="callout-title">📦 Optional Backup MCQs (ITR — Dr. Emad) · أسئلة احتياطية غير مشروحة عند د. طارق</div>
-                        <div class="bilingual-pair">
-                          <div class="en-block">These ${backupMcqs.length} questions cover ITR topics not taught in Dr. Tarek's ACE 322 lectures (Grübler, Gears, LiDAR, IMU, Hydraulic/Pneumatic). They are <strong>excluded from your Core Score &amp; Mock Exam</strong>.</div>
-                          <div class="ar-block">هذه الـ ${backupMcqs.length} سؤالاً تخص موضوعات ITR غير المشروحة عند د. طارق — محفوظة للاطلاع الاحتياطي فقط ولا تدخل في نتيجتك الأساسية أو الامتحان التجريبي.</div>
-                        </div>
-                      </div>`
-                    : ""
-                }
                 <div class="qbank-filters">
                   <div class="filter-field">
                     <label for="mcq-filter-unit">Unit / Lecture · المحاضرة / السكشن</label>
@@ -1166,6 +1589,16 @@
                       ${uniqueUnits
                         .map((u) => `<option value="${escapeHtml(u)}" ${m.unit === u ? "selected" : ""}>${escapeHtml(u)}</option>`)
                         .join("")}
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="mcq-filter-level">Difficulty Level · مستوى السؤال</label>
+                    <select id="mcq-filter-level" class="filter-select">
+                      <option value="all" ${(m.level || "all") === "all" ? "selected" : ""}>All Levels (${activePool.length}) · كل المستويات</option>
+                      <option value="easy" ${m.level === "easy" ? "selected" : ""}>🟢 Easy (${activePool.filter((x) => x.level === "easy").length}) · سهل</option>
+                      <option value="medium" ${m.level === "medium" ? "selected" : ""}>🟡 Medium (${activePool.filter((x) => (x.level || "medium") === "medium").length}) · متوسط</option>
+                      <option value="hard" ${m.level === "hard" ? "selected" : ""}>🔴 Hard (${activePool.filter((x) => x.level === "hard").length}) · صعب</option>
+                      <option value="trap" ${m.level === "trap" ? "selected" : ""}>🔥 Exam Trap (${activePool.filter((x) => x.level === "trap").length}) · فخ امتحان</option>
                     </select>
                   </div>
                   <div class="filter-field">
@@ -1191,7 +1624,7 @@
 
         <div class="qbank-toolbar">
           <div style="font-size:0.88rem;font-weight:700;color:var(--text-muted);">
-            Showing <strong style="color:var(--primary);">${filteredMcqs.length}</strong> of ${activePool.length} ${viewingBackup ? "backup" : "core"} interactive questions
+            Showing <strong style="color:var(--primary);">${filteredMcqs.length}</strong> of ${activePool.length} interactive questions
           </div>
           ${
             !Array.isArray(m.mockIds)
@@ -1209,8 +1642,9 @@
                   const isRight = chosen === q.correct;
                   return `
                     <article class="quiz-card" data-mcqid="${escapeHtml(q.id)}">
-                      <div class="q-card-badges" style="margin-bottom:8px;">
+                      <div class="q-card-badges" style="margin-bottom:8px;align-items:center;">
                         <span class="badge badge-purple">#${idx + 1} · ${q.kind === "tf" ? "True / False" : "MCQ"}</span>
+                        ${renderLevelBadge(q.level)}
                         <span class="badge badge-blue">${escapeHtml(q.unit)}</span>
                         ${q.tag ? `<span class="badge badge-teal">${escapeHtml(q.tag)}</span>` : ""}
                       </div>
@@ -1259,8 +1693,8 @@
         });
       });
 
-      const startMock = () => {
-        const pool = coreMcqs.slice();
+      const startMock = (hardOnly = false) => {
+        const pool = (hardOnly ? coreMcqs.filter((x) => x.level === "hard" || x.level === "trap") : coreMcqs).slice();
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -1269,8 +1703,9 @@
         renderExams();
       };
 
-      document.getElementById("mcq-start-mock")?.addEventListener("click", startMock);
-      document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", startMock);
+      document.getElementById("mcq-start-mock")?.addEventListener("click", () => startMock(false));
+      document.getElementById("mcq-start-hard-mock")?.addEventListener("click", () => startMock(true));
+      document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", () => startMock(false));
       document.getElementById("mcq-exit-mock")?.addEventListener("click", () => {
         state.qbank.mcq.mockIds = null;
         renderExams();
@@ -1307,6 +1742,10 @@
         state.qbank.mcq.unit = e.target.value;
         renderExams();
       });
+      document.getElementById("mcq-filter-level")?.addEventListener("change", (e) => {
+        state.qbank.mcq.level = e.target.value;
+        renderExams();
+      });
       document.getElementById("mcq-filter-kind")?.addEventListener("change", (e) => {
         state.qbank.mcq.kind = e.target.value;
         renderExams();
@@ -1316,11 +1755,11 @@
         renderExams();
       });
       document.getElementById("mcq-clear-filters")?.addEventListener("click", () => {
-        state.qbank.mcq = { search: "", unit: "all", kind: "all", category: "all", status: "all", mockIds: null };
+        state.qbank.mcq = { search: "", unit: "all", kind: "all", level: "all", category: "all", status: "all", mockIds: null };
         renderExams();
       });
 
-      const mcqById = new Map(allMcqs.map((q) => [q.id, q]));
+      const mcqById = new Map(coreMcqs.map((q) => [q.id, q]));
       document.querySelectorAll(".quiz-option[data-mcqid]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.mcqid;
@@ -1367,8 +1806,7 @@
     }
 
     // ---------- TAB B: PAST EXAMS & SOLVED WRITTEN / PROBLEM BANK ----------
-    const viewingBackupQb = qb.preset === "itr-backup";
-    const activeQbPool = viewingBackupQb ? backupQb : coreQb;
+    const activeQbPool = coreQb;
     const uniqueLectures = [...new Set(activeQbPool.map((q) => q.lecture))];
     const uniqueExams = [
       ...new Set(activeQbPool.flatMap((q) => (Array.isArray(q.examGroups) ? q.examGroups : [q.examGroup])))
@@ -1378,22 +1816,21 @@
     const presetCounts = {
       all: coreQb.length,
       "past-exams": coreQb.filter(isPastExamItem).length,
+      dh: coreQb.filter(isDhItem).length,
       recording: coreQb.filter((q) => /Recording/i.test(q.examGroup || "")).length,
       sensors: coreQb.filter((q) => /Sensors/i.test(q.lecture || "")).length,
       labs: coreQb.filter((q) => /Labs|Sections/i.test(q.lecture || "")).length,
-      sheets: coreQb.filter((q) => /^Sheet/i.test(q.source || "")).length,
-      "itr-backup": backupQb.length
+      sheets: coreQb.filter((q) => /^Sheet/i.test(q.source || "")).length
     };
 
     const sq = qb.search.trim().toLowerCase();
     const filtered = activeQbPool.filter((item) => {
-      if (!viewingBackupQb) {
-        if (qb.preset === "past-exams" && !isPastExamItem(item)) return false;
-        if (qb.preset === "recording" && !/Recording/i.test(item.examGroup || "")) return false;
-        if (qb.preset === "sensors" && !/Sensors/i.test(item.lecture || "")) return false;
-        if (qb.preset === "labs" && !/Labs|Sections/i.test(item.lecture || "")) return false;
-        if (qb.preset === "sheets" && !/^Sheet/i.test(item.source || "")) return false;
-      }
+      if (qb.preset === "past-exams" && !isPastExamItem(item)) return false;
+      if (qb.preset === "dh" && !isDhItem(item)) return false;
+      if (qb.preset === "recording" && !/Recording/i.test(item.examGroup || "")) return false;
+      if (qb.preset === "sensors" && !/Sensors/i.test(item.lecture || "")) return false;
+      if (qb.preset === "labs" && !/Labs|Sections/i.test(item.lecture || "")) return false;
+      if (qb.preset === "sheets" && !/^Sheet/i.test(item.source || "")) return false;
       if (qb.lecture !== "all" && item.lecture !== qb.lecture) return false;
       const itemExams = Array.isArray(item.examGroups) ? item.examGroups : [item.examGroup];
       if (qb.exam !== "all" && !itemExams.includes(qb.exam)) return false;
@@ -1428,13 +1865,13 @@
         </div>
         <div class="filter-pills" style="margin-bottom:12px;">
           ${[
-            ["all", `All Core (${presetCounts.all}) · منهجك`],
+            ["all", `All (${presetCounts.all}) · الكل`],
             ["past-exams", `📚 Past Exams 2022–2026 (${presetCounts["past-exams"]})`],
+            ["dh", `📐 All D-H Problems (${presetCounts.dh}) · مسائل D-H`],
             ["recording", `🎙️ Doctor's Recording Bank (${presetCounts.recording})`],
             ["sensors", `📡 Sensors Ch. 9 (${presetCounts.sensors})`],
             ["labs", `🔧 Sections & Labs 1–9 (${presetCounts.labs})`],
-            ["sheets", `📄 Textbook Sheets (${presetCounts.sheets})`],
-            ["itr-backup", `📦 Backup / ITR Sheets (${presetCounts["itr-backup"]}) · احتياطي`]
+            ["sheets", `📄 Textbook Sheets (${presetCounts.sheets})`]
           ]
             .map(
               ([val, lbl]) =>
@@ -1442,17 +1879,6 @@
             )
             .join("")}
         </div>
-        ${
-          viewingBackupQb
-            ? `<div class="callout callout-warn" style="margin-bottom:12px;">
-                <div class="callout-title">📦 Optional Backup Problems (ITR Sheets 1, 3, 4, 5 &amp; Board) · مسائل احتياطية غير مشروحة عند د. طارق</div>
-                <div class="bilingual-pair">
-                  <div class="en-block">These ${backupQb.length} solved problems (Grübler DoF, Sheet 4 Sensor numericals, Gears, Hydraulic actuators, Sheet 5 Motor–Encoder math) come from Dr. Emad's ITR course and were <strong>NOT required in Dr. Tarek's ACE 322 lectures</strong>.</div>
-                  <div class="ar-block">هذه الـ ${backupQb.length} مسألة محلولة من شيتات منهج ITR (جروبلر، مسائل شيت 4 و5، التروس، والمشغلات الهيدروليكية) غير مطلوبة في محاضرات د. طارق — محفوظة كاحتياطي فقط.</div>
-                </div>
-              </div>`
-            : ""
-        }
         <div class="qbank-filters">
           <div class="filter-field">
             <label for="qb-filter-exam">Exam / Source · المصدر</label>
@@ -1486,7 +1912,7 @@
 
       <div class="qbank-toolbar">
         <div style="font-size:0.88rem;font-weight:700;color:var(--text-muted);">
-          Showing <strong style="color:var(--primary);">${filtered.length}</strong> of ${activeQbPool.length} ${viewingBackupQb ? "backup" : "core"} solved questions
+          Showing <strong style="color:var(--primary);">${filtered.length}</strong> of ${activeQbPool.length} solved questions
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="qb-expand-all" class="btn btn-outline btn-sm" type="button">👁 Show All Answers</button>
@@ -1500,9 +1926,12 @@
           ? filtered
               .map((q) => {
                 const isOpen = !!qb.openIds[q.id];
+                const isSolved = !!(state.solvedProblems && state.solvedProblems[q.id]);
                 return `
-                  <article class="q-card" id="q-${escapeHtml(q.id)}">
+                  <article class="q-card" id="q-${escapeHtml(q.id)}" ${isSolved ? 'style="border-color:var(--success);"' : ""}>
                     <div class="q-card-badges">
+                      ${renderLevelBadge(q.level)}
+                      ${isSolved ? `<span class="badge badge-green">✓ Solved · تم الحل</span>` : ""}
                       <span class="badge badge-purple">${escapeHtml(q.source)}</span>
                       <span class="badge badge-blue">${escapeHtml(q.lecture)}</span>
                       <span class="badge badge-teal">${escapeHtml(q.type)}</span>
@@ -1513,9 +1942,14 @@
                       <div class="en-block">${formatRich(q.question)}</div>
                       ${q.questionAr ? `<div class="ar-block">${formatRich(q.questionAr)}</div>` : ""}
                     </div>
-                    <button class="btn btn-sm ${isOpen ? "btn-primary" : "btn-outline"} toggle-ans-btn" data-qid="${escapeHtml(q.id)}" type="button">
-                      ${isOpen ? "▲ Hide Answer · إخفاء الإجابة" : "▼ Show Answer · إظهار الإجابة"}
-                    </button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                      <button class="btn btn-sm ${isOpen ? "btn-primary" : "btn-outline"} toggle-ans-btn" data-qid="${escapeHtml(q.id)}" type="button">
+                        ${isOpen ? "▲ Hide Answer · إخفاء الإجابة" : "▼ Show Answer · إظهار الإجابة"}
+                      </button>
+                      <button class="btn btn-sm btn-complete ${isSolved ? "done" : ""} qb-toggle-solved" data-solved-id="${escapeHtml(q.id)}" type="button">
+                        ${isSolved ? "✓ Solved · تم الحل" : "○ Mark Solved · تحديد كمحلول"}
+                      </button>
+                    </div>
                     <div class="q-answer-panel ${isOpen ? "open" : ""}" id="ans-${escapeHtml(q.id)}">
                       <div class="bilingual-pair">
                         <div class="en-block">${formatRich(q.answer)}</div>
@@ -1615,27 +2049,22 @@
         btn.textContent = nowOpen ? "▲ Hide Answer · إخفاء الإجابة" : "▼ Show Answer · إظهار الإجابة";
       });
     });
+    document.querySelectorAll(".qb-toggle-solved").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.solvedId;
+        if (!state.solvedProblems) state.solvedProblems = {};
+        if (state.solvedProblems[qid]) delete state.solvedProblems[qid];
+        else state.solvedProblems[qid] = true;
+        saveState();
+        renderExams();
+      });
+    });
   }
 
   // ==================== VIEW 4: QUICK CHEATSHEET ====================
   function renderCheatsheet() {
     const D = window.STUDY_DATA;
-    const coreCheats = D.cheatsheet.filter((c) => !c.backup);
-    const backupCheats = D.cheatsheet.filter((c) => c.backup);
     document.getElementById("topbar-title").textContent = "Quick Cheatsheet · ملخص القوانين";
-
-    const renderCardHtml = (c) => `
-      <section class="content-section" id="cheat-${escapeHtml(c.id)}" ${c.backup ? 'style="border-style:dashed;opacity:0.94;"' : ""}>
-        <div class="content-section-head">
-          <h2 class="en-block">${formatRich(c.title)}</h2>
-          <div class="ar-block">${formatRich(c.titleAr)}</div>
-        </div>
-        <div class="bilingual-pair">
-          <div class="en-block">${formatRich(c.en)}</div>
-          <div class="ar-block">${formatRich(c.ar)}</div>
-        </div>
-        ${c.extraHtml ? `<div style="margin-top:12px;">${c.extraHtml}</div>` : ""}
-      </section>`;
 
     const main = document.getElementById("main-content");
     main.innerHTML = `
@@ -1651,32 +2080,29 @@
       </header>
 
       <div class="cheat-jump-bar no-print">
-        ${coreCheats
+        ${D.cheatsheet
           .map(
             (c) => `<a class="pill-btn" style="text-decoration:none;" href="#cheat-${escapeHtml(c.id)}">${escapeHtml(c.short)}</a>`
           )
           .join("")}
-        ${
-          backupCheats.length
-            ? `<a class="pill-btn" style="text-decoration:none;border-style:dashed;" href="#cheat-backup-divider">📦 Backup ITR (${backupCheats.length})</a>`
-            : ""
-        }
       </div>
 
-      ${coreCheats.map(renderCardHtml).join("")}
-
-      ${
-        backupCheats.length
-          ? `<div class="callout callout-warn" id="cheat-backup-divider" style="margin-top:28px;">
-              <div class="callout-title">📦 Optional Backup Cheatsheet Cards (ITR — Dr. Emad) · ملخصات احتياطية غير مطلوبة في منهج د. طارق</div>
-              <div class="bilingual-pair">
-                <div class="en-block">The 4 reference cards below summarize extra ITR topics from the <code>new</code> folder (Grübler DoF, Extended Sensors, Hydraulic/Pneumatic Actuators, Gears &amp; Sheet 5). Focus on Cards 0–9 above first for Dr. Tarek's exam!</div>
-                <div class="ar-block">الكروت الـ 4 التالية تلخص موضوعات ITR الإضافية (جروبلر، الحساسات المتقدمة، الهيدروليك/الهوائي، التروس وشيت 5) — ركّز أولاً على الكروت الأساسية أعلاه لامتحان د. طارق!</div>
-              </div>
+      ${D.cheatsheet
+        .map(
+          (c) => `
+          <section class="content-section" id="cheat-${escapeHtml(c.id)}">
+            <div class="content-section-head">
+              <h2 class="en-block">${formatRich(c.title)}</h2>
+              <div class="ar-block">${formatRich(c.titleAr)}</div>
             </div>
-            ${backupCheats.map(renderCardHtml).join("")}`
-          : ""
-      }
+            <div class="bilingual-pair">
+              <div class="en-block">${formatRich(c.en)}</div>
+              <div class="ar-block">${formatRich(c.ar)}</div>
+            </div>
+            ${c.extraHtml ? `<div style="margin-top:12px;">${c.extraHtml}</div>` : ""}
+          </section>`
+        )
+        .join("")}
     `;
 
     document.getElementById("print-cheat-btn")?.addEventListener("click", () => window.print());
@@ -1685,6 +2111,7 @@
   // Main Router
   function renderMain() {
     if (state.route === "home") renderHome();
+    else if (state.route === "exampack") renderExamPack();
     else if (state.route === "exams") renderExams();
     else if (state.route === "cheatsheet") renderCheatsheet();
     else if (state.route.startsWith("lesson:")) renderLesson(state.route.slice(7));
@@ -1748,6 +2175,22 @@
     });
     closeBtn.addEventListener("click", closeMobileSidebar);
     backdrop.addEventListener("click", closeMobileSidebar);
+
+    // Request persistent storage on mobile/desktop so the browser keeps this device's progress safe
+    if (typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+
+    // Keep multiple tabs on the same device synced automatically
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        applyTheme();
+        applyLang();
+        renderSidebar();
+        renderMain();
+      }
+    });
 
     // Scroll to top button
     const topBtn = document.getElementById("scroll-top-btn");

@@ -1218,14 +1218,14 @@
         code: "ACE 322",
         titleEn: "Robotics",
         titleAr: "روبوتات صناعية",
-        descEn: "Kinematics, homogeneous transforms, DH, Ch. 9 sensors & Raspberry Pi labs (+ optional ITR backup).",
-        descAr: "الكينماتيكا، التحويلات، DH، حساسات شابتر 9 ومعامل Raspberry Pi (+ قسم احتياطي لمنهج ITR).",
+        descEn: "Kinematics, homogeneous transforms, DH parameters, Ch. 9 sensors, past exams (2022–2026) & Raspberry Pi labs.",
+        descAr: "الكينماتيكا، التحويلات المتجانسة، معاملات DH، حساسات شابتر 9، الامتحانات السابقة ومعامل Raspberry Pi.",
         url: "robotics/index.html",
         ready: true,
         accent: "#2563eb",
         icon: "robotics",
-        tagsEn: ["8 Core Lectures + Recordings", "9 Enriched Labs", "253 Core Qs (+72 Backup)"],
-        tagsAr: ["8 محاضرات + الريكوردات", "9 معامل وسكاشن", "253 سؤال أساسي (+72 احتياطي)"],
+        tagsEn: ["8 Lectures + Recordings", "9 Labs", "280 Leveled Qs + D-H & Exams Pack"],
+        tagsAr: ["8 محاضرات + الريكوردات", "9 معامل وسكاشن", "280 سؤال بمستويات + تجميعة D-H"],
         progressStorageKey: "robotics_study_hub_v1",
         progressTotal: 17
       },
@@ -1499,10 +1499,15 @@
           const parsed = JSON.parse(raw);
           const completed = parsed && parsed.completed ? parsed.completed : null;
           if (!completed) return null;
-          const done = Object.keys(completed).filter(function (k) { return !!completed[k]; }).length;
-          if (done <= 0) return null;
+          const done = Object.keys(completed).filter(function (k) {
+            return !!completed[k] && (/^(lec[1-8]|sec[1-9])$/.test(k) || course.id !== "robotics");
+          }).length;
+          const solvedCount = parsed && parsed.solvedProblems
+            ? Object.keys(parsed.solvedProblems).filter(function (k) { return !!parsed.solvedProblems[k]; }).length
+            : 0;
+          if (done <= 0 && solvedCount <= 0) return null;
           const pct = Math.min(100, Math.round((done / course.progressTotal) * 100));
-          return { done: done, total: course.progressTotal, pct: pct };
+          return { done: done, total: course.progressTotal, pct: pct, solved: solvedCount };
         } catch (e) {
           return null;
         }
@@ -1811,6 +1816,16 @@
       applyLangChrome();
       syncFilterButtons();
       renderCourses();
+
+      // Refresh per-device progress immediately when returning via Back button or switching tabs
+      window.addEventListener("pageshow", function () { renderCourses(); });
+      window.addEventListener("storage", function () { renderCourses(); });
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) renderCourses();
+      });
+      if (typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () { });
+      }
 
       // PWA: Offline status indicator, Install button & Service Worker (HTTP/HTTPS only)
       function syncOnlineState() {
