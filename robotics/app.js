@@ -17,6 +17,13 @@
     mcqBankAnswers: {}, // { mcqId: chosenIdx }
     solvedProblems: {}, // { qid: true } — saved per device!
     mistakes: null, // { mcqId: { lastWrongChoice, wrongCount, firstAt, lastAt } } — saved per device!
+    flashcards: {}, // { cardId: 'known' | 'learning' } — saved per device!
+    fcView: {
+      cat: "all", // 'all' | 'learning' | 'known' | 'ch1' | 'ch2' | 'ch9' | 'labs'
+      order: null,
+      idx: 0,
+      flipped: false
+    },
     mistakesView: {
       search: "",
       category: "all", // 'all' | 'lectures' | 'labs' | 'exams' | 'hard'
@@ -72,6 +79,7 @@
           rawRoute === "exampack" ||
           rawRoute === "exams" ||
           rawRoute === "mistakes" ||
+          rawRoute === "flashcards" ||
           rawRoute === "cheatsheet" ||
           rawRoute === "tools" ||
           /^lesson:(lec[1-7]|sec[1-9])$/.test(rawRoute))
@@ -97,6 +105,8 @@
         mcqBankAnswers: parsed.mcqBankAnswers || {},
         solvedProblems: parsed.solvedProblems || {},
         mistakes: parsed.mistakes && typeof parsed.mistakes === "object" ? parsed.mistakes : null,
+        flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
+        fcView: structuredCloneFallback(defaultState.fcView),
         mistakesView: structuredCloneFallback(defaultState.mistakesView),
         route: validRoute,
         exampack: {
@@ -136,6 +146,7 @@
         mcqBankAnswers: state.mcqBankAnswers,
         solvedProblems: state.solvedProblems || {},
         mistakes: state.mistakes && typeof state.mistakes === "object" ? state.mistakes : {},
+        flashcards: state.flashcards && typeof state.flashcards === "object" ? state.flashcards : {},
         route: state.route || "home",
         exampackTab: (state.exampack && state.exampack.tab) || "all",
         updatedAt: Date.now()
@@ -579,6 +590,12 @@
       coreQbCount + getCoreInteractiveMcqs().length;
     const packBadge = document.getElementById("nav-exampack-count");
     if (packBadge) packBadge.textContent = getExamPackSets().allUnique.length;
+    const fcBadge = document.getElementById("nav-flashcards-count");
+    if (fcBadge) {
+      const fcs = D.flashcards || [];
+      const known = fcs.filter((c) => state.flashcards && state.flashcards[c.id] === "known").length;
+      fcBadge.textContent = `${known}/${fcs.length}`;
+    }
     updateMistakesBadge();
 
     const lecContainer = document.getElementById("nav-lectures");
@@ -617,7 +634,7 @@
 
     document.querySelectorAll(".sidebar-nav .nav-item[data-route]").forEach((btn) => {
       const r = btn.dataset.route;
-      if (r === "home" || r === "exampack" || r === "exams" || r === "mistakes" || r === "cheatsheet" || r === "tools") {
+      if (r === "home" || r === "exampack" || r === "exams" || r === "mistakes" || r === "flashcards" || r === "cheatsheet" || r === "tools") {
         btn.classList.toggle("active", state.route === r);
       }
     });
@@ -775,6 +792,7 @@
               <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Exams + D-H + Book Pack · تجميعة الامتحانات وD-H والكتاب</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
               <button class="btn btn-sm" style="background:${getActiveMistakeItems().length ? "linear-gradient(135deg,#dc2626,#ea580c)" : "rgba(16,185,129,0.85)"};color:#fff;font-weight:800;" data-route-btn="mistakes" type="button">🎯 My Mistakes (${getActiveMistakeItems().length}) · أخطائي</button>
+              <button class="btn btn-sm" style="background:rgba(124,58,237,0.88);color:#fff;font-weight:700;" data-route-btn="flashcards" type="button">🃏 Flashcards (${(D.flashcards || []).length}) · بطاقات حفظ</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
               <button class="btn btn-sm" style="background:rgba(13,148,136,0.85);color:#fff;" data-route-btn="tools" type="button">🧮 4 Calculators · حاسبات</button>
               <button class="btn btn-sm" id="export-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Save a backup file of this device's progress">💾 Export</button>
@@ -1013,7 +1031,8 @@
               quizAnswers: state.quizAnswers,
               mcqBankAnswers: state.mcqBankAnswers,
               solvedProblems: state.solvedProblems || {},
-              mistakes: state.mistakes || {}
+              mistakes: state.mistakes || {},
+              flashcards: state.flashcards || {}
             },
             null,
             2
@@ -1053,6 +1072,7 @@
               state.mistakes = null;
               ensureMistakesSeeded();
             }
+            if (data.flashcards && typeof data.flashcards === "object") state.flashcards = data.flashcards;
             if (data.theme === "dark" || data.theme === "light") state.theme = data.theme;
             if (["both", "en", "ar"].includes(data.lang)) state.lang = data.lang;
             saveState();
@@ -1079,6 +1099,7 @@
           state.mcqBankAnswers = {};
           state.solvedProblems = {};
           state.mistakes = {};
+          state.flashcards = {};
           if (state.mistakesView) state.mistakesView.retryAnswers = {};
           saveState();
           renderSidebar();
@@ -1605,7 +1626,7 @@
     // Build organized sections depending on active tab
     const examOrder = [
       { key: "Recent Exam · Ch. 9 Sensors (Dr. Tarek)", ar: "🆕 امتحان د. طارق الفعلي + الـ 10 نقط المطلوبة في شابتر 9 (بالرسومات!)", note: "🔥 يشمل سؤال الكويز الفعلي (Strain Gauge + Dummy Gauge + 6-Track Encoder + Gray Code) والـ 10 نقط المطلوبة في شابتر 9 ورسمة 3-Wire!" },
-      { key: "Final 9/6/2026 (ACE 351)", ar: "🆕 فاينل 9/6/2026 (ACE 351 — تحويلات 6 خطوات + D-H تغيير آخر مفصل لـ Prismatic L₃!)", note: "🔥 سؤال Q2 هو التعديل اللي طلبه د. طارق في المحاضرة: تغيير آخر مفصل في مثال L05 سلايد 15 من دوراني θ₃ إلى خطي Prismatic (L₃ متغير)! (تم استبعاد Q3 Trajectory غير المقرر)" },
+      { key: "Final 9/6/2026 (ACE 351)", ar: "🆕 فاينل 9/6/2026 كامل (ACE 351 — Q1 تحويلات + Q2 D-H Prismatic L₃ + Q4 كروي (−1,−2,3) وكاميرا + Q5 JIRA والبرمجة!)", note: "🔥 يشمل الصفحتين بالكامل (Q1 + Q2 تعديل Prismatic L₃ + Q4-a,b + Q5-a,b) مع استبعاد Q3 و 5-c Trajectory غير المقررين!" },
       { key: "Final 1/1/2026 (MEC 403)", ar: "🆕 فاينل 1/1/2026 (كروي IK لنقطة (1, −2, 3))", note: "" },
       { key: "Final 2026 (AI312)", ar: "📝 فاينل 5/1/2026 (AI312)", note: "" },
       { key: "Final 11/1/2025 (MEC 403)", ar: "📝 فاينل 11/1/2025 — سؤال D-H (فخ 90°+θ₂)", note: "" },
@@ -2070,10 +2091,10 @@
       const mockBannerHtml = Array.isArray(m.mockIds)
         ? `<div class="mock-banner">
             <div>
-              <strong>🎲 Mock Exam Mode Active (20 Random Questions) · وضع الامتحان التجريبي العشوائي</strong>
-              <div style="font-size:0.83rem;color:var(--text-muted);">
-                Mock Score: <strong>${filteredMcqs.filter((q) => ans[q.id] === q.correct).length} / ${filteredMcqs.length}</strong>
-                (${filteredMcqs.filter((q) => ans[q.id] !== undefined).length} answered)
+              <strong>${m.mockEndAt ? "⏱️ Timed Exam Mode Active (15 Min · 20 Questions) · وضع الامتحان الموقوت" : "🎲 Mock Exam Mode Active (20 Random Questions) · وضع الامتحان التجريبي العشوائي"}</strong>
+              <div style="font-size:0.83rem;color:var(--text-muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+                <span>Mock Score: <strong id="mock-live-score">${filteredMcqs.filter((q) => ans[q.id] === q.correct).length} / ${filteredMcqs.length}</strong> (<span id="mock-live-ans">${filteredMcqs.filter((q) => ans[q.id] !== undefined).length}</span> answered)</span>
+                ${m.mockEndAt ? `<span class="timer-pill" id="mock-timer-pill">⏱️ --:--</span>` : ""}
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2103,6 +2124,7 @@
             <button id="mcq-save-pdf" class="btn btn-sm" style="background:var(--purple);color:#fff;font-weight:700;" type="button">📥 Save PDF (${filteredMcqs.length}) · حفظ PDF</button>
             <button id="mcq-open-mistakes" class="btn btn-sm" style="background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;font-weight:700;" type="button">🎯 My Mistakes (<span id="mcq-mistakes-btn-count">${getActiveMistakeItems().length}</span>) · أخطائي</button>
             <button id="mcq-start-mock" class="btn btn-primary btn-sm" type="button">🎲 Mock Exam (20 Random) · امتحان تجريبي</button>
+            <button id="mcq-start-timed-mock" class="btn btn-sm" style="background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff;font-weight:700;" type="button">⏱️ Timed Exam (15m · 20Q)</button>
             <button id="mcq-start-hard-mock" class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;" type="button">🔥 Hard &amp; Traps Challenge (20)</button>
             <button id="mcq-reset-all" class="btn btn-outline btn-sm" type="button">↺ Reset Bank · إعادة التعيين</button>
           </div>
@@ -2247,15 +2269,42 @@
         });
       });
 
-      const startMock = (hardOnly = false) => {
+      const startMock = (hardOnly = false, timedMins = 0) => {
         const pool = (hardOnly ? coreMcqs.filter((x) => x.level === "hard" || x.level === "trap") : coreMcqs).slice();
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [pool[i], pool[j]] = [pool[j], pool[i]];
         }
         state.qbank.mcq.mockIds = pool.slice(0, Math.min(20, pool.length)).map((x) => x.id);
+        state.qbank.mcq.mockEndAt = timedMins > 0 ? Date.now() + timedMins * 60000 : null;
         renderExams();
       };
+
+      // Live countdown tick if Timed Exam is active
+      if (window.__mockTimerInterval) {
+        clearInterval(window.__mockTimerInterval);
+        window.__mockTimerInterval = null;
+      }
+      if (Array.isArray(m.mockIds) && m.mockEndAt) {
+        const tickMockTimer = () => {
+          const pill = document.getElementById("mock-timer-pill");
+          if (!pill || state.route !== "exams" || !state.qbank.mcq.mockEndAt) {
+            clearInterval(window.__mockTimerInterval);
+            window.__mockTimerInterval = null;
+            return;
+          }
+          const rem = Math.max(0, state.qbank.mcq.mockEndAt - Date.now());
+          const mm = String(Math.floor(rem / 60000)).padStart(2, "0");
+          const ss = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+          pill.textContent = rem > 0 ? `⏱️ ${mm}:${ss}` : "⏰ Time's Up! · انتهى الوقت";
+          if (rem === 0) {
+            clearInterval(window.__mockTimerInterval);
+            window.__mockTimerInterval = null;
+          }
+        };
+        tickMockTimer();
+        window.__mockTimerInterval = setInterval(tickMockTimer, 1000);
+      }
 
       document.getElementById("mcq-save-pdf")?.addEventListener("click", () => {
         if (!filteredMcqs.length) return;
@@ -2273,11 +2322,13 @@
         );
       });
       document.getElementById("mcq-open-mistakes")?.addEventListener("click", () => navigate("mistakes"));
-      document.getElementById("mcq-start-mock")?.addEventListener("click", () => startMock(false));
-      document.getElementById("mcq-start-hard-mock")?.addEventListener("click", () => startMock(true));
-      document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", () => startMock(false));
+      document.getElementById("mcq-start-mock")?.addEventListener("click", () => startMock(false, 0));
+      document.getElementById("mcq-start-timed-mock")?.addEventListener("click", () => startMock(false, 15));
+      document.getElementById("mcq-start-hard-mock")?.addEventListener("click", () => startMock(true, 0));
+      document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", () => startMock(false, m.mockEndAt ? 15 : 0));
       document.getElementById("mcq-exit-mock")?.addEventListener("click", () => {
         state.qbank.mcq.mockIds = null;
+        state.qbank.mcq.mockEndAt = null;
         renderExams();
       });
       document.getElementById("mcq-reset-all")?.addEventListener("click", () => {
@@ -2375,6 +2426,12 @@
           if (elW) elW.textContent = String(nWrg);
           if (elA) elA.textContent = `${nAns} / ${coreMcqs.length}`;
           if (elP) elP.innerHTML = `<span class="en-inline">Core (${nPct}%)</span> <span class="ar-inline">من منهجك</span>`;
+          if (Array.isArray(m.mockIds)) {
+            const mSc = document.getElementById("mock-live-score");
+            const mAn = document.getElementById("mock-live-ans");
+            if (mSc) mSc.textContent = `${filteredMcqs.filter((q) => curAns[q.id] === q.correct).length} / ${filteredMcqs.length}`;
+            if (mAn) mAn.textContent = String(filteredMcqs.filter((q) => curAns[q.id] !== undefined).length);
+          }
         });
       });
       return;
@@ -3364,12 +3421,248 @@
     });
   }
 
+  // ==================== VIEW 6: BILINGUAL FLIP FLASHCARDS ====================
+  function renderFlashcards() {
+    document.getElementById("topbar-title").textContent = "🃏 Flashcards · بطاقات الحفظ السريع";
+    const main = document.getElementById("main-content");
+    const allCards = (window.STUDY_DATA && window.STUDY_DATA.flashcards) || [];
+    const fv = state.fcView || (state.fcView = { cat: "all", order: null, idx: 0, flipped: false });
+    const marks = state.flashcards || (state.flashcards = {});
+
+    const knownCount = allCards.filter((c) => marks[c.id] === "known").length;
+    const learningCount = allCards.length - knownCount;
+
+    let pool = allCards.filter((c) => {
+      if (fv.cat === "known") return marks[c.id] === "known";
+      if (fv.cat === "learning") return marks[c.id] !== "known";
+      if (fv.cat !== "all") return c.cat === fv.cat;
+      return true;
+    });
+
+    if (Array.isArray(fv.order)) {
+      const byId = new Map(pool.map((c) => [c.id, c]));
+      const ordered = fv.order.map((id) => byId.get(id)).filter(Boolean);
+      const rest = pool.filter((c) => !fv.order.includes(c.id));
+      pool = [...ordered, ...rest];
+    }
+
+    if (fv.idx >= pool.length) fv.idx = 0;
+    if (fv.idx < 0) fv.idx = Math.max(0, pool.length - 1);
+    const card = pool[fv.idx] || null;
+    const cardStatus = card ? marks[card.id] || "learning" : "learning";
+
+    const printFlashcardsPdf = () => {
+      const list = pool.length ? pool : allCards;
+      if (!list.length) return;
+      const cardsHtml = list
+        .map(
+          (c, i) => `
+            <article class="pdf-card" style="border-left-color:#7c3aed;">
+              <div class="pdf-meta">
+                <span class="pdf-pill" style="background:#7c3aed;color:#fff;">Card #${i + 1}</span>
+                <span class="pdf-pill" style="background:#dbeafe;color:#1e40af;">${escapeHtml(c.tag)}</span>
+              </div>
+              <div class="pdf-q-en">${formatRich(c.qEn)}</div>
+              <div class="pdf-q-ar" dir="rtl">${formatRich(c.qAr)}</div>
+              <div class="pdf-exp">
+                <div class="pdf-exp-head">✅ Key Answer · الإجابة السريعة</div>
+                <div>${formatRich(c.aEn)}</div>
+                <div class="pdf-exp-ar" dir="rtl">${formatRich(c.aAr)}</div>
+              </div>
+            </article>`
+        )
+        .join("");
+      let sheet = document.getElementById("pdf-print-sheet");
+      if (!sheet) {
+        sheet = document.createElement("div");
+        sheet.id = "pdf-print-sheet";
+        document.body.appendChild(sheet);
+      }
+      sheet.innerHTML = `
+        <header class="pdf-hero" style="background:linear-gradient(135deg,#6d28d9,#2563eb)!important;">
+          <h1>🃏 Robotics ACE 322 — Rapid-Fire Flashcards</h1>
+          <div class="pdf-ar" dir="rtl">بطاقات الحفظ والمراجعة السريعة لليلة الامتحان (${list.length} بطاقة · 100% منهجك فقط)</div>
+          <div class="pdf-sub">Ch. 1 · Ch. 2 &amp; D-H · Ch. 9 Exact 10 Points · Labs 1–9 · BY Kerolos Tadros</div>
+        </header>
+        ${cardsHtml}
+        <div class="pdf-foot">Robotics Study Hub (ACE 322) · BY <strong>Kerolos Tadros</strong></div>`;
+      const prevTitle = document.title;
+      document.title = `Robotics-ACE322-Flashcards-${list.length}`;
+      document.body.classList.add("printing-pdf-sheet");
+      const cleanup = () => {
+        document.body.classList.remove("printing-pdf-sheet");
+        document.title = prevTitle;
+      };
+      window.addEventListener("afterprint", cleanup, { once: true });
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 4000);
+      }, 80);
+    };
+
+    main.innerHTML = `
+      <header class="view-header">
+        <div class="view-badges">
+          <span class="badge badge-purple">🃏 Rapid-Fire Flip Cards · بطاقات الحفظ السريع</span>
+          <span class="badge badge-green">✓ Known: ${knownCount} / ${allCards.length}</span>
+          <span class="badge badge-warn">⏳ Still Learning: ${learningCount}</span>
+        </div>
+        <h1 class="en-block">Bilingual Exam Flashcards (${allCards.length} High-Yield Cards)</h1>
+        <div class="ar-block" style="font-size:1.25rem;font-weight:800;color:var(--purple);">بطاقات المراجعة السريعة (${allCards.length} بطاقة — 100% من منهجك فقط: ش1 · ش2 وD-H · ش9 الـ 10 نقط · المعامل 1–9)</div>
+        <p class="en-block" style="color:var(--text-muted);margin-top:6px;font-size:0.88rem;">Click the card (or press <kbd>Space</kbd>) to flip, use <kbd>←</kbd>/<kbd>→</kbd> to navigate, mark cards you mastered, or save them as a PDF for your phone!</p>
+      </header>
+
+      <div class="mcq-scoreboard">
+        <div class="mcq-score-stat">
+          <strong style="color:var(--success);">${knownCount}</strong>
+          <span><span class="en-inline">Known</span> <span class="ar-inline">حفظتها</span></span>
+        </div>
+        <div class="mcq-score-stat">
+          <strong style="color:var(--warn);">${learningCount}</strong>
+          <span><span class="en-inline">Still Learning</span> <span class="ar-inline">محتاجة مراجعة</span></span>
+        </div>
+        <div class="mcq-score-stat">
+          <strong style="color:var(--purple);">${pool.length ? fv.idx + 1 : 0} / ${pool.length}</strong>
+          <span><span class="en-inline">Current Card</span> <span class="ar-inline">البطاقة الحالية</span></span>
+        </div>
+        <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="fc-save-pdf" class="btn btn-sm" style="background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;font-weight:800;" type="button">📥 Save PDF (${pool.length}) · حفظ PDF</button>
+          <button id="fc-shuffle" class="btn btn-outline btn-sm" type="button">🔀 Shuffle · عشوائي</button>
+          <button id="fc-reset-marks" class="btn btn-outline btn-sm" type="button">↺ Reset Marks</button>
+        </div>
+      </div>
+
+      <section class="search-panel" style="padding:12px 16px;">
+        <div class="filter-pills">
+          ${[
+            ["all", `All (${allCards.length}) · الكل`],
+            ["learning", `⏳ Still Learning (${learningCount})`],
+            ["known", `✅ Known (${knownCount})`],
+            ["ch1", `📘 Ch. 1 (${allCards.filter((c) => c.cat === "ch1").length})`],
+            ["ch2", `📐 Ch. 2 & D-H (${allCards.filter((c) => c.cat === "ch2").length})`],
+            ["ch9", `📡 Ch. 9 Sensors (${allCards.filter((c) => c.cat === "ch9").length})`],
+            ["labs", `🔧 Labs 1–9 (${allCards.filter((c) => c.cat === "labs").length})`]
+          ]
+            .map(
+              ([val, lbl]) =>
+                `<button class="pill-btn ${fv.cat === val ? "active" : ""}" data-fc-cat="${val}" type="button">${lbl}</button>`
+            )
+            .join("")}
+        </div>
+      </section>
+
+      ${
+        card
+          ? `<div class="fc-stage">
+              <div class="fc-card ${fv.flipped ? "is-flipped" : ""}" id="fc-card-box" tabindex="0" role="button" aria-label="Flip flashcard">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="fc-side-tag">${fv.flipped ? "✅ ANSWER · الإجابة" : "❓ QUESTION · السؤال"}</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="badge badge-blue">${escapeHtml(card.tag)}</span>
+                    <span class="badge ${cardStatus === "known" ? "badge-green" : "badge-warn"}">${cardStatus === "known" ? "✓ Known · محفوظة" : "⏳ Learning"}</span>
+                  </div>
+                </div>
+                <div class="fc-body">
+                  ${
+                    fv.flipped
+                      ? `<div class="en-block">${formatRich(card.aEn)}</div>
+                         <div class="ar-block" dir="rtl">${formatRich(card.aAr)}</div>`
+                      : `<div class="en-block">${formatRich(card.qEn)}</div>
+                         <div class="ar-block" dir="rtl">${formatRich(card.qAr)}</div>`
+                  }
+                </div>
+                <div class="fc-hint">
+                  <span>${fv.flipped ? "👆 Click card (or Space) to show Question" : "👆 Click card (or Space) to reveal Answer · اضغط لإظهار الإجابة"}</span>
+                  <span>Card ${fv.idx + 1} of ${pool.length}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-controls">
+              <button id="fc-prev" class="btn btn-outline btn-sm" type="button">← Previous · السابق</button>
+              <button id="fc-flip-btn" class="btn btn-primary btn-sm" type="button">🔄 ${fv.flipped ? "Show Question · السؤال" : "Reveal Answer · أظهر الإجابة"}</button>
+              <button id="fc-mark-learning" class="btn btn-sm" style="background:var(--warn);color:#fff;font-weight:700;" type="button">🔁 Still Learning · هراجعها تاني</button>
+              <button id="fc-mark-known" class="btn btn-sm" style="background:var(--success);color:#fff;font-weight:700;" type="button">✅ Got It! · حفظتها</button>
+              <button id="fc-next" class="btn btn-outline btn-sm" type="button">Next · التالي →</button>
+            </div>`
+          : `<div class="empty-state" style="padding:36px 20px;">
+              <div style="font-size:2rem;margin-bottom:8px;">🎉</div>
+              <div class="en-block" style="font-weight:800;">No cards in this filter! (Great job if you mastered them all!)</div>
+              <div class="ar-block" style="font-weight:700;margin-top:4px;">مفيش بطاقات في الفلتر ده! اختار «الكل» للمراجعة تاني.</div>
+            </div>`
+      }
+    `;
+
+    document.getElementById("fc-save-pdf")?.addEventListener("click", printFlashcardsPdf);
+    document.getElementById("fc-shuffle")?.addEventListener("click", () => {
+      const ids = pool.map((c) => c.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      fv.order = ids;
+      fv.idx = 0;
+      fv.flipped = false;
+      renderFlashcards();
+    });
+    document.getElementById("fc-reset-marks")?.addEventListener("click", () => {
+      if (confirm("Reset all Known / Learning flashcard marks?\nهل تريد تصفير علامات البطاقات؟")) {
+        state.flashcards = {};
+        fv.idx = 0;
+        fv.flipped = false;
+        saveState();
+        renderSidebar();
+        renderFlashcards();
+      }
+    });
+    document.querySelectorAll("[data-fc-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fv.cat = btn.dataset.fcCat;
+        fv.order = null;
+        fv.idx = 0;
+        fv.flipped = false;
+        renderFlashcards();
+      });
+    });
+
+    const doFlip = () => {
+      fv.flipped = !fv.flipped;
+      renderFlashcards();
+    };
+    const doStep = (delta) => {
+      if (!pool.length) return;
+      fv.idx = (fv.idx + delta + pool.length) % pool.length;
+      fv.flipped = false;
+      renderFlashcards();
+    };
+
+    document.getElementById("fc-card-box")?.addEventListener("click", doFlip);
+    document.getElementById("fc-flip-btn")?.addEventListener("click", doFlip);
+    document.getElementById("fc-prev")?.addEventListener("click", () => doStep(-1));
+    document.getElementById("fc-next")?.addEventListener("click", () => doStep(1));
+    document.getElementById("fc-mark-known")?.addEventListener("click", () => {
+      if (!card) return;
+      state.flashcards[card.id] = "known";
+      saveState();
+      renderSidebar();
+      doStep(1);
+    });
+    document.getElementById("fc-mark-learning")?.addEventListener("click", () => {
+      if (!card) return;
+      state.flashcards[card.id] = "learning";
+      saveState();
+      renderSidebar();
+      doStep(1);
+    });
+  }
+
   // Main Router
   function renderMain() {
     if (state.route === "home") renderHome();
     else if (state.route === "exampack") renderExamPack();
     else if (state.route === "exams") renderExams();
     else if (state.route === "mistakes") renderMistakes();
+    else if (state.route === "flashcards") renderFlashcards();
     else if (state.route === "cheatsheet") renderCheatsheet();
     else if (state.route === "tools") renderTools();
     else if (state.route.startsWith("lesson:")) renderLesson(state.route.slice(7));
@@ -3467,6 +3760,20 @@
     };
     window.addEventListener("scroll", updateScrollUi, { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Keyboard shortcuts for Flashcards (Space to flip, Left/Right arrows to navigate)
+    document.addEventListener("keydown", (e) => {
+      if (state.route !== "flashcards") return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        document.getElementById("fc-flip-btn")?.click();
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("fc-next")?.click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("fc-prev")?.click();
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);
