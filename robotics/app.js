@@ -1151,7 +1151,7 @@
     return (
       !item.backup &&
       (/D-H/i.test(item.lecture || "") ||
-        /^rec-lec[78]-|^mid22-q1$|^fin22-q2$|^fin23-q2$|^fin25-jan-q2$|^sh-2-(29|30|31|32|33|34|36|37)$/.test(item.id))
+        /^rec-lec[78]-|^mid22-q1$|^fin17-q2$|^fin22-q2$|^fin23-q2$|^fin25-jan-q2$|^fin26-ace351-q2$|^sh-2-(29|30|31|32|33|34|36|37)$/.test(item.id))
     );
   }
 
@@ -1288,6 +1288,7 @@
     // Build organized sections depending on active tab
     const examOrder = [
       { key: "Recent Exam · Ch. 9 Sensors (Dr. Tarek)", ar: "🆕 امتحان د. طارق الفعلي + الـ 10 نقط المطلوبة في شابتر 9 (بالرسومات!)", note: "🔥 يشمل سؤال الكويز الفعلي (Strain Gauge + Dummy Gauge + 6-Track Encoder + Gray Code) والـ 10 نقط المطلوبة في شابتر 9 ورسمة 3-Wire!" },
+      { key: "Final 9/6/2026 (ACE 351)", ar: "🆕 فاينل 9/6/2026 (ACE 351 — تحويلات 6 خطوات + D-H تغيير آخر مفصل لـ Prismatic L₃!)", note: "🔥 سؤال Q2 هو التعديل اللي طلبه د. طارق في المحاضرة: تغيير آخر مفصل في مثال L05 سلايد 15 من دوراني θ₃ إلى خطي Prismatic (L₃ متغير)! (تم استبعاد Q3 Trajectory غير المقرر)" },
       { key: "Final 1/1/2026 (MEC 403)", ar: "🆕 فاينل 1/1/2026 (كروي IK لنقطة (1, −2, 3))", note: "" },
       { key: "Final 2026 (AI312)", ar: "📝 فاينل 5/1/2026 (AI312)", note: "" },
       { key: "Final 11/1/2025 (MEC 403)", ar: "📝 فاينل 11/1/2025 — سؤال D-H (فخ 90°+θ₂)", note: "" },
@@ -1296,7 +1297,8 @@
       { key: "Midterm 2024 (ACE 351)", ar: "📝 ميدتيرم 2024 (ACE 351)", note: "" },
       { key: "Final 2023 (ACE 322)", ar: "📝 فاينل 2023 (ACE 322)", note: "ℹ️ <strong>Note:</strong> Final 2023 Q1 is identical to Final 2022 Q1 below (<code>fin22-q1</code>)." },
       { key: "Final 2022 (ACE 322)", ar: "📝 فاينل 2022 (ACE 322 — المقرر عليك فقط)", note: "" },
-      { key: "Midterm 2022 (ACE 322)", ar: "📝 ميدتيرم 2022 (ACE 322)", note: "" }
+      { key: "Midterm 2022 (ACE 322)", ar: "📝 ميدتيرم 2022 (ACE 322)", note: "" },
+      { key: "Final 4/6/2017 (ACE 322)", ar: "🆕 فاينل 4/6/2017 (ACE 322 · جزء د. طارق — Pr. 2.20 بوضع الصفر + تحويلات 4 خطوات!)", note: "🔥 سؤال Q2 (13 درجة) هو مسألة الكتاب Pr. 2.20 (روبوت الرش RPR) — استخدم حيلة رسم وضع الصفر المفرود + قاعدة اليد اليمنى! (تم استبعاد Part 2 د. أسامة غير المقرر)" }
     ];
 
     const finalTrans = finalAll.filter(isTransformItem);
@@ -1372,8 +1374,8 @@
       <div class="callout callout-exam" style="border-width:2px;margin-bottom:18px;">
         <div class="callout-title">📐 🔥 D-H Exam Strategy (First Time on Your Exam! · لأول مرة في الامتحان — احفظ القواعد الذهبية دي)</div>
         <div class="bilingual-pair">
-          <div class="en-block">1) <strong>Drawing + Table = Full Marks; Table WITHOUT Drawing = ZERO!</strong> (Dr. Tarek Lec 7 [59:56]).<br>2) <strong>Follow-Through Grading:</strong> If your axes have 1 small slip but your D-H table matches YOUR drawing, you still get the table marks.<br>3) <strong>Final Format (Lec 8 [43:58]):</strong> Focus on <strong>Frame Assignment Drawing &amp; D-H Table</strong> (<code>Pr. 2.18</code>, <code>Pr. 2.19</code> SCARA <code>2d₂</code> trap, <code>Pr. 2.20</code>, <strong>L05 Slide 15 <code>90°+θ₂</code></strong>, and the Past-Exam D-H problems below!).</div>
-          <div class="ar-block">1) <strong>الرسمة (ترقيم المفاصل + محاور Z وX) والجدول معاً = الدرجة النهائية</strong> — الجدول بدون رسمة = <strong>صفر!</strong><br>2) <strong>التصحيح التتابعي:</strong> لو جدولك مطابق لرسمتك بتاخد درجة الجدول.<br>3) ركّز جداً على <strong>مسائل السبورة (<code>Pr. 2.18</code> و<code>Pr. 2.19</code> SCARA وفخ <code>2d₂</code> و<code>Pr. 2.20</code>)</strong> + <strong>فخ <code>90°+θ₂</code> (سلايد 15 وفاينل 11/1/2025)</strong> + مسائل الامتحانات والشيت!</div>
+          <div class="en-block">1) <strong>Drawing + Table = Full Marks; Table WITHOUT Drawing = ZERO!</strong> (Dr. Tarek Lec 7 [59:56]).<br>2) <strong>Zero-Pose Trick:</strong> If a robot drawing is bent/confusing (like <code>Pr. 2.20</code> / Final 4/6/2017 Q2), <strong>redraw it stretched flat at zero pose (<code>θ=0</code>)</strong> and apply the Right-Hand Rule!<br>3) <strong>Final Format (Lec 8 [43:58]):</strong> Focus on <strong>Frame Assignment Drawing &amp; D-H Table</strong> (<code>Pr. 2.18</code>, <code>Pr. 2.19</code> SCARA <code>2d₂</code> trap, <code>Pr. 2.20</code>, <strong>L05 Slide 15 <code>90°+θ₂</code> &amp; its Final 9/6/2026 Prismatic <code>L₃</code> variation!</strong>, and the Past-Exam D-H problems below!).</div>
+          <div class="ar-block">1) <strong>الرسمة (ترقيم المفاصل + محاور Z وX) والجدول معاً = الدرجة النهائية</strong> — الجدول بدون رسمة = <strong>صفر!</strong><br>2) <strong>حيلة وضع الصفر (Zero-Pose):</strong> أي رسمة مايلة ومش عارف تطبق عليها مباشرة (زي <code>Pr. 2.20</code> فاينل 4/6/2017) ← <strong>ارسمها مفرودة في وضع الصفر (<code>θ=0</code>)</strong> وطبّق عليها قاعدة اليد اليمنى!<br>3) ركّز جداً على <strong>مسائل السبورة (<code>Pr. 2.18</code> و<code>Pr. 2.19</code> SCARA وفخ <code>2d₂</code> و<code>Pr. 2.20</code>)</strong> + <strong>فخ <code>90°+θ₂</code> وتعديل آخر مفصل لـ Prismatic <code>L₃</code> (فاينل 9/6/2026 Q2)</strong> + مسائل الامتحانات والشيت!</div>
         </div>
       </div>`;
 
