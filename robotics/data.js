@@ -1,5 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
-// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + 5 D-H Videos + D-H Visual Cheat Sheet + Unimate Lectures & 3-Sections Playlists + 293 Leveled Questions: 84 Solved + 209 Interactive MCQs).
+// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + Eng. Ganna Kinematics.pdf pp.2-15 + 5 D-H Videos + D-H Visual Cheat Sheet + 297 Leveled Questions: 86 Solved + 211 Interactive MCQs).
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -479,7 +479,8 @@ window.STUDY_DATA = {
         "Chapter 2.pdf",
         "ch2.pdf",
         "ch.1 & ch.2 (روبوتات صناعيه 1).pdf",
-        "Lecture 2/Record_/Lec2 Robotics.aac (1:19:17)"
+        "Lecture 2/Record_/Lec2 Robotics.aac (1:19:17)",
+        "Kinematics.pdf (Eng. Ganna Summary, pp. 2–4 — Ex. 2.1–2.3 & Q-2.6)"
       ],
       "tags": [
         "payload",
@@ -612,6 +613,24 @@ window.STUDY_DATA = {
             "en": "In the vector example (<code>|P| = 5</code> along unit vector <code>q = [0.5, 0.5, q<sub>z</sub>, 0]<sup>T</sup></code> ⇒ <code>q<sub>z</sub>² = 0.5</code>), the slide only took <code>+0.707</code>. Doctor explicitly corrected it: <strong>taking only the positive root is WRONG — keep BOTH solutions <code>q<sub>z</sub> = ±0.707</code></strong>, giving <code>P = [2.5, 2.5, ±3.535, 1]<sup>T</sup></code> (and set <strong><code>w = 1</code></strong>, NOT <code>5</code> or <code>0</code>!).",
             "ar": "تصحيح مهم من الدكتور لخطأ في السلايد: في مثال <code>q<sub>z</sub>² = 0.5</code> السلايد أخذ الجذر الموجب فقط، والدكتور قال صراحةً: <strong>«مش صح آخد الموجب بس، الصح آخد الحلين <code>±0.707</code>!»</strong> وعند ضربه في الطول 5 يصبح <code>P = [2.5, 2.5, ±3.535, 1]<sup>T</sup></code> مع جعل الخانة الرابعة <strong><code>w = 1</code></strong> (وليس 5 أو 0)."
           }
+        },
+        {
+          "title": "6. 📘 Worked Textbook Examples from Eng. Ganna's Summary (Ex. 2.2 & Quiz Q-2.6 RHR Trap)",
+          "titleAr": "6. 📘 أمثلة إضافية مهمة من ملخص م. جنة Kinematics.pdf (مثال 2.2 وكويز Q-2.6 وتصحيح قاعدة اليد اليمنى)",
+          "en": "Two key Chapter 2 worked examples highlighted in <code>Kinematics.pdf</code> (pp. 2–4):",
+          "ar": "مثالان مهمان جداً في ملخص م. جنة (<code>Kinematics.pdf</code> ص 2–4) مع تنبيه لتصحيح خطأ شائع:",
+          "points": [
+            {
+              "head": "Example 2.2 (Unit Vector Unknown Component q_z & Scaling to Length 5)",
+              "en": "A vector <code>P</code> is <strong>5 units long</strong> along unit vector <code>q<sub>unit</sub> = [0.371, 0.557, q<sub>z</sub>, 0]<sup>T</sup></code>.<br>• Since <code>||q|| = 1</code>: <code>0.371² + 0.557² + q<sub>z</sub>² = 1 ⇒ 0.44789 + q<sub>z</sub>² = 1 ⇒ q<sub>z</sub>² = 0.55211 ⇒ <strong>q<sub>z</sub> = ±0.743</strong></code> (keep BOTH ± roots!).<br>• Multiplying by length 5: <code>P = [1.855, 2.785, <strong>±3.715</strong>, 1]<sup>T</sup></code> (note <code>w = 1</code> for the scaled vector/point, <code>w = 0</code> for the unit vector!).",
+              "ar": "في <strong>Example 2.2</strong>: بما إن <code>q</code> متجه وحدة (طوله 1) نحسب <code>q_z = ±√(1 − 0.371² − 0.557²) = <strong>±0.743</strong></code> (احتفظ بالإشارتين ± كما نبّه د. طارق!)، ثم نضرب في الطول 5 ← <code>P = [1.855, 2.785, ±3.715, 1]<sup>T</sup></code>."
+            },
+            {
+              "head": "⚠️ Quiz Q-2.6 Errata Fix (Kinematics.pdf p. 4 — Always Use Cross Product n = o × a!)",
+              "en": "Given <code>o = [0, 0, −1]<sup>T</sup></code> and <code>a = [−1, 0, 0]<sup>T</sup></code>, solving dot products + unit length alone yields <code>n<sub>y</sub> = ±1</code> (two candidates: <code>[0, +1, 0]<sup>T</sup></code> and <code>[0, −1, 0]<sup>T</sup></code>). <strong>CRITICAL:</strong> <code>Kinematics.pdf</code> p. 4 circled both, but ONLY <strong><code>n = o × a = [0, +1, 0]<sup>T</sup></code></strong> forms a valid right-handed frame (check: <code>n × o = [−1, 0, 0] = a ✓</code>; whereas <code>[0, −1, 0]</code> gives <code>−a</code> — left-handed, INVALID!).",
+              "ar": "⚠️ <strong>تصحيح مهم في ملخص Kinematics.pdf ص 4 (Quiz Q-2.6):</strong> الحل بالضرب القياسي بس طلع حلين <code>[0, +1, 0]</code> و <code>[0, −1, 0]</code>، لكن <strong>الوحيد الصحيح هو <code>n = o × a = [0, +1, 0]<sup>T</sup></code></strong> لأن الحل السالب بيدي نظام أيسر (Left-handed) مرفوض!"
+            }
+          ]
         }
       ],
       "videos": [
@@ -801,7 +820,8 @@ window.STUDY_DATA = {
         "Chapter 2.pdf",
         "ch2.pdf",
         "ch.2(روبوتات صناعيه1).pdf",
-        "Lecture 3/Record_/Lec3 Robotics.aac (1:34:58)"
+        "Lecture 3/Record_/Lec3 Robotics.aac (1:34:58)",
+        "Kinematics.pdf (Eng. Ganna Summary, pp. 4–7 — Ex. 2.5, 2.7, 2.9, 2.10, 2.12)"
       ],
       "tags": [
         "transformation",
@@ -941,6 +961,29 @@ window.STUDY_DATA = {
             "en": "For multi-step transformation problems (e.g. 4–6 sequential 4×4 matrices), write each individual <code>4×4</code> matrix (<code>T<sub>1</sub>…T<sub>n</sub></code>) and the final correctly ordered symbolic equation, then <strong>STOP</strong> — do NOT spend pages multiplying 6 matrices by hand! <em>«أنا مش بمتحنك بتعرف تضرب ماتريسيز ولا لأ، أنا بمتحنك بتعرف روبوتات ولا لأ!»</em> (And for manual pure translation, keep orientation as-is and just add <code>d<sub>x</sub>, d<sub>y</sub>, d<sub>z</sub></code> to <code>p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub></code>.)",
             "ar": "<strong>سياسة امتحان مريحة جداً:</strong> في مسائل السلاسل الطويلة (4–6 مصفوفات 4×4)، اكتب كل مصفوفة <code>T<sub>i</sub></code> لوحدها ثم اكتب المعادلة الرمزية النهائية بالترتيب الصح و<strong>قف هنا — لا تضرب المصفوفات يدوياً!</strong> («أنا مش بمتحنك في ضرب الماتريسيز، أنا بمتحنك في الروبوتات!»)."
           }
+        },
+        {
+          "title": "6. 📘 Worked Textbook Examples from Kinematics.pdf (Ex. 2.5, Ex. 2.10 & Ex. 2.12 Inverse T⁻¹)",
+          "titleAr": "6. 📘 أمثلة إضافية من ملخص م. جنة Kinematics.pdf (مثال 2.5 و 2.10 ومثال 2.12 لمعكوس المصفوفة T⁻¹)",
+          "en": "Three classic Chapter 2 worked problems from <code>Kinematics.pdf</code> (pp. 4–7) with step-by-step verification:",
+          "ar": "ثلاثة أمثلة أساسية من الكتاب في ملخص <code>Kinematics.pdf</code> (ص 4–7) مع تنبيه لأخطاء الترتيب:",
+          "points": [
+            {
+              "head": "Example 2.5 (Pure Fixed Translation Shortcut)",
+              "en": "Translating frame <code>F</code> by 4 units along <code>y</code> and 7 units along <code>z</code> uses <code>T = Trans(0, 4, 7)</code> (any unmentioned axis is 0!). Multiplying <code>T · F<sub>old</sub></code> leaves the 3×3 orientation completely unchanged and simply adds <code>(0, 4, 7)</code> to the origin: <code>(3, 1, 8) → <strong>(3, 5, 15)</strong></code>!",
+              "ar": "في الإزاحة البحتة (<code>Trans(0, 4, 7)</code>): أي محور مش مذكور قيمته صفر، والمصفوفة <code>3×3</code> بتاعت التوجيه ما بتتغيرش — بس بنجمع <code>(0, 4, 7)</code> على نقطة الأصل <code>(3, 1, 8) ← (3, 5, 15)</code>!"
+            },
+            {
+              "head": "Example 2.10 (Mixed Fixed + Moving 4-Step Chain — Exam Style!)",
+              "en": "Frame <code>B</code> undergoes: <code>T₁ = Rot(x, 90°)</code> [fixed], <code>T₂ = Trans<sub>noa</sub>(0, 0, 3)</code> [moving along a], <code>T₃ = Rot(z, 90°)</code> [fixed], <code>T₄ = Trans<sub>noa</sub>(0, 5, 0)</code> [moving along o].<br>• <strong>Frame Equation:</strong> <code><strong>B<sub>new</sub> = T₃ · T₁ · B<sub>old</sub> · T₂ · T₄</strong></code> (Fixed reversed on LEFT; Moving in order on RIGHT!).<br>• <strong>Point Equation for p = (1, 5, 4)<sup>T</sup>:</strong> <code><strong>P<sub>new</sub> = T₃ · T₁ · T₂ · T₄ · P<sub>old</sub></strong></code>. <em>(Errata note on p. 6: only write <code>T<sub>B</sub>·B<sub>old</sub></code> when <code>B<sub>old</sub> = I</code>; in general keep <code>B<sub>old</sub></code> in the middle!)</em>",
+              "ar": "في <strong>Example 2.10</strong>: الثابت (<code>T₁</code> ثم <code>T₃</code>) يضرب من اليسار بالعكس <code>T₃·T₁</code>، والمتحرك (<code>T₂</code> ثم <code>T₄</code>) من اليمين بالترتيب <code>T₂·T₄</code> ← فتكون <code>B_new = T₃·T₁·B_old·T₂·T₄</code> و <code>P_new = T₃·T₁·T₂·T₄·P_old</code>."
+            },
+            {
+              "head": "Example 2.12 (Numerical Inverse Matrix T⁻¹ — Classic Exam Question!)",
+              "en": "Given <code>T</code> with <code>n = [0.5, 0.866, 0]<sup>T</sup></code>, <code>o = [0, 0, 1]<sup>T</sup></code>, <code>a = [0.866, −0.5, 0]<sup>T</sup></code>, and <code>p = [3, 2, 5]<sup>T</sup></code>:<br>• Transpose the 3×3 rotation block, and compute the 4th column via 3 dot products:<br>&nbsp;&nbsp;<code>−p·n = −(3×0.5 + 2×0.866 + 0) = <strong>−3.232</strong></code><br>&nbsp;&nbsp;<code>−p·o = −(0 + 0 + 5×1) = <strong>−5</strong></code><br>&nbsp;&nbsp;<code>−p·a = −(3×0.866 + 2×(−0.5) + 0) = <strong>−1.598</strong></code><br><em>(Try it live in Calculator Tool 1 — preset <code>Book Ex. 2.12</code>!)</em>",
+              "ar": "في <strong>Example 2.12</strong>: نقلب مصفوفة الدوران (Transpose) ونحسب العمود الرابع بـ 3 ضرب قياسي فقط: <code>−p·n = −3.232</code>، <code>−p·o = −5</code>، <code>−p·a = −1.598</code> (تقدر تراجعها لايف في حاسبة الأداة 1!)."
+            }
+          ]
         }
       ],
       "videos": [
@@ -1124,7 +1167,8 @@ window.STUDY_DATA = {
         "ch.2(روبوتات صناعيه1).pdf",
         "Lecture 4 Mid1/Record_/Lec4 Robotics.aac (59:32)",
         "الزتونه 🫒 (1).pdf (pp. 22–27 — IK Worked Examples)",
-        "اسئلة على inverse kanimatics.pdf (Examples 2.14–2.16 & Cylindrical Exam Q)"
+        "اسئلة على inverse kanimatics.pdf (Examples 2.14–2.16 & Cylindrical Exam Q)",
+        "Kinematics.pdf (Eng. Ganna Summary, pp. 8–11 — Ex. 2.14–2.16, ASTC Quadrant Rule & 6 Combinations)"
       ],
       "tags": [
         "forward kinematics",
@@ -1260,6 +1304,11 @@ window.STUDY_DATA = {
               "head": "4) Beware Circulated Handwritten Sheet Typo on (1, −1, 2)",
               "en": "In <code>اسئلة على inverse kanimatics.pdf</code> (p. 3), the printed exam asks for <code>(1, −1, 2)</code>, but the handwritten solution accidentally substituted <code>x = 3</code>. True solution for <code>(1, −1, 2)</code>: <code>r = √2 ≈ 1.414</code>, <code>α = −45°</code> (or <code>315°</code>, Q4 — reject <code>135°</code>), <code>ℓ = 2</code>.",
               "ar": "تنبيه مهم على ملف «أسئلة على inverse kinematics» صفحة 3: السؤال المطبوع طالب <code>(1, −1, 2)</code> لكن الحل اليدوي عوّض غلط بـ <code>x = 3</code>! الحل الصحيح هو <code>r = √2 ≈ 1.414</code>، <code>α = −45°</code> (أو <code>315°</code>)، <code>ℓ = 2</code>."
+            },
+            {
+              "head": "5) 6 Total 6-DOF Combinations (3 Position × 2 Orientation) & Euler Slide Typo Alert (Kinematics.pdf pp. 9–11)",
+              "en": "• <strong>6 Standard 6-DOF Combinations:</strong> Combine any of the <strong>3 Position</strong> designs (Cartesian, Cylindrical, Spherical) with either of the <strong>2 Orientation</strong> wrists (RPY or Euler): <code>^R T<sub>H</sub> = T<sub>pos</sub> · T<sub>orient</sub></code> (e.g., <code>T<sub>sph</sub> · RPY</code> or <code>T<sub>cart</sub> · Euler</code>).<br>• <strong>ASTC Quick Quadrant Rule (p. 9):</strong> When solving Cylindrical IK with <code>r &gt; 0</code>, list the two quadrants matching the sign of <code>cos α</code> and the two matching <code>sin α</code> — the <strong>common quadrant</strong> is the unique angle!<br>• <strong>⚠️ Printed Slide Typo on Kinematics.pdf p. 11:</strong> The printed line wrote <code>Euler = Rot(a,φ)·Rot(o,θ)·Rot(n,ψ)</code> by typo right below <code>T₃ = Rot(a,ψ)</code>! Always remember: <strong>Euler = <code>a → o → a</code></strong> (NEVER <code>n</code>!).",
+              "ar": "• <strong>الـ 6 احتمالات لتكوين روبوت 6-DOF:</strong> بنضرب أي نوع من الـ <strong>3 للموضع</strong> (Cartesian/Cylindrical/Spherical) × أي نوع من الـ <strong>2 للتوجيه</strong> (RPY/Euler) ← <code>3 × 2 = 6</code>!<br>• <strong>قاعدة الأرباع (كل / جا / ظا / جتا):</strong> في الأسطواني حدد ربعين إشارة <code>cos α</code> وربعين إشارة <code>sin α</code>، فالربع المشترك بينهم هو الحل الوحيد.<br>• <strong>⚠️ تنبيه غلطة مطبعية في سلايد Kinematics.pdf ص 11:</strong> السطر المطبوع كتب <code>Rot(n, ψ)</code> بالغلط في معادلة Euler — الصح دايماً <strong><code>Euler = a → o → a</code></strong>!"
             }
           ]
         }
@@ -2111,7 +2160,8 @@ window.STUDY_DATA = {
         "Lecture 7/Record_/Lecture 7 Robotics D-H.aac (1:14:23)",
         "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.12)",
         "ch.2(روبوتات صناعيه1).pdf (pp. 8–11)",
-        "الزتونه 🫒 (1).pdf (pp. 28–32 — D-H Steps & Worked Examples)"
+        "الزتونه 🫒 (1).pdf (pp. 28–32 — D-H Steps & Worked Examples)",
+        "Kinematics.pdf (Eng. Ganna Summary, pp. 12–15 — D-H Revision; note lec7 pp.16–18 EXCLUDED!)"
       ],
       "tags": [
         "D-H",
@@ -5989,6 +6039,39 @@ window.STUDY_DATA = {
       "questionAr": "ما هي أهم الأخطاء المطبوعة في أكواد سلايدات المعامل (من سكشن 2 إلى 9) وكيف نصححها؟ (أشهر سؤال في امتحان العملي!)",
       "answer": "• <strong>Sec 2–3:</strong> <code>except keyboardInterrupt</code> → <code>KeyboardInterrupt</code>; <code>ture</code>/<code>Pin_led</code> → <code>True</code>/<code>pin_led</code>; Light sensor HIGH/LOW text swapped.<br>• <strong>Sec 4:</strong> <code>stewarnings</code> → <code>setwarnings</code>; <code>Ture</code> → <code>True</code>; unindented <code>else:</code>.<br>• <strong>Sec 5 (Ultrasonic + SPI):</strong> <code>((T/2)*((temp*.6)+331)</code> misses closing <code>)</code> AND returns <strong>meters</strong> (missing <strong><code>* 100</code></strong> for cm!); <code>While True:</code> → <code>while True:</code>; <code>ReadChannel3208(4)</code> reads wrong channel (circuit uses CH0); <code>time.sleep(100)</code> sleeps 100 seconds.<br>• <strong>Sec 6 (PWM — 5 Bugs!):</strong> <code>//</code> C-comments → <code>#</code>; missing <code>GPIO.setup(PWM_PIN, GPIO.OUT)</code> + <code>ledpin</code> typo; <code>duty = val/4095</code> (or <code>voltage/3.3</code>) missing <strong><code>* 100</code></strong> (LED stays dim!); <code>sleep(100)</code> → <code>0.1</code>; missing loop indentation.<br>• <strong>Sec 8 (Servo — 2 Bugs!):</strong> <code>pulse=(0.001+(angle/180)*(.002-.001)</code> misses closing <code>)</code>; <code>range(0, 180, 20)</code> stops at <strong>160°</strong> (must be <code>181</code>!).<br>• <strong>Sec 9 (Stepper — 2 Massive Bugs!):</strong> (1) <code>[IN1,IN2,IN3,IN4]</code> with <code>1100,0110...</code> makes motor <strong>twitch</strong> instead of spinning — reorder pins to <code>[IN1,IN3,IN2,IN4]</code>; (2) <code>time.sleep(delay)</code> inside 4-pin loop makes stepper run <strong>4× too slow</strong> — move it outside the inner loop!",
       "answerAr": "أخطر أخطاء السلايدات اللي بتيجي في «صحح الكود»: (سكشن 5) قانون المسافة ناقص قوس وناقص <code>* 100</code> فبيطلع بالمتر مش بالسم؛ (سكشن 6) كومنت <code>//</code> ونسيان <code>* 100</code> في الديوتي سايكل و <code>sleep(100)</code>؛ (سكشن 8) <code>range(0,180,20)</code> بيقف عند 160° بس؛ (سكشن 9) ترتيب أطراف الـ Stepper بيخليه يتهز بدل ما يلف، ووضع <code>time.sleep(delay)</code> جوه لوب الـ 4 أطراف بيبطّأه 4 أضعاف!"
+    },
+    {
+      "id": "kin-ex2-2-12",
+      "source": "Kinematics.pdf (Eng. Ganna Summary) · Ex. 2.2 & Ex. 2.12",
+      "examGroup": "Eng. Ganna Kinematics.pdf Pack",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "level": "medium",
+      "marks": "Book Ex. 2.2 & 2.12",
+      "shortLabel": "Unit Vector q_z = ±0.743 (Ex. 2.2) & Numerical Inverse Matrix T⁻¹ (Ex. 2.12)",
+      "question": "<strong>(A) Example 2.2:</strong> A vector <code>P</code> is <strong>5 units long</strong> along unit vector <code>q<sub>unit</sub> = [0.371, 0.557, q<sub>z</sub>, 0]<sup>T</sup></code>. Find <code>q<sub>z</sub></code> and write <code>P</code> in matrix form.<br><strong>(B) Example 2.12:</strong> Calculate the inverse <code>T⁻¹</code> of <code>T</code> where <code>n = [0.5, 0.866, 0]<sup>T</sup></code>, <code>o = [0, 0, 1]<sup>T</sup></code>, <code>a = [0.866, −0.5, 0]<sup>T</sup></code>, and <code>p = [3, 2, 5]<sup>T</sup></code>.",
+      "questionAr": "<strong>(أ) مثال 2.2:</strong> أوجد <code>q_z</code> في متجه الوحدة <code>[0.371, 0.557, q_z, 0]^T</code> ثم اكتب المتجه <code>P</code> بطول 5 وحدات.<br><strong>(ب) مثال 2.12:</strong> احسب معكوس المصفوفة <code>T⁻¹</code> عددياً بالخطوات (من ملخص م. جنة Kinematics.pdf).",
+      "answer": "<strong>(A) Example 2.2:</strong><br>• Unit length: <code>0.371² + 0.557² + q<sub>z</sub>² = 1 ⇒ 0.44789 + q<sub>z</sub>² = 1 ⇒ q<sub>z</sub> = ±√0.55211 = <strong>±0.743</strong></code>.<br>• Multiply by 5 (with <code>w = 1</code>): <code><strong>P = [1.855, 2.785, ±3.715, 1]<sup>T</sup></strong></code>.<br><br><strong>(B) Example 2.12 (Exact Inverse T⁻¹):</strong><br>• <code>−p·n = −(3×0.5 + 2×0.866 + 5×0) = −(1.5 + 1.732) = <strong>−3.232</strong></code><br>• <code>−p·o = −(0 + 0 + 5×1) = <strong>−5</strong></code><br>• <code>−p·a = −(3×0.866 + 2×(−0.5) + 0) = −(2.598 − 1) = <strong>−1.598</strong></code><br><table class='mat'><tbody><tr><td>0.5</td><td>0.866</td><td>0</td><td>−3.232</td></tr><tr><td>0</td><td>0</td><td>1</td><td>−5</td></tr><tr><td>0.866</td><td>−0.5</td><td>0</td><td>−1.598</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>",
+      "answerAr": "<strong>مثال 2.2:</strong> <code>q_z = ±0.743</code> وبضربها في 5 نحصل على <code>[1.855, 2.785, ±3.715, 1]^T</code>.<br><strong>مثال 2.12:</strong> نعمل Transpose لمصفوفة الدوران 3×3 ونحسب العمود الرابع: <code>−3.232</code> و <code>−5</code> و <code>−1.598</code>."
+    },
+    {
+      "id": "kin-ex2-10-rhr",
+      "source": "Kinematics.pdf (Eng. Ganna Summary) · Ex. 2.10, Q-2.6 & Errata Fixes",
+      "examGroup": "Eng. Ganna Kinematics.pdf Pack",
+      "lecture": "Lec 3: Transformations & Inverse",
+      "type": "Problem / Calculation",
+      "level": "trap",
+      "marks": "Errata Fixed!",
+      "freq": "Mixed Pre/Post Exam Style!",
+      "shortLabel": "Mixed 4-Step Chain (Ex. 2.10) + 4 Errata Fixed in Kinematics.pdf",
+      "question": "<strong>Example 2.10 (Kinematics.pdf p. 6):</strong> Frame <code>B</code> undergoes: (1) <code>Rot(x, 90°)</code>, (2) <code>Trans<sub>noa</sub>(0, 0, 3)</code> along a-axis, (3) <code>Rot(z, 90°)</code>, (4) <code>Trans<sub>noa</sub>(0, 5, 0)</code> along o-axis. Write the symbolic equations for <code>B<sub>new</sub></code> and attached point <code>P<sub>new</sub></code> (with <code>p = (1, 5, 4)<sup>T</sup></code>), and list the key errata to watch for in <code>Kinematics.pdf</code>.",
+      "questionAr": "<strong>مثال 2.10 (ملخص م. جنة ص 6):</strong> اكتب المعادلات الرمزية لـ <code>B_new</code> و <code>P_new</code> للتحويلات الأربعة المختلطة، مع أهم 4 تصحيحات لملاحظات مكتوبة في ملف <code>Kinematics.pdf</code>.",
+      "answer": "<strong>Example 2.10 Exact Symbolic Equations:</strong><br>• Fixed operations: <code>T₁ = Rot(x, 90°)</code>, then <code>T₃ = Rot(z, 90°)</code> → PRE-multiply in reverse: <code>T₃ · T₁</code>.<br>• Moving operations: <code>T₂ = Trans<sub>noa</sub>(0, 0, 3)</code>, then <code>T₄ = Trans<sub>noa</sub>(0, 5, 0)</code> → POST-multiply in order: <code>T₂ · T₄</code>.<br>• <strong>Frame:</strong> <code><strong>B<sub>new</sub> = T₃ · T₁ · B<sub>old</sub> · T₂ · T₄</strong></code> &nbsp;|&nbsp; <strong>Point:</strong> <code><strong>P<sub>new</sub> = T₃ · T₁ · T₂ · T₄ · P<sub>old</sub></strong></code>.",
+      "answerAr": "التحويلات الثابتة على اليسار بالعكس (<code>T₃·T₁</code>) والمتحركة على اليمين بالترتيب (<code>T₂·T₄</code>)، إذن <code>B_new = T₃·T₁·B_old·T₂·T₄</code> و <code>P_new = T₃·T₁·T₂·T₄·P_old</code>.",
+      "note": {
+        "en": "4 Important Errata Fixed in Kinematics.pdf: (1) p. 4 Quiz Q-2.6: ONLY n = o × a = [0, +1, 0]^T is right-handed (reject [0, −1, 0]^T!). (2) p. 7 Loop equation line 2 put (^U T_R)⁻¹ on the right by typo before correcting it on line 3 (^R T_U on the left!). (3) p. 11 Printed Euler line had typo Rot(n, ψ) instead of Rot(a, ψ) (Euler is a→o→a!). (4) p. 14 5-DOF Articulated D-H row 3–4 wrote +90° instead of checking RHR (with Z₃ out of page & Z₄ up around +X₄ right, α = −90°!). Also pp. 16–18 (Lec 7 Trajectory) are EXCLUDED from your syllabus!",
+        "ar": "4 تصحيحات مهمة لملخص Kinematics.pdf: (1) ص 4 كويز Q-2.6: الحل الوحيد الصحيح هو [0, +1, 0] بقاعدة اليد اليمنى o×a (السالب مرفوض!). (2) ص 7 معادلة ^R T_H: معكوس ^U T_R يُضرب من اليسار مش اليمين. (3) ص 11 السطر المطبوع في Euler كتب Rot(n,ψ) بالغلط والصح Rot(a,ψ). (4) ص 14 صف 3–4 في الروبوت الـ 5-DOF راجع إشارة α بقاعدة اليد اليمنى (−90° لما Z₃ خارج من الورقة وZ₄ لفوق). وجزء Lec 7 (ص 16–18 Trajectory) غير مقرر!"
+      }
     }
   ],
   "cheatsheet": [
@@ -7224,22 +7307,22 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-63",
-      "level": "hard",
+      "level": "trap",
       "unit": "Lec 3: Transformations & Inverse",
       "category": "past-exam",
       "kind": "mcq",
-      "tag": "🔴 Hard · Matrix Algebra",
-      "q": "Given F_new = Rot(z, 90°) · Trans_xyz(1, 2, 3) · F · Rot(n, 90°) · Trans_noa(6, 5, 4) · Rot(o, 90°), if F = I and P = (2, 1, 1)ᵀ is attached to F, what is P_new?",
-      "qAr": "في مسألة الـ 5 تحويلات المختلطة (فاينل 2026 Q2)، إذا كان F = I والنقطة P = (2, 1, 1)ᵀ مثبتة على F، ما الإحداثي النهائي P_new؟",
+      "tag": "🔥 Exam Trap · Final 2026 Q2 Symbolic Order",
+      "q": "In Final 2026 Q2, a frame F and point P undergo: T₁=Rot(n,90°) [moving], T₂=Trans_xyz(1,2,3) [fixed], T₃=Trans_noa(6,5,4) [moving], T₄=Rot(Z,90°) [fixed], T₅=Rot(o,90°) [moving]. What is the EXACT symbolic equation for F_new (no manual multiplication)?",
+      "qAr": "في مسألة الـ 5 تحويلات المختلطة (فاينل 2026 Q2): T₁(متحرك)، T₂(ثابت)، T₃(متحرك)، T₄(ثابت)، T₅(متحرك). ما المعادلة الرمزية الصحيحة لـ F_new (بدون ضرب مصفوفات)؟",
       "options": [
-        "(0, 8, 9)ᵀ",
-        "(2, 7, 8)ᵀ",
-        "(8, 0, 9)ᵀ",
-        "(7, −2, 6)ᵀ"
+        "F_new = T₄ · T₂ · F_old · T₁ · T₃ · T₅ (Fixed reversed on LEFT; Moving in order on RIGHT!)",
+        "F_new = T₂ · T₄ · F_old · T₅ · T₃ · T₁",
+        "F_new = T₅ · T₄ · T₃ · T₂ · T₁ · F_old",
+        "F_new = F_old · T₁ · T₂ · T₃ · T₄ · T₅"
       ],
       "correct": 0,
-      "expEn": "Step-by-step right-to-left: (2,1,1) →Rot_o(90°) (1,1,−2) →Trans(6,5,4) (7,6,2) →Rot_n(90°) (7,−2,6) →Trans(1,2,3) (8,0,9) →Rot_z(90°) (0, 8, 9)ᵀ!",
-      "expAr": "بالضرب من اليمين لليسار خطوة بخطوة نصل في النهاية إلى (0, 8, 9)ᵀ."
+      "expEn": "Fixed transforms (T₂, then T₄) PRE-multiply in reverse order on the left (T₄ · T₂); moving transforms (T₁, T₃, T₅) POST-multiply in chronological order on the right (T₁ · T₃ · T₅)!",
+      "expAr": "التحويلات الثابتة (T₂ ثم T₄) تُضرب من اليسار بالترتيب العكسي (T₄ · T₂)، والمتحركة (T₁ ثم T₃ ثم T₅) تُضرب من اليمين بالترتيب العادي (T₁ · T₃ · T₅)!"
     },
     {
       "id": "xm-64",
@@ -7696,6 +7779,44 @@ window.STUDY_DATA = {
       "correct": 3,
       "expEn": "From the D-H Cheat Sheet: for a Prismatic (P) joint, θ is constant (NOT a variable) and the linear displacement goes in column `d` — measured from X_old → X_new along Z_old!",
       "expAr": "في المفصل الخطي (P) لا تظهر θ كمتغير بل زاوية ثابتة، والمتغير الخطي (l أو d) يُكتب في خانة d وهي المسافة من X_old إلى X_new على محور Z_old!"
+    },
+    {
+      "id": "xm-98",
+      "level": "trap",
+      "unit": "Lec 2: Characteristics & Frames",
+      "category": "recording",
+      "kind": "mcq",
+      "tag": "🔥 Exam Trap · Quiz Q-2.6 Right-Hand Rule",
+      "q": "In `Kinematics.pdf` p. 4 (`Quiz Q-2.6`), a frame has `o = [0, 0, −1]ᵀ` and `a = [−1, 0, 0]ᵀ`. Solving dot products + unit length gives `n = [0, +1, 0]ᵀ` OR `[0, −1, 0]ᵀ`. Which one is VALID for a robot frame?",
+      "qAr": "في `Quiz Q-2.6` (ملخص م. جنة ص 4): `o = [0, 0, −1]ᵀ` و `a = [−1, 0, 0]ᵀ`. أيهما متجه `n` الصحيح الوحيد لنظام محاور يميني؟",
+      "options": [
+        "Both [0, +1, 0]ᵀ and [0, −1, 0]ᵀ are valid right-handed frames",
+        "ONLY n = o × a = [0, +1, 0]ᵀ is valid (since n × o = a); [0, −1, 0]ᵀ is left-handed and INVALID!",
+        "ONLY n = [0, −1, 0]ᵀ is valid",
+        "Neither is valid because o_z is negative"
+      ],
+      "correct": 1,
+      "expEn": "By Right-Hand Rule, n = o × a = [0, 0, −1] × [−1, 0, 0] = [0, +1, 0]ᵀ! Dot products alone cannot distinguish right-handed from left-handed frames.",
+      "expAr": "بقاعدة اليد اليمنى n = o × a = [0, +1, 0]ᵀ فقط! الضرب القياسي لوحده لا يفرق بين النظام اليميني واليساري."
+    },
+    {
+      "id": "xm-99",
+      "level": "easy",
+      "unit": "Lec 4: Position & Orientation IK",
+      "category": "part2",
+      "kind": "mcq",
+      "tag": "🟢 Easy · 6-DOF Combinations & Euler Typo Check",
+      "q": "Combining the 3 standard Position structures (Cartesian, Cylindrical, Spherical) with the 2 Orientation wrists (RPY, Euler) gives how many 6-DOF robot combinations, and what is the TRUE Euler rotation sequence?",
+      "qAr": "بدمج الـ 3 تكوينات للموضع مع الـ 2 للتوجيه (RPY و Euler)، كم احتمال لروبوت 6-DOF نحصل عليه، وما الترتيب الصحيح لدورانات Euler؟",
+      "options": [
+        "5 combinations; Euler = Rot(a,φ)·Rot(o,θ)·Rot(n,ψ)",
+        "9 combinations; Euler = Rot(x,φ)·Rot(y,θ)·Rot(z,ψ)",
+        "6 combinations; Euler = Rot(a,φ)·Rot(o,θ)·Rot(n,ψ)",
+        "6 combinations (3 × 2); and Euler is strictly a → o → a: Rot(a,φ)·Rot(o,θ)·Rot(a,ψ)!"
+      ],
+      "correct": 3,
+      "expEn": "3 Position × 2 Orientation = 6 standard 6-DOF combinations — and watch out for the printed slide typo on Kinematics.pdf p. 11: Euler ends with Rot(a, ψ), NEVER Rot(n, ψ)!",
+      "expAr": "3 للموضع × 2 للتوجيه = 6 احتمالات، وانتبه للخطأ المطبعي في سلايد ص 11: ترتيب Euler الصحيح هو a ← o ← a وليس n!"
     }
   ],
   "unimatePlaylist": {

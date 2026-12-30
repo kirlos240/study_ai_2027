@@ -7,7 +7,7 @@
      2. Bump CACHE_NAME (e.g. "study-hub-v1" -> "study-hub-v2")
    ========================================================================= */
 
-const CACHE_NAME = "study-hub-v22";
+const CACHE_NAME = "study-hub-v24";
 
 const PRECACHE_FILES = [
   "./index.html",

@@ -2359,6 +2359,7 @@
         <div class="calc-presets">
           <button class="pill-btn" type="button" data-mat-preset="0.7071,0,-0.7071,0,1,0,0.7071,0,0.7071,5,6,2">Final 2025/2024 Q3-b (Rot Y 45°)</button>
           <button class="pill-btn" type="button" data-mat-preset="1,0,0,0,0.7071,-0.7071,0,0.7071,0.7071,6,5,2">Final Jun 2025 Q3-b (Rot X −45°)</button>
+          <button class="pill-btn" type="button" data-mat-preset="0.5,0.866,0,0,0,1,0.866,-0.5,0,3,2,5">Book Ex. 2.12 (Kinematics.pdf p.7)</button>
           <button class="pill-btn" type="button" data-mat-preset="0.9,0,-0.3,0,1,0,0.3,0,0.9,5,6,2">Final 2022 Q3-c (0.9 / 0.3)</button>
           <button class="pill-btn" type="button" data-mat-preset="0,1,0,-1,0,0,0,0,1,3,2,1">Rot(Z, 90°) + p=(3,2,1)</button>
         </div>
