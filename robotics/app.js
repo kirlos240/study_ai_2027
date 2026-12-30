@@ -12,6 +12,7 @@
     theme: "light",
     lang: "both", // 'both' | 'en' | 'ar'
     completed: {}, // { lessonId: true }
+    bookmarks: {}, // { lessonId: true } — saved per device!
     quizAnswers: {}, // { lessonId: { qIdx: chosenIdx } }
     mcqBankAnswers: {}, // { mcqId: chosenIdx }
     solvedProblems: {}, // { qid: true } — saved per device!
@@ -50,7 +51,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredCloneFallback(defaultState);
       const parsed = JSON.parse(raw);
-      const validHomeFilters = ["all", "lectures", "sections", "remaining", "completed"];
+      const validHomeFilters = ["all", "lectures", "sections", "bookmarked", "remaining", "completed"];
       const validPresets = ["all", "final", "past-exams", "dh", "recording", "sensors", "labs", "sheets"];
       const validMcqCats = ["all", "final", "recording", "sensors", "labs", "past-exam", "lesson"];
       const validPackTabs = ["all", "final", "exams", "dh", "book"];
@@ -72,6 +73,7 @@
         ...parsed,
         homeFilter: validHomeFilters.includes(parsed.homeFilter) ? parsed.homeFilter : "all",
         completed: parsed.completed || {},
+        bookmarks: parsed.bookmarks || {},
         quizAnswers: parsed.quizAnswers || {},
         mcqBankAnswers: parsed.mcqBankAnswers || {},
         solvedProblems: parsed.solvedProblems || {},
@@ -108,6 +110,7 @@
         theme: state.theme,
         lang: state.lang,
         completed: state.completed,
+        bookmarks: state.bookmarks || {},
         quizAnswers: state.quizAnswers,
         mcqBankAnswers: state.mcqBankAnswers,
         solvedProblems: state.solvedProblems || {},
@@ -268,13 +271,14 @@
     lecContainer.innerHTML = D.lectures
       .map((l) => {
         const done = !!state.completed[l.id];
+        const bm = !!(state.bookmarks && state.bookmarks[l.id]);
         const active = state.route === "lesson:" + l.id;
         return `
           <button class="nav-item ${active ? "active" : ""}" data-route="lesson:${l.id}" type="button">
             <span class="nav-check ${done ? "done" : ""}">${done ? "✓" : ""}</span>
             <span class="nav-label">
-              <span class="en-inline">${escapeHtml(l.shortTitle)}</span>
-              <span class="ar-inline" dir="rtl">${escapeHtml(l.shortTitleAr)}</span>
+              <span class="en-inline">${escapeHtml(l.shortTitle)}${bm ? " 🔖" : ""}</span>
+              <span class="ar-inline" dir="rtl">${escapeHtml(l.shortTitleAr)}${bm ? " 🔖" : ""}</span>
             </span>
           </button>`;
       })
@@ -284,13 +288,14 @@
     secContainer.innerHTML = D.sections
       .map((s) => {
         const done = !!state.completed[s.id];
+        const bm = !!(state.bookmarks && state.bookmarks[s.id]);
         const active = state.route === "lesson:" + s.id;
         return `
           <button class="nav-item ${active ? "active" : ""}" data-route="lesson:${s.id}" type="button">
             <span class="nav-check ${done ? "done" : ""}">${done ? "✓" : ""}</span>
             <span class="nav-label">
-              <span class="en-inline">${escapeHtml(s.shortTitle)}</span>
-              <span class="ar-inline" dir="rtl">${escapeHtml(s.shortTitleAr)}</span>
+              <span class="en-inline">${escapeHtml(s.shortTitle)}${bm ? " 🔖" : ""}</span>
+              <span class="ar-inline" dir="rtl">${escapeHtml(s.shortTitleAr)}${bm ? " 🔖" : ""}</span>
             </span>
           </button>`;
       })
@@ -298,7 +303,7 @@
 
     document.querySelectorAll(".sidebar-nav .nav-item[data-route]").forEach((btn) => {
       const r = btn.dataset.route;
-      if (r === "home" || r === "exampack" || r === "exams" || r === "cheatsheet") {
+      if (r === "home" || r === "exampack" || r === "exams" || r === "cheatsheet" || r === "tools") {
         btn.classList.toggle("active", state.route === r);
       }
     });
@@ -335,6 +340,7 @@
     function matchLesson(item) {
       if (filter === "lectures" && item.kind !== "lecture") return false;
       if (filter === "sections" && item.kind !== "section") return false;
+      if (filter === "bookmarked" && !(state.bookmarks && state.bookmarks[item.id])) return false;
       if (filter === "completed" && !state.completed[item.id]) return false;
       if (filter === "remaining" && state.completed[item.id]) return false;
       if (!q) return true;
@@ -397,6 +403,7 @@
 
     function renderCard(item) {
       const done = !!state.completed[item.id];
+      const bm = !!(state.bookmarks && state.bookmarks[item.id]);
       const ansMap = state.quizAnswers[item.id] || {};
       const qTotal = (item.quiz || []).length;
       const qDone = Object.keys(ansMap).length;
@@ -405,11 +412,14 @@
         <article class="lesson-card ${done ? "completed" : ""}" data-open-lesson="${item.id}" tabindex="0" role="button">
           <div class="card-top">
             <span class="badge ${badgeCls}">${escapeHtml(item.badge)}</span>
-            ${
-              done
-                ? `<span class="badge badge-green">✓ <span class="en-inline">Completed</span><span class="ar-inline">مكتمل</span></span>`
-                : `<span class="badge badge-warn"><span class="en-inline">To Study</span><span class="ar-inline">لم يُدرس بعد</span></span>`
-            }
+            <div style="display:flex;gap:5px;align-items:center;">
+              ${bm ? `<span class="badge badge-warn" title="Bookmarked">🔖</span>` : ""}
+              ${
+                done
+                  ? `<span class="badge badge-green">✓ <span class="en-inline">Completed</span><span class="ar-inline">مكتمل</span></span>`
+                  : `<span class="badge badge-warn"><span class="en-inline">To Study</span><span class="ar-inline">لم يُدرس بعد</span></span>`
+              }
+            </div>
           </div>
           <h3 class="en-block">${escapeHtml(item.title)}</h3>
           <div class="ar-title ar-block">${escapeHtml(item.titleAr)}</div>
@@ -425,6 +435,8 @@
         </article>`;
     }
 
+    const nextTodo = getCoreLessons().find((l) => !state.completed[l.id]) || getCoreLessons()[0];
+    const bookmarkedCount = getCoreLessons().filter((l) => state.bookmarks && state.bookmarks[l.id]).length;
     const main = document.getElementById("main-content");
     main.innerHTML = `
       <section class="hero-card">
@@ -441,6 +453,11 @@
               <strong class="ar-inline" dir="rtl">التقدم الكلي في المذاكرة: ${stats.done} من ${stats.total} (${stats.pct}%)</strong>
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${
+                nextTodo
+                  ? `<button class="btn btn-sm" style="background:var(--success);color:#fff;font-weight:800;" data-route-btn="lesson:${nextTodo.id}" type="button">▶ Continue: ${escapeHtml(nextTodo.shortTitle.split(":")[0])}</button>`
+                  : ""
+              }
               <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Exams + D-H + Book Pack · تجميعة الامتحانات وD-H والكتاب</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
@@ -549,6 +566,7 @@
             ["all", `All (${stats.total}) · الكل`],
             ["lectures", `📚 Lectures (${stats.totalLec}) · المحاضرات`],
             ["sections", `🔧 Sections & Labs (${stats.totalSec}) · السكاشن`],
+            ["bookmarked", `🔖 Bookmarked (${bookmarkedCount}) · المحفوظة`],
             ["remaining", "⏳ Remaining · المتبقي"],
             ["completed", "✓ Completed · المكتمل"]
           ]
@@ -676,6 +694,7 @@
               theme: state.theme,
               lang: state.lang,
               completed: state.completed,
+              bookmarks: state.bookmarks || {},
               quizAnswers: state.quizAnswers,
               mcqBankAnswers: state.mcqBankAnswers,
               solvedProblems: state.solvedProblems || {}
@@ -709,6 +728,7 @@
           try {
             const data = JSON.parse(String(reader.result || "{}"));
             if (data.completed && typeof data.completed === "object") state.completed = data.completed;
+            if (data.bookmarks && typeof data.bookmarks === "object") state.bookmarks = data.bookmarks;
             if (data.quizAnswers && typeof data.quizAnswers === "object") state.quizAnswers = data.quizAnswers;
             if (data.mcqBankAnswers && typeof data.mcqBankAnswers === "object") state.mcqBankAnswers = data.mcqBankAnswers;
             if (data.solvedProblems && typeof data.solvedProblems === "object") state.solvedProblems = data.solvedProblems;
@@ -733,6 +753,7 @@
       resetBtn.addEventListener("click", () => {
         if (confirm("Reset all completed lessons, solved problems, and quiz answers on this device?\nهل تريد إعادة تعيين جميع المحاضرات والمسائل والكويزات على هذا الجهاز؟")) {
           state.completed = {};
+          state.bookmarks = {};
           state.quizAnswers = {};
           state.mcqBankAnswers = {};
           state.solvedProblems = {};
@@ -862,10 +883,10 @@
                   (v) => `
                   <a class="video-card ${v.featured ? "featured" : ""}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
                     <div class="video-card-top">
-                      <span class="yt-pill">${v.featured ? "⭐ Menoufia Unimate" : "▶ YouTube"}</span>
+                      <span class="yt-pill">${v.featured ? "⭐ Featured" : "▶ YouTube"}</span>
                       <span class="badge ${v.featured ? "badge-warn" : v.lang === "AR" ? "badge-teal" : "badge-blue"}">${
                         v.featured
-                          ? `نفس منهج د. طارق${v.duration ? " · " + escapeHtml(v.duration) : ""}`
+                          ? `${v.lang === "AR" ? "عربي · مميز" : "EN · Featured"}${v.duration ? " · " + escapeHtml(v.duration) : ""}`
                           : v.lang === "AR"
                           ? "عربي · Arabic"
                           : "English"
@@ -952,6 +973,7 @@
         </section>`
       : "";
 
+    const isBookmarked = !!(state.bookmarks && state.bookmarks[lesson.id]);
     const main = document.getElementById("main-content");
     main.innerHTML = `
       <header class="lesson-header">
@@ -969,7 +991,12 @@
             <button id="toggle-complete-btn" class="btn btn-complete ${done ? "done" : ""}" type="button">
               ${done ? "✓ Completed · تم المذاكرة" : "○ Mark as Completed · تحديد كمكتمل"}
             </button>
-            <button class="btn btn-outline btn-sm" id="jump-to-quiz-btn" type="button">❓ Jump to Review Quiz</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button id="toggle-bookmark-btn" class="btn btn-outline btn-sm btn-bookmark ${isBookmarked ? "saved" : ""}" type="button">
+                ${isBookmarked ? "🔖 Bookmarked · محفوظ" : "☆ Bookmark · حفظ"}
+              </button>
+              <button class="btn btn-outline btn-sm" id="jump-to-quiz-btn" type="button">❓ Quiz</button>
+            </div>
           </div>
         </div>
         ${
@@ -1017,6 +1044,14 @@
     };
     document.getElementById("toggle-complete-btn")?.addEventListener("click", toggleDone);
     document.getElementById("toggle-complete-bottom")?.addEventListener("click", toggleDone);
+    document.getElementById("toggle-bookmark-btn")?.addEventListener("click", () => {
+      if (!state.bookmarks) state.bookmarks = {};
+      if (state.bookmarks[lesson.id]) delete state.bookmarks[lesson.id];
+      else state.bookmarks[lesson.id] = true;
+      saveState();
+      renderSidebar();
+      renderLesson(lesson.id);
+    });
 
     document.getElementById("jump-to-quiz-btn")?.addEventListener("click", () => {
       document.getElementById("lesson-quiz")?.scrollIntoView({ behavior: "smooth" });
@@ -2705,11 +2740,21 @@
       }
     });
 
-    // Scroll to top button
+    // Top reading progress bar + scroll to top button
+    const progBar = document.createElement("div");
+    progBar.id = "reading-progress-bar";
+    progBar.className = "reading-progress-bar no-print";
+    document.body.prepend(progBar);
+
     const topBtn = document.getElementById("scroll-top-btn");
-    window.addEventListener("scroll", () => {
+    const updateScrollUi = () => {
+      const h = document.documentElement;
+      const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      progBar.style.width = (window.scrollY > 10 ? pct : 0) + "%";
       topBtn.classList.toggle("show", window.scrollY > 360);
-    });
+    };
+    window.addEventListener("scroll", updateScrollUi, { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 

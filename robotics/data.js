@@ -1,5 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
-// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + 4 D-H Videos + Unimate Lectures & 3-Sections Playlists + 292 Leveled Questions: 84 Solved + 208 Interactive MCQs).
+// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + 5 D-H Videos + D-H Visual Cheat Sheet + Unimate Lectures & 3-Sections Playlists + 293 Leveled Questions: 84 Solved + 209 Interactive MCQs).
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -2129,6 +2129,22 @@ window.STUDY_DATA = {
       ],
       "blocks": [
         {
+          "title": "0. 📄 Visual D-H Cheat Sheet Card (Old → New Rule & Prismatic Joint Trap)",
+          "titleAr": "0. 📄 ورقة ملخص D-H السريعة (قاعدة Old → New وملاحظة المفصل الخطي Prismatic)",
+          "en": "Keep this single-page visual cheat sheet in mind while building any D-H table:<br>• <strong>α (Twist Angle):</strong> Angle <code>Z<sub>old</sub> → Z<sub>new</sub></code> <strong>around X<sub>new</sub></strong><br>• <strong>a (Link Length):</strong> Distance <code>Z<sub>old</sub> → Z<sub>new</sub></code> <strong>along X<sub>new</sub></strong><br>• <strong>d (Link Offset):</strong> Distance <code>X<sub>old</sub> → X<sub>new</sub></code> <strong>along Z<sub>old</sub></strong><br>• <strong>θ (Joint Angle):</strong> Angle <code>X<sub>old</sub> → X<sub>new</sub></code> <strong>around Z<sub>old</sub></strong>",
+          "ar": "ملخص ذهبي في ورقة واحدة لملء أي جدول D-H بدون لخبطة:<br>• <strong><code>α</code> و <code>a</code>:</strong> بين <code>Z<sub>old</sub> → Z<sub>new</sub></code> (حول/على <strong><code>X<sub>new</sub></code></strong>).<br>• <strong><code>θ</code> و <code>d</code>:</strong> بين <code>X<sub>old</sub> → X<sub>new</sub></code> (حول/على <strong><code>Z<sub>old</sub></code></strong>).",
+          "diagram": {
+            "svg": "<img src=\"assets/dh-cheatsheet.jpg\" alt=\"D-H Representation Cheat Sheet\" style=\"width:100%;max-width:700px;height:auto;border-radius:10px;border:1px solid var(--border);display:block;margin:0 auto;\" loading=\"lazy\" />",
+            "caption": "D-H Representation — Standard Matrix, 4 Parameters (Old → New) & Prismatic (P) Rule"
+          },
+          "callout": {
+            "type": "warn",
+            "title": "⚠️ Prismatic (P) Joint Rule · ملاحظة مهمة في حالة المفصل الخطي (P)",
+            "en": "• For a <strong>Prismatic (P)</strong> joint, <code>θ</code> is <strong>NOT a variable</strong> — it is a fixed constant angle (e.g., <code>0°</code> or <code>90°</code>)!<br>• Instead, the variable linear motion symbol (<code>d</code> or <code>l</code>) appears inside the <strong><code>d</code> column</strong>!",
+            "ar": "• في حالة المفصل الخطي <strong>Prismatic (P)</strong>: <strong>لا يظهر رمز <code>θ</code> كمتغير</strong> (تكون زاوية ثابتة مثل <code>0°</code> أو <code>90°</code>).<br>• ويظهر طول اللينك المتغير <strong><code>l</code> أو <code>d</code></strong> في خانة الـ <strong><code>d</code></strong> نتيجة الحركة الخطية!"
+          }
+        },
+        {
           "title": "1. Why D-H? & The 4 Frame-Assignment Steps (🔥 Guaranteed Exam Question!)",
           "titleAr": "1. لماذا نستخدم طريقة D-H؟ والخطوات الأربع الأساسية (🔥 سؤال مضمون في الامتحان!)",
           "en": "Special forms (Cartesian, Cylindrical, Spherical) fail whenever a robot has link offsets, joint twists, or articulated chains. The <strong>Denavit–Hartenberg (D-H)</strong> convention systematically models <em>any</em> serial manipulator in <strong>4 steps</strong> (notice you NEVER even need to draw the Y-axis!):",
@@ -2359,6 +2375,14 @@ window.STUDY_DATA = {
           "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة (44:09) — Steven Ayman",
           "url": "https://youtu.be/5cHSlHXxW_8",
           "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X وملء جدول (θ, d, a, α)."
+        },
+        {
+          "lang": "AR",
+          "featured": true,
+          "duration": "59:23",
+          "title": "⭐ Robotics Section #05 — Forward Kinematics & DH-Table (59:23) — Mohamed Khaled Farouk",
+          "url": "https://youtu.be/DlAEYrcFFeY",
+          "note": "شرح عربي عملي ممتاز ومفصل من الصفر للـ DH-Table (مناسب جداً لو لسه مش فاهمها وعايز تمشي خطوة بخطوة)."
         },
         {
           "lang": "AR",
@@ -2720,6 +2744,14 @@ window.STUDY_DATA = {
         {
           "lang": "AR",
           "featured": true,
+          "duration": "59:23",
+          "title": "⭐ Robotics Section #05 — Forward Kinematics & DH-Table (59:23) — Mohamed Khaled Farouk",
+          "url": "https://youtu.be/DlAEYrcFFeY",
+          "note": "شرح عربي عملي ممتاز ومفصل من الصفر للـ DH-Table (مناسب جداً لو لسه مش فاهمها وعايز تمشي خطوة بخطوة)."
+        },
+        {
+          "lang": "AR",
+          "featured": true,
           "duration": "21:13",
           "title": "⭐ Robotics: Lecture 05 (Examples on Forward Kinematics / D-H) (21:13) — Dr. Mahmoud Abdelrahim",
           "url": "https://youtu.be/5TZVdtnRU8g",
@@ -2956,6 +2988,45 @@ window.STUDY_DATA = {
             "en": "The faculty lab uses the Hanback kit combining Raspberry Pi 4, Arduino ADK2560, 14\" TFT monitor, DC &amp; Stepper motors, Ultrasonic, Light, PIR, DHT11, Sound, Flame, Gas, Color sensors, RGB LED, ADC I/O, and 8-bit 24V PLC interface.",
             "ar": "في المعمل بتشتغل على حقيبة <strong>Hanback (HBE-IoT)</strong> اللي فيها راسبيري باي 4 وشاشة ومجموعة كاملة من الحساسات والمواتير جاهزة للتوصيل."
           }
+        },
+        {
+          "title": "⚡ Raspberry Pi 4 Board Layout, PMIC (MXL7704-P4) & USB 2.0 vs. USB 3.0 Specs",
+          "titleAr": "⚡ مخطط بوردة Raspberry Pi 4 وشريحة الطاقة (MXL7704-P4) ومقارنة USB 2.0 و USB 3.0",
+          "en": "Exact hardware specs tested from <code>lab_1.pdf</code>: The onboard <strong>PMIC</strong> (Power Management IC) is <code><strong>MXL7704-P4</strong></code>, regulating the incoming USB-C supply into the board's power rails.",
+          "ar": "تفاصيل هاردوير دقيقة من <code>lab_1.pdf</code>: شريحة تنظيم الطاقة (PMIC) اسمها <code><strong>MXL7704-P4</strong></code>، وده مخطط البوردة ومقارنة منافذ الـ USB:",
+          "diagram": {
+            "svg": "<svg viewBox=\"0 0 640 235\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Raspberry Pi 4 Model B Simplified Board Layout\">\n    <rect x=\"20\" y=\"16\" width=\"600\" height=\"202\" rx=\"16\" fill=\"#0f766e\" stroke=\"#0b4f4a\" stroke-width=\"3\"/>\n    <rect x=\"55\" y=\"30\" width=\"385\" height=\"26\" rx=\"4\" fill=\"#1e293b\"/>\n    <text x=\"247\" y=\"47\" fill=\"#f8fafc\" font-size=\"11.5\" text-anchor=\"middle\" font-weight=\"bold\">40-Pin GPIO Header (3.3V, 5V, GND, SPI, I2C, UART, PWM)</text>\n    <rect x=\"205\" y=\"80\" width=\"128\" height=\"76\" rx=\"8\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/>\n    <text x=\"269\" y=\"114\" fill=\"#0f172a\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">BCM2711 SoC</text>\n    <text x=\"269\" y=\"132\" fill=\"#334155\" font-size=\"10\" text-anchor=\"middle\">CPU + GPU</text>\n    <rect x=\"352\" y=\"88\" width=\"82\" height=\"60\" rx=\"6\" fill=\"#0f172a\"/>\n    <text x=\"393\" y=\"122\" fill=\"#e2e8f0\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"bold\">RAM</text>\n    <rect x=\"478\" y=\"60\" width=\"124\" height=\"42\" rx=\"6\" fill=\"#94a3b8\"/>\n    <text x=\"540\" y=\"85\" fill=\"#0f172a\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"bold\">Gigabit Ethernet</text>\n    <rect x=\"478\" y=\"111\" width=\"124\" height=\"38\" rx=\"6\" fill=\"#2563eb\"/>\n    <text x=\"540\" y=\"134\" fill=\"#ffffff\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"bold\">USB 3.0 (Blue · 4800)</text>\n    <rect x=\"478\" y=\"157\" width=\"124\" height=\"38\" rx=\"6\" fill=\"#1e293b\"/>\n    <text x=\"540\" y=\"180\" fill=\"#f8fafc\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"bold\">USB 2.0 (Black · 480)</text>\n    <rect x=\"35\" y=\"172\" width=\"102\" height=\"30\" rx=\"6\" fill=\"#e2e8f0\"/>\n    <text x=\"86\" y=\"191\" fill=\"#0f172a\" font-size=\"9.8\" text-anchor=\"middle\" font-weight=\"bold\">USB-C + MXL7704</text>\n    <rect x=\"148\" y=\"172\" width=\"112\" height=\"30\" rx=\"6\" fill=\"#e2e8f0\"/>\n    <text x=\"204\" y=\"191\" fill=\"#0f172a\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"bold\">2× Micro-HDMI</text>\n    <rect x=\"272\" y=\"172\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#e2e8f0\"/>\n    <text x=\"314\" y=\"191\" fill=\"#0f172a\" font-size=\"10\" text-anchor=\"middle\" font-weight=\"bold\">3.5mm AV</text>\n    <rect x=\"55\" y=\"88\" width=\"110\" height=\"60\" rx=\"6\" fill=\"#334155\"/>\n    <text x=\"110\" y=\"114\" fill=\"#f8fafc\" font-size=\"10.5\" text-anchor=\"middle\" font-weight=\"bold\">DSI / CSI</text>\n    <text x=\"110\" y=\"130\" fill=\"#cbd5e1\" font-size=\"9\" text-anchor=\"middle\">Display &amp; Camera</text>\n  </svg>",
+            "caption": "Raspberry Pi 4 Model B Simplified Board Layout (lab_1.pdf)"
+          },
+          "table": {
+            "headers": [
+              "Spec · الخاصية",
+              "USB 2.0 (Black · أسود)",
+              "USB 3.0 (Blue · أزرق)"
+            ],
+            "rows": [
+              [
+                "Transfer Rate · سرعة النقل",
+                "<code>480 Mbps</code>",
+                "<code><strong>4,800 Mbps</strong></code> (10× faster!)"
+              ],
+              [
+                "Data Direction · اتجاه النقل",
+                "1-way (Half-duplex)",
+                "<strong>Bi-directional</strong> (Full-duplex)"
+              ],
+              [
+                "Release Year · سنة الإصدار",
+                "2000",
+                "2008"
+              ],
+              [
+                "Connector Lines · خطوط التوصيل",
+                "<code>4</code> lines",
+                "<code><strong>8</strong></code> lines"
+              ]
+            ]
+          }
         }
       ],
       "videos": [
@@ -3158,6 +3229,12 @@ window.STUDY_DATA = {
             "en": "Original slides (<code>Sec 2</code> Slide 15 &amp; <code>LAB_2.pdf</code> p.25) wrote <code>except keyboardInterrupt:</code> with a lowercase <code>k</code> — Python is case-sensitive and requires <code>KeyboardInterrupt</code>! (Also Code 2A toggles GPIO18 HIGH for 5 s then LOW.)",
             "ar": "في السلايدز الأصلية مكتوبة <code>keyboardInterrupt</code> بحرف صغير، وده يعمل NameError في بايثون! الصح <code>KeyboardInterrupt</code> بحرف K كبير."
           }
+        },
+        {
+          "title": "🌐 Exact Headless Ethernet Setup (Static IP 192.168.137.2 & Port 22)",
+          "titleAr": "🌐 خطوات توصيل الراسبيري باي بكابل Ethernet والـ Static IP الثابت (192.168.137.2)",
+          "en": "Exact lab configuration values from <code>sec 2 (1).pdf</code>:<br>1) Flash OS using <strong>Raspberry Pi Imager</strong>.<br>2) Edit <code>cmdline.txt</code> on the SD card and append <code><strong>ip=192.168.137.2</strong></code>.<br>3) Create an empty file named <code><strong>ssh</strong></code> (no file extension) in the boot partition.<br>4) Set PC Ethernet IPv4 to <code><strong>192.168.137.1</strong></code> with Subnet Mask <code><strong>255.255.255.0</strong></code>.<br>5) Connect via <strong>PuTTY (Port 22)</strong> → run <code>sudo raspi-config</code> → open GUI with <strong>RealVNC Viewer</strong>.",
+          "ar": "الأرقام الدقيقة لربط الراسبيري باي باللاب عبر كابل الشبكة (من <code>sec 2</code>): أضف <code>ip=192.168.137.2</code> في ملف <code>cmdline.txt</code> + ملف فاضي باسم <code>ssh</code>، واضبط IPv4 للاب على <code>192.168.137.1</code> وقناع <code>255.255.255.0</code>، ثم اتصل عبر <strong>PuTTY (بورت 22)</strong> و<strong>RealVNC Viewer</strong>."
         }
       ],
       "videos": [
@@ -5965,7 +6042,7 @@ window.STUDY_DATA = {
       "titleAr": "5. جدول ومصفوفة دينافيت-هارتنبرج (D-H) والقواعد الأربع",
       "en": "1. Number joints 0 → H. &nbsp; 2. Assign Z along rotation axis (R) or sliding axis (P); Z<sub>H</sub> ∥ prev Z.<br>3. X<sub>n</sub> = common normal from Z<sub>n−1</sub> to Z<sub>n</sub> (Intersecting ⇒ a=0, X⊥plane; Parallel ⇒ along link; X<sub>0</sub> ∥ X<sub>u</sub>).<br>4. Parameters (n → n+1): <strong>θ</strong> (rot Z<sub>n</sub>: X<sub>n</sub>∥X<sub>n+1</sub>, R-var) · <strong>d</strong> (trans Z<sub>n</sub>: X<sub>n</sub>=X<sub>n+1</sub>, P-var) · <strong>a</strong> (trans X<sub>n+1</sub>: O<sub>n</sub>=O<sub>n+1</sub>) · <strong>α</strong> (rot X<sub>n+1</sub>: Z<sub>n</sub>=Z<sub>n+1</sub>).<br><strong>Never move along Y!</strong> Total: <code><sup>0</sup>T<sub>H</sub> = A<sub>1</sub>A<sub>2</sub>…A<sub>n</sub></code>.",
       "ar": "ترتيب المعاملات ثابت دائماً: <code>θ → d → a → α</code>. تأكد دائماً أن عدد المتغيرات في الجدول = عدد درجات الحرية (DOF) وأنه لا توجد أي حركة على محور Y!",
-      "extraHtml": "<div class=\"formula-box\"><div class=\"math-line\">A<sub>n+1</sub> = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ Cα</td><td>Sθ Sα</td><td>a Cθ</td></tr><tr><td>Sθ</td><td>Cθ Cα</td><td>−Cθ Sα</td><td>a Sθ</td></tr><tr><td>0</td><td>Sα</td><td>Cα</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></div>"
+      "extraHtml": "<div class=\"diagram-box\" style=\"padding:12px;\">\n  <img src=\"assets/dh-cheatsheet.jpg\" alt=\"D-H Representation Cheat Sheet — Matrix, 4 Parameters (Z_old→Z_new, X_old→X_new) & Prismatic (P) Rule\" style=\"width:100%;max-width:700px;height:auto;border-radius:10px;border:1px solid var(--border);display:block;margin:0 auto;\" loading=\"lazy\" />\n  <div class=\"diagram-caption\">📄 ورقة ملخص D-H البصرية السريعة (تعمل أوفلاين): المصفوفة القياسية + قاعدة Old → New + ملاحظة المفصل الخطي Prismatic (P)</div>\n</div><div class=\"formula-box\"><div class=\"math-line\">A<sub>n+1</sub> = <table class=\"mat\"><tbody><tr><td>Cθ</td><td>−Sθ Cα</td><td>Sθ Sα</td><td>a Cθ</td></tr><tr><td>Sθ</td><td>Cθ Cα</td><td>−Cθ Sα</td><td>a Sθ</td></tr><tr><td>0</td><td>Sα</td><td>Cα</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></div>"
     },
     {
       "id": "final-blueprint",
@@ -7600,6 +7677,25 @@ window.STUDY_DATA = {
       "correct": 2,
       "expEn": "B₃ = 1; B₂ = 1⊕0 = 1; B₁ = 1⊕1 = 0; B₀ = 0⊕1 = 1 ⇒ 1101₂ = 13₁₀!",
       "expAr": "B₃=1 ← B₂=1⊕0=1 ← B₁=1⊕1=0 ← B₀=0⊕1=1 ← الناتج 1101 (تساوي 13 عشري)."
+    },
+    {
+      "id": "xm-97",
+      "level": "medium",
+      "unit": "Lec 7–8: D-H Representation",
+      "category": "part2",
+      "kind": "mcq",
+      "tag": "🟡 Medium · D-H Prismatic Joint & Old→New Rule",
+      "q": "In a standard D-H table, how is a **Prismatic (P)** joint represented, and which axes define parameter `d`?",
+      "qAr": "في جدول D-H القياسي، كيف يُمثل المفصل الخطي **Prismatic (P)**، وبين أي محورين تُقاس المسافة `d`؟",
+      "options": [
+        "θ is the joint variable, and d is measured along X_new",
+        "Both θ and d are always 0 for Prismatic joints",
+        "a is the joint variable, and d is measured from Z_old to Z_new",
+        "θ is a fixed constant angle (e.g., 0° or 90°), the variable linear length (d or l) goes in the `d` column, and `d` is measured from X_old → X_new along Z_old!"
+      ],
+      "correct": 3,
+      "expEn": "From the D-H Cheat Sheet: for a Prismatic (P) joint, θ is constant (NOT a variable) and the linear displacement goes in column `d` — measured from X_old → X_new along Z_old!",
+      "expAr": "في المفصل الخطي (P) لا تظهر θ كمتغير بل زاوية ثابتة، والمتغير الخطي (l أو d) يُكتب في خانة d وهي المسافة من X_old إلى X_new على محور Z_old!"
     }
   ],
   "unimatePlaylist": {
@@ -7680,6 +7776,13 @@ window.STUDY_DATA = {
         "duration": "44:09",
         "title": "DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة — Steven Ayman",
         "url": "https://youtu.be/5cHSlHXxW_8"
+      },
+      {
+        "icon": "🔥",
+        "lang": "AR",
+        "duration": "59:23",
+        "title": "Robotics Section #05 — Forward Kinematics & DH-Table (من الصفر!) — Mohamed Khaled Farouk",
+        "url": "https://youtu.be/DlAEYrcFFeY"
       },
       {
         "icon": "🇪🇬",

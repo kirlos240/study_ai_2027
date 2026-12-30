@@ -7,7 +7,7 @@
      2. Bump CACHE_NAME (e.g. "study-hub-v1" -> "study-hub-v2")
    ========================================================================= */
 
-const CACHE_NAME = "study-hub-v20";
+const CACHE_NAME = "study-hub-v21";
 
 const PRECACHE_FILES = [
   "./index.html",
@@ -18,7 +18,8 @@ const PRECACHE_FILES = [
   "./robotics/index.html",
   "./robotics/styles.css",
   "./robotics/app.js",
-  "./robotics/data.js"
+  "./robotics/data.js",
+  "./robotics/assets/dh-cheatsheet.jpg"
 ];
 
 const OPTIONAL_ROUTES = [
