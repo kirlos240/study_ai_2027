@@ -993,18 +993,18 @@ window.STUDY_DATA = {
           "level": "easy"
         },
         {
-          "q": "Point P = (2, 3, 4)^T is rotated 90° about the fixed x-axis. What is P_new?",
-          "qAr": "تم تدوير النقطة P = (2, 3, 4)^T بزاوية 90° حول محور x الثابت، ما هي إحداثياتها الجديدة؟",
+          "level": "medium",
+          "q": "Point P = (2, 3, 4)ᵀ is attached to Frame F. Apply (1) T₁ = Rot(x, 90°) [fixed] then (2) T₂ = Trans_noa(3, 2, 1) [moving]. Following Dr. Tarek's exam rule (no manual multiplication!), what is the EXACT equation for P_new?",
+          "qAr": "النقطة P = (2, 3, 4)ᵀ مرتبطة بالإطار F وتعرضت لـ: (1) T₁ = Rot(x, 90°) حول الثابت، ثم (2) T₂ = Trans_noa(3, 2, 1) حول المتحرك. ما هي المعادلة الصحيحة لـ P_new (بدون ضرب مصفوفات)؟",
           "options": [
-            "(2, −4, 3)^T",
-            "(2, 4, −3)^T",
-            "(−3, 2, 4)^T",
-            "(4, 3, −2)^T"
+            "P_new = T₁ · T₂ · P_old (Fixed on left, Moving on right, and 4×1 point P_old ALWAYS on the far right!)",
+            "P_new = T₁ · P_old · T₂",
+            "P_new = T₂ · T₁ · P_old",
+            "P_new = P_old · T₁ · T₂"
           ],
           "correct": 0,
-          "expEn": "With cos 90°=0, sin 90°=1: x' = x = 2, y' = 0(3) − 1(4) = −4, z' = 1(3) + 0(4) = 3 → (2, −4, 3)^T.",
-          "expAr": "بتطبيق Rot(x, 90°): إحداثي x ثابت = 2، و y الجديد = −z = −4، و z الجديد = y = 3.",
-          "level": "medium"
+          "expEn": "Fixed T₁ goes to the LEFT (Pre), moving T₂ goes to the RIGHT (Post), and a 4×1 point vector P_old MUST stay on the far right (T₁ · P_old · T₂ is dimensionally invalid!).",
+          "expAr": "التحويل الثابت T₁ على اليسار والمتحرك T₂ على اليمين، لكن النقطة P_old (4×1) تظل دائماً في أقصى اليمين (ممنوع وضعها في المنتصف لأن أبعاد المصفوفة 4×1 × 4×4 غير ممكنة!)."
         },
         {
           "level": "medium",
@@ -1092,17 +1092,17 @@ window.STUDY_DATA = {
         },
         {
           "level": "trap",
-          "q": "Point P = (1, 0, 0)ᵀ is attached to Frame F (initially F = I). Apply: (1) Trans_noa(2, 0, 0), then (2) Rot(Z, 90°) [fixed]. What is P_new?",
-          "qAr": "النقطة P=(1,0,0)ᵀ على الإطار F=I. طُبّق عليها: (1) إزاحة (2,0,0) على (n,o,a) ثم (2) دوران 90° حول Z الثابت. ما P_new؟",
+          "q": "In Dr. Tarek's Final Exam Q1 (a chain of 6 mixed fixed & moving transforms on Frame F and attached Point P), what is the EXACT structural difference between writing F_new vs. P_new?",
+          "qAr": "في السؤال الأول المضمون بالفاينال (6 تحويلات مختلطة ثابتة ومتحركة على إطار F ونقطة P)، ما الفرق الجوهري بين معادلة F_new ومعادلة P_new؟",
           "options": [
-            "(3, 0, 0)ᵀ",
-            "(0, 3, 0)ᵀ",
-            "(−2, 1, 0)ᵀ",
-            "(2, 1, 0)ᵀ"
+            "Both F_old and P_old are placed in the middle between Pre and Post matrices",
+            "F_new = Pre · F_old · Post (4×4 frame in the middle), whereas P_new = Pre · Post · P_old (4×1 point ALWAYS on the far right — write the symbolic equation & STOP!)",
+            "P_new includes ONLY fixed (Pre) matrices and drops moving (Post) matrices",
+            "You must manually multiply all six 4×4 matrices numerically to get full marks"
           ],
           "correct": 1,
-          "expEn": "F_new = Rot(Z,90°) · I · Trans(2,0,0). First Trans shifts (1,0,0) → (3,0,0), then Rot(Z,90°) rotates +x onto +y ⇒ (0, 3, 0)ᵀ! (Doing Rot first would wrongly give (2,1,0)ᵀ.)",
-          "expAr": "الإزاحة المتحركة على اليمين تحول (1,0,0) إلى (3,0,0)، ثم الدوران الثابت 90° حول Z ينقلها إلى (0, 3, 0)ᵀ."
+          "expEn": "Dr. Tarek explicitly stated in Lec 3: 'I am testing Robotics, not manual matrix multiplication!' Write each 4×4 matrix cleanly, write F_new = Pre · F_old · Post and P_new = Pre · Post · P_old, and STOP!",
+          "expAr": "قال د. طارق نصاً في المحاضرة 3: «أنا مش بامتحنك إزاي تضرب مصفوفة، بامتحنك روبوتكس!» — اكتب كل مصفوفة 4×4 ثم المعادلتين F_new = Pre·F_old·Post و P_new = Pre·Post·P_old وخلاص!"
         }
       ]
     },
