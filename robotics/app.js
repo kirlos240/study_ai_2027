@@ -16,6 +16,13 @@
     quizAnswers: {}, // { lessonId: { qIdx: chosenIdx } }
     mcqBankAnswers: {}, // { mcqId: chosenIdx }
     solvedProblems: {}, // { qid: true } — saved per device!
+    mistakes: null, // { mcqId: { lastWrongChoice, wrongCount, firstAt, lastAt } } — saved per device!
+    mistakesView: {
+      search: "",
+      category: "all", // 'all' | 'lectures' | 'labs' | 'exams' | 'hard'
+      level: "all",
+      retryAnswers: {} // temporary session retry picks so you can re-test fresh!
+    },
     route: "home",
     homeFilter: "all",
     homeSearch: "",
@@ -64,6 +71,7 @@
         (rawRoute === "home" ||
           rawRoute === "exampack" ||
           rawRoute === "exams" ||
+          rawRoute === "mistakes" ||
           rawRoute === "cheatsheet" ||
           rawRoute === "tools" ||
           /^lesson:(lec[1-7]|sec[1-9])$/.test(rawRoute))
@@ -88,6 +96,8 @@
         quizAnswers: parsed.quizAnswers || {},
         mcqBankAnswers: parsed.mcqBankAnswers || {},
         solvedProblems: parsed.solvedProblems || {},
+        mistakes: parsed.mistakes && typeof parsed.mistakes === "object" ? parsed.mistakes : null,
+        mistakesView: structuredCloneFallback(defaultState.mistakesView),
         route: validRoute,
         exampack: {
           ...defaultState.exampack,
@@ -125,6 +135,7 @@
         quizAnswers: state.quizAnswers,
         mcqBankAnswers: state.mcqBankAnswers,
         solvedProblems: state.solvedProblems || {},
+        mistakes: state.mistakes && typeof state.mistakes === "object" ? state.mistakes : {},
         route: state.route || "home",
         exampackTab: (state.exampack && state.exampack.tab) || "all",
         updatedAt: Date.now()
@@ -218,6 +229,297 @@
     return getAllInteractiveMcqs();
   }
 
+  // ==================== MY MISTAKES BANK HELPERS (Saved Per Device) ====================
+  function ensureMistakesSeeded() {
+    if (state.mistakes !== null && typeof state.mistakes === "object") return;
+    const seeded = {};
+    const now = Date.now();
+    // Auto-import any wrong answers the student already made in Lesson/Section quizzes
+    getAllLessons().forEach((lesson) => {
+      const ansMap = (state.quizAnswers && state.quizAnswers[lesson.id]) || {};
+      (lesson.quiz || []).forEach((q, idx) => {
+        if (ansMap[idx] !== undefined && ansMap[idx] !== q.correct) {
+          seeded[`lq-${lesson.id}-${idx}`] = {
+            lastWrongChoice: ansMap[idx],
+            wrongCount: 1,
+            firstAt: now,
+            lastAt: now
+          };
+        }
+      });
+    });
+    // Auto-import any wrong answers already in the Interactive MCQ Bank
+    const bankAns = state.mcqBankAnswers || {};
+    getCoreInteractiveMcqs().forEach((item) => {
+      if (bankAns[item.id] !== undefined && bankAns[item.id] !== item.correct) {
+        seeded[item.id] = {
+          lastWrongChoice: bankAns[item.id],
+          wrongCount: 1,
+          firstAt: now,
+          lastAt: now
+        };
+      }
+    });
+    state.mistakes = seeded;
+    saveState();
+  }
+
+  function recordMistake(mcqId, chosenIdx) {
+    if (!state.mistakes || typeof state.mistakes !== "object") state.mistakes = {};
+    const prev = state.mistakes[mcqId];
+    state.mistakes[mcqId] = {
+      lastWrongChoice: chosenIdx,
+      wrongCount: (prev && prev.wrongCount ? prev.wrongCount : 0) + 1,
+      firstAt: (prev && prev.firstAt) || Date.now(),
+      lastAt: Date.now()
+    };
+    saveState();
+    updateMistakesBadge();
+  }
+
+  function removeMistake(mcqId) {
+    if (!state.mistakes || typeof state.mistakes !== "object") return;
+    delete state.mistakes[mcqId];
+    if (state.mistakesView && state.mistakesView.retryAnswers) {
+      delete state.mistakesView.retryAnswers[mcqId];
+    }
+    saveState();
+    updateMistakesBadge();
+  }
+
+  function getActiveMistakeItems() {
+    if (!state.mistakes || typeof state.mistakes !== "object") return [];
+    const byId = new Map(getCoreInteractiveMcqs().map((q) => [q.id, q]));
+    const rows = [];
+    Object.keys(state.mistakes).forEach((id) => {
+      const item = byId.get(id);
+      if (item) rows.push({ item, meta: state.mistakes[id] });
+    });
+    rows.sort((a, b) => (b.meta.lastAt || 0) - (a.meta.lastAt || 0));
+    return rows;
+  }
+
+  function updateMistakesBadge() {
+    const badge = document.getElementById("nav-mistakes-count");
+    if (!badge) return;
+    const count = getActiveMistakeItems().length;
+    badge.textContent = count > 0 ? String(count) : "0";
+    badge.style.background = count > 0 ? "var(--danger)" : "var(--success)";
+    badge.style.color = "#fff";
+  }
+
+  function triggerPagePdf(filenameTitle) {
+    const prevTitle = document.title;
+    if (filenameTitle) document.title = filenameTitle;
+    const restore = () => {
+      document.title = prevTitle;
+    };
+    window.addEventListener("afterprint", restore, { once: true });
+    window.print();
+    setTimeout(restore, 4000);
+  }
+
+  function printCleanMcqPdf(entries, titleEn, titleAr, filterLabel, filenameTitle) {
+    const letters = ["A", "B", "C", "D"];
+    const lvlMap = {
+      easy: { bg: "#dcfce7", fg: "#166534", label: "🟢 Easy · سهل" },
+      medium: { bg: "#fef9c3", fg: "#854d0e", label: "🟡 Medium · متوسط" },
+      hard: { bg: "#fee2e2", fg: "#991b1b", label: "🔴 Hard · صعب" },
+      trap: { bg: "#ffedd5", fg: "#9a3412", label: "🔥 Exam Trap · فخ امتحان" }
+    };
+    const nowStr = new Date().toLocaleString();
+    const cards = entries
+      .map((entry, idx) => {
+        const q = entry.item || entry;
+        const meta = entry.meta || {};
+        const lv = lvlMap[q.level || "medium"] || lvlMap.medium;
+        const optsHtml = (q.options || [])
+          .map((opt, oIdx) => {
+            const isCor = oIdx === q.correct;
+            const isPrevWrong = meta.lastWrongChoice === oIdx && !isCor;
+            return `<div class="pdf-opt ${isCor ? "is-cor" : ""} ${isPrevWrong ? "is-prev" : ""}">
+              <span class="pdf-ol">${letters[oIdx] || oIdx + 1}</span>
+              <span class="pdf-ot">${formatRich(opt)}</span>
+              ${isCor ? `<span class="pdf-tag-ok">✓ Correct · الصحيح</span>` : ""}
+              ${isPrevWrong ? `<span class="pdf-tag-wr">✕ Your old pick</span>` : ""}
+            </div>`;
+          })
+          .join("");
+        return `<article class="pdf-card">
+          <div class="pdf-meta">
+            <span class="pdf-pill" style="background:#dc2626;color:#fff;">#${idx + 1}</span>
+            <span class="pdf-pill" style="background:${lv.bg};color:${lv.fg};">${lv.label}</span>
+            ${meta.wrongCount ? `<span class="pdf-pill" style="background:#fef3c7;color:#92400e;">Missed ×${meta.wrongCount}</span>` : ""}
+            <span class="pdf-pill" style="background:#dbeafe;color:#1e40af;">${escapeHtml(q.unit || q.sourceLabel || "Question Bank")}</span>
+            ${q.tag ? `<span class="pdf-pill" style="background:#f3e8ff;color:#6b21a8;">${escapeHtml(q.tag)}</span>` : ""}
+          </div>
+          <div class="pdf-q-en">${formatRich(q.q)}</div>
+          ${q.qAr ? `<div class="pdf-q-ar" dir="rtl">${formatRich(q.qAr)}</div>` : ""}
+          <div class="pdf-opts">${optsHtml}</div>
+          <div class="pdf-exp">
+            <div class="pdf-exp-head">✅ Model Answer (${letters[q.correct] || q.correct + 1}) · الإجابة النموذجية والشرح</div>
+            ${q.expEn ? `<div>${formatRich(q.expEn)}</div>` : ""}
+            ${q.expAr ? `<div class="pdf-exp-ar" dir="rtl">${formatRich(q.expAr)}</div>` : ""}
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    let sheet = document.getElementById("pdf-print-sheet");
+    if (!sheet) {
+      sheet = document.createElement("div");
+      sheet.id = "pdf-print-sheet";
+      document.body.appendChild(sheet);
+    }
+    sheet.innerHTML = `
+      <header class="pdf-hero">
+        <h1>${escapeHtml(titleEn)}</h1>
+        <div class="pdf-ar" dir="rtl">${escapeHtml(titleAr)} (${entries.length} سؤال)</div>
+        <div class="pdf-sub">Robotics ACE 322 · ${escapeHtml(nowStr)}${filterLabel ? " · " + escapeHtml(filterLabel) : ""} · BY Kerolos Tadros</div>
+      </header>
+      ${cards}
+      <div class="pdf-foot">Robotics Study Hub (ACE 322) · BY <strong>Kerolos Tadros</strong></div>`;
+
+    const prevTitle = document.title;
+    if (filenameTitle) document.title = filenameTitle;
+    document.body.classList.add("printing-pdf-sheet");
+    const cleanup = () => {
+      document.body.classList.remove("printing-pdf-sheet");
+      document.title = prevTitle;
+    };
+    window.addEventListener("afterprint", cleanup, { once: true });
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 4000);
+    }, 80);
+  }
+
+  function buildMistakesStudySheetHtml(entries, filterLabel) {
+    const letters = ["A", "B", "C", "D"];
+    const lvlMap = {
+      easy: { bg: "#dcfce7", fg: "#166534", label: "🟢 Easy · سهل" },
+      medium: { bg: "#fef9c3", fg: "#854d0e", label: "🟡 Medium · متوسط" },
+      hard: { bg: "#fee2e2", fg: "#991b1b", label: "🔴 Hard · صعب" },
+      trap: { bg: "#ffedd5", fg: "#9a3412", label: "🔥 Exam Trap · فخ امتحان" }
+    };
+    const nowStr = new Date().toLocaleString();
+    const cards = entries
+      .map((entry, idx) => {
+        const q = entry.item;
+        const meta = entry.meta || {};
+        const lv = lvlMap[q.level || "medium"] || lvlMap.medium;
+        const optsHtml = (q.options || [])
+          .map((opt, oIdx) => {
+            const isCor = oIdx === q.correct;
+            const isPrevWrong = meta.lastWrongChoice === oIdx && !isCor;
+            return `<div class="opt ${isCor ? "is-cor" : ""} ${isPrevWrong ? "is-prev" : ""}">
+              <span class="ol">${letters[oIdx] || oIdx + 1}</span>
+              <span class="ot">${formatRich(opt)}</span>
+              ${isCor ? `<span class="tag-ok">✓ Correct · الصحيح</span>` : ""}
+              ${isPrevWrong ? `<span class="tag-wr">✕ Your old pick · اختيارك السابق</span>` : ""}
+            </div>`;
+          })
+          .join("");
+        return `<article class="card">
+          <div class="meta">
+            <span class="pill p-num">#${idx + 1}</span>
+            <span class="pill" style="background:${lv.bg};color:${lv.fg};">${lv.label}</span>
+            <span class="pill p-miss">Missed ×${meta.wrongCount || 1}</span>
+            <span class="pill p-src">${escapeHtml(q.unit || q.sourceLabel || "Question Bank")}</span>
+            ${q.tag ? `<span class="pill p-tag">${escapeHtml(q.tag)}</span>` : ""}
+            <button class="peek-btn no-print" type="button" onclick="this.closest('.card').classList.toggle('reveal')">👁 Show/Hide Answer</button>
+          </div>
+          <div class="q-en">${formatRich(q.q)}</div>
+          ${q.qAr ? `<div class="q-ar" dir="rtl">${formatRich(q.qAr)}</div>` : ""}
+          <div class="opts">${optsHtml}</div>
+          <div class="exp">
+            <div class="exp-head">✅ Model Answer (${letters[q.correct] || q.correct + 1}) &amp; Explanation · الإجابة النموذجية والشرح</div>
+            ${q.expEn ? `<div class="exp-en">${formatRich(q.expEn)}</div>` : ""}
+            ${q.expAr ? `<div class="exp-ar" dir="rtl">${formatRich(q.expAr)}</div>` : ""}
+          </div>
+        </article>`;
+      })
+      .join("\n");
+
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My Robotics Mistakes Sheet (ACE 322 · ${entries.length} Questions)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--border:#e2e8f0;--ok-bg:#ecfdf5;--ok-bd:#10b981;--ok-tx:#065f46;--wr-bg:#fef2f2;--wr-bd:#ef4444;--wr-tx:#991b1b;--pri:#2563eb;}
+  body.dark{--bg:#0b1120;--card:#111827;--ink:#f1f5f9;--muted:#94a3b8;--border:#1f2937;--ok-bg:rgba(16,185,129,.14);--ok-tx:#6ee7b7;--wr-bg:rgba(239,68,68,.14);--wr-tx:#fca5a5;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,#b91c1c,#1d4ed8);color:#fff;padding:18px 20px;border-radius:14px;margin-bottom:16px}
+  .hero h1{margin:0 0 4px;font-size:1.3rem}
+  .hero .ar{font-size:1.05rem;font-weight:700;opacity:.96}
+  .hero .sub{font-size:.84rem;opacity:.9;margin-top:6px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+  .btn{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:9px;font-weight:700;font-size:.85rem;cursor:pointer}
+  .btn-pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .card{background:var(--card);border:1px solid var(--border);border-left:4px solid #dc2626;border-radius:12px;padding:14px 16px;margin-bottom:14px;break-inside:avoid;page-break-inside:avoid}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .pill{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px}
+  .p-num{background:#dc2626;color:#fff}
+  .p-miss{background:#fef3c7;color:#92400e}
+  .p-src{background:#dbeafe;color:#1e40af}
+  .p-tag{background:#f3e8ff;color:#6b21a8}
+  .peek-btn{margin-inline-start:auto;border:1px solid var(--border);background:transparent;color:var(--muted);padding:2px 8px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer;display:none}
+  .q-en{font-weight:700;font-size:.98rem;margin-bottom:5px}
+  .q-ar{font-weight:700;font-size:.94rem;color:var(--pri);background:rgba(37,99,235,.06);padding:7px 10px;border-radius:8px;border-right:3px solid var(--pri);margin-bottom:10px}
+  .opts{display:grid;gap:6px;margin-bottom:10px}
+  .opt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:.9rem}
+  .ol{width:24px;height:24px;border-radius:6px;background:rgba(100,116,139,.14);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex:0 0 auto}
+  .ot{flex:1;min-width:160px}
+  .opt.is-cor{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx);font-weight:700}
+  .opt.is-cor .ol{background:var(--ok-bd);color:#fff}
+  .opt.is-prev{background:var(--wr-bg);border-color:var(--wr-bd);color:var(--wr-tx)}
+  .tag-ok{font-size:.74rem;font-weight:800;background:var(--ok-bd);color:#fff;padding:2px 7px;border-radius:999px}
+  .tag-wr{font-size:.72rem;font-weight:700;background:var(--wr-bd);color:#fff;padding:2px 7px;border-radius:999px}
+  .exp{background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:9px;padding:9px 12px;font-size:.88rem}
+  .exp-head{font-weight:800;color:var(--ok-tx);margin-bottom:4px}
+  .exp-ar{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(16,185,129,.35);font-weight:600}
+  table.mat{display:inline-table;vertical-align:middle;border-collapse:collapse;margin:2px 4px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+  table.mat td{padding:1px 6px;text-align:center;font-size:.84rem}
+  code{background:rgba(100,116,139,.14);padding:1px 5px;border-radius:4px;font-size:.86em}
+  /* Self-test mode hides answers until clicked */
+  body.hide-ans .peek-btn{display:inline-block}
+  body.hide-ans .card:not(.reveal) .opt.is-cor,body.hide-ans .card:not(.reveal) .opt.is-prev{background:transparent;border-color:var(--border);color:var(--ink);font-weight:400}
+  body.hide-ans .card:not(.reveal) .opt.is-cor .ol{background:rgba(100,116,139,.14);color:var(--ink)}
+  body.hide-ans .card:not(.reveal) .tag-ok,body.hide-ans .card:not(.reveal) .tag-wr,body.hide-ans .card:not(.reveal) .exp{display:none}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin:20px 0 6px}
+  @media print{
+    body{background:#fff!important;color:#000!important;padding:0}
+    .no-print{display:none!important}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .opt.is-cor,.opt.is-prev,.exp,.pill,.q-ar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.hide-ans .opt.is-cor{background:#ecfdf5!important;border-color:#10b981!important;color:#065f46!important;font-weight:700!important}
+    body.hide-ans .tag-ok,body.hide-ans .exp{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🎯 My Robotics Mistakes Review Sheet · ملخص أخطائي قبل الامتحان</h1>
+    <div class="ar" dir="rtl">مراجعة سريعة لصباح الامتحان — منهج الروبوتات الصناعية ACE 322 (${entries.length} سؤال)</div>
+    <div class="sub">Exported: ${escapeHtml(nowStr)}${filterLabel ? " · Filter: " + escapeHtml(filterLabel) : ""} · Works 100% Offline</div>
+  </header>
+  <div class="bar no-print">
+    <button class="btn btn-pri" type="button" onclick="window.print()">🖨️ Print / Save as PDF · حفظ PDF</button>
+    <button class="btn" id="tog-ans" type="button" onclick="document.body.classList.toggle('hide-ans');this.textContent=document.body.classList.contains('hide-ans')?'👁 Show All Answers · إظهار الإجابات':'🙈 Self-Test (Hide Answers) · إخفاء الإجابات'">🙈 Self-Test (Hide Answers) · إخفاء الإجابات</button>
+    <button class="btn" type="button" onclick="document.body.classList.toggle('dark')">🌙 Dark / Light</button>
+  </div>
+  ${cards}
+  <footer>Robotics Study Hub (ACE 322) · BY <strong>Kerolos Tadros</strong></footer>
+</div>
+</body>
+</html>`;
+  }
+
   function getLessonById(id) {
     return getAllLessons().find((l) => l.id === id) || null;
   }
@@ -277,6 +579,7 @@
       coreQbCount + getCoreInteractiveMcqs().length;
     const packBadge = document.getElementById("nav-exampack-count");
     if (packBadge) packBadge.textContent = getExamPackSets().allUnique.length;
+    updateMistakesBadge();
 
     const lecContainer = document.getElementById("nav-lectures");
     lecContainer.innerHTML = D.lectures
@@ -314,7 +617,7 @@
 
     document.querySelectorAll(".sidebar-nav .nav-item[data-route]").forEach((btn) => {
       const r = btn.dataset.route;
-      if (r === "home" || r === "exampack" || r === "exams" || r === "cheatsheet" || r === "tools") {
+      if (r === "home" || r === "exampack" || r === "exams" || r === "mistakes" || r === "cheatsheet" || r === "tools") {
         btn.classList.toggle("active", state.route === r);
       }
     });
@@ -471,6 +774,7 @@
               }
               <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Exams + D-H + Book Pack · تجميعة الامتحانات وD-H والكتاب</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
+              <button class="btn btn-sm" style="background:${getActiveMistakeItems().length ? "linear-gradient(135deg,#dc2626,#ea580c)" : "rgba(16,185,129,0.85)"};color:#fff;font-weight:800;" data-route-btn="mistakes" type="button">🎯 My Mistakes (${getActiveMistakeItems().length}) · أخطائي</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="cheatsheet" type="button">⚡ Cheatsheet</button>
               <button class="btn btn-sm" style="background:rgba(13,148,136,0.85);color:#fff;" data-route-btn="tools" type="button">🧮 4 Calculators · حاسبات</button>
               <button class="btn btn-sm" id="export-progress-btn" style="background:rgba(15,23,42,0.3);color:#fff;" type="button" title="Save a backup file of this device's progress">💾 Export</button>
@@ -708,7 +1012,8 @@
               bookmarks: state.bookmarks || {},
               quizAnswers: state.quizAnswers,
               mcqBankAnswers: state.mcqBankAnswers,
-              solvedProblems: state.solvedProblems || {}
+              solvedProblems: state.solvedProblems || {},
+              mistakes: state.mistakes || {}
             },
             null,
             2
@@ -743,6 +1048,11 @@
             if (data.quizAnswers && typeof data.quizAnswers === "object") state.quizAnswers = data.quizAnswers;
             if (data.mcqBankAnswers && typeof data.mcqBankAnswers === "object") state.mcqBankAnswers = data.mcqBankAnswers;
             if (data.solvedProblems && typeof data.solvedProblems === "object") state.solvedProblems = data.solvedProblems;
+            if (data.mistakes && typeof data.mistakes === "object") state.mistakes = data.mistakes;
+            else {
+              state.mistakes = null;
+              ensureMistakesSeeded();
+            }
             if (data.theme === "dark" || data.theme === "light") state.theme = data.theme;
             if (["both", "en", "ar"].includes(data.lang)) state.lang = data.lang;
             saveState();
@@ -768,6 +1078,8 @@
           state.quizAnswers = {};
           state.mcqBankAnswers = {};
           state.solvedProblems = {};
+          state.mistakes = {};
+          if (state.mistakesView) state.mistakesView.retryAnswers = {};
           saveState();
           renderSidebar();
           renderHome();
@@ -1006,6 +1318,7 @@
               <button id="toggle-bookmark-btn" class="btn btn-outline btn-sm btn-bookmark ${isBookmarked ? "saved" : ""}" type="button">
                 ${isBookmarked ? "🔖 Bookmarked · محفوظ" : "☆ Bookmark · حفظ"}
               </button>
+              <button class="btn btn-outline btn-sm no-print" id="lesson-pdf-btn" type="button">📥 Save PDF · حفظ PDF</button>
               <button class="btn btn-outline btn-sm" id="jump-to-quiz-btn" type="button">❓ Quiz</button>
             </div>
           </div>
@@ -1064,6 +1377,9 @@
       renderLesson(lesson.id);
     });
 
+    document.getElementById("lesson-pdf-btn")?.addEventListener("click", () => {
+      triggerPagePdf(`Robotics-ACE322-${lesson.id.toUpperCase()}`);
+    });
     document.getElementById("jump-to-quiz-btn")?.addEventListener("click", () => {
       document.getElementById("lesson-quiz")?.scrollIntoView({ behavior: "smooth" });
     });
@@ -1103,6 +1419,7 @@
         const card = btn.closest(".quiz-card");
         const q = quizList[qIdx];
         const isRight = oIdx === q.correct;
+        if (!isRight) recordMistake(`lq-${lesson.id}-${qIdx}`, oIdx);
         card.querySelectorAll(".quiz-opt").forEach((ob, idxOpt) => {
           ob.disabled = true;
           if (idxOpt === q.correct) ob.classList.add("correct");
@@ -1112,7 +1429,7 @@
         fb.classList.add("show", isRight ? "is-correct" : "is-wrong");
         fb.querySelector(".quiz-feedback-status").textContent = isRight
           ? "✓ Correct! · إجابة صحيحة!"
-          : `✕ Not quite — Correct answer is (${letters[q.correct]}). · الإجابة الصحيحة هي (${letters[q.correct]}).`;
+          : `✕ Not quite — Correct answer is (${letters[q.correct]}). · الإجابة الصحيحة هي (${letters[q.correct]}).  [🎯 Saved to My Mistakes · تم الحفظ في أخطائي]`;
 
         const curMap = state.quizAnswers[lesson.id];
         const newCorrect = quizList.filter((qq, i) => curMap[i] === qq.correct).length;
@@ -1544,7 +1861,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-primary btn-sm" id="ep-print-btn" type="button">🖨 Print / Save PDF</button>
+            <button class="btn btn-primary btn-sm" id="ep-print-btn" type="button">📥 Save PDF · حفظ PDF</button>
           </div>
         </div>
       </header>
@@ -1603,7 +1920,9 @@
       }
     `;
 
-    document.getElementById("ep-print-btn")?.addEventListener("click", () => window.print());
+    document.getElementById("ep-print-btn")?.addEventListener("click", () => {
+      triggerPagePdf(`Robotics-ACE322-Exam-DH-Pack-${ep.tab}`);
+    });
     const epSearch = document.getElementById("ep-search-input");
     if (epSearch) {
       epSearch.addEventListener("input", (e) => {
@@ -1781,6 +2100,8 @@
             <span id="mcq-stat-pct"><span class="en-inline">Answered (${accPct}%)</span> <span class="ar-inline">تم حله</span></span>
           </div>
           <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="mcq-save-pdf" class="btn btn-sm" style="background:var(--purple);color:#fff;font-weight:700;" type="button">📥 Save PDF (${filteredMcqs.length}) · حفظ PDF</button>
+            <button id="mcq-open-mistakes" class="btn btn-sm" style="background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;font-weight:700;" type="button">🎯 My Mistakes (<span id="mcq-mistakes-btn-count">${getActiveMistakeItems().length}</span>) · أخطائي</button>
             <button id="mcq-start-mock" class="btn btn-primary btn-sm" type="button">🎲 Mock Exam (20 Random) · امتحان تجريبي</button>
             <button id="mcq-start-hard-mock" class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;" type="button">🔥 Hard &amp; Traps Challenge (20)</button>
             <button id="mcq-reset-all" class="btn btn-outline btn-sm" type="button">↺ Reset Bank · إعادة التعيين</button>
@@ -1936,6 +2257,22 @@
         renderExams();
       };
 
+      document.getElementById("mcq-save-pdf")?.addEventListener("click", () => {
+        if (!filteredMcqs.length) return;
+        const ansMap = state.mcqBankAnswers || {};
+        const entries = filteredMcqs.map((item) => ({
+          item,
+          meta: ansMap[item.id] !== undefined && ansMap[item.id] !== item.correct ? { lastWrongChoice: ansMap[item.id] } : {}
+        }));
+        printCleanMcqPdf(
+          entries,
+          "📝 Robotics Interactive MCQs Review Sheet",
+          "بنك أسئلة الروبوتات الاختياري بالإجابات والشرح",
+          Array.isArray(m.mockIds) ? "20-Q Mock Exam" : `Category: ${m.category} / Level: ${m.level || "all"}`,
+          `Robotics-ACE322-MCQs-${entries.length}Q`
+        );
+      });
+      document.getElementById("mcq-open-mistakes")?.addEventListener("click", () => navigate("mistakes"));
       document.getElementById("mcq-start-mock")?.addEventListener("click", () => startMock(false));
       document.getElementById("mcq-start-hard-mock")?.addEventListener("click", () => startMock(true));
       document.getElementById("mcq-reshuffle-mock")?.addEventListener("click", () => startMock(false));
@@ -2011,9 +2348,14 @@
           });
           const fb = card.querySelector(".quiz-feedback");
           const ok = oIdx === item.correct;
+          if (!ok) {
+            recordMistake(id, oIdx);
+            const mbc = document.getElementById("mcq-mistakes-btn-count");
+            if (mbc) mbc.textContent = String(getActiveMistakeItems().length);
+          }
           fb.className = `quiz-feedback show ${ok ? "ok" : "bad"}`;
           fb.innerHTML = `
-            <strong>${ok ? "✅ Correct! · إجابة صحيحة" : "❌ Incorrect · إجابة خاطئة"}</strong>
+            <strong>${ok ? "✅ Correct! · إجابة صحيحة" : "❌ Incorrect · إجابة خاطئة — 🎯 Saved to My Mistakes Bank (تم حفظه في أخطائي)"}</strong>
             <div class="bilingual-pair" style="margin-top:6px;">
               <div class="en-block">${formatRich(item.expEn)}</div>
               <div class="ar-block">${formatRich(item.expAr)}</div>
@@ -2151,6 +2493,7 @@
           Showing <strong style="color:var(--primary);">${filtered.length}</strong> of ${activeQbPool.length} solved questions
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="qb-save-pdf" class="btn btn-primary btn-sm" type="button">📥 Save PDF (${filtered.length}) · حفظ PDF</button>
           <button id="qb-expand-all" class="btn btn-outline btn-sm" type="button">👁 Show All Answers</button>
           <button id="qb-collapse-all" class="btn btn-outline btn-sm" type="button">🙈 Hide All Answers</button>
           <button id="qb-clear-filters" class="btn btn-outline btn-sm" type="button">↺ Clear Filters</button>
@@ -2264,6 +2607,9 @@
       state.qbank.type = "all";
       renderExams();
     });
+    document.getElementById("qb-save-pdf")?.addEventListener("click", () => {
+      triggerPagePdf(`Robotics-ACE322-Written-QBank-${filtered.length}Q`);
+    });
     document.getElementById("qb-expand-all").addEventListener("click", () => {
       filtered.forEach((q) => (state.qbank.openIds[q.id] = true));
       renderExams();
@@ -2311,7 +2657,7 @@
             <h1 class="en-block">Quick Cheatsheet — Rules, Matrices, Formulas &amp; Pinouts</h1>
             <div class="lesson-ar-title ar-block">ملخص ليلة الامتحان — كل القوانين والمصفوفات والجداول في صفحة واحدة</div>
           </div>
-          <button class="btn btn-primary no-print" id="print-cheat-btn" type="button">🖨 Print / Save PDF</button>
+          <button class="btn btn-primary no-print" id="print-cheat-btn" type="button">📥 Save PDF · حفظ PDF</button>
         </div>
       </header>
 
@@ -2341,7 +2687,9 @@
         .join("")}
     `;
 
-    document.getElementById("print-cheat-btn")?.addEventListener("click", () => window.print());
+    document.getElementById("print-cheat-btn")?.addEventListener("click", () => {
+      triggerPagePdf("Robotics-ACE322-Quick-Cheatsheet");
+    });
   }
 
   // ==================== VIEW 5: 4 ON-SYLLABUS ACE 322 LIVE CALCULATORS ====================
@@ -2669,11 +3017,359 @@
     calcLab();
   }
 
+  // ==================== VIEW 5: MY MISTAKES BANK (Wrong Questions Branch) ====================
+  function renderMistakes() {
+    document.getElementById("topbar-title").textContent = "🎯 My Mistakes Bank · أخطائي للمراجعة";
+    const main = document.getElementById("main-content");
+    const mv = state.mistakesView || (state.mistakesView = { search: "", category: "all", level: "all", retryAnswers: {} });
+    const retryMap = mv.retryAnswers || (mv.retryAnswers = {});
+
+    const allMistakes = getActiveMistakeItems();
+    const isLectureMistake = (m) => /^lq-lec/.test(m.item.id);
+    const isLabMistake = (m) => /^lq-sec/.test(m.item.id) || m.item.category === "labs";
+    const isExamMistake = (m) => !/^lq-/.test(m.item.id);
+    const isHardOrTrap = (m) => m.item.level === "hard" || m.item.level === "trap";
+
+    const masteredNowIds = allMistakes.filter((m) => retryMap[m.item.id] === m.item.correct).map((m) => m.item.id);
+    const hardTrapCount = allMistakes.filter(isHardOrTrap).length;
+
+    const sq = (mv.search || "").trim().toLowerCase();
+    const filtered = allMistakes.filter((entry) => {
+      const it = entry.item;
+      if (mv.category === "lectures" && !isLectureMistake(entry)) return false;
+      if (mv.category === "labs" && !isLabMistake(entry)) return false;
+      if (mv.category === "exams" && !isExamMistake(entry)) return false;
+      if (mv.category === "hard" && !isHardOrTrap(entry)) return false;
+      if (mv.level !== "all" && (it.level || "medium") !== mv.level) return false;
+      if (!sq) return true;
+      return [it.unit, it.tag, it.sourceLabel, it.q, it.qAr, ...(it.options || []), it.expEn, it.expAr]
+        .join(" ")
+        .toLowerCase()
+        .includes(sq);
+    });
+
+    const letters = ["A", "B", "C", "D"];
+
+    const cardsHtml = filtered
+      .map((entry, idx) => {
+        const q = entry.item;
+        const meta = entry.meta || {};
+        const picked = retryMap[q.id];
+        const answered = picked !== undefined;
+        const isCorrect = answered && picked === q.correct;
+        const lessonMatch = /^lq-(lec\d+|sec\d+)-/.exec(q.id);
+        const lessonId = lessonMatch ? lessonMatch[1] : null;
+
+        return `
+          <article class="quiz-card" data-mistake-card="${escapeHtml(q.id)}" style="${
+            isCorrect
+              ? "border-color:var(--success);box-shadow:0 0 0 1px rgba(16,185,129,0.25);"
+              : "border-left:4px solid var(--danger);"
+          }">
+            <div class="q-card-badges" style="margin-bottom:10px;align-items:center;">
+              <span class="badge badge-red">❌ Mistake #${idx + 1}</span>
+              ${renderLevelBadge(q.level)}
+              <span class="badge badge-warn">Missed ×${meta.wrongCount || 1}</span>
+              <span class="badge badge-blue">${escapeHtml(q.unit || q.sourceLabel || "Question Bank")}</span>
+              ${q.tag ? `<span class="badge badge-purple">${escapeHtml(q.tag)}</span>` : ""}
+              <div style="margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap;">
+                ${
+                  lessonId
+                    ? `<button class="btn btn-outline btn-sm" data-m-lesson="${escapeHtml(lessonId)}" type="button" style="padding:3px 9px;font-size:0.75rem;">📖 Review Lesson</button>`
+                    : ""
+                }
+                <button class="btn btn-outline btn-sm" data-m-remove="${escapeHtml(q.id)}" type="button" style="padding:3px 9px;font-size:0.75rem;" title="Remove from Mistakes Bank">✕ Remove</button>
+              </div>
+            </div>
+
+            <div class="quiz-q-en en-block">${formatRich(q.q)}</div>
+            ${q.qAr ? `<div class="quiz-q-ar ar-block">${formatRich(q.qAr)}</div>` : ""}
+
+            <div class="quiz-options">
+              ${(q.options || [])
+                .map((opt, oIdx) => {
+                  let cls = "quiz-option";
+                  if (answered) {
+                    if (oIdx === q.correct) cls += " correct";
+                    else if (oIdx === picked) cls += " wrong";
+                  }
+                  return `
+                    <button class="${cls}" type="button" data-m-qid="${escapeHtml(q.id)}" data-m-oidx="${oIdx}">
+                      <span class="opt-letter">${letters[oIdx] || oIdx + 1}</span>
+                      <span>${formatRich(opt)}</span>
+                    </button>`;
+                })
+                .join("")}
+            </div>
+
+            <div class="quiz-feedback ${answered ? "show " + (isCorrect ? "ok" : "bad") : ""}">
+              ${
+                answered
+                  ? `<strong>${
+                      isCorrect
+                        ? "✅ Mastered! Correct this time! · ممتاز! إجابة صحيحة المرة دي!"
+                        : "❌ Still wrong — check the explanation & try again! · لسه غلط — راجع الشرح وجرّب تاني!"
+                    }</strong>
+                    <div class="bilingual-pair" style="margin-top:6px;">
+                      <div class="en-block">${formatRich(q.expEn)}</div>
+                      <div class="ar-block">${formatRich(q.expAr)}</div>
+                    </div>
+                    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                      ${
+                        isCorrect
+                          ? `<button class="btn btn-sm" style="background:var(--success);color:#fff;font-weight:700;" data-m-remove="${escapeHtml(q.id)}" type="button">✅ Remove from Mistakes · تمام، شيله من أخطائي</button>`
+                          : `<button class="btn btn-outline btn-sm" data-m-retry="${escapeHtml(q.id)}" type="button">↺ Try Again · حاول تاني</button>`
+                      }
+                    </div>`
+                  : ""
+              }
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    main.innerHTML = `
+      <header class="view-header">
+        <div class="view-badges">
+          <span class="badge badge-red">🎯 Personal Mistakes Branch · قسم أخطائي الشخصي</span>
+          <span class="badge badge-green">💾 Saved Automatically on This Device · محفوظ تلقائياً على جهازك</span>
+        </div>
+        <h1 class="en-block">My Mistakes Bank — Review &amp; Master Every Missed Question</h1>
+        <div class="ar-block" style="font-size:1.25rem;font-weight:800;color:var(--danger);">قسم أخطائي للمراجعة — كل سؤال غلطت فيه في أي محاضرة أو سكشن أو بنك أسئلة بيتجمّع هنا تلقائياً</div>
+        <p class="en-block" style="color:var(--text-muted);margin-top:6px;font-size:0.9rem;">Every MCQ or True/False question you miss anywhere in the hub is saved here automatically. Re-test yourself cleanly without spoilers and clear each question once you master it!</p>
+        <p class="ar-block" style="color:var(--text-muted);margin-top:4px;font-size:0.88rem;">أي سؤال اختياري أو صح/غلط تغلط فيه في أي حتة في الموقع بيتسجل هنا تلقائياً وبيفضل محفوظ على جهازك — امتحن نفسك فيه تاني لحد ما تصفر الأخطاء كلها!</p>
+      </header>
+
+      <div class="mcq-scoreboard">
+        <div class="mcq-score-stat">
+          <strong style="color:var(--danger);">${allMistakes.length}</strong>
+          <span><span class="en-inline">Pending Mistakes</span> <span class="ar-inline">أخطاء للمراجعة</span></span>
+        </div>
+        <div class="mcq-score-stat">
+          <strong style="color:var(--success);">${masteredNowIds.length}</strong>
+          <span><span class="en-inline">Fixed Now</span> <span class="ar-inline">اتحلت صح دلوقتي</span></span>
+        </div>
+        <div class="mcq-score-stat">
+          <strong style="color:var(--warn);">${hardTrapCount}</strong>
+          <span><span class="en-inline">Hard &amp; Traps</span> <span class="ar-inline">صعب وفخاخ</span></span>
+        </div>
+        <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;">
+          ${
+            allMistakes.length
+              ? `<button id="m-print-pdf" class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#7c3aed);color:#fff;font-weight:800;" type="button">📥 Save PDF · تحميل أخطائي PDF</button>
+                 <button id="m-export-sheet" class="btn btn-outline btn-sm" type="button">🌐 Offline HTML</button>
+                 <button id="m-retry-all" class="btn btn-primary btn-sm" type="button">🔄 Retry All · أعد المحاولة</button>`
+              : ""
+          }
+          ${
+            masteredNowIds.length
+              ? `<button id="m-clear-mastered" class="btn btn-sm" style="background:var(--success);color:#fff;font-weight:700;" type="button">✅ Clear ${masteredNowIds.length} Mastered · شيل اللي حليتهم صح</button>`
+              : ""
+          }
+          ${
+            allMistakes.length
+              ? `<button id="m-clear-all" class="btn btn-outline btn-sm" type="button">🗑️ Clear All · مسح القائمة</button>`
+              : ""
+          }
+        </div>
+      </div>
+
+      ${
+        allMistakes.length
+          ? `<section class="search-panel">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input id="m-search-input" class="search-input" type="search"
+                  value="${escapeHtml(mv.search)}"
+                  placeholder="Search inside your mistakes (D-H, SCARA, LVDT, Strain, GPIO...) | ابحث في أخطاءك..." />
+              </div>
+              <div class="filter-pills" style="margin-bottom:10px;">
+                ${[
+                  ["all", `All Mistakes (${allMistakes.length}) · الكل`],
+                  ["lectures", `📚 Lectures (${allMistakes.filter(isLectureMistake).length})`],
+                  ["labs", `🔧 Labs (${allMistakes.filter(isLabMistake).length})`],
+                  ["exams", `📝 Past Exams & Traps (${allMistakes.filter(isExamMistake).length})`],
+                  ["hard", `🔥 Hard & Exam Traps (${hardTrapCount})`]
+                ]
+                  .map(
+                    ([val, lbl]) =>
+                      `<button class="pill-btn ${mv.category === val ? "active" : ""}" data-m-cat="${val}" type="button">${lbl}</button>`
+                  )
+                  .join("")}
+              </div>
+              <div class="qbank-filters">
+                <div class="filter-field">
+                  <label for="m-filter-level">Difficulty Level · مستوى السؤال</label>
+                  <select id="m-filter-level" class="filter-select">
+                    <option value="all" ${mv.level === "all" ? "selected" : ""}>All Levels (${allMistakes.length}) · كل المستويات</option>
+                    <option value="easy" ${mv.level === "easy" ? "selected" : ""}>🟢 Easy · سهل</option>
+                    <option value="medium" ${mv.level === "medium" ? "selected" : ""}>🟡 Medium · متوسط</option>
+                    <option value="hard" ${mv.level === "hard" ? "selected" : ""}>🔴 Hard · صعب</option>
+                    <option value="trap" ${mv.level === "trap" ? "selected" : ""}>🔥 Exam Trap · فخ امتحان</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+            <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);margin-bottom:12px;">
+              Showing <strong style="color:var(--danger);">${filtered.length}</strong> of ${allMistakes.length} saved mistakes
+              ${mv.search || mv.category !== "all" || mv.level !== "all" ? `· <button id="m-reset-filters" class="btn btn-outline btn-sm" type="button" style="padding:2px 8px;font-size:0.76rem;">↺ Reset Filters</button>` : ""}
+            </div>
+            ${
+              filtered.length
+                ? cardsHtml
+                : `<div class="empty-state">
+                    <div class="en-block">No mistakes match your current filter.</div>
+                    <div class="ar-block">لا توجد أخطاء مطابقة للفلتر الحالي.</div>
+                  </div>`
+            }`
+          : `<div class="empty-state" style="padding:44px 20px;border:2px dashed var(--success);">
+              <div style="font-size:2.4rem;margin-bottom:8px;">🏆</div>
+              <div class="en-block" style="font-size:1.15rem;font-weight:800;color:var(--success);">Zero Mistakes Pending — Clean Slate!</div>
+              <div class="ar-block" style="font-size:1.05rem;font-weight:800;color:var(--success);margin-top:4px;">ممتاز! مفيش أي أخطاء متبقية حالياً!</div>
+              <p class="en-block" style="color:var(--text-muted);margin-top:8px;max-width:520px;margin-inline:auto;">Go practice quizzes or run a 20-question Mock Exam — any question you miss will appear here automatically for quick revision.</p>
+              <p class="ar-block" style="color:var(--text-muted);margin-top:4px;max-width:520px;margin-inline:auto;">ابدأ حل الكويزات أو الامتحان التجريبي — أي سؤال تغلط فيه هيظهر هنا فوراً عشان تراجعه قبل الفاينال!</p>
+              <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button id="m-go-mcq" class="btn btn-primary btn-sm" type="button">✅ Practice 213 Interactive MCQs · ابدأ حل الاختياري</button>
+                <button id="m-go-pack" class="btn btn-outline btn-sm" type="button">📚 Exam &amp; D-H Pack · تجميعة الامتحانات</button>
+              </div>
+            </div>`
+      }
+    `;
+
+    // Empty-state launchers
+    document.getElementById("m-go-mcq")?.addEventListener("click", () => {
+      state.qbank.tab = "mcq";
+      navigate("exams");
+    });
+    document.getElementById("m-go-pack")?.addEventListener("click", () => navigate("exampack"));
+
+    // Scoreboard actions
+    document.getElementById("m-export-sheet")?.addEventListener("click", () => {
+      const targetList = filtered.length ? filtered : allMistakes;
+      if (!targetList.length) return;
+      const filterNote =
+        mv.category !== "all" || mv.level !== "all" || sq
+          ? `${mv.category}/${mv.level}${sq ? ` ("${mv.search}")` : ""}`
+          : "All Mistakes";
+      const htmlDoc = buildMistakesStudySheetHtml(targetList, filterNote);
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `my-robotics-mistakes-${targetList.length}q.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    document.getElementById("m-print-pdf")?.addEventListener("click", () => {
+      const targetList = filtered.length ? filtered : allMistakes;
+      if (!targetList.length) return;
+      const filterNote =
+        mv.category !== "all" || mv.level !== "all" || sq
+          ? `${mv.category}/${mv.level}${sq ? ` ("${mv.search}")` : ""}`
+          : "All Mistakes";
+      printCleanMcqPdf(
+        targetList,
+        "🎯 My Robotics Mistakes Review Sheet",
+        "ملخص أخطائي للمراجعة قبل الامتحان بالإجابات والشرح",
+        filterNote,
+        `My-Robotics-Mistakes-${targetList.length}Q`
+      );
+    });
+    document.getElementById("m-retry-all")?.addEventListener("click", () => {
+      state.mistakesView.retryAnswers = {};
+      renderMistakes();
+    });
+    document.getElementById("m-clear-mastered")?.addEventListener("click", () => {
+      masteredNowIds.forEach((id) => removeMistake(id));
+      renderMistakes();
+    });
+    document.getElementById("m-clear-all")?.addEventListener("click", () => {
+      if (confirm("Clear your entire Mistakes Bank on this device?\nهل تريد مسح جميع الأسئلة من قسم أخطائي على هذا الجهاز؟")) {
+        state.mistakes = {};
+        state.mistakesView.retryAnswers = {};
+        saveState();
+        updateMistakesBadge();
+        renderMistakes();
+      }
+    });
+
+    // Filters & Search
+    const mSearch = document.getElementById("m-search-input");
+    if (mSearch) {
+      mSearch.addEventListener("input", (e) => {
+        state.mistakesView.search = e.target.value;
+        const pos = e.target.selectionStart;
+        renderMistakes();
+        const fresh = document.getElementById("m-search-input");
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(pos, pos);
+        }
+      });
+    }
+    document.querySelectorAll("[data-m-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mistakesView.category = btn.dataset.mCat;
+        renderMistakes();
+      });
+    });
+    document.getElementById("m-filter-level")?.addEventListener("change", (e) => {
+      state.mistakesView.level = e.target.value;
+      renderMistakes();
+    });
+    document.getElementById("m-reset-filters")?.addEventListener("click", () => {
+      state.mistakesView.search = "";
+      state.mistakesView.category = "all";
+      state.mistakesView.level = "all";
+      renderMistakes();
+    });
+
+    // Per-card actions: option click, remove, retry single, review lesson
+    const byId = new Map(allMistakes.map((e) => [e.item.id, e.item]));
+    document.querySelectorAll("[data-m-qid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.mQid;
+        const oIdx = Number(btn.dataset.mOidx);
+        const item = byId.get(id);
+        if (!item) return;
+        const y = window.scrollY;
+        state.mistakesView.retryAnswers[id] = oIdx;
+        if (oIdx !== item.correct) {
+          recordMistake(id, oIdx);
+        }
+        renderMistakes();
+        window.scrollTo(0, y);
+      });
+    });
+    document.querySelectorAll("[data-m-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const y = window.scrollY;
+        removeMistake(btn.dataset.mRemove);
+        renderMistakes();
+        window.scrollTo(0, y);
+      });
+    });
+    document.querySelectorAll("[data-m-retry]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const y = window.scrollY;
+        delete state.mistakesView.retryAnswers[btn.dataset.mRetry];
+        renderMistakes();
+        window.scrollTo(0, y);
+      });
+    });
+    document.querySelectorAll("[data-m-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => navigate("lesson:" + btn.dataset.mLesson));
+    });
+  }
+
   // Main Router
   function renderMain() {
     if (state.route === "home") renderHome();
     else if (state.route === "exampack") renderExamPack();
     else if (state.route === "exams") renderExams();
+    else if (state.route === "mistakes") renderMistakes();
     else if (state.route === "cheatsheet") renderCheatsheet();
     else if (state.route === "tools") renderTools();
     else if (state.route.startsWith("lesson:")) renderLesson(state.route.slice(7));
@@ -2690,6 +3386,7 @@
 
     applyTheme();
     applyLang();
+    ensureMistakesSeeded();
     renderSidebar();
     renderMain();
 

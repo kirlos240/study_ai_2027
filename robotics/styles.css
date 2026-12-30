@@ -2107,9 +2107,33 @@ pre.code-pre {
   color: var(--warn);
 }
 
-/* ============ Print Stylesheet (for Cheatsheet) ============ */
+/* ============ Print & Save-as-PDF Stylesheet (Mobile + Desktop) ============ */
+#pdf-print-sheet {
+  display: none;
+}
 @media print {
-  .sidebar, .topbar, .scroll-top-btn, .cheat-jump-bar, .no-print, .app-footer {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .sidebar,
+  .sidebar-backdrop,
+  .topbar,
+  .scroll-top-btn,
+  .reading-progress-bar,
+  .cheat-jump-bar,
+  .search-panel,
+  .qbank-toolbar,
+  .mcq-scoreboard,
+  .mock-banner,
+  .lesson-pager,
+  .mode-tabs,
+  .no-print,
+  .app-footer {
     display: none !important;
   }
   .app-shell {
@@ -2119,8 +2143,72 @@ pre.code-pre {
     max-width: 100% !important;
     padding: 0 !important;
   }
-  .content-section, .cheat-card {
+  .content-section, .cheat-card, .q-card, .quiz-card {
     break-inside: avoid;
+    page-break-inside: avoid;
     box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
+  /* Auto-reveal all written model answers when saving Exam Pack / Q-Bank as PDF */
+  .q-answer-panel {
+    display: block !important;
+  }
+  .toggle-ans-btn,
+  .ep-toggle-ans,
+  .qb-toggle-solved,
+  .ep-toggle-solved,
+  .copy-btn {
+    display: none !important;
+  }
+
+  /* Dedicated Clean PDF Sheet Mode (My Mistakes Bank & MCQ Bank PDF) */
+  body.printing-pdf-sheet > *:not(#pdf-print-sheet) {
+    display: none !important;
+  }
+  body.printing-pdf-sheet #pdf-print-sheet {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  #pdf-print-sheet .pdf-hero {
+    background: linear-gradient(135deg, #b91c1c, #1d4ed8) !important;
+    color: #ffffff !important;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  #pdf-print-sheet .pdf-hero h1 { margin: 0 0 4px; font-size: 1.2rem; }
+  #pdf-print-sheet .pdf-hero .pdf-ar { font-size: 0.98rem; font-weight: 700; }
+  #pdf-print-sheet .pdf-hero .pdf-sub { font-size: 0.8rem; opacity: 0.92; margin-top: 4px; }
+  #pdf-print-sheet .pdf-card {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #dc2626;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+  }
+  #pdf-print-sheet .pdf-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  #pdf-print-sheet .pdf-pill { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  #pdf-print-sheet .pdf-q-en { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: #0f172a; }
+  #pdf-print-sheet .pdf-q-ar { font-weight: 700; font-size: 0.9rem; color: #1d4ed8; background: #eff6ff !important; padding: 6px 9px; border-radius: 7px; border-right: 3px solid #2563eb; margin-bottom: 8px; }
+  #pdf-print-sheet .pdf-opts { display: grid; gap: 5px; margin-bottom: 8px; }
+  #pdf-print-sheet .pdf-opt { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 5px 9px; border: 1px solid #e2e8f0; border-radius: 7px; font-size: 0.86rem; }
+  #pdf-print-sheet .pdf-ol { width: 21px; height: 21px; border-radius: 5px; background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.76rem; flex: 0 0 auto; }
+  #pdf-print-sheet .pdf-ot { flex: 1; min-width: 140px; }
+  #pdf-print-sheet .pdf-opt.is-cor { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: 700; }
+  #pdf-print-sheet .pdf-opt.is-cor .pdf-ol { background: #10b981 !important; color: #ffffff !important; }
+  #pdf-print-sheet .pdf-opt.is-prev { background: #fef2f2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+  #pdf-print-sheet .pdf-tag-ok { font-size: 0.7rem; font-weight: 800; background: #10b981 !important; color: #fff !important; padding: 1px 6px; border-radius: 999px; }
+  #pdf-print-sheet .pdf-tag-wr { font-size: 0.68rem; font-weight: 700; background: #ef4444 !important; color: #fff !important; padding: 1px 6px; border-radius: 999px; }
+  #pdf-print-sheet .pdf-exp { background: #ecfdf5 !important; border: 1px solid #10b981; border-radius: 8px; padding: 7px 10px; font-size: 0.84rem; color: #0f172a; }
+  #pdf-print-sheet .pdf-exp-head { font-weight: 800; color: #065f46; margin-bottom: 3px; }
+  #pdf-print-sheet .pdf-exp-ar { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #10b981; font-weight: 600; }
+  #pdf-print-sheet .pdf-foot { text-align: center; color: #64748b; font-size: 0.78rem; margin-top: 14px; }
 }
