@@ -7,7 +7,7 @@
      2. Bump CACHE_NAME (e.g. "study-hub-v1" -> "study-hub-v2")
    ========================================================================= */
 
-const CACHE_NAME = "study-hub-v26";
+const CACHE_NAME = "study-hub-v28";
 
 const PRECACHE_FILES = [
   "./index.html",
@@ -79,6 +79,9 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  // Never intercept or cache Vercel Web Analytics / Speed Insights endpoints
+  if (url.pathname.startsWith("/_vercel/")) return;
 
   const isSameOrigin = url.origin === self.location.origin;
   const isGoogleFont =

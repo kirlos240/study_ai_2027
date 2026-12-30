@@ -1,5 +1,5 @@
 // Auto-assembled verified course dataset for Robotics Study Hub (ACE 322)
-// 100% ON-SYLLABUS ACE 322 (8 Lectures + 9 Labs + Eng. Ganna Kinematics.pdf pp.2-15 + 5 D-H Videos + D-H Visual Cheat Sheet + 297 Leveled Questions: 86 Solved + 211 Interactive MCQs).
+// 100% ON-SYLLABUS ACE 322 (7 Lectures [D-H Solving Session merged into Lec 7] + 9 Labs = 16 Units · 299 Leveled Questions: 87 Solved + 212 Interactive MCQs).
 // Works offline via file:// double-click — zero external requests required.
 window.STUDY_DATA = {
   "lectures": [
@@ -2148,20 +2148,25 @@ window.STUDY_DATA = {
     {
       "id": "lec7",
       "kind": "lecture",
-      "badge": "Lecture 7 · Ch. 2 (L05)",
-      "shortTitle": "Lec 7: D-H Representation",
-      "shortTitleAr": "م7: تمثيل دينافيت-هارتنبرج (D-H)",
-      "title": "Lecture 7: Denavit–Hartenberg (D-H) Representation, 4 Steps, Parameters & General Matrix",
-      "titleAr": "المحاضرة السابعة: طريقة دينافيت-هارتنبرج (D-H) — الخطوات الأربع، المعاملات الأربع، ومصفوفة التحويل العامة",
-      "summary": "The universal Denavit–Hartenberg modeling method: 4 frame-assignment steps, 4 line-pair cases for X-axes, exact definitions of (θ, d, a, α), general matrix A_{n+1}, 8 golden rules, and 2R / 3R / 6R worked examples.",
-      "summaryAr": "الطريقة القياسية لنمذجة أي روبوت (D-H): الخطوات الأربع لتوزيع المحاور، حالات الخطوط الأربعة في الفراغ لتحديد محور X، تعريف المعاملات (θ, d, a, α)، مصفوفة A_{n+1}، القواعد الثمانية المهمة، وأمثلة محلولة.",
+      "badge": "Lecture 7 · Ch. 2.12 (D-H + Solving Session)",
+      "shortTitle": "Lec 7: D-H + Live Solving Session",
+      "shortTitleAr": "م7: تمثيل D-H + محاضرة الحل والسبورة",
+      "title": "Lecture 7: Denavit–Hartenberg (D-H) Representation, 4 Steps & Live Exam Problem-Solving (Pr. 2.18–2.20)",
+      "titleAr": "المحاضرة السابعة: تمثيل دينافيت-هارتنبرج (D-H) + ريكورد محاضرة الحل قبل الميد (Pr. 2.18 و Pr. 2.19 SCARA و Pr. 2.20)",
+      "summary": "Complete D-H modeling: 4 frame-assignment steps, 4-case Z-axis rules, general matrix A_{n+1}, L05 Slide 15 (90°+θ₂), PLUS the full D-H problem-solving session recording (Pr. 2.18 Wall-Painting RPP, Pr. 2.19 4-DOF RRPR SCARA with 2d₂ trap, Pr. 2.20 & Final Exam format confirmation).",
+      "summaryAr": "شرح تمثيل D-H بالكامل (الخطوات الـ 4، حالات المحاور، المصفوفة القياسية، سلايد 15 وفخ 90°+θ₂) مدمج معها ريكورد محاضرة الحل على السبورة (Pr. 2.18 و Pr. 2.19 SCARA وفخ 2d₂ و Pr. 2.20 وتأكيد د. طارق للفاينال «الرسمة والجدول»).",
       "sources": [
         "Lecture 7/PDF/FEE-Robotics-2021-L05.pdf",
         "Lecture 7/Record_/Lecture 7 Robotics D-H.aac (1:14:23)",
         "Robotics Book-TYK-2022-Chap1-2.pdf (Sec 2.12)",
         "ch.2(روبوتات صناعيه1).pdf (pp. 8–11)",
         "الزتونه 🫒 (1).pdf (pp. 28–32 — D-H Steps & Worked Examples)",
-        "Kinematics.pdf (Eng. Ganna Summary, pp. 12–15 — D-H Revision; note lec7 pp.16–18 EXCLUDED!)"
+        "Kinematics.pdf (Eng. Ganna Summary, pp. 12–15 — D-H Revision; note lec7 pp.16–18 EXCLUDED!)",
+        "D-H Solving Session (merged into Lec 7)/Record_/Lecture 8 Robotics.aac (44:16)",
+        "D-H Solving Session (merged into Lec 7)/Record_/20191125_033611.mp4 (01:38 — Stacked vs. Forked Links sketch)",
+        "D-H Solving Session (merged into Lec 7)/Record_/20191125_033800.mp4 (20:14 — Pr. 2.19 4-DOF SCARA full whiteboard solution)",
+        "Chapter 2.pdf (pp. 80–81: Pr. 2.18, Pr. 2.19, Pr. 2.20)",
+        "Past-Exam Archive Bonus: Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
       ],
       "tags": [
         "D-H",
@@ -2175,7 +2180,16 @@ window.STUDY_DATA = {
         "skew",
         "intersecting",
         "parallel",
-        "forward kinematics"
+        "forward kinematics",
+        "D-H practice",
+        "SCARA",
+        "3R articulated",
+        "RRP",
+        "via points",
+        "velocity",
+        "acceleration",
+        "feedback loop",
+        "controller"
       ],
       "blocks": [
         {
@@ -2415,6 +2429,138 @@ window.STUDY_DATA = {
             "en": "For a 2-link planar arm (<code>θ₁, θ₂</code>) ending in a <strong>rolling hand (<code>θ₃</code>) along the second link</strong> (length <code>d₃</code> or <code>L₂+L₃</code>): <code>Z₁</code> is perpendicular to the page while <code>Z₂</code> runs along the second link, so <code>Z₁</code> and <code>Z₂</code> <strong>INTERSECT at Joint 1</strong>! Placing <code>X₂ ⊥ (Z₁, Z₂)</code> pointing upward in the plane gives row <code>0–1: (θ₁, 0, a₁, 0°)</code>, row <code>1–2: (<strong>90° + θ₂</strong>, 0, <strong>0</strong>, <strong>90°</strong>)</code>, and row <code>2–H: (θ₃, <strong>d₃</strong>, 0, 0°)</code>!",
             "ar": "في روبوت مفصلين دورانيين (<code>θ₁, θ₂</code>) وفي آخر اللينك التاني مفصل التفاف Roll (<code>θ₃</code>) على نفس محور اللينك: محورا <code>Z₁</code> و <code>Z₂</code> <strong>متقاطعان عند المفصل 1</strong>! إذن <code>X₂</code> عمودي على اللينك التاني (زاويته عن <code>X₁</code> تساوي <strong><code>90° + θ₂</code></strong>)، والمسافة <code>a = 0</code> والالتواء <code>α = 90°</code>، وفي صف <code>2–H</code> تكون الإزاحة <code>d = d₃</code> (أو <code>L₂ + L₃</code>)!"
           }
+        },
+        {
+          "title": "6. Live D-H Whiteboard Solutions (Pre-Midterm Solving Session): Pr. 2.18 (Wall-Painting RPP) & Pr. 2.19 (4-DOF RRPR SCARA)",
+          "titleAr": "6. حلول السبورة الفعلية (محاضرة الحل قبل الميد): Pr. 2.18 (روبوت دهان RPP) و Pr. 2.19 (SCARA 4-DOF وفخ 2d₂)",
+          "en": "In Lecture 8's audio (44:16) and smartboard videos (<code>20191125_033611.mp4</code> &amp; <code>20191125_033800.mp4</code>), Dr. Tarek solves <strong>2 of the 3 Chapter 2 D-H problems</strong> step-by-step on the board — <strong><code>Pr. 2.18</code> (3-DOF Wall-Painting RPP)</strong> and <strong><code>Pr. 2.19</code> (4-DOF RRPR SCARA)</strong> — leaving <code>Pr. 2.20</code> (3-DOF planar RPR spraying robot) for student hand-practice. Below are his <strong>exact smartboard D-H tables</strong> (plus the Final 2023/2025 3R Articulated robot for exam comparison).",
+          "ar": "في تسجيلات وفيديوهات السبورة للمحاضرة 8، حل د. طارق <strong>مسألتين بالكامل من نهاية الفصل الثاني</strong> هما <strong><code>Pr. 2.18</code> (روبوت دهان الحوائط 3-DOF RPP)</strong> و<strong><code>Pr. 2.19</code> (روبوت SCARA 4-DOF RRPR)</strong> وترك <code>Pr. 2.20</code> للتدريب باليد. بالأسفل الجداول المطابقة تماماً لما كتبه الدكتور على السبورة (بالإضافة لروبوت 3R من امتحانات الفاينال).",
+          "table": {
+            "headers": [
+              "Robot (Source)",
+              "Link",
+              "θ",
+              "d",
+              "a",
+              "α",
+              "Doctor's Exact Board Reasoning (EN / AR)"
+            ],
+            "rows": [
+              [
+                "<strong>Pr. 2.18: Wall-Painting RPP (3-DOF)</strong><br>(Lec 8 Audio 00:48–19:22 · <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
+                "0 → 1",
+                "<strong>θ<sub>0</sub></strong> (var)",
+                "<strong>l<sub>4</sub></strong> (var)",
+                "0",
+                "0",
+                "<code>z<sub>0</sub>, z<sub>1</sub></code> coincident UP; <code>x<sub>1</sub> ∥ x<sub>0</sub></code> only at <code>θ<sub>0</sub>=0</code>; slide <code>l<sub>4</sub></code> along <code>z<sub>0</sub></code>."
+              ],
+              [
+                "Pr. 2.18 (Wall-Painting RPP)",
+                "1 → 2",
+                "0",
+                "0",
+                "<strong>l<sub>5</sub></strong> (const)",
+                "<strong>−90°</strong>",
+                "<code>z<sub>1</sub>, z<sub>2</sub></code> skew by block offset <code>l<sub>5</sub></code>; <code>x<sub>1</sub>, x<sub>2</sub></code> collinear forever; RHR <code>z<sub>1</sub>→z<sub>2</sub></code> about <code>x<sub>2</sub></code> = <code>−90°</code>."
+              ],
+              [
+                "Pr. 2.18 (Wall-Painting RPP)",
+                "2 → H",
+                "<strong>+90°</strong> (const)",
+                "<strong>l<sub>6</sub></strong> (var)",
+                "0",
+                "0",
+                "Given <code>x<sub>H</sub></code> points downward (<code>+90°</code> from <code>x<sub>2</sub></code> about <code>z<sub>2</sub></code>); prismatic stroke <code>l<sub>6</sub></code> along <code>z<sub>2</sub></code>."
+              ],
+              [
+                "<strong>Pr. 2.19: 4-DOF SCARA (RRPR)</strong><br>(Lec 8 Video 2 · <code>d<sub>1</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
+                "0 → 1",
+                "<strong>θ<sub>0</sub></strong> (var)",
+                "0",
+                "<strong>d<sub>3</sub></strong>",
+                "0",
+                "<strong>NOT −90°</strong> (3D snapshot trap!); <code>x<sub>0</sub></code> at Link 1 midline intersects <code>x<sub>1</sub></code> ⇒ <code>d=0</code>; Link 1 = <code>d<sub>3</sub></code>."
+              ],
+              [
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
+                "1 → 2",
+                "<strong>θ<sub>1</sub></strong> (var)",
+                "<strong>2 d<sub>2</sub></strong>",
+                "<strong>d<sub>4</sub></strong>",
+                "<strong>180°</strong>",
+                "Stacked links (Video 1) ⇒ midline-to-midline height = <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code>; <code>z<sub>1</sub></code> UP vs <code>z<sub>2</sub></code> DOWN ⇒ <code>180° (= −180°)</code>."
+              ],
+              [
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
+                "2 → 3",
+                "0",
+                "<strong>d<sub>6</sub></strong> (var)",
+                "0",
+                "0",
+                "<strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> FOREVER</strong> (Joint 2 is prismatic; Joint 3 only rotates what's AFTER it!); Dr. Tarek defines variable stroke <code>d<sub>6</sub></code>."
+              ],
+              [
+                "Pr. 2.19 (4-DOF SCARA · Video 2)",
+                "3 → H",
+                "<strong>θ<sub>3</sub></strong> (var)",
+                "<strong>d<sub>5</sub> − d<sub>6</sub></strong>",
+                "0",
+                "0",
+                "<code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub>=0</code> (rotary Joint 3); remaining quill length from Joint 3 to Hand = <code>d<sub>5</sub> − d<sub>6</sub></code>."
+              ],
+              [
+                "<strong>3R Articulated</strong><br>(Final 2023 &amp; 2025 Q2)",
+                "0 → 1 / 1→2 / 2→H",
+                "θ<sub>1</sub> / θ<sub>2</sub> / θ<sub>3</sub>",
+                "L<sub>1</sub> / 0 / 0",
+                "0 / L<sub>2</sub> / L<sub>3</sub>",
+                "+90° / 0° / 0°",
+                "Classic elbow arm: <code>z<sub>0</sub></code> up intersects <code>z<sub>1</sub> ∥ z<sub>2</sub> ∥ z<sub>H</sub></code> (out of page)."
+              ]
+            ]
+          },
+          "callout": {
+            "type": "warn",
+            "title": "⚠️ Smartboard Page-81 Label Caution (Pr. 2.19 vs. Pr. 2.20)",
+            "en": "In Video 1 &amp; Video 2, the textbook page shows the <strong>Pr. 2.19 SCARA diagram</strong> directly above <strong>Pr. 2.20's text caption</strong> (<em>“A special 3-DOF spraying robot...”</em>) because Pr. 2.19's text was at the bottom of p. 80! Do NOT confuse them — the solved SCARA is <strong>Pr. 2.19</strong>, and <strong>Pr. 2.20</strong> is left for you to practice by hand.",
+            "ar": "<strong>تنبيه مهم عند مشاهدة فيديو السبورة:</strong> في صفحة 81 من الكتاب تظهر رسمة <strong>Pr. 2.19 (SCARA)</strong> فوق نص مسألة <strong>Pr. 2.20</strong> مباشرة (لأن نص 2.19 كان في أسفل صفحة 80)! المسألة المحلولة في الفيديو هي <strong>Pr. 2.19</strong>، أما <strong>Pr. 2.20</strong> فتركها الدكتور لتتدرب عليها بيدك."
+          }
+        },
+        {
+          "isRecordingNotes": true,
+          "title": "7. 🎙️ D-H Problem-Solving Recording Notes: Final Exam Format, Video 1 Sketch & Critical Traps",
+          "titleAr": "7. 🎙️ ملاحظات ريكورد محاضرة حل الـ D-H: نظام الفاينال ورسمة الفيديو الأول وأهم الفخاخ",
+          "en": "Direct Final Exam Q&amp;A, the Video 1 stacked-vs-clevis link diagram, and every verbal D-H trap Dr. Tarek caught live in Lecture 8 (<code>Lecture 8 Robotics.aac</code> + both smartboard videos).",
+          "ar": "إجابة الدكتور المباشرة عن شكل سؤال D-H في الفاينال، رسمة الفيديو الأول للينكات المتراكبة مقابل المفصل الشوكي، وأهم فخاخ المحاضرة الثامنة.",
+          "points": [
+            {
+              "head": "🧱 Video 1 Sketch: Stacked Links (d = 2d₂) vs. Clevis / Forked Joint (d = 0) [Video 1 · Audio 21:00–23:45]",
+              "en": "Before solving <code>Pr. 2.19</code>, Dr. Tarek drew two side-view sketches: <strong>1) Stacked/Overlapping Links (SCARA):</strong> Link 2 sits <em>on top of</em> Link 1 ⇒ their centerlines are vertically offset by <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code> (never miss this <code>d</code>!). <strong>2) Clevis / Forked Joint (link inside a U-slot):</strong> both centerlines are collinear in the same plane ⇒ <code>d = 0</code>.",
+              "ar": "في الفيديو الأول (<code>20191125_033611.mp4</code>) رسم د. طارق مقطعين جانبيين: <strong>1) لينكات متراكبة فوق بعضها (مثل SCARA):</strong> خطا المنتصف في مستويين مختلفين ← لازم وجود إزاحة رأسية <code>d = 2d<sub>2</sub></code>! <strong>2) وصلة شوكية (لينك داخل لينك):</strong> خطا المنتصف على استقامة واحدة ← <code>d = 0</code>."
+            },
+            {
+              "head": "⚙️ 'A Joint Moves Only What Is AFTER It' — The x₂ ∥ x₃ Forever Trap [06:51, 31:31–32:00]",
+              "en": "<em>«كل جوينت بتتحرك، كل الأجزاء اللي بعدها بتتحرك معاها؛ الجوينت ما بتحركش اللي قبلها!»</em> In <code>Pr. 2.19</code>, students thought <code>x<sub>2</sub></code> and <code>x<sub>3</sub></code> rotate relative to each other because Joint 3 is rotary — <strong>WRONG!</strong> Joint 3 only rotates <code>x<sub>H</sub></code> (after it). Between Frame 2 &amp; Frame 3 is prismatic Joint 2 ⇒ <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> forever (<code>θ = 0</code>)</strong>, whereas <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!",
+              "ar": "<strong>قاعدة ذهبية:</strong> «الجوينت بتحرك اللي بعدها بس، مش اللي قبلها!» في <code>Pr. 2.19</code>، المفصل 3 الدوراني يدور <code>x<sub>H</sub></code> فقط، أما بين Frame 2 وFrame 3 فيوجد المفصل 2 الخطي ← إذن <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> دائماً (<code>θ = 0</code>)</strong>، بينما <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!"
+            },
+            {
+              "head": "👀 3D Snapshot Optical Illusion Trap (θ₀, NOT −90°!) [34:43–37:16]",
+              "en": "In <code>Pr. 2.19</code> Row <code>0→1</code>, a student answered <code>−90°</code> because <code>x<sub>0</sub></code> and <code>x<sub>1</sub></code> looked perpendicular on the isometric figure. Dr. Tarek warned: <em>«ما تنساش إنك شغال 3D — الرسمة دي لقطة لحظية مش ثابتة!»</em> For any rotary joint, write the variable <strong><code>θ<sub>0</sub></code></strong>! Also note: <strong><code>+180°</code> and <code>−180°</code> are identical</strong> [40:06].",
+              "ar": "في صف <code>0→1</code> في <code>Pr. 2.19</code>، طالب قال <code>−90°</code> لأن <code>x<sub>0</sub>, x<sub>1</sub></code> ظهروا متعامدين في الرسم! نبّه الدكتور: <strong>«اوعى الرسمة تخدعك — دي لقطة لحظية لمفصل متحرك 3D!»</strong> فتكتب المتغير <strong><code>θ<sub>0</sub></code></strong>. وأكد أيضاً: <strong><code>+180°</code> هي نفسها <code>−180°</code></strong>."
+            },
+            {
+              "head": "🔎 Why Base Offsets (l₁,l₂,l₃ & d₁) Aren't in the 0→H Table [17:15–19:21]",
+              "en": "In the D-H completeness self-check, every <strong>internal</strong> link length and DOF variable must appear in the table. External offsets from the Universe frame to Joint 0 (<code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code>Pr. 2.18</code>; base height <code>d<sub>1</sub></code> in <code>Pr. 2.19</code>) belong to <strong><code><sup>U</sup>T<sub>0</sub></code></strong>, outside <code><sup>0</sup>T<sub>H</sub></code>. And remember: <em>«السهم هو اللي بيتكلم»</em> (straight arrow = prismatic; curved arrow = rotary).",
+              "ar": "في اختبار التأكد من الجدول: كل متغيرات وأطوال الروبوت الداخلية تظهر في الجدول، أما الإزاحات الخارجية بين الـ Universe والقاعدة (مثل <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> في <code>Pr. 2.18</code> و<code>d<sub>1</sub></code> في <code>Pr. 2.19</code>) فتنتمي لمصفوفة <strong><code><sup>U</sup>T<sub>0</sub></code></strong> وليست داخل <code><sup>0</sup>T<sub>H</sub></code>."
+            }
+          ],
+          "callout": {
+            "type": "exam",
+            "title": "🎓 FINAL EXAM DIRECT Q&A & END OF CURRICULUM [43:50–44:08]",
+            "en": "• At <code>43:50</code> Dr. Tarek announced: <strong>«بكده انتهى المنهج بتاعنا»</strong> (ACE 322 curriculum officially ends right after D-H — <strong>Chapter 5 Trajectory Planning is NOT included!</strong>).<br>• When asked at <code>43:58</code>: <em>“In the Final Exam, will D-H ask for the A matrices, or the drawing and table?”</em> — Dr. Tarek answered immediately: <strong>«الرسمة والجدول» (The Frame Drawing &amp; D-H Table!)</strong>.",
+            "ar": "• في الدقيقة <code>43:50</code> أعلن د. طارق: <strong>«بكده انتهى المنهج بتاعنا!»</strong> (المنهج ينتهي بعد D-H — <strong>شابتر 5 Trajectory Planning غير مقرر عليك!</strong>).<br>• وسأله طالب في <code>43:58</code>: «لو جه D-H هيطلب الماتريسيز ولا الرسمة والجدول؟» — أجاب الدكتور فوراً: <strong>«الرسمة والجدول!»</strong>"
+          }
         }
       ],
       "videos": [
@@ -2489,6 +2635,24 @@ window.STUDY_DATA = {
           "title": "HTM by Denavit-Hartenberg Table (P2) — Angela Sodemann",
           "url": "https://www.youtube.com/watch?v=4WRhVqQaZTE",
           "note": "Filling θ, d, a, α and building the A matrices quickly."
+        },
+        {
+          "lang": "EN",
+          "title": "D-H Frame Assignments of SCARA Robot — Mikko De Torres",
+          "url": "https://www.youtube.com/watch?v=qtfmXrpXAOw",
+          "note": "Direct SCARA D-H frame & parameter walkthrough matching Lec 8 Video 2."
+        },
+        {
+          "lang": "EN",
+          "title": "Denavit-Hartenberg Worked Examples — Angela Sodemann",
+          "url": "https://www.youtube.com/watch?v=BuWMu59mfQI",
+          "note": "Rapid hands-on practice filling D-H tables for exam readiness."
+        },
+        {
+          "lang": "EN",
+          "title": "6-Axis Articulated Robot D-H Parameters Tutorial — Chris Annin",
+          "url": "https://www.youtube.com/watch?v=FNuiNmoqaZM",
+          "note": "Clear 3D walkthrough of multi-DOF articulated arm D-H frames."
         }
       ],
       "quiz": [
@@ -2617,240 +2781,7 @@ window.STUDY_DATA = {
           "correct": 2,
           "expEn": "Translations commute with each other, and a rotation commutes with a translation ALONG THE SAME AXIS (Rot_z·Trans_z = Trans_z·Rot_z), but Z-pair and X-pair do NOT commute past each other!",
           "expAr": "نعم! الإزاحات تتبادل مع بعضها، والدوران يتبادل مع الإزاحة على نفس المحور؛ لكن لا يجوز تبديل مجموعة Z بعد دوران X!"
-        }
-      ]
-    },
-    {
-      "id": "lec8",
-      "kind": "lecture",
-      "badge": "Lecture 8 · D-H & Trajectory",
-      "shortTitle": "Lec 8: Live D-H Exam Modeling (Pr. 2.18–2.20)",
-      "shortTitleAr": "م8: مسائل D-H على السبورة ومراجعة الفاينال",
-      "title": "Lecture 8: Live D-H Exam Modeling (Pr. 2.18, Pr. 2.19 SCARA, Pr. 2.20) & Final Exam Q&A",
-      "titleAr": "المحاضرة الثامنة: مسائل D-H على السبورة (Pr. 2.18 و Pr. 2.19 SCARA و Pr. 2.20) ونهاية المنهج",
-      "summary": "Dr. Tarek's exact Lecture 8 whiteboard D-H solutions (Pr. 2.18 Wall-Painting RPP, Pr. 2.19 4-DOF RRPR SCARA with 2d₂ stacked-link trap, Pr. 2.20), Video 1 clevis sketch, and Final Exam confirmation at 43:50 ('الرسمة والجدول' — Trajectory Planning is NOT in your ACE 322 syllabus!).",
-      "summaryAr": "حلول السبورة الفعلية في المحاضرة 8 لـ D-H (Pr. 2.18 و Pr. 2.19 SCARA وفخ 2d₂ و Pr. 2.20) + تأكيد د. طارق عند الدقيقة 43:50 بانتهاء المنهج وأن المطلوب في الفاينال «الرسمة والجدول» (بدون Trajectory Planning الملغي).",
-      "sources": [
-        "Lecture 8/Record_/Lecture 8 Robotics.aac (44:16)",
-        "Lecture 8/Record_/20191125_033611.mp4 (01:38 — Stacked vs. Forked Links sketch)",
-        "Lecture 8/Record_/20191125_033800.mp4 (20:14 — Pr. 2.19 4-DOF SCARA full whiteboard solution)",
-        "Chapter 2.pdf (pp. 80–81: Pr. 2.18, Pr. 2.19, Pr. 2.20)",
-        "Past-Exam Archive Bonus: Final 2022 Q2/Q3-b/Q4 · Final 2025 Q2/Q4 · Mid 2022 Q1"
-      ],
-      "tags": [
-        "D-H practice",
-        "SCARA",
-        "3R articulated",
-        "RRP",
-        "via points",
-        "velocity",
-        "acceleration",
-        "feedback loop",
-        "controller"
-      ],
-      "blocks": [
-        {
-          "title": "1. Lecture 8 Exact Whiteboard Solutions: Pr. 2.18 (Wall-Painting RPP) & Pr. 2.19 (4-DOF RRPR SCARA)",
-          "titleAr": "1. المسائل المحلولة فعلياً على السبورة في المحاضرة 8: Pr. 2.18 (روبوت الدهان) و Pr. 2.19 (SCARA 4-DOF)",
-          "en": "In Lecture 8's audio (44:16) and smartboard videos (<code>20191125_033611.mp4</code> &amp; <code>20191125_033800.mp4</code>), Dr. Tarek solves <strong>2 of the 3 Chapter 2 D-H problems</strong> step-by-step on the board — <strong><code>Pr. 2.18</code> (3-DOF Wall-Painting RPP)</strong> and <strong><code>Pr. 2.19</code> (4-DOF RRPR SCARA)</strong> — leaving <code>Pr. 2.20</code> (3-DOF planar RPR spraying robot) for student hand-practice. Below are his <strong>exact smartboard D-H tables</strong> (plus the Final 2023/2025 3R Articulated robot for exam comparison).",
-          "ar": "في تسجيلات وفيديوهات السبورة للمحاضرة 8، حل د. طارق <strong>مسألتين بالكامل من نهاية الفصل الثاني</strong> هما <strong><code>Pr. 2.18</code> (روبوت دهان الحوائط 3-DOF RPP)</strong> و<strong><code>Pr. 2.19</code> (روبوت SCARA 4-DOF RRPR)</strong> وترك <code>Pr. 2.20</code> للتدريب باليد. بالأسفل الجداول المطابقة تماماً لما كتبه الدكتور على السبورة (بالإضافة لروبوت 3R من امتحانات الفاينال).",
-          "table": {
-            "headers": [
-              "Robot (Source)",
-              "Link",
-              "θ",
-              "d",
-              "a",
-              "α",
-              "Doctor's Exact Board Reasoning (EN / AR)"
-            ],
-            "rows": [
-              [
-                "<strong>Pr. 2.18: Wall-Painting RPP (3-DOF)</strong><br>(Lec 8 Audio 00:48–19:22 · <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
-                "0 → 1",
-                "<strong>θ<sub>0</sub></strong> (var)",
-                "<strong>l<sub>4</sub></strong> (var)",
-                "0",
-                "0",
-                "<code>z<sub>0</sub>, z<sub>1</sub></code> coincident UP; <code>x<sub>1</sub> ∥ x<sub>0</sub></code> only at <code>θ<sub>0</sub>=0</code>; slide <code>l<sub>4</sub></code> along <code>z<sub>0</sub></code>."
-              ],
-              [
-                "Pr. 2.18 (Wall-Painting RPP)",
-                "1 → 2",
-                "0",
-                "0",
-                "<strong>l<sub>5</sub></strong> (const)",
-                "<strong>−90°</strong>",
-                "<code>z<sub>1</sub>, z<sub>2</sub></code> skew by block offset <code>l<sub>5</sub></code>; <code>x<sub>1</sub>, x<sub>2</sub></code> collinear forever; RHR <code>z<sub>1</sub>→z<sub>2</sub></code> about <code>x<sub>2</sub></code> = <code>−90°</code>."
-              ],
-              [
-                "Pr. 2.18 (Wall-Painting RPP)",
-                "2 → H",
-                "<strong>+90°</strong> (const)",
-                "<strong>l<sub>6</sub></strong> (var)",
-                "0",
-                "0",
-                "Given <code>x<sub>H</sub></code> points downward (<code>+90°</code> from <code>x<sub>2</sub></code> about <code>z<sub>2</sub></code>); prismatic stroke <code>l<sub>6</sub></code> along <code>z<sub>2</sub></code>."
-              ],
-              [
-                "<strong>Pr. 2.19: 4-DOF SCARA (RRPR)</strong><br>(Lec 8 Video 2 · <code>d<sub>1</sub></code> in <code><sup>U</sup>T<sub>0</sub></code>)",
-                "0 → 1",
-                "<strong>θ<sub>0</sub></strong> (var)",
-                "0",
-                "<strong>d<sub>3</sub></strong>",
-                "0",
-                "<strong>NOT −90°</strong> (3D snapshot trap!); <code>x<sub>0</sub></code> at Link 1 midline intersects <code>x<sub>1</sub></code> ⇒ <code>d=0</code>; Link 1 = <code>d<sub>3</sub></code>."
-              ],
-              [
-                "Pr. 2.19 (4-DOF SCARA · Video 2)",
-                "1 → 2",
-                "<strong>θ<sub>1</sub></strong> (var)",
-                "<strong>2 d<sub>2</sub></strong>",
-                "<strong>d<sub>4</sub></strong>",
-                "<strong>180°</strong>",
-                "Stacked links (Video 1) ⇒ midline-to-midline height = <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code>; <code>z<sub>1</sub></code> UP vs <code>z<sub>2</sub></code> DOWN ⇒ <code>180° (= −180°)</code>."
-              ],
-              [
-                "Pr. 2.19 (4-DOF SCARA · Video 2)",
-                "2 → 3",
-                "0",
-                "<strong>d<sub>6</sub></strong> (var)",
-                "0",
-                "0",
-                "<strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> FOREVER</strong> (Joint 2 is prismatic; Joint 3 only rotates what's AFTER it!); Dr. Tarek defines variable stroke <code>d<sub>6</sub></code>."
-              ],
-              [
-                "Pr. 2.19 (4-DOF SCARA · Video 2)",
-                "3 → H",
-                "<strong>θ<sub>3</sub></strong> (var)",
-                "<strong>d<sub>5</sub> − d<sub>6</sub></strong>",
-                "0",
-                "0",
-                "<code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub>=0</code> (rotary Joint 3); remaining quill length from Joint 3 to Hand = <code>d<sub>5</sub> − d<sub>6</sub></code>."
-              ],
-              [
-                "<strong>3R Articulated</strong><br>(Final 2023 &amp; 2025 Q2)",
-                "0 → 1 / 1→2 / 2→H",
-                "θ<sub>1</sub> / θ<sub>2</sub> / θ<sub>3</sub>",
-                "L<sub>1</sub> / 0 / 0",
-                "0 / L<sub>2</sub> / L<sub>3</sub>",
-                "+90° / 0° / 0°",
-                "Classic elbow arm: <code>z<sub>0</sub></code> up intersects <code>z<sub>1</sub> ∥ z<sub>2</sub> ∥ z<sub>H</sub></code> (out of page)."
-              ]
-            ]
-          },
-          "callout": {
-            "type": "warn",
-            "title": "⚠️ Smartboard Page-81 Label Caution (Pr. 2.19 vs. Pr. 2.20)",
-            "en": "In Video 1 &amp; Video 2, the textbook page shows the <strong>Pr. 2.19 SCARA diagram</strong> directly above <strong>Pr. 2.20's text caption</strong> (<em>“A special 3-DOF spraying robot...”</em>) because Pr. 2.19's text was at the bottom of p. 80! Do NOT confuse them — the solved SCARA is <strong>Pr. 2.19</strong>, and <strong>Pr. 2.20</strong> is left for you to practice by hand.",
-            "ar": "<strong>تنبيه مهم عند مشاهدة فيديو السبورة:</strong> في صفحة 81 من الكتاب تظهر رسمة <strong>Pr. 2.19 (SCARA)</strong> فوق نص مسألة <strong>Pr. 2.20</strong> مباشرة (لأن نص 2.19 كان في أسفل صفحة 80)! المسألة المحلولة في الفيديو هي <strong>Pr. 2.19</strong>، أما <strong>Pr. 2.20</strong> فتركها الدكتور لتتدرب عليها بيدك."
-          }
         },
-        {
-          "isRecordingNotes": true,
-          "title": "2. 🎙️ Doctor's Recording Notes: Final Exam D-H Format, Video 1 Sketch & Critical Traps",
-          "titleAr": "2. 🎙️ ملاحظات الدكتور من التسجيل والفيديوهات: شكل سؤال الفاينال وفخاخ D-H",
-          "en": "Direct Final Exam Q&amp;A, the Video 1 stacked-vs-clevis link diagram, and every verbal D-H trap Dr. Tarek caught live in Lecture 8 (<code>Lecture 8 Robotics.aac</code> + both smartboard videos).",
-          "ar": "إجابة الدكتور المباشرة عن شكل سؤال D-H في الفاينال، رسمة الفيديو الأول للينكات المتراكبة مقابل المفصل الشوكي، وأهم فخاخ المحاضرة الثامنة.",
-          "points": [
-            {
-              "head": "🧱 Video 1 Sketch: Stacked Links (d = 2d₂) vs. Clevis / Forked Joint (d = 0) [Video 1 · Audio 21:00–23:45]",
-              "en": "Before solving <code>Pr. 2.19</code>, Dr. Tarek drew two side-view sketches: <strong>1) Stacked/Overlapping Links (SCARA):</strong> Link 2 sits <em>on top of</em> Link 1 ⇒ their centerlines are vertically offset by <code>d<sub>2</sub> + d<sub>2</sub> = 2d<sub>2</sub></code> (never miss this <code>d</code>!). <strong>2) Clevis / Forked Joint (link inside a U-slot):</strong> both centerlines are collinear in the same plane ⇒ <code>d = 0</code>.",
-              "ar": "في الفيديو الأول (<code>20191125_033611.mp4</code>) رسم د. طارق مقطعين جانبيين: <strong>1) لينكات متراكبة فوق بعضها (مثل SCARA):</strong> خطا المنتصف في مستويين مختلفين ← لازم وجود إزاحة رأسية <code>d = 2d<sub>2</sub></code>! <strong>2) وصلة شوكية (لينك داخل لينك):</strong> خطا المنتصف على استقامة واحدة ← <code>d = 0</code>."
-            },
-            {
-              "head": "⚙️ 'A Joint Moves Only What Is AFTER It' — The x₂ ∥ x₃ Forever Trap [06:51, 31:31–32:00]",
-              "en": "<em>«كل جوينت بتتحرك، كل الأجزاء اللي بعدها بتتحرك معاها؛ الجوينت ما بتحركش اللي قبلها!»</em> In <code>Pr. 2.19</code>, students thought <code>x<sub>2</sub></code> and <code>x<sub>3</sub></code> rotate relative to each other because Joint 3 is rotary — <strong>WRONG!</strong> Joint 3 only rotates <code>x<sub>H</sub></code> (after it). Between Frame 2 &amp; Frame 3 is prismatic Joint 2 ⇒ <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> forever (<code>θ = 0</code>)</strong>, whereas <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!",
-              "ar": "<strong>قاعدة ذهبية:</strong> «الجوينت بتحرك اللي بعدها بس، مش اللي قبلها!» في <code>Pr. 2.19</code>، المفصل 3 الدوراني يدور <code>x<sub>H</sub></code> فقط، أما بين Frame 2 وFrame 3 فيوجد المفصل 2 الخطي ← إذن <strong><code>x<sub>2</sub> ∥ x<sub>3</sub></code> دائماً (<code>θ = 0</code>)</strong>، بينما <code>x<sub>H</sub> ∥ x<sub>3</sub> @ θ<sub>3</sub> = 0</code>!"
-            },
-            {
-              "head": "👀 3D Snapshot Optical Illusion Trap (θ₀, NOT −90°!) [34:43–37:16]",
-              "en": "In <code>Pr. 2.19</code> Row <code>0→1</code>, a student answered <code>−90°</code> because <code>x<sub>0</sub></code> and <code>x<sub>1</sub></code> looked perpendicular on the isometric figure. Dr. Tarek warned: <em>«ما تنساش إنك شغال 3D — الرسمة دي لقطة لحظية مش ثابتة!»</em> For any rotary joint, write the variable <strong><code>θ<sub>0</sub></code></strong>! Also note: <strong><code>+180°</code> and <code>−180°</code> are identical</strong> [40:06].",
-              "ar": "في صف <code>0→1</code> في <code>Pr. 2.19</code>، طالب قال <code>−90°</code> لأن <code>x<sub>0</sub>, x<sub>1</sub></code> ظهروا متعامدين في الرسم! نبّه الدكتور: <strong>«اوعى الرسمة تخدعك — دي لقطة لحظية لمفصل متحرك 3D!»</strong> فتكتب المتغير <strong><code>θ<sub>0</sub></code></strong>. وأكد أيضاً: <strong><code>+180°</code> هي نفسها <code>−180°</code></strong>."
-            },
-            {
-              "head": "🔎 Why Base Offsets (l₁,l₂,l₃ & d₁) Aren't in the 0→H Table [17:15–19:21]",
-              "en": "In the D-H completeness self-check, every <strong>internal</strong> link length and DOF variable must appear in the table. External offsets from the Universe frame to Joint 0 (<code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> in <code>Pr. 2.18</code>; base height <code>d<sub>1</sub></code> in <code>Pr. 2.19</code>) belong to <strong><code><sup>U</sup>T<sub>0</sub></code></strong>, outside <code><sup>0</sup>T<sub>H</sub></code>. And remember: <em>«السهم هو اللي بيتكلم»</em> (straight arrow = prismatic; curved arrow = rotary).",
-              "ar": "في اختبار التأكد من الجدول: كل متغيرات وأطوال الروبوت الداخلية تظهر في الجدول، أما الإزاحات الخارجية بين الـ Universe والقاعدة (مثل <code>l<sub>1</sub>,l<sub>2</sub>,l<sub>3</sub></code> في <code>Pr. 2.18</code> و<code>d<sub>1</sub></code> في <code>Pr. 2.19</code>) فتنتمي لمصفوفة <strong><code><sup>U</sup>T<sub>0</sub></code></strong> وليست داخل <code><sup>0</sup>T<sub>H</sub></code>."
-            }
-          ],
-          "callout": {
-            "type": "exam",
-            "title": "🎓 FINAL EXAM DIRECT Q&A & END OF CURRICULUM [43:50–44:08]",
-            "en": "• At <code>43:50</code> Dr. Tarek announced: <strong>«بكده انتهى المنهج بتاعنا»</strong> (ACE 322 curriculum officially ends right after D-H — <strong>Chapter 5 Trajectory Planning is NOT included!</strong>).<br>• When asked at <code>43:58</code>: <em>“In the Final Exam, will D-H ask for the A matrices, or the drawing and table?”</em> — Dr. Tarek answered immediately: <strong>«الرسمة والجدول» (The Frame Drawing &amp; D-H Table!)</strong>.",
-            "ar": "• في الدقيقة <code>43:50</code> أعلن د. طارق: <strong>«بكده انتهى المنهج بتاعنا!»</strong> (المنهج ينتهي بعد D-H — <strong>شابتر 5 Trajectory Planning غير مقرر عليك!</strong>).<br>• وسأله طالب في <code>43:58</code>: «لو جه D-H هيطلب الماتريسيز ولا الرسمة والجدول؟» — أجاب الدكتور فوراً: <strong>«الرسمة والجدول!»</strong>"
-          }
-        }
-      ],
-      "videos": [
-        {
-          "lang": "AR",
-          "featured": true,
-          "duration": "44:09",
-          "title": "⭐ DH Table Explained Simply | شرح Denavit–Hartenberg خطوة بخطوة (44:09) — Steven Ayman",
-          "url": "https://youtu.be/5cHSlHXxW_8",
-          "note": "شرح عربي مبسط خطوة بخطوة لتمثيل D-H: تعيين محاور Z و X وملء جدول (θ, d, a, α)."
-        },
-        {
-          "lang": "AR",
-          "featured": true,
-          "duration": "59:23",
-          "title": "⭐ Robotics Section #05 — Forward Kinematics & DH-Table (59:23) — Mohamed Khaled Farouk",
-          "url": "https://youtu.be/DlAEYrcFFeY",
-          "note": "شرح عربي عملي ممتاز ومفصل من الصفر للـ DH-Table (مناسب جداً لو لسه مش فاهمها وعايز تمشي خطوة بخطوة)."
-        },
-        {
-          "lang": "AR",
-          "featured": true,
-          "duration": "21:13",
-          "title": "⭐ Robotics: Lecture 05 (Examples on Forward Kinematics / D-H) (21:13) — Dr. Mahmoud Abdelrahim",
-          "url": "https://youtu.be/5TZVdtnRU8g",
-          "note": "أمثلة محلولة بالعربي على تطبيق D-H خطوة بخطوة."
-        },
-        {
-          "lang": "EN",
-          "featured": true,
-          "duration": "10:40",
-          "title": "⚡ Robotics DH Parameters (Standard vs Modified — ركز على Standard!) (10:40) — Kevin Wood",
-          "url": "https://youtu.be/zmaUbNrbjzY",
-          "note": "ملخص سريع جداً في 10 دقائق لقواعد D-H ومصفوفة التحويل (د. طارق يستخدم Standard D-H)."
-        },
-        {
-          "lang": "EN",
-          "featured": true,
-          "duration": "25:53",
-          "title": "📐 Representing Spatial Mechanisms: DH Parameters (25:53) — Van de Ven",
-          "url": "https://youtu.be/FTXUjy6x0_g",
-          "note": "شرح هندسي عميق لتعيين محاور D-H للآليات ثلاثية الأبعاد."
-        },
-        {
-          "lang": "AR",
-          "featured": true,
-          "duration": "44:41",
-          "title": "⭐ Chapter 2 Robotics (44:41) — Unimate Community · جامعة المنوفية",
-          "url": "https://www.youtube.com/watch?v=ERnWEfiwSeM&list=PLBhdbUQAEBe7H9n0m4ni4uexQSr6jQkkP",
-          "note": "شرح عربي مطابق 100% لكتاب ومنهج د. طارق — يلم الفصل الثاني بالكامل (المحاور، التحويلات 4×4، الـ IK، وD-H) في 45 دقيقة!"
-        },
-        {
-          "lang": "EN",
-          "title": "D-H Frame Assignments of SCARA Robot — Mikko De Torres",
-          "url": "https://www.youtube.com/watch?v=qtfmXrpXAOw",
-          "note": "Direct SCARA D-H frame & parameter walkthrough matching Lec 8 Video 2."
-        },
-        {
-          "lang": "EN",
-          "title": "Denavit-Hartenberg Worked Examples — Angela Sodemann",
-          "url": "https://www.youtube.com/watch?v=BuWMu59mfQI",
-          "note": "Rapid hands-on practice filling D-H tables for exam readiness."
-        },
-        {
-          "lang": "EN",
-          "title": "6-Axis Articulated Robot D-H Parameters Tutorial — Chris Annin",
-          "url": "https://www.youtube.com/watch?v=FNuiNmoqaZM",
-          "note": "Clear 3D walkthrough of multi-DOF articulated arm D-H frames."
-        }
-      ],
-      "quiz": [
         {
           "q": "In the D-H table for a 3-DOF SCARA (RRP) robot with z0, z1 pointing UP and z2 pointing DOWN along the vertical quill d5, what is α_2 (row 1→2)?",
           "qAr": "في جدول D-H لروبوت SCARA حيث z0 و z1 لأعلى و z2 لأسفل، ما قيمة زاوية الالتواء α_2؟",
@@ -4867,7 +4798,7 @@ window.STUDY_DATA = {
       "id": "mid22-q1",
       "source": "Midterm 2022 · Q1",
       "examGroup": "Midterm 2022 (ACE 322)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "6 Marks",
       "shortLabel": "Planar RRP Robot D-H Frames & Table",
@@ -4929,7 +4860,7 @@ window.STUDY_DATA = {
       "id": "fin22-q2",
       "source": "Final 2022 · Q2",
       "examGroup": "Final 2022 (ACE 322)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "14 Marks",
       "shortLabel": "3-DOF SCARA (RRP) Robot D-H Frames & Table",
@@ -4979,7 +4910,7 @@ window.STUDY_DATA = {
         "Final 2023 (ACE 322)",
         "Final 2025 (MEC 403 Shebin)"
       ],
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "14 Marks (2023) / 10 Marks (2025)",
       "freq": "Repeated Verbatim in 2023 & 2025!",
@@ -5424,7 +5355,7 @@ window.STUDY_DATA = {
       "id": "sh-2-29",
       "source": "Sheet Ch. 2 · Pr. 2.29",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "D-H & FK of 3-DOF Wall-Painting R-P-P Robot (Covered in Lec 8!)",
       "question": "3-DOF wall-painting robot (base offset l₁,l₂,l₃; vertical rotary column θ₁ height l₄; horizontal offset l₅; perpendicular horizontal slide l₆). Find D-H table and <sup>U</sup>T<sub>H</sub>.",
@@ -5441,7 +5372,7 @@ window.STUDY_DATA = {
       "id": "sh-2-30",
       "source": "Sheet Ch. 2 · Pr. 2.30",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "Problem / Calculation",
       "shortLabel": "Inverse Kinematics of 2-DOF Planar 2R Arm (l1=l2=1 ft)",
       "question": "Given 2-DOF planar arm (l₁=l₂=1 ft) with <sup>0</sup>T<sub>H</sub> = <table class=\"mat\"><tbody><tr><td>−0.2924</td><td>−0.9563</td><td>0</td><td>0.6978</td></tr><tr><td>0.9563</td><td>−0.2924</td><td>0</td><td>0.8172</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>, calculate θ₁ and θ₂.",
@@ -5454,7 +5385,7 @@ window.STUDY_DATA = {
       "id": "sh-2-31",
       "source": "Sheet Ch. 2 · Pr. 2.31",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "D-H Table & A-Matrices for 4-DOF SCARA Robot (d1..d5)",
       "question": "4-DOF SCARA robot (base height d₁+d₂, arms d₃ &amp; d₄, vertical quill rotating by θ₃ &amp; translating by d₅). Find D-H table, A matrices, and <sup>U</sup>T<sub>H</sub>.",
@@ -5467,7 +5398,7 @@ window.STUDY_DATA = {
       "id": "sh-2-32",
       "source": "Sheet Ch. 2 · Pr. 2.32",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "D-H Table & Matrices for 3-DOF Spraying Robot (R-P-R)",
       "question": "3-DOF spraying robot (base offset l₁ along x<sub>U</sub>, revolute θ₁, telescoping link l₂, wrist revolute θ₃, nozzle length l₃). Find D-H table &amp; A matrices.",
@@ -5480,7 +5411,7 @@ window.STUDY_DATA = {
       "id": "sh-2-33",
       "source": "Sheet Ch. 2 · Pr. 2.33",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "6-DOF Unimation PUMA 562 D-H Table & Numerical ^0 T_6",
       "question": "Unimation PUMA 562 (6-axis robot): base=27\", d₂=6\", a₂=15\", a₃=1\", d₄=18\"; θ = (0°, 45°, 0°, 0°, −45°, 0°). Find D-H table and <sup>0</sup>T<sub>6</sub>.",
@@ -5493,7 +5424,7 @@ window.STUDY_DATA = {
       "id": "sh-2-34",
       "source": "Sheet Ch. 2 · Pr. 2.34 & 2.35",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "4-DOF Horizontal R-P-P-R (2.34) & 4-DOF Tilted-Link 4R (2.35) D-H Tables",
       "question": "Find D-H tables and <sup>U</sup>T<sub>H</sub> for:<br>• <strong>Pr. 2.34:</strong> 4-DOF R-P-P-R (base l₁,l₂,l₃; θ₁ height l₄; slide l₅ with offset l₆; slide l₇; wrist θ₄ height l₈).<br>• <strong>Pr. 2.35:</strong> 4-DOF 4R tilted-link robot (inclined by β, vertical rise l₄+l₅ ⇒ slanted length L* = (l₄+l₅)/sin β).",
@@ -5506,7 +5437,7 @@ window.STUDY_DATA = {
       "id": "sh-2-36",
       "source": "Sheet Ch. 2 · Pr. 2.36 & 2.39",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "4-DOF Specialty Robot D-H (2.36) + Analytical Inverse Kinematics (2.39)",
       "question": "For the 4-DOF robot of Pr. 2.36 (base offset l₁,l₂; vertical θ₁ height l₃+l₄; shoulder θ₂ offset l₅; combined telescopic slide l₆+l₇ &amp; roll θ₃ along z₂):<br>(Pr. 2.36) Fill D-H table &amp; <sup>U</sup>T<sub>H</sub>.<br>(Pr. 2.39) Derive the Inverse Kinematics equations for θ₁, θ₂, θ₃.",
@@ -5519,7 +5450,7 @@ window.STUDY_DATA = {
       "id": "sh-2-37",
       "source": "Sheet Ch. 2 · Pr. 2.37, 2.38 & 2.40",
       "examGroup": "Sheet Solutions (Ch. 1–2)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "shortLabel": "Ceiling 3-DOF D-H + IK (2.37 & 2.40) + Cylindrical-Base 4-DOF D-H (2.38)",
       "question": "• <strong>Pr. 2.37 &amp; 2.40:</strong> Ceiling-mounted 3-DOF robot (hanging −(l₃+l₄), horizontal slide l₅+l₆+l₇ + roll θ₂). Find D-H table (2.37) and Inverse Kinematics (2.40).<br>• <strong>Pr. 2.38:</strong> 4-DOF cylindrical-base robot (θ₁ + vertical slide l₃, offset l₄, shoulder θ₂ with lateral −l₅, wrist θ₃ along l₆). Find D-H table.",
@@ -5532,7 +5463,7 @@ window.STUDY_DATA = {
       "id": "rec-lec1-traps",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 1 Recording · Conceptual Traps",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 1–2: Fundamentals & Workspace",
       "type": "Theory / Short Answer",
       "marks": "High-Yield",
@@ -5548,7 +5479,7 @@ window.STUDY_DATA = {
       "id": "rec-lec1-config-prog",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 1 Recording · Config & Programming",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 1–2: Fundamentals & Workspace",
       "type": "Theory / Short Answer",
       "marks": "High-Yield",
@@ -5563,7 +5494,7 @@ window.STUDY_DATA = {
       "id": "rec-lec2-specs",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 2 Recording · Specs & Calibration",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 1–2: Fundamentals & Workspace",
       "type": "Theory / Short Answer",
       "marks": "High-Yield",
@@ -5579,7 +5510,7 @@ window.STUDY_DATA = {
       "id": "rec-lec2-frame-constraints",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 2 Recording · Slide Fix & 6 Constraints",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 1–2: Fundamentals & Workspace",
       "type": "Problem / Calculation",
       "marks": "High-Yield",
@@ -5595,7 +5526,7 @@ window.STUDY_DATA = {
       "id": "rec-lec3-hw-ws",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 3 Recording · 3 HW Workspace Solutions",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 1–2: Fundamentals & Workspace",
       "type": "Workspace & Config",
       "marks": "High-Yield",
@@ -5610,7 +5541,7 @@ window.STUDY_DATA = {
       "id": "rec-lec3-mixed-6",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 3 Recording · 6-Step Mixed Chain",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 3: Transformations & Inverse",
       "type": "Problem / Calculation",
       "marks": "High-Yield",
@@ -5626,7 +5557,7 @@ window.STUDY_DATA = {
       "id": "rec-lec4-realign",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 4 Recording · Orientation Trap",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 4: Position & Orientation IK",
       "type": "Theory / Short Answer",
       "marks": "High-Yield",
@@ -5642,7 +5573,7 @@ window.STUDY_DATA = {
       "id": "rec-lec4-cyl-neg",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 4 Recording · Cylindrical IK Trap",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 4: Position & Orientation IK",
       "type": "Problem / Calculation",
       "marks": "High-Yield",
@@ -5657,7 +5588,7 @@ window.STUDY_DATA = {
       "id": "rec-lec4-sph-2branch",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 4 Recording · Spherical 2-Branch IK",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 4: Position & Orientation IK",
       "type": "Problem / Calculation",
       "marks": "High-Yield",
@@ -5673,7 +5604,7 @@ window.STUDY_DATA = {
       "id": "rec-lec4-rpy-euler",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 4 Recording · RPY, Euler & Cartesian",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
       "lecture": "Lec 4: Position & Orientation IK",
       "type": "Theory / Short Answer",
       "marks": "High-Yield",
@@ -5783,8 +5714,8 @@ window.STUDY_DATA = {
       "id": "rec-lec7-rules",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 7–8 Recordings · D-H Exam Policy",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "Critical Exam Rules",
       "freq": "Guaranteed on Final",
@@ -5799,8 +5730,8 @@ window.STUDY_DATA = {
       "id": "rec-lec7-ex3",
       "isComprehensiveBank": true,
       "source": "🎙️ Lec 7 Recording · Board Ex. 3 & Task 1",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "High-Yield",
       "shortLabel": "3-DOF RRR Axial Twist (90° + θ₂ Offset) & Prismatic Task 1 Variation",
@@ -5813,9 +5744,9 @@ window.STUDY_DATA = {
     {
       "id": "rec-lec8-pr218",
       "isComprehensiveBank": true,
-      "source": "🎙️ Lec 8 Recording · Ch. 2 Pr. 2.18",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "source": "🎙️ Lec 7 (Solving Session) Recording · Ch. 2 Pr. 2.18",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "Lecture 8 Board Problem",
       "freq": "Solved Live by Dr. Tarek",
@@ -5829,9 +5760,9 @@ window.STUDY_DATA = {
     {
       "id": "rec-lec8-pr219",
       "isComprehensiveBank": true,
-      "source": "🎙️ Lec 8 Videos · Ch. 2 Pr. 2.19",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "source": "🎙️ Lec 7 (Solving Session) Videos · Ch. 2 Pr. 2.19",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "Lecture 8 Video Solution",
       "freq": "Solved on Smartboard",
@@ -5845,9 +5776,9 @@ window.STUDY_DATA = {
     {
       "id": "rec-lec8-pr220",
       "isComprehensiveBank": true,
-      "source": "🎙️ Lec 8 Practice · Ch. 2 Pr. 2.20",
-      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–8)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "source": "🎙️ Lec 7 (Solving Session) Practice · Ch. 2 Pr. 2.20",
+      "examGroup": "🎙️ Doctor's Recording Bank (Lecs 1–7)",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "marks": "Dr. Tarek Practice Problem",
       "shortLabel": "Pr. 2.20: 3-DOF Planar RPR Spraying Robot (Verified D-H Solution)",
@@ -5997,7 +5928,7 @@ window.STUDY_DATA = {
       "id": "fin25-jan-q2",
       "source": "Final 11/1/2025 Q2 & Dr. Tarek L05 Slide 14–15",
       "examGroup": "Final 11/1/2025 (MEC 403)",
-      "lecture": "Lec 7–8: D-H Representation",
+      "lecture": "Lec 7: D-H Representation",
       "type": "D-H Modeling",
       "level": "trap",
       "marks": "10 Marks (5+5)",
@@ -6093,9 +6024,9 @@ window.STUDY_DATA = {
     {
       "id": "doctor-recording-rules",
       "short": "🎙️ Doctor's Exam Rules",
-      "title": "0. 🎙️ Master Exam Policies, GIVEN Matrices & Omissions (Extracted from All 8 Recordings)",
+      "title": "0. 🎙️ Master Exam Policies, GIVEN Matrices & Omissions (Extracted from All 7 Lectures + D-H Solving Recording)",
       "titleAr": "0. 🎙️ خلاصة قواعد الامتحان والمحذوفات والمصفوفات المعطاة (من جميع الريكوردات 1–8)",
-      "en": "• <strong>GIVEN in Exam (Do NOT Memorize — Lec 4):</strong> Spherical matrix <code>T<sub>sph</sub></code>, <code>RPY</code> matrix, and <code>Euler</code> matrix are <strong>GIVEN</strong>! Focus on understanding how to use them for IK.<br>• <strong>NO Manual Multiplication of Long 4×4 Chains (Lec 3 &amp; 4):</strong> Write each <code>4×4</code> matrix + final ordered symbolic equation (or isolate unknown in Camera chain) and <strong>STOP</strong>!<br>• <strong>Mandatory 4×4 Matrices (Lec 3):</strong> Always use <code>4×4</code> homogeneous matrices (never <code>3×3</code>); ONLY <code>Rot(y)</code>/<code>Rot(o)</code> flips <code>±sin</code> signs.<br>• <strong>Ch. 9 Part 2 Strain Gage Derivations (Lec 6):</strong> Complex equations (Eqs. 9.3–9.36: Gage factor derivation, dynamic bridge, Hooke/rosette stresses) are <strong>read-only / NOT for derivation</strong>! Master ONLY <code>R = ρL/A</code>, Wheatstone balance <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></code>, Active vs. Passive, 3-wire &amp; Active+Dummy (90° physical mounting). Sensors end at Strain Gages!<br>• <strong>D-H Final Exam Rule (Lec 7 &amp; 8):</strong> Final asks for <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong>. Table without drawing = <strong>ZERO</strong>! Follow-through credit applies if table matches YOUR drawing. Self-check: every internal constant &amp; DOF variable MUST appear in table.<br>• <strong>Sections Confirmed Included (Lec 4 &amp; 6):</strong> Sections &amp; Labs are included in Midterm &amp; Final exams.<br>• <strong>Slide Fix (Lec 2):</strong> In <code>q<sub>z</sub>² = 0.5</code>, keep BOTH roots <strong><code>±0.707</code></strong> (slide missed the minus sign!).<br>• <strong>Top Traps:</strong> Welded links = 1 link (Lec 1) · Payload requires task-ability condition (Lec 2) · Frame vs. Point mixed transforms (Lec 3) · Local-axis re-alignment &amp; 2-branch Spherical IK (Lec 4) · LVDT is NOT proximity (Lec 5) · <code>x<sub>2</sub>∥x<sub>3</sub></code> forever &amp; <code>2d<sub>2</sub></code> stacked SCARA (Lec 8).",
+      "en": "• <strong>GIVEN in Exam (Do NOT Memorize — Lec 4):</strong> Spherical matrix <code>T<sub>sph</sub></code>, <code>RPY</code> matrix, and <code>Euler</code> matrix are <strong>GIVEN</strong>! Focus on understanding how to use them for IK.<br>• <strong>NO Manual Multiplication of Long 4×4 Chains (Lec 3 &amp; 4):</strong> Write each <code>4×4</code> matrix + final ordered symbolic equation (or isolate unknown in Camera chain) and <strong>STOP</strong>!<br>• <strong>Mandatory 4×4 Matrices (Lec 3):</strong> Always use <code>4×4</code> homogeneous matrices (never <code>3×3</code>); ONLY <code>Rot(y)</code>/<code>Rot(o)</code> flips <code>±sin</code> signs.<br>• <strong>Ch. 9 Part 2 Strain Gage Derivations (Lec 6):</strong> Complex equations (Eqs. 9.3–9.36: Gage factor derivation, dynamic bridge, Hooke/rosette stresses) are <strong>read-only / NOT for derivation</strong>! Master ONLY <code>R = ρL/A</code>, Wheatstone balance <code>R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></code>, Active vs. Passive, 3-wire &amp; Active+Dummy (90° physical mounting). Sensors end at Strain Gages!<br>• <strong>D-H Final Exam Rule (Lec 7 (+ D-H Solving Session)):</strong> Final asks for <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong>. Table without drawing = <strong>ZERO</strong>! Follow-through credit applies if table matches YOUR drawing. Self-check: every internal constant &amp; DOF variable MUST appear in table.<br>• <strong>Sections Confirmed Included (Lec 4 &amp; 6):</strong> Sections &amp; Labs are included in Midterm &amp; Final exams.<br>• <strong>Slide Fix (Lec 2):</strong> In <code>q<sub>z</sub>² = 0.5</code>, keep BOTH roots <strong><code>±0.707</code></strong> (slide missed the minus sign!).<br>• <strong>Top Traps:</strong> Welded links = 1 link (Lec 1) · Payload requires task-ability condition (Lec 2) · Frame vs. Point mixed transforms (Lec 3) · Local-axis re-alignment &amp; 2-branch Spherical IK (Lec 4) · LVDT is NOT proximity (Lec 5) · <code>x<sub>2</sub>∥x<sub>3</sub></code> forever &amp; <code>2d<sub>2</sub></code> stacked SCARA (Lec 7 (Solving Session)).",
       "ar": "• <strong>معطاة (GIVEN) في الامتحان (م4):</strong> مصفوفات <code>Spherical</code> و<code>RPY</code> و<code>Euler</code> معطاة ولا تُحفظ.<br>• <strong>ممنوع ضرب المصفوفات الطويلة يدوياً (م3، م4):</strong> اكتب كل مصفوفة <code>4×4</code> والمعادلة النهائية بالترتيب الصح وقف!<br>• <strong>معادلات Strain Gages في الفصل 9 (م6):</strong> الاستنتاجات والقوانين المعقدة (Eqs. 9.3–9.36) <strong>للعلم فقط وليست للاستنتاج</strong>؛ ركّز على <code>R=ρL/A</code> واتزان ويتستون و3 أسلاك وActive/Dummy بزاوية 90° فيزيائياً. وجزء الـ Sensors ينتهي هنا!<br>• <strong>قانون D-H في الفاينال (م7، م8):</strong> المطلوب <strong>«الرسمة والجدول»</strong>، والجدول بدون رسم = <strong>صفر</strong> (مع التصحيح التتابعي لو الجدول مطابق لرسمتك)، وكل المتغيرات والأطوال الداخلية لازم تظهر في الجدول.<br>• <strong>السكاشن داخلة في الفاينال (م4، م6)</strong> · <strong>تصحيح السلايد (م2):</strong> خذ الجذرين <code>±0.707</code> · <strong>فخ م5:</strong> الـ LVDT ليس Proximity Sensor."
     },
     {
@@ -6147,7 +6078,7 @@ window.STUDY_DATA = {
       "short": "Final Blueprint",
       "title": "6. 🎯 ACE 322 Final Exam Blueprint (5 Expected Essays + Ch. 9 Exact Scope)",
       "titleAr": "6. 🎯 خريطة ليلة الفاينال (الـ 5 أسئلة المقالية المتوقعة + حدود شابتر 9 بدون Skip)",
-      "en": "• <strong>1. Matrix Transforms:</strong> Write 4×4 <code>Trans/Rot</code> matrices + final equation for <code>P<sub>new</sub></code> &amp; <code>F<sub>new</sub></code> (Fixed <code>(x,y,z)</code> = Pre-multiply; Moving <code>(n,o,a)</code> = Post-multiply; ONLY <code>Rot(y)/Rot(o)</code> flips <code>±sin</code>!).<br>• <strong>2. D-H Representation:</strong> <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong> — Table without drawing = ZERO! Practice <code>Pr. 2.18</code>, <code>Pr. 2.19 SCARA (2d₂)</code>, <code>Pr. 2.20</code>, <code>L05 Slide 15 (90°+θ₂)</code> &amp; Past Exams.<br>• <strong>3. Inverse Matrix T⁻¹ &amp; Camera Loop:</strong> <code>T⁻¹ = [R<sup>T</sup> | −R<sup>T</sup>p]</code> (4th col = <code>[−p·n, −p·o, −p·a, 1]<sup>T</sup></code>) + equate two loop paths to isolate <code>^E T<sub>obj</sub></code>.<br>• <strong>4. Ch. 1 Theory &amp; Workspace (+ IK):</strong> JIRA/RIA/AFR, 7 Components, 4 Programming Modes, Workspace Shape (Joint Types) vs. Dimensions (Link Lengths), Cylindrical/Spherical IK.<br>• <strong>5. Ch. 9 Sensors (ONLY 10 Points — Middle Formulas Skipped!):</strong> Sensor, Proximity vs. Switches, Switch types, Potentiometer, LVDT 3 core states, Absolute (<code>360°/2^N</code> + Gray Code) vs. Incremental (<code>360°/M</code>, <code>4X</code>), Strain Gage (<code>R=ρL/A</code>), &amp; <strong>Drawings: Adjacent Dummy Gauge + 3-Wire!</strong><br>• <strong>Note:</strong> Chapter 5 Trajectory Planning is <strong>NOT</strong> in your ACE 322 syllabus (Dr. Tarek ended curriculum at Lec 8 `43:50`!).<br>• <strong>6. 🔥 Practical Lab Guaranteed Formula (Eng. Heba):</strong> <strong>Convert Signal to Voltage</strong> = <code><strong>((V<sub>ref max</sub> − V<sub>ref min</sub>) / (2<sup>12</sup> − 1)) × Value + V<sub>ref min</sub></strong></code> (12-bit MCP3208: <code>2<sup>12</sup> − 1 = 4095</code>)!",
+      "en": "• <strong>1. Matrix Transforms:</strong> Write 4×4 <code>Trans/Rot</code> matrices + final equation for <code>P<sub>new</sub></code> &amp; <code>F<sub>new</sub></code> (Fixed <code>(x,y,z)</code> = Pre-multiply; Moving <code>(n,o,a)</code> = Post-multiply; ONLY <code>Rot(y)/Rot(o)</code> flips <code>±sin</code>!).<br>• <strong>2. D-H Representation:</strong> <strong>Frame Drawing + D-H Table («الرسمة والجدول»)</strong> — Table without drawing = ZERO! Practice <code>Pr. 2.18</code>, <code>Pr. 2.19 SCARA (2d₂)</code>, <code>Pr. 2.20</code>, <code>L05 Slide 15 (90°+θ₂)</code> &amp; Past Exams.<br>• <strong>3. Inverse Matrix T⁻¹ &amp; Camera Loop:</strong> <code>T⁻¹ = [R<sup>T</sup> | −R<sup>T</sup>p]</code> (4th col = <code>[−p·n, −p·o, −p·a, 1]<sup>T</sup></code>) + equate two loop paths to isolate <code>^E T<sub>obj</sub></code>.<br>• <strong>4. Ch. 1 Theory &amp; Workspace (+ IK):</strong> JIRA/RIA/AFR, 7 Components, 4 Programming Modes, Workspace Shape (Joint Types) vs. Dimensions (Link Lengths), Cylindrical/Spherical IK.<br>• <strong>5. Ch. 9 Sensors (ONLY 10 Points — Middle Formulas Skipped!):</strong> Sensor, Proximity vs. Switches, Switch types, Potentiometer, LVDT 3 core states, Absolute (<code>360°/2^N</code> + Gray Code) vs. Incremental (<code>360°/M</code>, <code>4X</code>), Strain Gage (<code>R=ρL/A</code>), &amp; <strong>Drawings: Adjacent Dummy Gauge + 3-Wire!</strong><br>• <strong>Note:</strong> Chapter 5 Trajectory Planning is <strong>NOT</strong> in your ACE 322 syllabus (Dr. Tarek ended curriculum at Lec 7 (Solving Session) `43:50`!).<br>• <strong>6. 🔥 Practical Lab Guaranteed Formula (Eng. Heba):</strong> <strong>Convert Signal to Voltage</strong> = <code><strong>((V<sub>ref max</sub> − V<sub>ref min</sub>) / (2<sup>12</sup> − 1)) × Value + V<sub>ref min</sub></strong></code> (12-bit MCP3208: <code>2<sup>12</sup> − 1 = 4095</code>)!",
       "ar": "• <strong>الأسئلة الـ 5 المتوقعة في المقالي:</strong> (1) مصفوفات التحويل والموضع الجديد للنقطة والـ Frame، (2) مسألة <strong>D-H (الرسمة والجدول)</strong>، (3) معكوس المصفوفة <strong>T⁻¹</strong> ومعادلة الكاميرا، (4) نظري شابتر 1 + الـ Workspace / IK، (5) شابتر 9 (الـ 10 نقط المطلوبة + <strong>رسمتي الـ Dummy Gauge و الـ 3-Wire</strong> زي الكويز).<br>• <strong>ملحوظة مريحة:</strong> شابتر 5 (Trajectory Planning) والقوانين الطويلة اللي في نص شابتر 9 (إثبات Gage Factor والـ Rosettes و Pressure Vessel) <strong>غير مقررة عليك</strong> — ركز 100% على الخريطة دي وامتحانات د. طارق السابقة!<br>• <strong>6. 🔥 قانون المعامل المضمون في الفاينال (تأكيد م. هبة):</strong> تحويل الإشارة الرقمية لجهد <code><strong>((V<sub>ref max</sub> − V<sub>ref min</sub>) / (2<sup>12</sup> − 1)) × Value + V<sub>ref min</sub></strong></code>!"
     },
     {
@@ -6944,7 +6875,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-41",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 7 Grading Rule",
@@ -6963,7 +6894,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-42",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 8 Final Q&A",
@@ -6982,7 +6913,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-43",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 7 Rule",
@@ -7001,7 +6932,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-44",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 7 Self-Check",
@@ -7020,7 +6951,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-45",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 7 Geometric Case",
@@ -7039,7 +6970,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-46",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 8 Video 1",
@@ -7058,7 +6989,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-47",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 8 Trap",
@@ -7077,7 +7008,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-48",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 8 Trap",
@@ -7096,7 +7027,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-49",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🎙️ Lec 8 Concept",
@@ -7115,7 +7046,7 @@ window.STUDY_DATA = {
     },
     {
       "id": "xm-50",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "tf",
       "tag": "🎙️ Lec 8 Scope",
@@ -7471,7 +7402,7 @@ window.STUDY_DATA = {
     {
       "id": "xm-70",
       "level": "hard",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "past-exam",
       "kind": "mcq",
       "tag": "🔴 Hard · D-H Matrix Entry",
@@ -7490,7 +7421,7 @@ window.STUDY_DATA = {
     {
       "id": "xm-71",
       "level": "trap",
-      "unit": "Lec 7–8: D-H & Final",
+      "unit": "Lec 7: D-H & Final",
       "category": "recording",
       "kind": "mcq",
       "tag": "🔥 Exam Trap · D-H Parallel Z",
@@ -7623,7 +7554,7 @@ window.STUDY_DATA = {
     {
       "id": "xm-79",
       "level": "easy",
-      "unit": "Lec 7–8: D-H Representation",
+      "unit": "Lec 7: D-H Representation",
       "category": "part2",
       "kind": "mcq",
       "tag": "🟢 Easy · D-H 4 Cases of Two Z-Axes",
@@ -7642,7 +7573,7 @@ window.STUDY_DATA = {
     {
       "id": "xm-80",
       "level": "trap",
-      "unit": "Lec 7–8: D-H Representation",
+      "unit": "Lec 7: D-H Representation",
       "category": "part2",
       "kind": "mcq",
       "tag": "🔥 Exam Trap · Dr. Tarek L05 Slide 15 (90°+θ₂)",
@@ -7813,7 +7744,7 @@ window.STUDY_DATA = {
     {
       "id": "xm-97",
       "level": "medium",
-      "unit": "Lec 7–8: D-H Representation",
+      "unit": "Lec 7: D-H Representation",
       "category": "part2",
       "kind": "mcq",
       "tag": "🟡 Medium · D-H Prismatic Joint & Old→New Rule",

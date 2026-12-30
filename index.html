@@ -1224,10 +1224,10 @@
         ready: true,
         accent: "#2563eb",
         icon: "robotics",
-        tagsEn: ["8 Lectures + Ch.9 Scope", "9 Labs (+ 3-Sec Playlist)", "299 On-Syllabus Qs + 4 Calculators"],
-        tagsAr: ["8 محاضرات + 5 فيديوهات D-H", "9 معامل + 3 سكاشن Unimate", "299 سؤال بالمستويات + 4 حاسبات"],
+        tagsEn: ["7 Lectures (+ D-H Session)", "9 Labs (+ 3-Sec Playlist)", "299 On-Syllabus Qs + 4 Calculators"],
+        tagsAr: ["7 محاضرات (+ ريكورد حل D-H)", "9 معامل + 3 سكاشن Unimate", "299 سؤال بالمستويات + 4 حاسبات"],
         progressStorageKey: "robotics_study_hub_v1",
-        progressTotal: 17
+        progressTotal: 16
       },
       {
         id: "automata",
@@ -1500,7 +1500,7 @@
           const completed = parsed && parsed.completed ? parsed.completed : null;
           if (!completed) return null;
           const done = Object.keys(completed).filter(function (k) {
-            return !!completed[k] && (/^(lec[1-8]|sec[1-9])$/.test(k) || course.id !== "robotics");
+            return !!completed[k] && (/^(lec[1-7]|sec[1-9])$/.test(k) || course.id !== "robotics");
           }).length;
           const solvedCount = parsed && parsed.solvedProblems
             ? Object.keys(parsed.solvedProblems).filter(function (k) { return !!parsed.solvedProblems[k]; }).length
@@ -1871,6 +1871,11 @@
       }
     })();
   </script>
+  <!-- Vercel Web Analytics (activates automatically once enabled in Vercel Dashboard -> Analytics) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
 </html>

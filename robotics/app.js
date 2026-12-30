@@ -58,22 +58,33 @@
       const normPackTab = parsed.exampackTab === "part2" ? "final" : parsed.exampackTab;
       const normPreset = parsed.qbank && parsed.qbank.preset === "part2" ? "final" : parsed.qbank && parsed.qbank.preset;
       const normMcqCat = parsed.qbank && parsed.qbank.mcq && parsed.qbank.mcq.category === "part2" ? "final" : parsed.qbank && parsed.qbank.mcq && parsed.qbank.mcq.category;
+      const rawRoute = parsed.route === "lesson:lec8" ? "lesson:lec7" : parsed.route;
       const validRoute =
-        typeof parsed.route === "string" &&
-        (parsed.route === "home" ||
-          parsed.route === "exampack" ||
-          parsed.route === "exams" ||
-          parsed.route === "cheatsheet" ||
-          parsed.route === "tools" ||
-          /^lesson:(lec[1-8]|sec[1-9])$/.test(parsed.route))
-          ? parsed.route
+        typeof rawRoute === "string" &&
+        (rawRoute === "home" ||
+          rawRoute === "exampack" ||
+          rawRoute === "exams" ||
+          rawRoute === "cheatsheet" ||
+          rawRoute === "tools" ||
+          /^lesson:(lec[1-7]|sec[1-9])$/.test(rawRoute))
+          ? rawRoute
           : "home";
+      const cleanCompleted = { ...(parsed.completed || {}) };
+      if (cleanCompleted.lec8) {
+        cleanCompleted.lec7 = true;
+        delete cleanCompleted.lec8;
+      }
+      const cleanBookmarks = { ...(parsed.bookmarks || {}) };
+      if (cleanBookmarks.lec8) {
+        cleanBookmarks.lec7 = true;
+        delete cleanBookmarks.lec8;
+      }
       return {
         ...structuredCloneFallback(defaultState),
         ...parsed,
         homeFilter: validHomeFilters.includes(parsed.homeFilter) ? parsed.homeFilter : "all",
-        completed: parsed.completed || {},
-        bookmarks: parsed.bookmarks || {},
+        completed: cleanCompleted,
+        bookmarks: cleanBookmarks,
         quizAnswers: parsed.quizAnswers || {},
         mcqBankAnswers: parsed.mcqBankAnswers || {},
         solvedProblems: parsed.solvedProblems || {},
@@ -443,8 +454,8 @@
         <div class="hero-eyebrow">🤖 Menoufia University · FEE · ACE 322 / ACE 351 / MEC 403</div>
         <h1 class="en-block">Industrial Robotics &amp; Embedded Labs — Interactive Study Hub</h1>
         <div class="ar-block" style="font-size:1.35rem;font-weight:800;">منصة مذاكرة مادة الروبوتات الصناعية والمعامل — شرح مبسط بالعربي والإنجليزي</div>
-        <p class="hero-sub en-block">Complete bilingual explanations for Dr. Tarek Y. Khedr's ACE 322 lectures (1–8 + all 8 recordings), Eng. Heba &amp; Eng. Ahmed's Raspberry Pi Labs 1–9, all 6 Past Exams (2022–2026), Complete D-H Exam Pack &amp; all 43 Textbook Sheet Solutions.</p>
-        <p class="ar-block" style="opacity:0.93;font-size:0.93rem;">شرح شامل ومبسط لمنهج د. طارق خضر (8 محاضرات + جميع الريكوردات) ومعامل م. هبة وم. أحمد على الراسبيري باي (9 معامل)، مع تجميعة كل الامتحانات السابقة (2022–2026) ومسائل الـ D-H ومسائل الكتاب الـ 43 محلولة بالكامل.</p>
+        <p class="hero-sub en-block">Complete bilingual explanations for Dr. Tarek Y. Khedr's ACE 322 lectures (7 Lectures + D-H solving session &amp; all recordings), Eng. Heba &amp; Eng. Ahmed's Raspberry Pi Labs 1–9, Past Exams (2022–2026), Complete D-H Pack &amp; all 43 Textbook Sheet Solutions.</p>
+        <p class="ar-block" style="opacity:0.93;font-size:0.93rem;">شرح شامل ومبسط لمنهج د. طارق خضر (7 محاضرات + ريكورد محاضرة حل الـ D-H وجميع الريكوردات) ومعامل م. هبة وم. أحمد على الراسبيري باي (9 معامل)، مع تجميعة كل الامتحانات السابقة (2022–2026) ومسائل الـ D-H ومسائل الكتاب الـ 43 محلولة بالكامل.</p>
 
         <div class="hero-progress-wrap">
           <div class="hero-progress-row">
@@ -1170,7 +1181,7 @@
       item.category === "part2" ||
       item.category === "sensors" ||
       item.category === "recording" ||
-      /^lq-lec[1-8]-/.test(item.id || "")
+      /^lq-lec[1-7]-/.test(item.id || "")
     );
   }
 
@@ -1346,7 +1357,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
             <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec6" type="button">📡 Ch. 9 Exact 10 Points + Drawings</button>
-            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec7" type="button">📐 Lec 7–8 D-H Rules &amp; SCARA</button>
+            <button class="btn btn-primary btn-sm" data-ep-jump-lesson="lec7" type="button">📐 Lec 7: D-H Rules + Solving Session</button>
             <button class="btn btn-outline btn-sm" data-ep-jump-final-mcq="true" type="button">✅ Practice Final MCQs (${getAllInteractiveMcqs().filter(isFinalFocusMcq).length})</button>
             <button class="btn btn-outline btn-sm" data-ep-jump-route="tools" type="button">🧮 4 Exam Calculators (T⁻¹ · IK · Encoder · Lab)</button>
             <button class="btn btn-outline btn-sm" data-ep-jump-route="cheatsheet" type="button">⚡ Quick Cheatsheet</button>
@@ -1432,8 +1443,8 @@
         dhBannerHtml +
         renderGroupSection(
           "ep-dh-lec",
-          "🔥 Part A: Dr. Tarek Lectures 7–8 Whiteboard D-H Problems & Rules",
-          "🔥 أولاً: مسائل السبورة وقواعد د. طارق في المحاضرة 7 و8 (الأعلى توقعاً!)",
+          "🔥 Part A: Dr. Tarek Lecture 7 (+ D-H Solving Session) Whiteboard Problems & Rules",
+          "🔥 أولاً: مسائل السبورة وقواعد د. طارق في المحاضرة 7 (+ محاضرة حل D-H قبل الميد!)",
           "",
           dhWhiteboard
         ) +
@@ -1482,14 +1493,14 @@
           )
           .join("") +
         `<div class="pack-mega-divider pack-mega-dh" id="pack-sec-dh">
-          <h2>📐 Section 2: Complete D-H Exam Pack (Lectures 7–8 + Textbook D-H) — ${dhWhiteboard.length + dhTextbook.length} Cards (+ ${dhPastExams.length} Exam D-H Above = ${dhAll.length} Total!)</h2>
-          <div class="ar-block">القسم الثاني: تجميعة مسائل الـ D-H بالكامل (مسائل السبورة م7–م8 + مسائل الشيت 2.29–2.40 — بجانب ${dhPastExams.length} مسائل D-H في الامتحانات أعلاه)</div>
+          <h2>📐 Section 2: Complete D-H Exam Pack (Lecture 7 + Solving Session + Textbook D-H) — ${dhWhiteboard.length + dhTextbook.length} Cards (+ ${dhPastExams.length} Exam D-H Above = ${dhAll.length} Total!)</h2>
+          <div class="ar-block">القسم الثاني: تجميعة مسائل الـ D-H بالكامل (مسائل السبورة م7 + محاضرة الحل + مسائل الشيت 2.29–2.40 — بجانب ${dhPastExams.length} مسائل D-H في الامتحانات أعلاه)</div>
         </div>` +
         dhBannerHtml +
         renderGroupSection(
           "ep-dh-lec",
-          "🔥 Dr. Tarek Lectures 7–8 Whiteboard D-H Problems & Rules",
-          "🔥 مسائل السبورة وقواعد د. طارق في المحاضرة 7 و8 (الأعلى توقعاً!)",
+          "🔥 Dr. Tarek Lecture 7 (+ Solving Session) Whiteboard D-H Problems & Rules",
+          "🔥 مسائل السبورة وقواعد د. طارق في المحاضرة 7 (+ محاضرة الحل قبل الميد!)",
           "",
           dhWhiteboard
         ) +
@@ -1680,8 +1691,8 @@
         <h1 class="en-block">Past Exams &amp; Comprehensive Question Bank (${totalCore} Questions)</h1>
         <div class="lesson-ar-title ar-block">بنك الأسئلة الشامل (${totalCore} سؤال) + أرشيف امتحانات السنين السابقة (2022–2026)</div>
         <div class="bilingual-pair">
-          <div class="en-block" style="color:var(--text-muted);">Covers ALL 8 Lectures, Doctor's Recording Traps, Sensors (Ch. 9), Sections &amp; Labs (1–9), all 6 Past Exams (2022–2026), and all 43 Textbook Sheet Problems — with both <strong>Solved Written/Exam Problems (${coreQb.length})</strong> and an <strong>Interactive MCQ &amp; T/F Bank (${coreMcqs.length})</strong>.</div>
-          <div class="ar-block">يغطي المنهج بالكامل: المحاضرات الـ 8 + فخاخ وتنبيهات الريكوردات + الحساسات (شابتر 9) + السكاشن والمعامل (1–9) + كل الامتحانات السابقة (2022–2026) + مسائل الكتاب الـ 43 — مقسم بين <strong>مسائل محلولة (${coreQb.length})</strong> و<strong>بنك اختياري وصح/غلط تفاعلي (${coreMcqs.length})</strong>.</div>
+          <div class="en-block" style="color:var(--text-muted);">Covers ALL 7 Lectures (+ D-H Solving Session), Doctor's Recording Traps, Sensors (Ch. 9), Sections &amp; Labs (1–9), Past Exams (2022–2026), and all 43 Textbook Sheet Problems — with both <strong>Solved Written/Exam Problems (${coreQb.length})</strong> and an <strong>Interactive MCQ &amp; T/F Bank (${coreMcqs.length})</strong>.</div>
+          <div class="ar-block">يغطي المنهج بالكامل: المحاضرات الـ 7 (+ ريكورد حل الـ D-H) + فخاخ وتنبيهات الريكوردات + الحساسات (شابتر 9) + السكاشن والمعامل (1–9) + كل الامتحانات السابقة (2022–2026) + مسائل الكتاب الـ 43 — مقسم بين <strong>مسائل محلولة (${coreQb.length})</strong> و<strong>بنك اختياري وصح/غلط تفاعلي (${coreMcqs.length})</strong>.</div>
         </div>
       </header>
 
