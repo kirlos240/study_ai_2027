@@ -7,7 +7,7 @@
      2. Bump CACHE_NAME (e.g. "study-hub-v1" -> "study-hub-v2")
    ========================================================================= */
 
-const CACHE_NAME = "study-hub-v41";
+const CACHE_NAME = "study-hub-v42";
 
 const PRECACHE_FILES = [
   "./index.html",
@@ -19,12 +19,17 @@ const PRECACHE_FILES = [
   "./robotics/styles.css",
   "./robotics/app.js",
   "./robotics/data.js",
-  "./robotics/assets/dh-cheatsheet.jpg"
+  "./robotics/assets/dh-cheatsheet.jpg",
+  "./automata/index.html",
+  "./automata/styles.css",
+  "./automata/app.js",
+  "./automata/data.js"
 ];
 
 const OPTIONAL_ROUTES = [
   "./",
-  "./robotics/"
+  "./robotics/",
+  "./automata/"
 ];
 
 // Install: pre-cache every core file so the whole portal + Robotics work offline immediately
