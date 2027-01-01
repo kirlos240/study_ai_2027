@@ -10,6 +10,30 @@
 
   const STORAGE_KEY = "automata_study_hub_v1";
 
+  function toLocalIsoDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseLocalIsoDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function getDefaultExamDate() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const monExam = new Date(2027, 0, 4); // Mon, Jan 4, 2027 (AI 311 Final)
+    if (today <= monExam) return "2027-01-04";
+    const plus3 = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+    return toLocalIsoDate(plus3);
+  }
+
+  const plannerSessionKept = new Set();
+
   const defaultState = {
     theme: "light",
     lang: "both", // 'both' | 'en' | 'ar'
@@ -20,6 +44,17 @@
     solvedProblems: {}, // { qid: true }
     mistakes: null, // { mcqId: { lastWrongChoice, wrongCount, firstAt, lastAt } }
     flashcards: {}, // { cardId: 'known' | 'learning' }
+    planner: {
+      examDate: getDefaultExamDate(),
+      todayHours: 4.5,
+      dailyHours: 7.5,
+      scope: "backlog", // 'backlog' | 'all'
+      priority: "sequential", // 'sequential' | 'high-yield' | 'crash'
+      includeSheets: true,
+      includeMocks: true,
+      lightExamMorning: true,
+      doneTasks: {} // { taskId: true } for non-lesson review tasks
+    },
     fcView: {
       cat: "all", // 'all' | 'learning' | 'known' | 'math' | 'fa' | 're' | 'cfg' | 'pda'
       order: null,
@@ -80,6 +115,7 @@
       const validRoute =
         typeof rawRoute === "string" &&
         (rawRoute === "home" ||
+          rawRoute === "planner" ||
           rawRoute === "exampack" ||
           rawRoute === "exams" ||
           rawRoute === "mistakes" ||
@@ -89,6 +125,9 @@
           /^lesson:(lec[1-8]|sh[1-8])$/.test(rawRoute))
           ? rawRoute
           : "home";
+      const savedPlanner = parsed.planner && typeof parsed.planner === "object" ? parsed.planner : {};
+      const validScopes = ["backlog", "all"];
+      const validPrios = ["sequential", "high-yield", "crash"];
       return {
         ...structuredCloneFallback(defaultState),
         ...parsed,
@@ -100,6 +139,19 @@
         solvedProblems: parsed.solvedProblems || {},
         mistakes: parsed.mistakes && typeof parsed.mistakes === "object" ? parsed.mistakes : null,
         flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
+        planner: {
+          ...structuredCloneFallback(defaultState.planner),
+          ...savedPlanner,
+          examDate: parseLocalIsoDate(savedPlanner.examDate) ? savedPlanner.examDate : getDefaultExamDate(),
+          todayHours: Math.min(16, Math.max(0.5, Number(savedPlanner.todayHours) || defaultState.planner.todayHours)),
+          dailyHours: Math.min(16, Math.max(1, Number(savedPlanner.dailyHours) || defaultState.planner.dailyHours)),
+          scope: validScopes.includes(savedPlanner.scope) ? savedPlanner.scope : "backlog",
+          priority: validPrios.includes(savedPlanner.priority) ? savedPlanner.priority : "sequential",
+          includeSheets: typeof savedPlanner.includeSheets === "boolean" ? savedPlanner.includeSheets : true,
+          includeMocks: typeof savedPlanner.includeMocks === "boolean" ? savedPlanner.includeMocks : true,
+          lightExamMorning: typeof savedPlanner.lightExamMorning === "boolean" ? savedPlanner.lightExamMorning : true,
+          doneTasks: savedPlanner.doneTasks && typeof savedPlanner.doneTasks === "object" ? { ...savedPlanner.doneTasks } : {}
+        },
         fcView: structuredCloneFallback(defaultState.fcView),
         mistakesView: structuredCloneFallback(defaultState.mistakesView),
         route: validRoute,
@@ -140,6 +192,7 @@
         solvedProblems: state.solvedProblems || {},
         mistakes: state.mistakes && typeof state.mistakes === "object" ? state.mistakes : {},
         flashcards: state.flashcards && typeof state.flashcards === "object" ? state.flashcards : {},
+        planner: state.planner || structuredCloneFallback(defaultState.planner),
         route: state.route || "home",
         exampackTab: (state.exampack && state.exampack.tab) || "all",
         updatedAt: Date.now()
@@ -555,6 +608,13 @@
       const known = fcs.filter((c) => state.flashcards && state.flashcards[c.id] === "known").length;
       fcBadge.textContent = `${known}/${fcs.length}`;
     }
+    const planBadge = document.getElementById("nav-planner-badge");
+    if (planBadge) {
+      const rem = stats.total - stats.done;
+      planBadge.textContent = rem > 0 ? `${rem} left` : "✓ Done";
+      planBadge.style.background = rem > 0 ? "#d97706" : "var(--success)";
+      planBadge.style.color = "#fff";
+    }
     updateMistakesBadge();
 
     document.getElementById("nav-lectures").innerHTML = D.lectures
@@ -591,7 +651,7 @@
 
     document.querySelectorAll(".sidebar-nav .nav-item[data-route]").forEach((btn) => {
       const r = btn.dataset.route;
-      if (["home", "exampack", "exams", "mistakes", "flashcards", "cheatsheet", "tools"].includes(r)) {
+      if (["home", "planner", "exampack", "exams", "mistakes", "flashcards", "cheatsheet", "tools"].includes(r)) {
         btn.classList.toggle("active", state.route === r);
       }
     });
@@ -758,6 +818,7 @@
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${nextTodo ? `<button class="btn btn-sm" style="background:var(--success);color:#fff;font-weight:800;" data-route-btn="lesson:${nextTodo.id}" type="button">▶ Continue: ${escapeHtml(nextTodo.shortTitle.split(":")[0])}</button>` : ""}
+              <button class="btn btn-sm" style="background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;font-weight:800;" data-route-btn="planner" type="button">📅 Smart Study Planner · جدول المتراكم</button>
               <button class="btn btn-sm" style="background:#fff;color:var(--primary-dark);font-weight:800;" data-route-btn="exampack" type="button">📚 Final Blueprint + Sheets Pack · تجميعة الامتحان</button>
               <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" data-route-btn="exams" type="button">📝 Question Bank (${coreQbCount + coreMcqCount})</button>
               <button class="btn btn-sm" style="background:${getActiveMistakeItems().length ? "linear-gradient(135deg,#dc2626,#ea580c)" : "rgba(16,185,129,0.85)"};color:#fff;font-weight:800;" data-route-btn="mistakes" type="button">🎯 My Mistakes (${getActiveMistakeItems().length}) · أخطائي</button>
@@ -928,7 +989,8 @@
           theme: state.theme, lang: state.lang, completed: state.completed,
           bookmarks: state.bookmarks || {}, quizAnswers: state.quizAnswers,
           mcqBankAnswers: state.mcqBankAnswers, solvedProblems: state.solvedProblems || {},
-          mistakes: state.mistakes || {}, flashcards: state.flashcards || {}
+          mistakes: state.mistakes || {}, flashcards: state.flashcards || {},
+          planner: state.planner || structuredCloneFallback(defaultState.planner)
         }, null, 2);
         const blob = new Blob([payload], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -957,6 +1019,9 @@
             if (data.mistakes) state.mistakes = data.mistakes;
             else { state.mistakes = null; ensureMistakesSeeded(); }
             if (data.flashcards) state.flashcards = data.flashcards;
+            if (data.planner && typeof data.planner === "object") {
+              state.planner = { ...structuredCloneFallback(defaultState.planner), ...data.planner };
+            }
             if (data.theme === "dark" || data.theme === "light") state.theme = data.theme;
             if (["both", "en", "ar"].includes(data.lang)) state.lang = data.lang;
             saveState(); applyTheme(); applyLang(); renderSidebar(); renderHome();
@@ -971,6 +1036,8 @@
       if (confirm("Reset all Automata AI 311 progress on this device?\nهل تريد إعادة تعيين كل تقدمك في مادة الأوتوماتا على هذا الجهاز؟")) {
         state.completed = {}; state.bookmarks = {}; state.quizAnswers = {};
         state.mcqBankAnswers = {}; state.solvedProblems = {}; state.mistakes = {}; state.flashcards = {};
+        state.planner = structuredCloneFallback(defaultState.planner);
+        plannerSessionKept.clear();
         if (state.mistakesView) state.mistakesView.retryAnswers = {};
         saveState(); renderSidebar(); renderHome();
       }
@@ -2578,9 +2645,609 @@
     document.getElementById("fc-mark-learning")?.addEventListener("click", () => { if (!card) return; state.flashcards[card.id] = "learning"; saveState(); renderSidebar(); doStep(1); });
   }
 
+  // ==================== VIEW 8: SMART BACKLOG & EXAM STUDY PLANNER ====================
+  const PLANNER_UNIT_META = {
+    lec1: { hrs: 0.75, crashHrs: 0.5, hiRank: 13, tipEn: "Sets, Relations, Induction, Alphabet/Strings & Proof Basics", tipAr: "المجموعات والعلاقات والاستقراء الرياضي وأساسيات الأبجدية والـ Strings" },
+    lec2: { hrs: 0.75, crashHrs: 0.5, hiRank: 14, tipEn: "Formal Languages, Grammar Intro & String Operations", tipAr: "اللغات الرسمية ومقدمة الـ Grammars وعمليات الـ Concatenation/Star" },
+    lec3: { hrs: 1.25, crashHrs: 1.0, hiRank: 6, tipEn: "DFA 5-Tuple, δ*, Acceptance, Dead States & Midterm 1 Core", tipAr: "أساسيات الـ DFA والـ Dead States وحلول ميدتيرم 1" },
+    lec4: { hrs: 1.75, crashHrs: 1.25, hiRank: 4, tipEn: "NFA & Subset Construction Table — Guaranteed Exam Question!", tipAr: "الـ NFA وتحويل NFA → DFA بالجدول — سؤال مضمون في الامتحان!" },
+    lec5: { hrs: 1.25, crashHrs: 1.0, hiRank: 5, tipEn: "NFA-λ, λ-Closure(q) & Regular Expressions Rules", tipAr: "الـ NFA-λ وحساب λ-Closure وقوانين الـ Regular Expressions" },
+    lec6: { hrs: 2.0, crashHrs: 1.5, hiRank: 3, tipEn: "RE ↔ FA (Thompson & State Elimination) — High-Yield Final!", tipAr: "التحويل RE ↔ FA وخوارزمية State Elimination — ركز عليها جداً!" },
+    lec7: { hrs: 1.75, crashHrs: 1.5, hiRank: 1, tipEn: "Grammars, Chomsky Hierarchy, FA ⇔ RG & Final Essay Blueprint!", tipAr: "🔥 أهم محاضرة للفاينال: Chomsky + FA ⇔ RG + خريطة السؤال المقالي (5–6 أجزاء)!" },
+    lec8: { hrs: 2.0, crashHrs: 1.5, hiRank: 2, tipEn: "NPDA 7-Tuple, Stack Traces, a^n b^n & Palindromes (TM Excluded!)", tipAr: "🔥 ثاني أهم محاضرة: الـ NPDA والـ Stack والـ Palindromes (الـ TM ملغية!)" },
+    sh1: { hrs: 0.5, crashHrs: 0.25, hiRank: 16, tipEn: "Official Sheet 1 — Sets, Relations & Induction Drills", tipAr: "تطبيق سريع على شيت 1 (أساسيات ومفاهيم)" },
+    sh2: { hrs: 0.5, crashHrs: 0.25, hiRank: 15, tipEn: "Official Sheet 2 — Languages & Grammar Drills", tipAr: "تطبيق سريع على شيت 2 (اللغات والقواعد)" },
+    sh3: { hrs: 0.75, crashHrs: 0.5, hiRank: 12, tipEn: "Official Sheet 3 — DFA Design & Transition Tables", tipAr: "شيت 3: تصميم DFA وجداول الانتقال" },
+    sh4: { hrs: 0.75, crashHrs: 0.5, hiRank: 11, tipEn: "Official Sheet 4 — NFA & Subset Construction Practice", tipAr: "شيت 4: تدريبات NFA و Subset Construction" },
+    sh5: { hrs: 0.75, crashHrs: 0.5, hiRank: 10, tipEn: "Official Sheet 5 — NFA-λ & Regular Expression Practice", tipAr: "شيت 5: تدريبات λ-Closure والـ Regular Expressions" },
+    sh6: { hrs: 0.75, crashHrs: 0.5, hiRank: 9, tipEn: "Official Sheet 6 — RE ↔ FA & State Elimination Drills", tipAr: "شيت 6: مسائل تحويل RE ↔ FA وحذف الحالات" },
+    sh7: { hrs: 0.75, crashHrs: 0.5, hiRank: 8, tipEn: "Official Sheet 7 — CFG, Derivations, Trees & FA ⇔ RG", tipAr: "شيت 7: مسائل CFG والـ Parse Trees و FA ⇔ RG" },
+    sh8: { hrs: 1.0, crashHrs: 0.75, hiRank: 7, tipEn: "Official Sheet 8 — NPDA Design & Stack Execution Traces", tipAr: "شيت 8: مسائل وتصميم الـ NPDA وتتبع الـ Stack" }
+  };
+
+  function formatPlannerDayLabel(dateObj, dayIdx, diffDays, isExamDay) {
+    const enDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const enMons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const arDays = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    const arMons = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    const en = `${enDays[dateObj.getDay()]}, ${enMons[dateObj.getMonth()]} ${dateObj.getDate()}`;
+    const ar = `${arDays[dateObj.getDay()]} ${dateObj.getDate()} ${arMons[dateObj.getMonth()]}`;
+    let tagEn = `Day ${dayIdx + 1}`;
+    let tagAr = `اليوم ${dayIdx + 1}`;
+    if (isExamDay) { tagEn = "🎯 Exam Day"; tagAr = "🎯 يوم الامتحان"; }
+    else if (dayIdx === 0) { tagEn = "Today"; tagAr = "النهاردة"; }
+    else if (dayIdx === 1) { tagEn = "Tomorrow"; tagAr = "بكرة"; }
+    return { en, ar, tagEn, tagAr, iso: toLocalIsoDate(dateObj) };
+  }
+
+  function buildPlannerSchedule() {
+    const D = window.STUDY_DATA;
+    const cfg = state.planner || structuredCloneFallback(defaultState.planner);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const parsedExam = parseLocalIsoDate(cfg.examDate) || new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+    const rawDiff = Math.round((parsedExam - today) / 86400000);
+    const isPastDate = rawDiff < 0;
+    const diffDays = Math.max(0, Math.min(60, rawDiff));
+
+    // Build ordered unit pool
+    const seqUnits = [];
+    const maxLen = Math.max(D.lectures.length, D.sections.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (D.lectures[i]) seqUnits.push(D.lectures[i]);
+      if (cfg.includeSheets && D.sections[i]) seqUnits.push(D.sections[i]);
+    }
+
+    let orderedUnits = [...seqUnits];
+    if (cfg.priority === "high-yield") {
+      orderedUnits.sort((a, b) => ((PLANNER_UNIT_META[a.id] && PLANNER_UNIT_META[a.id].hiRank) || 99) - ((PLANNER_UNIT_META[b.id] && PLANNER_UNIT_META[b.id].hiRank) || 99));
+    } else if (cfg.priority === "crash") {
+      // Crash mode prioritizes core lectures (lec7, lec8, lec6, lec4, lec5, lec3, lec1, lec2) first
+      orderedUnits.sort((a, b) => ((PLANNER_UNIT_META[a.id] && PLANNER_UNIT_META[a.id].hiRank) || 99) - ((PLANNER_UNIT_META[b.id] && PLANNER_UNIT_META[b.id].hiRank) || 99));
+    }
+
+    const totalUnitsInScope = orderedUnits.length;
+    const alreadyDoneCount = orderedUnits.filter((u) => !!state.completed[u.id] && !plannerSessionKept.has(u.id)).length;
+
+    const activeUnits = orderedUnits.filter((u) => {
+      if (cfg.scope === "all") return true;
+      return !state.completed[u.id] || plannerSessionKept.has(u.id);
+    });
+
+    const studyTasks = activeUnits.map((u) => {
+      const meta = PLANNER_UNIT_META[u.id] || { hrs: 1.0, crashHrs: 0.75, tipEn: u.summary, tipAr: u.summaryAr };
+      const hrs = cfg.priority === "crash" ? meta.crashHrs : meta.hrs;
+      return {
+        id: "unit:" + u.id,
+        unitId: u.id,
+        kind: u.kind,
+        hrs,
+        titleEn: `${u.badge} — ${u.shortTitle}`,
+        titleAr: `${u.kind === "lecture" ? "📚" : "📝"} ${u.shortTitleAr}`,
+        subEn: cfg.priority === "crash" ? `⚡ Crash Fast-Track: ${meta.tipEn}` : meta.tipEn,
+        subAr: cfg.priority === "crash" ? `⚡ مراجعة سريعة (إنقاذ): ${meta.tipAr}` : meta.tipAr,
+        actionType: "lesson",
+        actionTarget: u.id,
+        actionLabel: "Open →"
+      };
+    });
+
+    // Review / Mock / Mistakes tasks
+    const activeMistakes = getActiveMistakeItems().length;
+    const reviewTasks = [];
+    if (cfg.includeMocks) {
+      reviewTasks.push({
+        id: "rev:practice30",
+        unitId: null,
+        kind: "review",
+        hrs: cfg.priority === "crash" ? 0.75 : 1.0,
+        titleEn: "🔥 Official 30-Q Practice Sheet (All Exam Traps)",
+        titleAr: "🔥 حل الـ Practice Sheet الرسمي (30 سؤال — فخاخ الامتحان)",
+        subEn: "Solve every question in MCQ Bank → Practice Sheet filter & review explanations.",
+        subAr: "حل الـ 30 سؤال بتوع الدكتور كاملين في بنك الاختياري وركز على شرح كل فخ.",
+        actionType: "practice",
+        actionTarget: "exams",
+        actionLabel: "Start 30Q →"
+      });
+      reviewTasks.push({
+        id: "rev:mocks",
+        unitId: null,
+        kind: "review",
+        hrs: cfg.priority === "crash" ? 0.5 : 0.75,
+        titleEn: "⏱️ 2× Timed Mock Exams (15 Qs · 15 Min) + Final Essay Blueprint",
+        titleAr: "⏱️ امتحانين تجريبيين بالتايمر + مراجعة شكل السؤال المقالي (5–6 أجزاء)",
+        subEn: "Test speed under exam pressure & trace 1 Subset + 1 State Elimination + 1 NPDA on paper.",
+        subAr: "جرب تحل بالتايمر وطبق بيدك مسألة Subset + State Elimination + NPDA على ورقة.",
+        actionType: "mock",
+        actionTarget: "exams",
+        actionLabel: "Mock Exam →"
+      });
+      reviewTasks.push({
+        id: "rev:mistakes",
+        unitId: null,
+        kind: "review",
+        hrs: 0.5,
+        titleEn: `🎯 Clear My Mistakes Bank (${activeMistakes} Active) & Save PDF`,
+        titleAr: `🎯 تصفية بنك أخطائي (${activeMistakes} سؤال حالي) وحفظ ملخص PDF`,
+        subEn: "Re-solve every missed question until 0 remain, then save Mistakes PDF to phone.",
+        subAr: "عيد حل كل سؤال غلطت فيه لحد ما يصفّروا، واحفظ ملف الأخطاء PDF على موبايلك.",
+        actionType: "route",
+        actionTarget: "mistakes",
+        actionLabel: `Mistakes (${activeMistakes}) →`
+      });
+    }
+
+    const morningTasks = [
+      {
+        id: "morn:flashcards",
+        unitId: null,
+        kind: "morning",
+        hrs: 0.5,
+        titleEn: "🃏 Rapid Flashcards Flip + Quick Cheatsheet Scan",
+        titleAr: "🃏 تقليب بطاقات الحفظ السريع + قراءة ورقة القوانين والـ Tuples",
+        subEn: "Zero heavy math — just refresh DFA/NFA/PDA 5-7 tuples, Chomsky 0–3 & FA ⇔ RG.",
+        subAr: "مراجعة خفيفة بدون ضغط: Tuples الـ DFA/NFA/PDA وهرم Chomsky وشروط القبول.",
+        actionType: "route",
+        actionTarget: "flashcards",
+        actionLabel: "Flashcards →"
+      },
+      {
+        id: "morn:cheatsheet",
+        unitId: null,
+        kind: "morning",
+        hrs: 0.5,
+        titleEn: "⚡ Final Cheatsheet & Mistakes PDF Before Entering Hall",
+        titleAr: "⚡ قراءة ملخص القوانين وملف أخطائك PDF قبل دخول اللجنة",
+        subEn: "Read saved Mistakes PDF + Cheatsheet traps, breathe calmly — you got this!",
+        subAr: "اقرأ الـ Cheatsheet وملف أخطائك قبل اللجنة بنص ساعة وادخل مطمن!",
+        actionType: "route",
+        actionTarget: "cheatsheet",
+        actionLabel: "Cheatsheet →"
+      }
+    ];
+
+    const allWorkTasks = [...studyTasks, ...reviewTasks];
+    const totalNeededHrs = Number(allWorkTasks.reduce((s, t) => s + t.hrs, 0).toFixed(2));
+
+    // Create day buckets
+    const useSeparateMorning = diffDays >= 1 && cfg.lightExamMorning;
+    const studyDayCount = useSeparateMorning ? diffDays : diffDays + 1;
+    const studyDays = [];
+    for (let i = 0; i < studyDayCount; i++) {
+      const dObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      const isExam = !useSeparateMorning && i === diffDays;
+      const cap = i === 0 ? cfg.todayHours : cfg.dailyHours;
+      studyDays.push({
+        dayIdx: i,
+        dateObj: dObj,
+        label: formatPlannerDayLabel(dObj, i, diffDays, isExam),
+        isExamDay: isExam,
+        isLightMorning: false,
+        cap,
+        tasks: [],
+        usedHrs: 0
+      });
+    }
+
+    const totalAvailHrs = Number(studyDays.reduce((s, d) => s + d.cap, 0).toFixed(2));
+    const scaleFactor = totalNeededHrs > totalAvailHrs && totalAvailHrs > 0 ? totalNeededHrs / totalAvailHrs : 1;
+
+    // Bin-pack tasks chronologically into studyDays respecting day capacities
+    let curDay = 0;
+    allWorkTasks.forEach((task) => {
+      while (curDay < studyDays.length - 1) {
+        const d = studyDays[curDay];
+        const effCap = d.cap * scaleFactor;
+        // Put task on current day if empty, or if adding it stays within cap (+0.26h small grace so tiny sheets don't spill awkwardly)
+        if (d.tasks.length === 0 || d.usedHrs + task.hrs <= effCap + 0.26) {
+          break;
+        }
+        curDay++;
+      }
+      studyDays[curDay].tasks.push(task);
+      studyDays[curDay].usedHrs = Number((studyDays[curDay].usedHrs + task.hrs).toFixed(2));
+    });
+
+    const days = [...studyDays];
+    if (useSeparateMorning) {
+      const examDateObj = new Date(today.getFullYear(), today.getMonth(), today.getDate() + diffDays);
+      days.push({
+        dayIdx: diffDays,
+        dateObj: examDateObj,
+        label: formatPlannerDayLabel(examDateObj, diffDays, diffDays, true),
+        isExamDay: true,
+        isLightMorning: true,
+        cap: 1.0,
+        tasks: morningTasks,
+        usedHrs: 1.0
+      });
+    } else if (diffDays === 0 && cfg.lightExamMorning) {
+      days[0].tasks.push(morningTasks[0]);
+      days[0].usedHrs = Number((days[0].usedHrs + morningTasks[0].hrs).toFixed(2));
+    }
+
+    const ratio = totalAvailHrs > 0 ? totalNeededHrs / totalAvailHrs : 99;
+    let statusKind = "ok";
+    if (ratio > 1.25) statusKind = "tight";
+    else if (ratio > 1.03) statusKind = "warn";
+
+    return {
+      cfg,
+      days,
+      diffDays,
+      isPastDate,
+      totalNeededHrs,
+      totalAvailHrs,
+      ratio,
+      statusKind,
+      totalUnitsInScope,
+      alreadyDoneCount,
+      remainingUnitCount: activeUnits.length,
+      allTasksCount: days.reduce((s, d) => s + d.tasks.length, 0)
+    };
+  }
+
+  function isPlannerTaskDone(task) {
+    if (task.unitId) return !!state.completed[task.unitId];
+    return !!(state.planner && state.planner.doneTasks && state.planner.doneTasks[task.id]);
+  }
+
+  function renderPlanner() {
+    document.getElementById("topbar-title").textContent = "Smart Study Planner · جدول المذاكرة والمتراكم";
+    if (!state.planner) state.planner = structuredCloneFallback(defaultState.planner);
+
+    const plan = buildPlannerSchedule();
+    const cfg = plan.cfg;
+    const allPlanTasks = plan.days.flatMap((d) => d.tasks);
+    const donePlanTasks = allPlanTasks.filter(isPlannerTaskDone).length;
+    const planPct = allPlanTasks.length ? Math.round((donePlanTasks / allPlanTasks.length) * 100) : 100;
+
+    let statusBannerHtml = "";
+    if (plan.isPastDate) {
+      statusBannerHtml = `<div class="planner-status-bar tight">
+        <div>⚠️ <span class="en-inline">Selected exam date (${escapeHtml(cfg.examDate)}) has already passed! Pick a new date to build your schedule.</span> <span class="ar-inline" dir="rtl">تاريخ الامتحان المختار فات — اختار تاريخ جديد عشان نعملك الجدول!</span></div>
+        <button id="pl-fix-date" class="btn btn-sm btn-primary" type="button">📅 Set +3 Days · اضبط بعد 3 أيام</button>
+      </div>`;
+    } else if (plan.remainingUnitCount === 0 && cfg.scope === "backlog") {
+      statusBannerHtml = `<div class="planner-status-bar ok">
+        <div>🎉 <span class="en-inline">Zero backlog! All ${plan.totalUnitsInScope} units are marked Completed — only Practice, Mocks &amp; Light Review remain!</span> <span class="ar-inline" dir="rtl">ممتاز! مفيش أي متراكم عليك — خلصت كل الوحدات ومش فاضل غير حل الامتحانات والمراجعة!</span></div>
+        <button id="pl-switch-all" class="btn btn-sm btn-outline" type="button">📚 Plan Full Review · جدول مراجعة شاملة</button>
+      </div>`;
+    } else if (plan.statusKind === "ok") {
+      statusBannerHtml = `<div class="planner-status-bar ok">
+        <div>🟢 <span class="en-inline">Comfortable Pace! Needed: ${plan.totalNeededHrs}h · Available: ${plan.totalAvailHrs}h (${plan.diffDays} day${plan.diffDays === 1 ? "" : "s"} until exam).</span> <span class="ar-inline" dir="rtl">الجدول مريح ومناسب جداً! المطلوب ${plan.totalNeededHrs} ساعة ومتاحلك ${plan.totalAvailHrs} ساعة قبل الامتحان.</span></div>
+        <span class="badge badge-green">${planPct}% Done · ${donePlanTasks}/${allPlanTasks.length}</span>
+      </div>`;
+    } else if (plan.statusKind === "warn") {
+      statusBannerHtml = `<div class="planner-status-bar warn">
+        <div>🟡 <span class="en-inline">Intensive Pace: Needed ${plan.totalNeededHrs}h vs ${plan.totalAvailHrs}h available — balanced across your days (+${(plan.totalNeededHrs - plan.totalAvailHrs).toFixed(1)}h extra).</span> <span class="ar-inline" dir="rtl">جدول مكثف شوية: المطلوب ${plan.totalNeededHrs} ساعة مقابل ${plan.totalAvailHrs} متاح — وزّعناهم بالتساوي على أيامك!</span></div>
+        <button id="pl-try-crash" class="btn btn-sm" style="background:var(--warn);color:#fff;font-weight:800;" type="button">⚡ Try Crash Mode · خطة الإنقاذ</button>
+      </div>`;
+    } else {
+      statusBannerHtml = `<div class="planner-status-bar tight">
+        <div>🔴 <span class="en-inline">Tight Crunch! Needed ${plan.totalNeededHrs}h vs ${plan.totalAvailHrs}h available. Increase daily hours, uncheck sheets, or switch to Emergency Crash Mode!</span> <span class="ar-inline" dir="rtl">الوقت ضيق (${plan.totalNeededHrs} ساعة محتاجة في ${plan.totalAvailHrs} ساعة متاحة) — فعّل خطة الإنقاذ السريع أو زود ساعات المذاكرة!</span></div>
+        <button id="pl-try-crash" class="btn btn-sm" style="background:var(--danger);color:#fff;font-weight:800;" type="button">⚡ Emergency Crash Mode · خطة الإنقاذ السريع</button>
+      </div>`;
+    }
+
+    const daysHtml = plan.days
+      .map((day) => {
+        const dayDone = day.tasks.filter(isPlannerTaskDone).length;
+        const dayTotal = day.tasks.length;
+        const tasksHtml = day.tasks.length
+          ? day.tasks
+              .map((t) => {
+                const done = isPlannerTaskDone(t);
+                return `
+                  <div class="plan-task-row ${done ? "is-done" : ""}">
+                    <input class="plan-task-cb" type="checkbox" data-pl-cb="${escapeHtml(t.id)}" data-pl-unit="${escapeHtml(t.unitId || "")}" ${done ? "checked" : ""} />
+                    <div class="plan-task-main">
+                      <div class="plan-task-title en-block">${escapeHtml(t.titleEn)}</div>
+                      <div class="plan-task-title ar-block" dir="rtl">${escapeHtml(t.titleAr)}</div>
+                      <div class="plan-task-sub en-block">${escapeHtml(t.subEn)}</div>
+                      <div class="plan-task-sub ar-block" dir="rtl">${escapeHtml(t.subAr)}</div>
+                    </div>
+                    <div class="plan-task-actions">
+                      <span class="plan-hrs-chip">⏱ ${t.hrs}h</span>
+                      <button class="btn btn-outline btn-sm" data-pl-go="${escapeHtml(t.actionType)}:${escapeHtml(t.actionTarget)}" type="button">${escapeHtml(t.actionLabel)}</button>
+                    </div>
+                  </div>`;
+              })
+              .join("")
+          : `<div class="empty-state" style="padding:14px;">✨ Free / Buffer Day! Use for extra Mock Exams or rest. · يوم فاضي احتياطي للمراجعة أو الراحة!</div>`;
+
+        return `
+          <section class="plan-day-card ${day.isExamDay ? "exam-day" : ""}">
+            <div class="plan-day-head">
+              <div>
+                <div class="plan-day-title">
+                  <span class="en-inline">${escapeHtml(day.label.tagEn)} — ${escapeHtml(day.label.en)}</span>
+                  <span class="ar-inline" dir="rtl"> · ${escapeHtml(day.label.tagAr)} (${escapeHtml(day.label.ar)})</span>
+                </div>
+                ${day.isLightMorning ? `<div style="font-size:0.8rem;color:var(--teal);font-weight:700;margin-top:2px;">☕ Light Review Only · مراجعة خفيفة قبل اللجنة بدون ضغط</div>` : ""}
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="plan-hrs-chip">⏱ ${day.usedHrs}h / ${day.cap}h</span>
+                <span class="badge ${dayTotal > 0 && dayDone === dayTotal ? "badge-green" : "badge-blue"}">${dayDone} / ${dayTotal} ✓</span>
+              </div>
+            </div>
+            ${tasksHtml}
+          </section>`;
+      })
+      .join("");
+
+    const printPlannerPdf = () => {
+      const nowStr = new Date().toLocaleString();
+      const dayCards = plan.days
+        .map((day) => {
+          const rows = day.tasks
+            .map((t) => {
+              const done = isPlannerTaskDone(t);
+              return `<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid ${done ? "#10b981" : "#cbd5e1"};border-radius:8px;margin-bottom:6px;background:${done ? "#ecfdf5" : "#fff"};">
+                <div style="font-size:1rem;font-weight:800;color:${done ? "#059669" : "#475569"};">${done ? "☑" : "☐"}</div>
+                <div style="flex:1;">
+                  <div style="font-weight:800;font-size:0.9rem;color:#0f172a;">${escapeHtml(t.titleEn)} <span style="font-size:0.76rem;color:#6d28d9;">(${t.hrs}h)</span></div>
+                  <div dir="rtl" style="font-weight:700;font-size:0.86rem;color:#1e40af;">${escapeHtml(t.titleAr)}</div>
+                  <div dir="rtl" style="font-size:0.78rem;color:#475569;">${escapeHtml(t.subAr)}</div>
+                </div>
+              </div>`;
+            })
+            .join("");
+          return `<article class="pdf-card" style="border-left-color:${day.isExamDay ? "#0d9488" : "#d97706"};">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;">
+              <strong style="font-size:0.98rem;color:#0f172a;">${escapeHtml(day.label.tagEn)} — ${escapeHtml(day.label.en)} · ${escapeHtml(day.label.ar)}</strong>
+              <span class="pdf-pill" style="background:#fef3c7;color:#92400e;">${day.usedHrs}h · ${day.tasks.length} tasks</span>
+            </div>
+            ${rows || `<div style="font-size:0.85rem;color:#64748b;">Buffer / Extra Mock Review Day</div>`}
+          </article>`;
+        })
+        .join("");
+
+      let sheet = document.getElementById("pdf-print-sheet");
+      if (!sheet) {
+        sheet = document.createElement("div");
+        sheet.id = "pdf-print-sheet";
+        document.body.appendChild(sheet);
+      }
+      sheet.innerHTML = `
+        <header class="pdf-hero" style="background:linear-gradient(135deg,#b45309,#5b21b6)!important;">
+          <h1>📅 Automata AI 311 — Smart Study &amp; Backlog Plan</h1>
+          <div class="pdf-ar" dir="rtl">جدول لمّ المنهج والمتراكم حتى امتحان يوم ${escapeHtml(cfg.examDate)} (${plan.totalNeededHrs} ساعة · ${planPct}% مكتمل)</div>
+          <div class="pdf-sub">Generated: ${escapeHtml(nowStr)} · Mode: ${escapeHtml(cfg.scope)} / ${escapeHtml(cfg.priority)} · BY Kerolos Tadros</div>
+        </header>
+        ${dayCards}
+        <div class="pdf-foot">Automata Study Hub (AI 311) · BY <strong>Kerolos Tadros</strong></div>`;
+      const prevTitle = document.title;
+      document.title = `Automata-AI311-Study-Plan-${cfg.examDate}`;
+      document.body.classList.add("printing-pdf-sheet");
+      const cleanup = () => {
+        document.body.classList.remove("printing-pdf-sheet");
+        document.title = prevTitle;
+      };
+      window.addEventListener("afterprint", cleanup, { once: true });
+      setTimeout(() => { window.print(); setTimeout(cleanup, 4000); }, 80);
+    };
+
+    const main = document.getElementById("main-content");
+    main.innerHTML = `
+      <header class="lesson-header">
+        <span class="badge badge-warn">📅 Smart Study &amp; Backlog Planner · منظم المنهج والمتراكم الذكي</span>
+        <h1 class="en-block">Auto-Schedule Your Syllabus &amp; Backlog Before Exam Day</h1>
+        <div class="lesson-ar-title ar-block">جدول ذكي يلمّلك المنهج والمتراكم تلقائياً حسب تاريخ امتحانك وساعاتك المتاحة</div>
+        <p class="en-block" style="color:var(--text-muted);font-size:0.88rem;">Automatically detects what you haven't finished yet (<strong>${plan.alreadyDoneCount}/${plan.totalUnitsInScope} already done</strong>), respects half-days (e.g. errands today), syncs checkboxes directly with your Study Hub progress, and exports to PDF!</p>
+        <p class="ar-block" style="color:var(--text-muted);font-size:0.88rem;">بيقرأ أوتوماتيك إيه اللي لسه مخلصتوش في المادة (<strong>خلصت ${plan.alreadyDoneCount} من ${plan.totalUnitsInScope}</strong>)، وبيقسم المتراكم على الأيام الباقية لحد الامتحان — وأي درس تعلّم عليه هنا بيتحفظ في تقدمك في الموقع كله، وتقدر تحفظ الجدول PDF بضغطة واحدة!</p>
+      </header>
+
+      <section class="planner-config">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <strong style="font-size:0.9rem;color:var(--primary);">⚡ Quick Presets · خطط جاهزة بضغطة واحدة:</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="pl-preset-mon" type="button">🎯 Exam Plan (4.5h Today · 7.5h/day)</button>
+            <button class="btn btn-outline btn-sm" id="pl-preset-crash" type="button">⚡ 24h Emergency Crash</button>
+            <button class="btn btn-outline btn-sm" id="pl-preset-calm" type="button">📚 7-Day Calm (3h/day)</button>
+          </div>
+        </div>
+
+        <div class="planner-form-grid">
+          <div class="calc-field">
+            <label for="pl-exam-date">📅 Exam Date · تاريخ الامتحان</label>
+            <input id="pl-exam-date" class="calc-input" type="date" value="${escapeHtml(cfg.examDate)}" />
+          </div>
+          <div class="calc-field">
+            <label for="pl-today-hrs">🕒 Today's Hours · ساعات النهاردة</label>
+            <input id="pl-today-hrs" class="calc-input" type="number" min="0.5" max="16" step="0.5" value="${cfg.todayHours}" />
+          </div>
+          <div class="calc-field">
+            <label for="pl-daily-hrs">📆 Daily Hours · ساعات كل يوم</label>
+            <input id="pl-daily-hrs" class="calc-input" type="number" min="1" max="16" step="0.5" value="${cfg.dailyHours}" />
+          </div>
+          <div class="calc-field">
+            <label for="pl-scope">🎯 Scope · نطاق الجدول</label>
+            <select id="pl-scope" class="calc-input" style="font-family:inherit;">
+              <option value="backlog" ${cfg.scope === "backlog" ? "selected" : ""}>⏳ Backlog Only · المتراكم فقط</option>
+              <option value="all" ${cfg.scope === "all" ? "selected" : ""}>📚 Full Syllabus · المنهج كله</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="pl-priority">🔥 Priority · ترتيب الأولوية</label>
+            <select id="pl-priority" class="calc-input" style="font-family:inherit;">
+              <option value="sequential" ${cfg.priority === "sequential" ? "selected" : ""}>1→8 Sequential · بالترتيب الطبيعي</option>
+              <option value="high-yield" ${cfg.priority === "high-yield" ? "selected" : ""}>🎯 High-Yield First · الأهم في الفاينال أولاً</option>
+              <option value="crash" ${cfg.priority === "crash" ? "selected" : ""}>⚡ Emergency Crash · إنقاذ سريع للمتراكم</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="planner-checks">
+          <label><input id="pl-inc-sheets" type="checkbox" ${cfg.includeSheets ? "checked" : ""} /> 📝 Include Official Sheets 1–8 · ضمّن الشيتات</label>
+          <label><input id="pl-inc-mocks" type="checkbox" ${cfg.includeMocks ? "checked" : ""} /> ⏱️ Include Practice 30Q, Mocks &amp; Mistakes · ضمّن الامتحانات والأخطاء</label>
+          <label><input id="pl-light-morn" type="checkbox" ${cfg.lightExamMorning ? "checked" : ""} /> ☕ Keep Exam Morning Light · خلّي صبح الامتحان مراجعة خفيفة</label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="pl-save-pdf" class="btn btn-sm" style="background:linear-gradient(135deg,#d97706,#6d28d9);color:#fff;font-weight:800;" type="button">📥 Save Plan PDF · حفظ الجدول PDF</button>
+            <button id="pl-repack" class="btn btn-outline btn-sm" type="button">🔄 Re-pack Remaining Backlog · أعد توزيع المتبقي</button>
+            <button id="pl-reset-rev" class="btn btn-outline btn-sm" type="button">↺ Reset Review Checks</button>
+          </div>
+          <span style="font-size:0.8rem;color:var(--text-soft);font-weight:700;">💾 Auto-synced with Sidebar &amp; Home · متزامن أوتوماتيك مع تقدمك</span>
+        </div>
+      </section>
+
+      ${statusBannerHtml}
+
+      <div class="mcq-scoreboard" style="margin-bottom:16px;">
+        <div class="mcq-score-stat"><strong style="color:var(--primary);">${plan.diffDays}</strong><span>Days Left · يوم متبقي</span></div>
+        <div class="mcq-score-stat"><strong style="color:var(--warn);">${plan.totalNeededHrs}h</strong><span>Needed · ساعات مطلوبة</span></div>
+        <div class="mcq-score-stat"><strong style="color:var(--teal);">${plan.totalAvailHrs}h</strong><span>Available · ساعات متاحة</span></div>
+        <div class="mcq-score-stat"><strong style="color:var(--success);">${donePlanTasks}/${allPlanTasks.length} (${planPct}%)</strong><span>Plan Progress · إنجاز الجدول</span></div>
+      </div>
+
+      ${daysHtml}
+    `;
+
+    // Bind config controls
+    const updateCfg = (patch, clearKept = true) => {
+      if (clearKept) plannerSessionKept.clear();
+      state.planner = { ...state.planner, ...patch };
+      saveState();
+      renderPlanner();
+    };
+
+    document.getElementById("pl-exam-date")?.addEventListener("change", (e) => {
+      if (parseLocalIsoDate(e.target.value)) updateCfg({ examDate: e.target.value });
+    });
+    document.getElementById("pl-today-hrs")?.addEventListener("change", (e) => {
+      const v = Math.min(16, Math.max(0.5, Number(e.target.value) || 4));
+      updateCfg({ todayHours: v });
+    });
+    document.getElementById("pl-daily-hrs")?.addEventListener("change", (e) => {
+      const v = Math.min(16, Math.max(1, Number(e.target.value) || 6));
+      updateCfg({ dailyHours: v });
+    });
+    document.getElementById("pl-scope")?.addEventListener("change", (e) => updateCfg({ scope: e.target.value }));
+    document.getElementById("pl-priority")?.addEventListener("change", (e) => updateCfg({ priority: e.target.value }));
+    document.getElementById("pl-inc-sheets")?.addEventListener("change", (e) => updateCfg({ includeSheets: e.target.checked }));
+    document.getElementById("pl-inc-mocks")?.addEventListener("change", (e) => updateCfg({ includeMocks: e.target.checked }));
+    document.getElementById("pl-light-morn")?.addEventListener("change", (e) => updateCfg({ lightExamMorning: e.target.checked }));
+
+    // Presets
+    document.getElementById("pl-preset-mon")?.addEventListener("click", () => {
+      updateCfg({
+        examDate: getDefaultExamDate(),
+        todayHours: 4.5,
+        dailyHours: 7.5,
+        scope: "backlog",
+        priority: "sequential",
+        includeSheets: true,
+        includeMocks: true,
+        lightExamMorning: true
+      });
+    });
+    document.getElementById("pl-preset-crash")?.addEventListener("click", () => {
+      const now = new Date();
+      const tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      updateCfg({
+        examDate: toLocalIsoDate(tmr),
+        todayHours: 10,
+        dailyHours: 10,
+        scope: "backlog",
+        priority: "crash",
+        includeSheets: false,
+        includeMocks: true,
+        lightExamMorning: true
+      });
+    });
+    document.getElementById("pl-preset-calm")?.addEventListener("click", () => {
+      const now = new Date();
+      const plus7 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7);
+      updateCfg({
+        examDate: toLocalIsoDate(plus7),
+        todayHours: 2.5,
+        dailyHours: 3.5,
+        scope: "backlog",
+        priority: "sequential",
+        includeSheets: true,
+        includeMocks: true,
+        lightExamMorning: true
+      });
+    });
+
+    // Status action buttons
+    document.getElementById("pl-try-crash")?.addEventListener("click", () => {
+      updateCfg({ priority: "crash", includeSheets: false });
+    });
+    document.getElementById("pl-fix-date")?.addEventListener("click", () => {
+      const now = new Date();
+      const plus3 = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
+      updateCfg({ examDate: toLocalIsoDate(plus3) });
+    });
+    document.getElementById("pl-switch-all")?.addEventListener("click", () => updateCfg({ scope: "all" }));
+    document.getElementById("pl-repack")?.addEventListener("click", () => {
+      plannerSessionKept.clear();
+      renderPlanner();
+    });
+    document.getElementById("pl-reset-rev")?.addEventListener("click", () => {
+      state.planner.doneTasks = {};
+      saveState();
+      renderPlanner();
+    });
+    document.getElementById("pl-save-pdf")?.addEventListener("click", printPlannerPdf);
+
+    // Checkboxes (sync directly with state.completed for lessons/sheets!)
+    document.querySelectorAll("[data-pl-cb]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const taskId = cb.dataset.plCb;
+        const unitId = cb.dataset.plUnit;
+        if (unitId) {
+          if (cb.checked) {
+            state.completed[unitId] = true;
+            plannerSessionKept.add(unitId);
+          } else {
+            delete state.completed[unitId];
+          }
+        } else {
+          if (!state.planner.doneTasks) state.planner.doneTasks = {};
+          if (cb.checked) state.planner.doneTasks[taskId] = true;
+          else delete state.planner.doneTasks[taskId];
+        }
+        saveState();
+        renderSidebar();
+        renderPlanner();
+      });
+    });
+
+    // Direct jump buttons
+    document.querySelectorAll("[data-pl-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [kind, target] = btn.dataset.plGo.split(":");
+        if (kind === "lesson") navigate("lesson:" + target);
+        else if (kind === "practice") {
+          state.qbank.tab = "mcq";
+          state.qbank.mcq.category = "practice";
+          state.qbank.mcq.unit = "all";
+          state.qbank.mcq.level = "all";
+          state.qbank.mcq.status = "all";
+          state.qbank.mcq.mockIds = null;
+          navigate("exams");
+        } else if (kind === "mock") {
+          state.qbank.tab = "mcq";
+          state.qbank.mcq.category = "all";
+          state.qbank.mcq.unit = "all";
+          state.qbank.mcq.level = "all";
+          state.qbank.mcq.status = "all";
+          navigate("exams");
+        } else {
+          navigate(target);
+        }
+      });
+    });
+  }
+
   // ==================== ROUTER & INIT ====================
   function renderMain() {
     if (state.route === "home") renderHome();
+    else if (state.route === "planner") renderPlanner();
     else if (state.route === "exampack") renderExamPack();
     else if (state.route === "exams") renderExams();
     else if (state.route === "mistakes") renderMistakes();
@@ -2599,8 +3266,16 @@
     applyTheme();
     applyLang();
     ensureMistakesSeeded();
+    if (window.location && window.location.hash === "#planner") {
+      state.route = "planner";
+    }
     renderSidebar();
     renderMain();
+    window.addEventListener("hashchange", () => {
+      if (window.location && window.location.hash === "#planner" && state.route !== "planner") {
+        navigate("planner");
+      }
+    });
 
     document.querySelector(".sidebar-nav").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-item[data-route]");

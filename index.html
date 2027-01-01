@@ -1039,6 +1039,457 @@
     }
 
     /* =================================================================
+       Portal View Tabs & Multi-Subject Smart Study Planner
+       ================================================================= */
+    .portal-view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .portal-tabs {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .portal-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding-inline: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .portal-tab-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .portal-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    .portal-tab-btn.planner-tab.active {
+      background: linear-gradient(135deg, #d97706 0%, #7c3aed 100%);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26);
+    }
+
+    .portal-tab-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    .portal-tab-btn.active .portal-tab-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .portal-planner-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .mp-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mp-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mp-sub {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .mp-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding-inline: 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mp-btn.primary {
+      background: linear-gradient(135deg, #d97706, #7c3aed);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .mp-btn.primary:hover {
+      filter: brightness(1.06);
+      color: #ffffff;
+    }
+
+    .mp-btn.danger {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .mp-grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mp-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .mp-input {
+      width: 100%;
+      height: 38px;
+      padding-inline: 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .mp-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .mp-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .mp-toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .mp-toggles input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .mp-courses-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mp-courses-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.83rem;
+    }
+
+    .mp-courses-table th,
+    .mp-courses-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    .mp-courses-table th {
+      background: var(--bg-subtle);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mp-courses-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mp-courses-table tr.is-off {
+      opacity: 0.56;
+    }
+
+    .mp-subj-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+    }
+
+    .mp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mp-mini-input {
+      height: 32px;
+      padding-inline: 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .mp-mini-num {
+      width: 66px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .mp-status-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mp-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent, var(--primary));
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .mp-stat-card.tight {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .mp-day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .mp-day-card.has-exam {
+      border: 2px solid #0d9488;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.07), var(--surface));
+    }
+
+    .mp-day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mp-day-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .mp-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--task-accent, var(--primary));
+      background: var(--surface-muted);
+      margin-bottom: 8px;
+    }
+
+    .mp-task:last-child {
+      margin-bottom: 0;
+    }
+
+    .mp-task.is-done {
+      background: var(--ready-soft);
+      border-color: var(--ready-border);
+    }
+
+    .mp-task.is-done .mp-task-title {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .mp-task input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mp-task-body {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .mp-task-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .mp-task-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .mp-chip.hrs {
+      font-family: var(--font-mono);
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .mp-chip.exam {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+
+    .mp-add-custom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+    }
+
+    #portal-pdf-sheet {
+      display: none;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-portal-pdf > *:not(#portal-pdf-sheet) {
+        display: none !important;
+      }
+      body.printing-portal-pdf #portal-pdf-sheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 10px;
+        font-family: "Cairo", "Inter", system-ui, sans-serif;
+      }
+    }
+
+    /* =================================================================
        Responsive Tweaks
        ================================================================= */
     @media (max-width: 680px) {
@@ -1149,6 +1600,25 @@
         </div>
       </section>
 
+      <!-- Portal View Switcher: Courses vs All-Subjects Smart Study Planner -->
+      <section class="portal-view-bar" aria-label="Portal sections">
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab-btn active" id="tab-courses-btn" data-portal-view="courses" role="tab" aria-selected="true">
+            <span>📚</span>
+            <span id="tab-courses-label">My Courses · المواد</span>
+            <span class="portal-tab-badge" id="tab-courses-count">0</span>
+          </button>
+          <button type="button" class="portal-tab-btn planner-tab" id="tab-planner-btn" data-portal-view="planner" role="tab" aria-selected="false">
+            <span>📅</span>
+            <span id="tab-planner-label">All-Subjects Study Planner · جدول كل المواد والمتراكم</span>
+            <span class="portal-tab-badge" id="tab-planner-badge">ALL</span>
+          </button>
+        </div>
+        <span class="portal-planner-hint" id="portal-planner-hint">✨ Auto-plans all subjects &amp; backlog · ينظم جدول كل المواد والمتراكم + PDF</span>
+      </section>
+
+      <!-- Courses View Wrapper -->
+      <div id="portal-courses-view">
       <!-- Search & Filter Bar -->
       <section class="toolbar" aria-label="Filter and search subjects">
         <div class="search-box" id="search-box">
@@ -1188,8 +1658,14 @@
 
       <!-- Subjects Grid -->
       <section class="courses-grid" id="courses-grid" aria-live="polite"></section>
+      </div>
+
+      <!-- Unified All-Subjects Study & Backlog Planner View -->
+      <section id="portal-planner-view" class="hidden-view" aria-live="polite"></section>
     </div>
   </main>
+
+  <div id="portal-pdf-sheet" aria-hidden="true"></div>
 
   <!-- Minimal Footer -->
   <footer class="footer">
@@ -1227,7 +1703,11 @@
         tagsEn: ["7 Lectures (+ D-H Session)", "9 Labs (+ 3-Sec Playlist)", "318 On-Syllabus Qs · 40 Flashcards · 4 Calcs"],
         tagsAr: ["7 محاضرات (+ ريكورد حل D-H)", "9 معامل + 3 سكاشن Unimate", "318 سؤال · 40 بطاقة حفظ · 4 حاسبات"],
         progressStorageKey: "robotics_study_hub_v1",
-        progressTotal: 16
+        progressTotal: 16,
+        defaultUnits: 16,
+        defaultHrsPerUnit: 1.0,
+        unitLabelEn: "Lectures & Labs",
+        unitLabelAr: "محاضرة وسكشن"
       },
       {
         id: "automata",
@@ -1244,7 +1724,12 @@
         tagsEn: ["Lectures 1–9 (+ 8 Recordings)", "8 Solved Sheets + Mid 1", "207 Leveled Qs · 44 Flashcards · 4 Simulators"],
         tagsAr: ["محاضرات 1–9 (+ الـ 8 ريكوردات)", "8 شيتات محلولة + ميد 1", "207 سؤال · 44 بطاقة · 4 محاكيات"],
         progressStorageKey: "automata_study_hub_v1",
-        progressTotal: 16
+        progressTotal: 16,
+        defaultUnits: 16,
+        defaultHrsPerUnit: 1.1,
+        unitLabelEn: "Lectures & Sheets",
+        unitLabelAr: "محاضرة وشيت",
+        defaultExamDate: "2027-01-04"
       },
       {
         id: "cv",
@@ -1259,7 +1744,11 @@
         accent: "#0d9488",
         icon: "vision",
         tagsEn: ["7 Lectures", "Theory & Formulas", "MCQs & Exams"],
-        tagsAr: ["7 محاضرات", "نظري وقوانين", "أسئلة وامتحانات"]
+        tagsAr: ["7 محاضرات", "نظري وقوانين", "أسئلة وامتحانات"],
+        defaultUnits: 7,
+        defaultHrsPerUnit: 1.5,
+        unitLabelEn: "Lectures",
+        unitLabelAr: "محاضرة"
       },
       {
         id: "deep-learning",
@@ -1274,7 +1763,11 @@
         accent: "#4f46e5",
         icon: "neural",
         tagsEn: ["Lectures 1–5", "ANN & CNN", "MCQs & Midterm"],
-        tagsAr: ["محاضرات 1–5", "ANN و CNN", "أسئلة وميدتيرم"]
+        tagsAr: ["محاضرات 1–5", "ANN و CNN", "أسئلة وميدتيرم"],
+        defaultUnits: 5,
+        defaultHrsPerUnit: 1.75,
+        unitLabelEn: "Lectures",
+        unitLabelAr: "محاضرة"
       },
       {
         id: "logic-programming",
@@ -1289,7 +1782,11 @@
         accent: "#d97706",
         icon: "logic",
         tagsEn: ["Lectures 1–6", "Exercises", "Prolog Revision"],
-        tagsAr: ["محاضرات 1–6", "تمارين محلولة", "مراجعة Prolog"]
+        tagsAr: ["محاضرات 1–6", "تمارين محلولة", "مراجعة Prolog"],
+        defaultUnits: 6,
+        defaultHrsPerUnit: 1.5,
+        unitLabelEn: "Lectures",
+        unitLabelAr: "محاضرة"
       },
       {
         id: "security-plus",
@@ -1304,7 +1801,11 @@
         accent: "#e11d48",
         icon: "security",
         tagsEn: ["Lectures 1–7", "Chapters 1–7", "MCQs & Written"],
-        tagsAr: ["محاضرات 1–7", "شباتر 1–7", "أسئلة ونظري"]
+        tagsAr: ["محاضرات 1–7", "شباتر 1–7", "أسئلة ونظري"],
+        defaultUnits: 7,
+        defaultHrsPerUnit: 1.5,
+        unitLabelEn: "Chapters",
+        unitLabelAr: "شابتر"
       }
     ];
 
@@ -1819,11 +2320,776 @@
       syncFilterButtons();
       renderCourses();
 
+      /* =====================================================================
+         UNIFIED MULTI-SUBJECT STUDY & BACKLOG PLANNER (ALL COURSES + CUSTOM)
+         ===================================================================== */
+      const PLANNER_KEY = "study_hub_multi_planner_v1";
+
+      function toLocalIso(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function parseLocalIso(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function addDays(base, delta) {
+        return new Date(base.getFullYear(), base.getMonth(), base.getDate() + delta);
+      }
+
+      function getTodayLocal() {
+        const n = new Date();
+        return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+
+      function defaultPlannerState() {
+        const today = getTodayLocal();
+        const subjects = {};
+        let offset = 6;
+        courses.forEach(function (c) {
+          let exDate = "";
+          let enabled = false;
+          if (c.defaultExamDate) {
+            const d = parseLocalIso(c.defaultExamDate);
+            exDate = d && d >= today ? c.defaultExamDate : toLocalIso(addDays(today, 3));
+            enabled = true;
+          } else if (c.id !== "robotics") {
+            exDate = toLocalIso(addDays(today, offset));
+            offset += 3;
+            enabled = false;
+          } else {
+            exDate = toLocalIso(addDays(today, 14));
+            enabled = false;
+          }
+          subjects[c.id] = {
+            enabled: enabled,
+            examDate: exDate,
+            totalUnits: c.defaultUnits || 8,
+            doneUnits: 0,
+            hrsPerUnit: c.defaultHrsPerUnit || 1.5,
+            autoSync: !!c.ready
+          };
+        });
+        return {
+          view: "courses",
+          todayHours: 4.5,
+          dailyHours: 7.0,
+          mode: "deadline", // 'deadline' | 'balanced' | 'crash'
+          lightExamMorning: true,
+          includeReviewBlock: true,
+          subjects: subjects,
+          customCourses: [],
+          doneTasks: {}
+        };
+      }
+
+      function loadPlannerState() {
+        const def = defaultPlannerState();
+        try {
+          const raw = localStorage.getItem(PLANNER_KEY);
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          const mergedSubj = Object.assign({}, def.subjects);
+          if (p.subjects && typeof p.subjects === "object") {
+            Object.keys(p.subjects).forEach(function (k) {
+              mergedSubj[k] = Object.assign({}, mergedSubj[k] || {}, p.subjects[k]);
+            });
+          }
+          return {
+            view: p.view === "planner" ? "planner" : "courses",
+            todayHours: Math.min(16, Math.max(0.5, Number(p.todayHours) || def.todayHours)),
+            dailyHours: Math.min(16, Math.max(1, Number(p.dailyHours) || def.dailyHours)),
+            mode: ["deadline", "balanced", "crash"].includes(p.mode) ? p.mode : "deadline",
+            lightExamMorning: typeof p.lightExamMorning === "boolean" ? p.lightExamMorning : true,
+            includeReviewBlock: typeof p.includeReviewBlock === "boolean" ? p.includeReviewBlock : true,
+            subjects: mergedSubj,
+            customCourses: Array.isArray(p.customCourses) ? p.customCourses : [],
+            doneTasks: p.doneTasks && typeof p.doneTasks === "object" ? p.doneTasks : {}
+          };
+        } catch (e) {
+          return def;
+        }
+      }
+
+      let plannerState = loadPlannerState();
+      if (window.location && window.location.hash === "#planner") {
+        plannerState.view = "planner";
+      }
+
+      function savePlannerState() {
+        try {
+          localStorage.setItem(PLANNER_KEY, JSON.stringify(plannerState));
+        } catch (e) { }
+      }
+
+      function getAllPlannerCourses() {
+        return courses.concat(plannerState.customCourses || []);
+      }
+
+      function getSubjectEffectiveStats(course) {
+        const s = plannerState.subjects[course.id] || {
+          enabled: false,
+          examDate: toLocalIso(addDays(getTodayLocal(), 5)),
+          totalUnits: course.defaultUnits || 8,
+          doneUnits: 0,
+          hrsPerUnit: course.defaultHrsPerUnit || 1.5,
+          autoSync: !!course.ready
+        };
+        let total = Math.max(1, Number(s.totalUnits) || course.defaultUnits || 8);
+        let done = Math.max(0, Math.min(total, Number(s.doneUnits) || 0));
+        let syncedFromHub = false;
+        if (course.ready && course.progressStorageKey && s.autoSync !== false) {
+          const prog = readCourseProgress(course);
+          total = course.progressTotal || total;
+          done = prog ? Math.min(total, prog.done) : 0;
+          syncedFromHub = true;
+        }
+        const remaining = Math.max(0, total - done);
+        const hrsPer = Math.max(0.25, Number(s.hrsPerUnit) || course.defaultHrsPerUnit || 1.5);
+        const effHrsPer = plannerState.mode === "crash" ? Number((hrsPer * 0.65).toFixed(2)) : hrsPer;
+        return {
+          cfg: s,
+          total: total,
+          done: done,
+          remaining: remaining,
+          hrsPer: hrsPer,
+          effHrsPer: effHrsPer,
+          syncedFromHub: syncedFromHub
+        };
+      }
+
+      function formatDayHeader(dateObj, idx, examSubjects) {
+        const enDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const enMons = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const arDays = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const arMons = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const tagEn = idx === 0 ? "Today" : idx === 1 ? "Tomorrow" : "Day " + (idx + 1);
+        const tagAr = idx === 0 ? "النهاردة" : idx === 1 ? "بكرة" : "اليوم " + (idx + 1);
+        return {
+          en: tagEn + " — " + enDays[dateObj.getDay()] + ", " + enMons[dateObj.getMonth()] + " " + dateObj.getDate(),
+          ar: tagAr + " (" + arDays[dateObj.getDay()] + " " + dateObj.getDate() + " " + arMons[dateObj.getMonth()] + ")",
+          iso: toLocalIso(dateObj),
+          hasExam: examSubjects.length > 0
+        };
+      }
+
+      function buildMultiSubjectSchedule() {
+        const today = getTodayLocal();
+        const allCourses = getAllPlannerCourses();
+        const activeItems = [];
+        const pastItems = [];
+
+        allCourses.forEach(function (c) {
+          const st = getSubjectEffectiveStats(c);
+          if (!st.cfg.enabled) return;
+          const exObj = parseLocalIso(st.cfg.examDate);
+          if (!exObj) return;
+          const diff = Math.round((exObj - today) / 86400000);
+          if (diff < 0) {
+            pastItems.push({ course: c, st: st, diff: diff });
+            return;
+          }
+          const reviewHrs = plannerState.includeReviewBlock ? (plannerState.mode === "crash" ? 1.0 : 1.5) : 0;
+          const studyHrs = Number((st.remaining * st.effHrsPer).toFixed(2));
+          const neededHrs = Number((studyHrs + reviewHrs).toFixed(2));
+          activeItems.push({
+            course: c,
+            st: st,
+            examObj: exObj,
+            examIso: toLocalIso(exObj),
+            diffDays: Math.min(90, diff),
+            studyHrs: studyHrs,
+            reviewHrs: reviewHrs,
+            neededHrs: neededHrs
+          });
+        });
+
+        activeItems.sort(function (a, b) { return a.diffDays - b.diffDays; });
+
+        if (!activeItems.length) {
+          return { activeItems: [], pastItems: pastItems, days: [], totalNeededHrs: 0, totalAvailHrs: 0 };
+        }
+
+        const maxDay = Math.min(90, activeItems[activeItems.length - 1].diffDays);
+        const days = [];
+        for (let i = 0; i <= maxDay; i++) {
+          const dObj = addDays(today, i);
+          const iso = toLocalIso(dObj);
+          const examHere = activeItems.filter(function (a) { return a.examIso === iso; });
+          const baseCap = i === 0 ? plannerState.todayHours : plannerState.dailyHours;
+          const studyCap = examHere.length > 0 && plannerState.lightExamMorning && i > 0 ? Math.max(0, baseCap * 0.35) : baseCap;
+          days.push({
+            idx: i,
+            dateObj: dObj,
+            iso: iso,
+            examSubjects: examHere,
+            header: formatDayHeader(dObj, i, examHere),
+            cap: Number(studyCap.toFixed(2)),
+            fullCap: baseCap,
+            usedHrs: 0,
+            tasks: []
+          });
+        }
+
+        // Add Exam-Morning Light Review cards on every exam day
+        days.forEach(function (d) {
+          d.examSubjects.forEach(function (ex) {
+            const c = ex.course;
+            d.tasks.push({
+              id: "exam:" + c.id + ":" + d.iso,
+              course: c,
+              hrs: 1.0,
+              isExamCard: true,
+              titleEn: "🎯 EXAM DAY: " + c.titleEn + " (" + (c.code || "") + ") — Light Morning Review",
+              titleAr: "🎯 يوم الامتحان: " + (c.titleAr || c.titleEn) + " — مراجعة خفيفة (فلاش كاردز + قوانين + أخطاء)",
+              subEn: "Zero heavy new topics — read Cheatsheet, Flashcards & Mistakes PDF calmly!",
+              subAr: "ممنوع مذاكرة جديد — اقرأ القوانين السريعة وبطاقات الحفظ وملف أخطائك بس!"
+            });
+          });
+        });
+
+        // Build per-subject task queues (grouped cleanly into 1–3 unit study chunks so schedules stay tidy!)
+        const subjectQueues = activeItems.map(function (item) {
+          const c = item.course;
+          const st = item.st;
+          const queue = [];
+          const unitLblEn = c.unitLabelEn || "Units";
+          const unitLblAr = c.unitLabelAr || "وحدات";
+          const chunkSize = st.remaining > 10 ? 2 : 1;
+          let uCursor = st.done + 1;
+          let rem = st.remaining;
+          let partIdx = 1;
+          while (rem > 0) {
+            const take = Math.min(chunkSize, rem);
+            const fromU = uCursor;
+            const toU = uCursor + take - 1;
+            const hrs = Number((take * st.effHrsPer).toFixed(2));
+            const rangeEn = take === 1 ? "Unit " + fromU + "/" + st.total : "Units " + fromU + "–" + toU + "/" + st.total;
+            const rangeAr = take === 1 ? "وحدة " + fromU + " من " + st.total : "وحدات " + fromU + " إلى " + toU + " من " + st.total;
+            queue.push({
+              id: "study:" + c.id + ":p" + partIdx + ":" + fromU + "-" + toU,
+              course: c,
+              hrs: hrs,
+              isExamCard: false,
+              deadlineIdx: item.diffDays,
+              titleEn: c.titleEn + " — " + rangeEn + " (" + unitLblEn + ")",
+              titleAr: (c.titleAr || c.titleEn) + " — " + rangeAr + " (" + unitLblAr + ")",
+              subEn: (plannerState.mode === "crash" ? "⚡ Crash Fast-Track · " : "") + "Exam: " + item.examIso + " · Est. " + hrs + "h",
+              subAr: (plannerState.mode === "crash" ? "⚡ مراجعة إنقاذ سريعة · " : "") + "الامتحان: " + item.examIso + " · المدة المقدّرة " + hrs + " ساعة"
+            });
+            uCursor += take;
+            rem -= take;
+            partIdx++;
+          }
+          if (item.reviewHrs > 0) {
+            queue.push({
+              id: "rev:" + c.id + ":" + item.examIso,
+              course: c,
+              hrs: item.reviewHrs,
+              isExamCard: false,
+              deadlineIdx: item.diffDays,
+              titleEn: "🔥 " + c.titleEn + " — Past Exams, Practice Sheet & Mistakes Clear",
+              titleAr: "🔥 " + (c.titleAr || c.titleEn) + " — حل الامتحانات السابقة وتصفية الأخطاء",
+              subEn: "Timed practice + clear all missed questions before exam day!",
+              subAr: "حل أسئلة امتحانات بالتايمر وصفّي أخطائك واحفظ ملخص PDF قبل الامتحان!"
+            });
+          }
+          return { item: item, queue: queue, scheduledHrs: 0, overflowHrs: 0 };
+        });
+
+        // Allocate study tasks across days 0..maxDay
+        if (plannerState.mode === "balanced") {
+          // Balanced Multi-Subject Mix: on each day, round-robin among active subjects whose exam > today (or == today if 0 days left)
+          days.forEach(function (day) {
+            let guard = 0;
+            while (guard < 40) {
+              guard++;
+              const eligible = subjectQueues.filter(function (sq) {
+                if (!sq.queue.length) return false;
+                const lastStudyDay = plannerState.lightExamMorning && sq.item.diffDays > 0 ? sq.item.diffDays - 1 : sq.item.diffDays;
+                return day.idx <= lastStudyDay;
+              });
+              if (!eligible.length) break;
+              // Pick most urgent subject (highest remainingHrs / remainingDaysLeft)
+              eligible.sort(function (a, b) {
+                const aRem = a.queue.reduce(function (s, t) { return s + t.hrs; }, 0);
+                const bRem = b.queue.reduce(function (s, t) { return s + t.hrs; }, 0);
+                const aDays = Math.max(1, a.item.diffDays - day.idx);
+                const bDays = Math.max(1, b.item.diffDays - day.idx);
+                return (bRem / bDays) - (aRem / aDays);
+              });
+              const pick = eligible[0];
+              const nextTask = pick.queue[0];
+              const mustForceHere = (plannerState.lightExamMorning && pick.item.diffDays > 0 ? pick.item.diffDays - 1 : pick.item.diffDays) === day.idx;
+              if (day.usedHrs + nextTask.hrs <= day.cap + 0.35 || day.tasks.filter(function (x) { return !x.isExamCard; }).length === 0 || mustForceHere) {
+                pick.queue.shift();
+                day.tasks.push(nextTask);
+                day.usedHrs = Number((day.usedHrs + nextTask.hrs).toFixed(2));
+                pick.scheduledHrs = Number((pick.scheduledHrs + nextTask.hrs).toFixed(2));
+              } else {
+                break;
+              }
+            }
+          });
+        } else {
+          // Deadline-First & Crash: fill earliest-deadline subject chronologically across available days before its exam!
+          subjectQueues.forEach(function (sq) {
+            const lastStudyDay = plannerState.lightExamMorning && sq.item.diffDays > 0 ? sq.item.diffDays - 1 : sq.item.diffDays;
+            // Compute available slack before this subject's deadline to distribute overload evenly if tight
+            let availBefore = 0;
+            for (let di = 0; di <= lastStudyDay && di < days.length; di++) {
+              availBefore += Math.max(0, days[di].cap - days[di].usedHrs);
+            }
+            const subNeed = sq.queue.reduce(function (s, t) { return s + t.hrs; }, 0);
+            const scale = subNeed > availBefore && availBefore > 0 ? subNeed / availBefore : 1;
+
+            let di = 0;
+            sq.queue.forEach(function (task) {
+              while (di < lastStudyDay && di < days.length - 1) {
+                const d = days[di];
+                const effCap = d.cap * scale;
+                if (d.usedHrs + task.hrs <= effCap + 0.3) break;
+                di++;
+              }
+              const targetDay = days[Math.min(di, lastStudyDay, days.length - 1)];
+              targetDay.tasks.push(task);
+              targetDay.usedHrs = Number((targetDay.usedHrs + task.hrs).toFixed(2));
+              sq.scheduledHrs = Number((sq.scheduledHrs + task.hrs).toFixed(2));
+            });
+            sq.queue.length = 0;
+          });
+        }
+
+        // Feasibility per subject (cumulative needed vs cumulative capacity before each deadline)
+        let cumNeed = 0;
+        activeItems.forEach(function (item) {
+          cumNeed += item.neededHrs;
+          const lastStudyDay = plannerState.lightExamMorning && item.diffDays > 0 ? item.diffDays - 1 : item.diffDays;
+          let cumCap = 0;
+          for (let i = 0; i <= lastStudyDay && i < days.length; i++) cumCap += days[i].cap;
+          item.cumNeed = Number(cumNeed.toFixed(1));
+          item.cumCap = Number(cumCap.toFixed(1));
+          item.isTight = cumNeed > cumCap + 0.5;
+        });
+
+        const totalNeededHrs = Number(activeItems.reduce(function (s, a) { return s + a.neededHrs; }, 0).toFixed(1));
+        const totalAvailHrs = Number(days.reduce(function (s, d) { return s + d.cap; }, 0).toFixed(1));
+
+        return { activeItems: activeItems, pastItems: pastItems, days: days, totalNeededHrs: totalNeededHrs, totalAvailHrs: totalAvailHrs };
+      }
+
+      function updatePortalTabsChrome() {
+        const isPlanner = plannerState.view === "planner";
+        const coursesView = document.getElementById("portal-courses-view");
+        const plannerView = document.getElementById("portal-planner-view");
+        const tabCourses = document.getElementById("tab-courses-btn");
+        const tabPlanner = document.getElementById("tab-planner-btn");
+        const tabCoursesCount = document.getElementById("tab-courses-count");
+        const tabPlannerBadge = document.getElementById("tab-planner-badge");
+        const tabCoursesLbl = document.getElementById("tab-courses-label");
+        const tabPlannerLbl = document.getElementById("tab-planner-label");
+        const hintEl = document.getElementById("portal-planner-hint");
+
+        if (coursesView) coursesView.classList.toggle("hidden-view", isPlanner);
+        if (plannerView) plannerView.classList.toggle("hidden-view", !isPlanner);
+        if (tabCourses) {
+          tabCourses.classList.toggle("active", !isPlanner);
+          tabCourses.setAttribute("aria-selected", String(!isPlanner));
+        }
+        if (tabPlanner) {
+          tabPlanner.classList.toggle("active", isPlanner);
+          tabPlanner.setAttribute("aria-selected", String(isPlanner));
+        }
+        if (tabCoursesCount) tabCoursesCount.textContent = courses.length;
+
+        const enabledCount = getAllPlannerCourses().filter(function (c) {
+          return plannerState.subjects[c.id] && plannerState.subjects[c.id].enabled;
+        }).length;
+        if (tabPlannerBadge) tabPlannerBadge.textContent = enabledCount + " active";
+
+        if (state.lang === "ar") {
+          if (tabCoursesLbl) tabCoursesLbl.textContent = "المواد الدراسية";
+          if (tabPlannerLbl) tabPlannerLbl.textContent = "جدول كل المواد والمتراكم";
+          if (hintEl) hintEl.textContent = "✨ ينظم جدول الامتحانات والمتراكم لكل المواد (حتى القادمة) + حفظ PDF";
+        } else if (state.lang === "en") {
+          if (tabCoursesLbl) tabCoursesLbl.textContent = "My Courses";
+          if (tabPlannerLbl) tabPlannerLbl.textContent = "All-Subjects Study Planner";
+          if (hintEl) hintEl.textContent = "✨ Plans exams & backlog across ALL subjects (even Coming Soon) + PDF";
+        } else {
+          if (tabCoursesLbl) tabCoursesLbl.textContent = "My Courses · المواد";
+          if (tabPlannerLbl) tabPlannerLbl.textContent = "All-Subjects Study Planner · جدول كل المواد والمتراكم";
+          if (hintEl) hintEl.textContent = "✨ Auto-plans all subjects & backlog · ينظم جدول كل المواد والمتراكم + PDF";
+        }
+      }
+
+      function renderMultiPlanner() {
+        updatePortalTabsChrome();
+        const container = document.getElementById("portal-planner-view");
+        if (!container || plannerState.view !== "planner") return;
+
+        const allCourses = getAllPlannerCourses();
+        const plan = buildMultiSubjectSchedule();
+        const allTasks = plan.days.reduce(function (arr, d) { return arr.concat(d.tasks); }, []);
+        const doneTasksCount = allTasks.filter(function (t) { return !!plannerState.doneTasks[t.id]; }).length;
+        const pct = allTasks.length ? Math.round((doneTasksCount / allTasks.length) * 100) : 0;
+
+        const tableRows = allCourses.map(function (c) {
+          const st = getSubjectEffectiveStats(c);
+          const isCustom = !!c.isCustom;
+          const accent = c.accent || "#2563eb";
+          const syncBadge = st.syncedFromHub
+            ? `<span class="mp-chip" style="color:var(--ready);border-color:var(--ready-border);background:var(--ready-soft);">🔄 Auto (${st.done}/${st.total})</span>`
+            : (c.ready ? `<span class="mp-chip">Manual</span>` : `<span class="mp-chip">Coming Soon</span>`);
+          const hubLink = c.ready
+            ? `<a class="mp-btn" style="height:28px;padding-inline:9px;font-size:0.73rem;" href="${escapeHtml(encodeCourseUrl(c.url))}#planner">📅 Detailed →</a>`
+            : (isCustom ? `<button type="button" class="mp-btn danger" style="height:28px;padding-inline:9px;font-size:0.73rem;" data-mp-del-custom="${escapeHtml(c.id)}">🗑</button>` : `<span style="font-size:0.74rem;color:var(--text-muted);">Hub soon</span>`);
+
+          return `<tr class="${st.cfg.enabled ? "" : "is-off"}">
+            <td style="text-align:center;"><input type="checkbox" data-mp-subj-en="${escapeHtml(c.id)}" ${st.cfg.enabled ? "checked" : ""} style="width:17px;height:17px;accent-color:${escapeHtml(accent)};cursor:pointer;" /></td>
+            <td>
+              <div class="mp-subj-pill"><span class="mp-dot" style="background:${escapeHtml(accent)};"></span><span>${escapeHtml(c.titleEn)}</span></div>
+              <div class="ar-text" dir="rtl" style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(c.titleAr || "")} ${syncBadge}</div>
+            </td>
+            <td><input type="date" class="mp-mini-input" data-mp-subj-date="${escapeHtml(c.id)}" value="${escapeHtml(st.cfg.examDate || "")}" /></td>
+            <td><input type="number" class="mp-mini-input mp-mini-num" min="1" max="50" step="1" data-mp-subj-tot="${escapeHtml(c.id)}" value="${st.total}" ${st.syncedFromHub ? "title='Uncheck Auto-Sync to edit manually'" : ""} /></td>
+            <td><input type="number" class="mp-mini-input mp-mini-num" min="0" max="${st.total}" step="1" data-mp-subj-done="${escapeHtml(c.id)}" value="${st.done}" /></td>
+            <td><strong style="color:${st.remaining > 0 ? "var(--primary)" : "var(--ready)"};">${st.remaining} left</strong></td>
+            <td><input type="number" class="mp-mini-input mp-mini-num" min="0.25" max="6" step="0.25" data-mp-subj-hrs="${escapeHtml(c.id)}" value="${st.hrsPer}" /></td>
+            <td>${hubLink}</td>
+          </tr>`;
+        }).join("");
+
+        const statusCardsHtml = plan.activeItems.length
+          ? `<div class="mp-status-cards">${plan.activeItems.map(function (item) {
+              const c = item.course;
+              return `<div class="mp-stat-card ${item.isTight ? "tight" : ""}" style="--accent:${escapeHtml(c.accent || "#2563eb")};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                  <strong style="font-size:0.88rem;">${escapeHtml(c.titleEn)}</strong>
+                  <span class="mp-chip ${item.isTight ? "" : "hrs"}" style="${item.isTight ? "background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" : ""}">${item.diffDays === 0 ? "TODAY!" : item.diffDays + "d left"}</span>
+                </div>
+                <div class="ar-text" dir="rtl" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">${escapeHtml(c.titleAr || "")} · امتحان ${escapeHtml(item.examIso)}</div>
+                <div style="font-size:0.78rem;font-weight:700;display:flex;justify-content:space-between;gap:6px;">
+                  <span>${item.st.remaining} units · ${item.neededHrs}h</span>
+                  <span style="color:${item.isTight ? "#dc2626" : "var(--ready)"};">${item.isTight ? "🔴 Tight · مضغوط" : "🟢 On Track · مريح"}</span>
+                </div>
+              </div>`;
+            }).join("")}</div>`
+          : "";
+
+        const daysHtml = plan.days.length
+          ? plan.days.map(function (d) {
+              const dayDone = d.tasks.filter(function (t) { return !!plannerState.doneTasks[t.id]; }).length;
+              const tasksHtml = d.tasks.length
+                ? d.tasks.map(function (t) {
+                    const done = !!plannerState.doneTasks[t.id];
+                    const c = t.course;
+                    const actionHtml = c.ready
+                      ? `<a class="mp-btn" style="height:28px;padding-inline:9px;font-size:0.73rem;" href="${escapeHtml(encodeCourseUrl(c.url))}">Open Hub →</a>`
+                      : `<span class="mp-chip">${escapeHtml(c.code || "Course")}</span>`;
+                    return `<div class="mp-task ${done ? "is-done" : ""}" style="--task-accent:${escapeHtml(c.accent || "#2563eb")};">
+                      <input type="checkbox" data-mp-task-cb="${escapeHtml(t.id)}" ${done ? "checked" : ""} />
+                      <div class="mp-task-body">
+                        <div class="mp-task-title en-text" dir="ltr">${escapeHtml(t.titleEn)}</div>
+                        <div class="mp-task-title ar-text" dir="rtl" style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(t.titleAr)}</div>
+                        <div class="mp-task-sub">${escapeHtml(t.subEn)} · <span class="ar-text">${escapeHtml(t.subAr)}</span></div>
+                      </div>
+                      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                        <span class="mp-chip ${t.isExamCard ? "exam" : "hrs"}">${t.isExamCard ? "🎯 Exam" : "⏱ " + t.hrs + "h"}</span>
+                        ${actionHtml}
+                      </div>
+                    </div>`;
+                  }).join("")
+                : `<div style="font-size:0.82rem;color:var(--text-muted);padding:6px 2px;">✨ Buffer / Rest day or extra mock exams · يوم فاضي احتياطي للمراجعة أو الراحة!</div>`;
+
+              return `<article class="mp-day-card ${d.header.hasExam ? "has-exam" : ""}">
+                <div class="mp-day-head">
+                  <div class="mp-day-title">
+                    <span class="en-text">${escapeHtml(d.header.en)}</span>
+                    <span class="ar-text" dir="rtl" style="color:var(--text-secondary);font-size:0.9rem;"> · ${escapeHtml(d.header.ar)}</span>
+                  </div>
+                  <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+                    <span class="mp-chip hrs">⏱ ${d.usedHrs}h / ${d.cap}h</span>
+                    <span class="mp-chip">${dayDone}/${d.tasks.length} ✓</span>
+                  </div>
+                </div>
+                ${tasksHtml}
+              </article>`;
+            }).join("")
+          : `<div class="empty-state">
+              <h3>📅 No Subjects Selected Yet · لم يتم تفعيل أي مادة في الجدول</h3>
+              <p>Check the box next to 1 or more subjects above and set their exam dates to generate your full timetable! · علّم على المواد اللي عايز تذاكرها فوق وحدد مواعيد امتحاناتها وهيطلعلك الجدول فوراً!</p>
+            </div>`;
+
+        container.innerHTML = `
+          <section class="mp-panel">
+            <div class="mp-head">
+              <div>
+                <h2 class="mp-title">📅 All-Subjects Exam &amp; Backlog Planner · منظم جدول كل المواد والمتراكم</h2>
+                <p class="mp-sub">Works across ALL 6 subjects (Ready &amp; Coming Soon!) + auto-reads your saved progress from Robotics &amp; Automata · يشتغل على كل المواد ويقرأ تقدمك أوتوماتيك!</p>
+              </div>
+              <div class="mp-btn-row">
+                <button type="button" class="mp-btn" id="mp-preset-finals">🎯 Activate Upcoming 5 Subjects · تفعيل المواد القادمة</button>
+                <button type="button" class="mp-btn" id="mp-preset-crash">⚡ Emergency Crash Mode · إنقاذ سريع</button>
+                <button type="button" class="mp-btn primary" id="mp-save-pdf">📥 Save Full Schedule PDF · حفظ الجدول PDF</button>
+              </div>
+            </div>
+
+            <div class="mp-grid-controls">
+              <div class="mp-field">
+                <label for="mp-today-hrs">🕒 Today's Hours · ساعات النهاردة</label>
+                <input id="mp-today-hrs" class="mp-input" type="number" min="0.5" max="16" step="0.5" value="${plannerState.todayHours}" />
+              </div>
+              <div class="mp-field">
+                <label for="mp-daily-hrs">📆 Daily Hours · ساعات كل يوم</label>
+                <input id="mp-daily-hrs" class="mp-input" type="number" min="1" max="16" step="0.5" value="${plannerState.dailyHours}" />
+              </div>
+              <div class="mp-field">
+                <label for="mp-mode">🔥 Strategy · أسلوب التوزيع</label>
+                <select id="mp-mode" class="mp-input">
+                  <option value="deadline" ${plannerState.mode === "deadline" ? "selected" : ""}>🎯 Deadline-First · الامتحان الأقرب أولاً</option>
+                  <option value="balanced" ${plannerState.mode === "balanced" ? "selected" : ""}>🔄 Balanced Mix · توازن بين كل المواد يومياً</option>
+                  <option value="crash" ${plannerState.mode === "crash" ? "selected" : ""}>⚡ Emergency Crash (-35%) · خطة إنقاذ سريع</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mp-toggles">
+              <label><input id="mp-light-morn" type="checkbox" ${plannerState.lightExamMorning ? "checked" : ""} /> ☕ Keep Every Exam Morning Light · خلّي صبح كل امتحان مراجعة خفيفة</label>
+              <label><input id="mp-inc-rev" type="checkbox" ${plannerState.includeReviewBlock ? "checked" : ""} /> 🔥 Add Past Exams &amp; Mistakes Block Before Each Exam · أضف حصة حل امتحانات قبل كل مادة</label>
+              <span style="margin-inline-start:auto;color:var(--primary);font-weight:800;">📊 Total: ${plan.totalNeededHrs}h needed · ${doneTasksCount}/${allTasks.length} (${pct}%) ✓</span>
+            </div>
+
+            <div class="mp-courses-table-wrap">
+              <table class="mp-courses-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;text-align:center;">Use</th>
+                    <th>Subject · المادة</th>
+                    <th>Exam Date · تاريخ الامتحان</th>
+                    <th>Total · الكل</th>
+                    <th>Done · خلصت</th>
+                    <th>Backlog · متراكم</th>
+                    <th>Hrs/Unit · س/وحدة</th>
+                    <th>Hub / Action</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+
+            <div class="mp-add-custom">
+              <strong style="font-size:0.8rem;">➕ Add Custom Subject · أضف مادة أخرى:</strong>
+              <input id="mp-custom-name" class="mp-mini-input" style="min-width:170px;flex:1;" type="text" placeholder="Subject name (e.g. Networks / شبكات)..." />
+              <input id="mp-custom-units" class="mp-mini-input mp-mini-num" type="number" min="1" max="40" value="6" title="Units/Lectures" />
+              <input id="mp-custom-date" class="mp-mini-input" type="date" value="${toLocalIso(addDays(getTodayLocal(), 7))}" />
+              <button type="button" class="mp-btn" id="mp-add-custom-btn">+ Add · إضافة</button>
+              <button type="button" class="mp-btn" id="mp-reset-checks" style="margin-inline-start:auto;">↺ Reset Checks</button>
+            </div>
+          </section>
+
+          ${plan.pastItems.length ? `<div class="mp-panel" style="border-color:rgba(239,68,68,0.4);padding:12px 16px;font-size:0.84rem;font-weight:700;color:#dc2626;">⚠️ Skipped ${plan.pastItems.length} subject(s) with past exam dates — update their exam dates above to include them!</div>` : ""}
+          ${statusCardsHtml}
+          ${daysHtml}
+        `;
+
+        // Bind global inputs
+        document.getElementById("mp-today-hrs")?.addEventListener("change", function (e) {
+          plannerState.todayHours = Math.min(16, Math.max(0.5, Number(e.target.value) || 4.5));
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-daily-hrs")?.addEventListener("change", function (e) {
+          plannerState.dailyHours = Math.min(16, Math.max(1, Number(e.target.value) || 7));
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-mode")?.addEventListener("change", function (e) {
+          plannerState.mode = e.target.value;
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-light-morn")?.addEventListener("change", function (e) {
+          plannerState.lightExamMorning = e.target.checked;
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-inc-rev")?.addEventListener("change", function (e) {
+          plannerState.includeReviewBlock = e.target.checked;
+          savePlannerState(); renderMultiPlanner();
+        });
+
+        // Subject table bindings
+        const ensureSubj = function (id) {
+          if (!plannerState.subjects[id]) {
+            const c = allCourses.find(function (x) { return x.id === id; }) || {};
+            plannerState.subjects[id] = { enabled: true, examDate: toLocalIso(addDays(getTodayLocal(), 5)), totalUnits: c.defaultUnits || 6, doneUnits: 0, hrsPerUnit: c.defaultHrsPerUnit || 1.5, autoSync: !!c.ready };
+          }
+          return plannerState.subjects[id];
+        };
+        container.querySelectorAll("[data-mp-subj-en]").forEach(function (el) {
+          el.addEventListener("change", function () { ensureSubj(el.dataset.mpSubjEn).enabled = el.checked; savePlannerState(); renderMultiPlanner(); });
+        });
+        container.querySelectorAll("[data-mp-subj-date]").forEach(function (el) {
+          el.addEventListener("change", function () { ensureSubj(el.dataset.mpSubjDate).examDate = el.value; savePlannerState(); renderMultiPlanner(); });
+        });
+        container.querySelectorAll("[data-mp-subj-tot]").forEach(function (el) {
+          el.addEventListener("change", function () {
+            const s = ensureSubj(el.dataset.mpSubjTot);
+            s.autoSync = false;
+            s.totalUnits = Math.max(1, Math.min(60, Number(el.value) || 6));
+            savePlannerState(); renderMultiPlanner();
+          });
+        });
+        container.querySelectorAll("[data-mp-subj-done]").forEach(function (el) {
+          el.addEventListener("change", function () {
+            const s = ensureSubj(el.dataset.mpSubjDone);
+            s.autoSync = false;
+            s.doneUnits = Math.max(0, Number(el.value) || 0);
+            savePlannerState(); renderMultiPlanner();
+          });
+        });
+        container.querySelectorAll("[data-mp-subj-hrs]").forEach(function (el) {
+          el.addEventListener("change", function () {
+            ensureSubj(el.dataset.mpSubjHrs).hrsPerUnit = Math.max(0.25, Math.min(8, Number(el.value) || 1.5));
+            savePlannerState(); renderMultiPlanner();
+          });
+        });
+        container.querySelectorAll("[data-mp-del-custom]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.dataset.mpDelCustom;
+            plannerState.customCourses = (plannerState.customCourses || []).filter(function (x) { return x.id !== id; });
+            delete plannerState.subjects[id];
+            savePlannerState(); renderMultiPlanner();
+          });
+        });
+
+        // Add custom subject
+        document.getElementById("mp-add-custom-btn")?.addEventListener("click", function () {
+          const nameInput = document.getElementById("mp-custom-name");
+          const unitsInput = document.getElementById("mp-custom-units");
+          const dateInput = document.getElementById("mp-custom-date");
+          const name = String((nameInput && nameInput.value) || "").trim();
+          if (!name) { alert("Enter a subject name first! · اكتب اسم المادة الأول!"); return; }
+          const cid = "custom_" + Date.now();
+          const palette = ["#0284c7", "#9333ea", "#059669", "#ea580c", "#db2777"];
+          const accent = palette[(plannerState.customCourses || []).length % palette.length];
+          const tot = Math.max(1, Math.min(50, Number(unitsInput && unitsInput.value) || 6));
+          plannerState.customCourses = plannerState.customCourses || [];
+          plannerState.customCourses.push({
+            id: cid, code: "CUSTOM", titleEn: name, titleAr: name, ready: false, accent: accent, isCustom: true,
+            defaultUnits: tot, defaultHrsPerUnit: 1.5, unitLabelEn: "Units", unitLabelAr: "وحدة"
+          });
+          plannerState.subjects[cid] = {
+            enabled: true, examDate: (dateInput && dateInput.value) || toLocalIso(addDays(getTodayLocal(), 7)),
+            totalUnits: tot, doneUnits: 0, hrsPerUnit: 1.5, autoSync: false
+          };
+          savePlannerState(); renderMultiPlanner();
+        });
+
+        // Presets & Reset
+        document.getElementById("mp-preset-finals")?.addEventListener("click", function () {
+          const today = getTodayLocal();
+          let off = 6;
+          courses.forEach(function (c) {
+            const s = ensureSubj(c.id);
+            if (c.id === "robotics") { s.enabled = false; return; }
+            s.enabled = true;
+            if (!s.examDate || (parseLocalIso(s.examDate) && parseLocalIso(s.examDate) < today)) {
+              s.examDate = c.defaultExamDate && parseLocalIso(c.defaultExamDate) >= today ? c.defaultExamDate : toLocalIso(addDays(today, off));
+              off += 3;
+            }
+          });
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-preset-crash")?.addEventListener("click", function () {
+          plannerState.mode = "crash";
+          savePlannerState(); renderMultiPlanner();
+        });
+        document.getElementById("mp-reset-checks")?.addEventListener("click", function () {
+          plannerState.doneTasks = {};
+          savePlannerState(); renderMultiPlanner();
+        });
+
+        // Task checkboxes
+        container.querySelectorAll("[data-mp-task-cb]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            if (cb.checked) plannerState.doneTasks[cb.dataset.mpTaskCb] = true;
+            else delete plannerState.doneTasks[cb.dataset.mpTaskCb];
+            savePlannerState(); renderMultiPlanner();
+          });
+        });
+
+        // Print / Save PDF
+        document.getElementById("mp-save-pdf")?.addEventListener("click", function () {
+          const sheet = document.getElementById("portal-pdf-sheet");
+          if (!sheet) return;
+          const summaryRows = plan.activeItems.map(function (it) {
+            return `<tr><td style="padding:6px 8px;border:1px solid #cbd5e1;font-weight:700;">${escapeHtml(it.course.titleEn)} (${escapeHtml(it.course.titleAr || "")})</td><td style="padding:6px 8px;border:1px solid #cbd5e1;">${escapeHtml(it.examIso)}</td><td style="padding:6px 8px;border:1px solid #cbd5e1;">${it.st.remaining} units · ${it.neededHrs}h</td></tr>`;
+          }).join("");
+          const pdfDays = plan.days.map(function (d) {
+            const rows = d.tasks.map(function (t) {
+              const done = !!plannerState.doneTasks[t.id];
+              return `<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 9px;border:1px solid ${done ? "#10b981" : "#cbd5e1"};border-left:4px solid ${escapeHtml(t.course.accent || "#2563eb")};border-radius:7px;margin-bottom:5px;background:${done ? "#ecfdf5" : "#fff"};">
+                <span style="font-weight:800;">${done ? "☑" : "☐"}</span>
+                <div style="flex:1;">
+                  <div style="font-weight:800;font-size:0.88rem;">${escapeHtml(t.titleEn)} (${t.hrs}h)</div>
+                  <div dir="rtl" style="font-weight:700;font-size:0.82rem;color:#1e40af;">${escapeHtml(t.titleAr)}</div>
+                </div>
+              </div>`;
+            }).join("");
+            return `<div style="border:1px solid #cbd5e1;border-radius:10px;padding:11px 13px;margin-bottom:11px;break-inside:avoid;page-break-inside:avoid;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:5px;margin-bottom:7px;">
+                <strong style="font-size:0.95rem;">${escapeHtml(d.header.en)} · ${escapeHtml(d.header.ar)}</strong>
+                <span style="font-size:0.76rem;font-weight:800;background:#eff6ff;color:#1d4ed8;padding:2px 8px;border-radius:99px;">${d.usedHrs}h</span>
+              </div>
+              ${rows || "<div style='font-size:0.82rem;color:#64748b;'>Buffer / Rest Day</div>"}
+            </div>`;
+          }).join("");
+
+          sheet.innerHTML = `
+            <div style="background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:14px;">
+              <h1 style="margin:0 0 4px;font-size:1.2rem;">📅 Study Hub — Multi-Subject Exam &amp; Backlog Plan</h1>
+              <div dir="rtl" style="font-size:0.95rem;font-weight:700;">جدول مذاكرة كل المواد والمتراكم (${plan.activeItems.length} مواد · ${plan.totalNeededHrs} ساعة · ${pct}% مكتمل)</div>
+              <div style="font-size:0.78rem;opacity:0.92;margin-top:4px;">Generated: ${escapeHtml(new Date().toLocaleString())} · BY Kerolos Tadros</div>
+            </div>
+            ${summaryRows ? `<table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:0.84rem;"><thead><tr style="background:#f1f5f9;"><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">Subject</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">Exam Date</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">Backlog</th></tr></thead><tbody>${summaryRows}</tbody></table>` : ""}
+            ${pdfDays}
+            <div style="text-align:center;font-size:0.78rem;color:#64748b;margin-top:14px;">University Study Hub · BY <strong>Kerolos Tadros</strong></div>
+          `;
+          const prevTitle = document.title;
+          document.title = "Study-Hub-All-Subjects-Plan";
+          document.body.classList.add("printing-portal-pdf");
+          const cleanup = function () {
+            document.body.classList.remove("printing-portal-pdf");
+            document.title = prevTitle;
+          };
+          window.addEventListener("afterprint", cleanup, { once: true });
+          setTimeout(function () { window.print(); setTimeout(cleanup, 4000); }, 80);
+        });
+      }
+
+      document.querySelectorAll("[data-portal-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          plannerState.view = btn.dataset.portalView;
+          savePlannerState();
+          updatePortalTabsChrome();
+          if (plannerState.view === "planner") renderMultiPlanner();
+        });
+      });
+
+      const origApplyLang = applyLangChrome;
+      applyLangChrome = function () {
+        origApplyLang();
+        updatePortalTabsChrome();
+        if (plannerState.view === "planner") renderMultiPlanner();
+      };
+
+      updatePortalTabsChrome();
+      if (plannerState.view === "planner") renderMultiPlanner();
+
       // Refresh per-device progress immediately when returning via Back button or switching tabs
-      window.addEventListener("pageshow", function () { renderCourses(); });
-      window.addEventListener("storage", function () { renderCourses(); });
+      window.addEventListener("pageshow", function () { renderCourses(); if (plannerState.view === "planner") renderMultiPlanner(); updatePortalTabsChrome(); });
+      window.addEventListener("storage", function () { renderCourses(); if (plannerState.view === "planner") renderMultiPlanner(); updatePortalTabsChrome(); });
       document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) renderCourses();
+        if (!document.hidden) { renderCourses(); if (plannerState.view === "planner") renderMultiPlanner(); updatePortalTabsChrome(); }
       });
       if (typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(function () { });
